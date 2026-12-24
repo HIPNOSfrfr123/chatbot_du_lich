@@ -201,7 +201,7 @@ button, textarea { font: inherit; color: inherit; }
 .day-sub { color: var(--muted); font-weight: 400; font-size: .9375rem; }
 .msg-bot .stops { list-style: none; margin: 0; padding: 0; }
 .stops > li { position: relative; margin: 0; padding: 6px 0 6px 0; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 10px; }
-.stops > li::before { content: ""; position: absolute; left: -25px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--route); }
+.stops > li::before { content: ""; position: absolute; left: -27px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--route); }
 .stops > li.no-slot { grid-template-columns: minmax(0, 1fr); }
 .slot { color: var(--muted); font-size: .875rem; font-weight: 500; padding-top: 1px; }
 .stops ul { grid-column: 2; margin: 4px 0 0; padding-left: 18px; font-size: .9375rem; color: var(--muted); }
@@ -270,9 +270,12 @@ button, textarea { font: inherit; color: inherit; }
 .welcome h1 { margin: 0; font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
 .welcome .lead { margin: 12px 0 28px; max-width: 56ch; color: var(--muted); font-size: 1.0625rem; }
 .route-list { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
-.route-list::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: 22px; border-left: 2px dashed var(--route); opacity: .6; }
+/* Đường nét đứt: mỗi dòng vẽ một đoạn, chấm đầu và chấm cuối chỉ vẽ nửa đoạn nên đường luôn bắt đầu và kết thúc đúng tâm chấm */
+.route-list li::after { content: ""; position: absolute; left: -19px; top: -5px; bottom: -5px; width: 2px; background: linear-gradient(transparent 25%, var(--route) 25% 75%, transparent 75%) 0 0 / 2px 9px round; opacity: .6; pointer-events: none; }
+.route-list li:first-child::after { top: 50%; }
+.route-list li:last-child::after { bottom: 50%; }
 .route-list li { position: relative; margin: 0 0 10px; }
-.route-list li::before { content: ""; position: absolute; left: -26px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--paper); border: 2px solid var(--route); transition: background-color var(--t-fast); }
+.route-list li::before { content: ""; position: absolute; left: -26px; top: 50%; box-sizing: border-box; width: 16px; height: 16px; margin-top: -8px; z-index: 1; border-radius: 50%; background: var(--paper); border: 2px solid var(--route); transition: background-color var(--t-fast); }
 .route-list li:first-child::before, .route-list li.picked::before { background: var(--route); }
 .route-list li:hover::before { background: var(--route-soft); }
 .suggest {
@@ -376,7 +379,7 @@ button, textarea { font: inherit; color: inherit; }
 /* Màn hình chào: tuyến đường được vẽ từ trên xuống, các điểm dừng lần lượt hiện ra */
 .welcome.intro h1 { animation: rise 420ms var(--ease-out) both; }
 .welcome.intro .lead { animation: rise 420ms var(--ease-out) 60ms both; }
-.welcome.intro .route-list::before { transform-origin: top; animation: draw 700ms var(--ease-out) 160ms both; }
+.welcome.intro .route-list li::after { transform-origin: top; animation: draw 700ms var(--ease-out) 160ms both; }
 .welcome.intro .route-list li { animation: rise 360ms var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * 70ms); }
 .welcome.intro .route-list li::before { animation: pop 320ms var(--ease-out) both; animation-delay: calc(280ms + var(--i, 0) * 70ms); }
 
