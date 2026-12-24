@@ -1,0 +1,412 @@
+using System.Text.RegularExpressions;
+
+namespace DuLichChatbot;
+
+/// <summary>
+/// Kiểm thử các module không cần LLM và không cần gói ngoài: dotnet run -- --self-test
+/// Chạy trên CSDL thật (02_Data_DuLich/du_lich.db). Mỗi lỗi in ra một dòng [FAIL]; mã thoát 1 nếu có lỗi.
+/// </summary>
+public static class SelfTest
+{
+    private static int _pass, _fail;
+
+    private static void Check(bool ok, string name, string? detail = null)
+    {
+        if (ok) { _pass++; return; }
+        _fail++;
+        Console.WriteLine($"[FAIL] {name}" + (detail is null ? "" : $" | {detail}"));
+    }
+
+    public static int Run(TravelSnapshot s)
+    {
+        var now = new DateTime(2026, 12, 20, 15, 0, 0);
+        DetectionTests(s, now);
+        ItineraryTests(s);
+        GuardTests();
+        FactTests(s, now);
+        AttributionTests(s, now);
+        DataTests(s);
+        HistoryTests(s, now);
+        ThucNghiemTests(s);
+        Console.WriteLine($"Self-test: {_pass} đạt, {_fail} lỗi.");
+        return _fail == 0 ? 0 : 1;
+    }
+
+    /// <summary>Ghi lịch trình 1-5 ngày của mọi điểm đến ra file (so sánh trước và sau khi sửa thuật toán xếp lịch).</summary>
+    public static int DumpItineraries(TravelSnapshot s, string path)
+    {
+        using var w = new StreamWriter(path);
+        foreach (var d in s.DiemDens)
+            foreach (var days in new[] { 1, 2, 3, 4, 5 })
+            {
+                w.WriteLine($"## {d.Ma} {days}");
+                foreach (var l in ItineraryBuilder.Build(s.DiaDiems.Where(x => x.DiemDenId == d.Id).ToList(), days)) w.WriteLine(l);
+            }
+        return 0;
+    }
+
+    // ---------- Nhận diện điểm đến, quốc gia, tháng, số ngày ----------
+    private static void DetectionTests(TravelSnapshot s, DateTime now)
+    {
+        void Dest(string q, string? ma, string? country = null, string? notCountry = null)
+        {
+            var d = TravelRetriever.Detect(s, q, [], now);
+            var first = d.Destinations.FirstOrDefault()?.Ma;
+            Check(first == ma, $"Nhận diện \"{q}\" → {ma ?? "(không có)"}", $"thực tế: {first ?? "(không có)"}");
+            if (country is not null) Check(d.CountriesFound.Contains(country), $"\"{q}\" có quốc gia {country}", string.Join(",", d.CountriesFound));
+            if (notCountry is not null) Check(!d.CountriesFound.Contains(notCountry), $"\"{q}\" không nhầm quốc gia {notCountry}", string.Join(",", d.CountriesFound));
+        }
+        Dest("Đi Lào Cai mùa nào đẹp?", "sa_pa", notCountry: "Lào");
+        Dest("Đi Mỹ Tho 1 ngày", "my_tho", notCountry: "Mỹ");
+        Dest("Ăn đồ gì ngon ở Huế?", "hue", notCountry: "Ấn Độ");
+        Dest("Sài Gòn có gì chơi?", "tp_hcm");
+        Dest("di da lat 3n2d choi gi", "da_lat");
+        Dest("Chùa Tam Chúc mở cửa mấy giờ?", "ninh_binh");
+        Dest("Lịch trình 2 ngày ở Cát Bà", "cat_ba");
+        Dest("Đi Chùa Hương từ Hà Nội thế nào?", "ha_noi");
+        Dest("Tháng 8 đi Nam Du được không?", "nam_du");
+        Dest("Lịch trình 3 ngày ở London", "london");
+        Dest("Đi Ấn Độ chơi gì?", null, country: "Ấn Độ");
+        Dest("Sang Mỹ du lịch nên đi đâu?", null, country: "Mỹ");
+        Dest("Đi Lào nên đi đâu?", null, country: "Lào");
+        Dest("Lịch trình 3 ngày ở Buenos Aires", null);
+        // Bổ sung tỉnh thành 12/2026: tên tỉnh cũ, tỉnh mới sau sáp nhập, tên địa điểm nổi tiếng
+        Dest("Nghệ An có gì chơi?", "nghe_an");
+        Dest("Quê Bác Hồ ở đâu, đi thế nào?", "nghe_an");
+        Dest("Lịch trình 2 ngày ở Quảng Trị", "quang_tri");
+        Dest("Đi Thái Bình ăn gì?", "thai_binh");
+        Dest("Hồ Ba Bể có gì đẹp?", "bac_kan");
+        Dest("Côn Sơn Kiếp Bạc ở đâu?", "hai_duong");
+        Dest("Côn Đảo có gì chơi?", "con_dao");
+        Dest("Đi Vĩnh Phúc chơi đâu?", "tam_dao");
+        Dest("Tháng 9 đi Mù Cang Chải được không?", "yen_bai");
+        Dest("Vịnh Nha Trang có gì?", "nha_trang");
+        // Câu thường không được nhầm thành điểm đến (tên gọi trùng từ thường khi bỏ dấu)
+        foreach (var q in new[]
+                 {
+                     "Món ăn ngon của Việt Nam là gì?", "mon ngon cua viet nam", "Đặc điểm của từng miền", "Đi đâu ngắm lá vàng mùa thu?", "Mùa hạ năm nay nên đi đâu?",
+                     "mua ha nam nay di dau", "Biển tháng này có gió to không?", "Vùng cao lạnh thì đi đâu?", "Từ Nga bay sang Việt Nam mất bao lâu?",
+                     "Đảo nào ở Thái Bình Dương đẹp?", "Biển hoa oải hương ở đâu?", "Chỗ nào màu son đỏ chụp ảnh đẹp?", "Xem lại giá lại giúp mình",
+                     "Mùa xuân mang đến điều gì?", "Ở đó có tổ chức lễ hội không?", "Thủ đô nước Pháp là gì?", "Cả hai đường đều đẹp à?",
+                 })
+            Dest(q, null);
+        Dest("Cho ra lịch trình 3 ngày ở Huế", "hue");
+        Dest("Thời tiết của từng tháng ở Đà Lạt", "da_lat");
+        Dest("Công viên Hòa Bình ở Hiroshima có gì?", "hiroshima");
+        // Đúng tên thì vẫn phải nhận: có dấu, không dấu, chữ thường, sai hỏi ngã, đặt dấu kiểu cũ
+        Dest("Cửa Việt có gì chơi?", "quang_tri");
+        Dest("biển cửa tùng đẹp không", "quang_tri");
+        Dest("La Vang ở đâu", "quang_tri");
+        Dest("di nghe an choi gi", "nghe_an");
+        Dest("quãng trị có gì", "quang_tri");
+        Dest("Hoà Bình có gì chơi?", "mai_chau");
+        Dest("ha nam co gi choi", "ha_nam");
+        Dest("Cao Lãnh có gì?", "dong_thap");
+        Dest("đi đăk lăk", "buon_ma_thuot");
+        Dest("Đi Biên Hòa chơi", "dong_nai");
+        // Mọi tên gọi trong CSDL (đúng dấu và bỏ dấu) phải trỏ về đúng điểm đến của nó
+        var byId = s.DiemDens.ToDictionary(d => d.Id, d => d.Ma);
+        foreach (var t in s.TenGois)
+        {
+            var names = new List<string> { t.CachGoi };
+            if (!NeedAccentsForTest(t.CachGoi)) names.Add(TextUtil.Normalize(t.CachGoi).Trim());
+            foreach (var n in names)
+            {
+                var cs = new List<string>();
+                var got = TravelRetriever.DetectDestinations(s, "Đi " + n + " chơi", cs);
+                Check(cs.Count > 0 || got.Any(d => d.Id == t.DiemDenId), $"Tên gọi \"{n}\" → {byId[t.DiemDenId]}", string.Join(",", got.Select(d => d.Ma)));
+            }
+        }
+
+        var a = TravelRetriever.Detect(s, "di da lat 3n2d choi gi", [], now);
+        Check(a.Days == 3, "\"3n2d\" → 3 ngày", $"thực tế: {a.Days}");
+        var b = TravelRetriever.Detect(s, "Tháng 7 đi Pokhara có ổn không?", [], now);
+        Check(b.Months.SequenceEqual([7]), "\"Tháng 7\" → tháng 7", string.Join(",", b.Months));
+        var c = TravelRetriever.Detect(s, "Còn ăn gì ở đó?", ["Lịch trình 2 ngày ở Ninh Bình"], now);
+        Check(c.Destinations.FirstOrDefault()?.Ma == "ninh_binh" && c.FromPrevious, "Câu nối tiếp hiểu theo câu trước (Ninh Bình)");
+    }
+
+    private static bool NeedAccentsForTest(string name) => TravelRetriever.RequiresAccents(TextUtil.Normalize(name).Trim());
+
+    // ---------- Xếp lịch trình: đủ ngày, không trùng địa điểm, không xếp tour nhiều ngày ----------
+    private static void ItineraryTests(TravelSnapshot s)
+    {
+        var dayLine = new Regex(@"^- Ngày (\d+)", RegexOptions.Compiled);
+        var item = new Regex(@"(?:Sáng|Chiều|Tối|Cả ngày): (.+?) \(khoảng", RegexOptions.Compiled);
+        int checkedPlans = 0;
+        foreach (var d in s.DiemDens)
+        {
+            var places = s.DiaDiems.Where(x => x.DiemDenId == d.Id).ToList();
+            foreach (var days in new[] { 1, 2, 3, 4, 5 })
+            {
+                var lines = ItineraryBuilder.Build(places, days);
+                var nums = lines.Select(l => dayLine.Match(l)).Where(m => m.Success).Select(m => int.Parse(m.Groups[1].Value)).ToList();
+                Check(nums.SequenceEqual(Enumerable.Range(1, days)), $"{d.Ten} {days} ngày: đánh số Ngày 1..{days}", string.Join(",", nums));
+                var names = lines.Where(l => dayLine.IsMatch(l)).SelectMany(l => item.Matches(l).Select(m => m.Groups[1].Value)).ToList();
+                Check(names.Count == names.Distinct().Count(), $"{d.Ten} {days} ngày: không trùng địa điểm",
+                    string.Join(", ", names.GroupBy(n => n).Where(g => g.Count() > 1).Select(g => g.Key)));
+                var multi = places.Where(p => p.Gio > 12).Select(p => p.Ten).ToHashSet();
+                Check(!names.Any(multi.Contains), $"{d.Ten} {days} ngày: không xếp tour nhiều ngày vào lịch");
+                checkedPlans++;
+            }
+            // Chuyến 2 ngày không bỏ trống khi vẫn còn điểm ngắn ưu tiên 1 chưa xếp (lỗi Quảng Trị ở lần chạy v1.8.2)
+            var two = string.Join("\n", ItineraryBuilder.Build(places, 2).Where(l => l.StartsWith("- Chưa xếp")));
+            if (d.Ma == "quang_tri") Check(!two.Contains("Thành cổ Quảng Trị"), "Quảng Trị 2 ngày: có Thành cổ Quảng Trị", two);
+            // Chuyến đủ dài (bằng số ngày gợi ý tối đa) phải có mọi địa điểm ưu tiên 1
+            var full = ItineraryBuilder.Build(places, Math.Max(d.NgayDen, 1));
+            var all = string.Join("\n", full.Where(l => dayLine.IsMatch(l)));
+            foreach (var p in places.Where(p => p.UuTien == 1 && p.Gio <= 12))
+                Check(all.Contains(p.Ten + " (khoảng"), $"{d.Ten} {d.NgayDen} ngày: có địa điểm ưu tiên 1 \"{p.Ten}\"");
+        }
+        Check(checkedPlans == s.DiemDens.Count * 5, "Đã kiểm tra lịch trình cho mọi điểm đến");
+    }
+
+    // ---------- Lớp chặn số liệu ----------
+    private static void GuardTests()
+    {
+        const string ctx = "- Tháp Nhạn: [Giờ mở cửa: 06:30 - 21:00; Giá vé: 15.000 VNĐ/người]\n" +
+                           "  - Sairee Cottage Diving (giờ: 6am to 11pm; điện thoại: +66 77456374; giá: 9,800 baht)\n" +
+                           "- British Museum [Giờ mở cửa: Sa-W 10:00-17:30, Th F 10:00-20:30]";
+        void Ok(string reply, string name) { var p = AnswerGuard.Check(reply, ctx); Check(p.Count == 0, "Chặn số liệu, hợp lệ: " + name, string.Join(", ", p)); }
+        void Bad(string reply, string name) { var p = AnswerGuard.Check(reply, ctx); Check(p.Count > 0, "Chặn số liệu, phải chặn: " + name); }
+        Ok("Vé tháp Nhạn 15.000 đồng.", "giá đúng, khác cách viết");
+        Bad("Vé tháp Nhạn 20.000 đồng.", "giá bịa");
+        Ok("Khóa lặn 9800 baht, gọi +66 77456374.", "giá và số điện thoại đúng");
+        Bad("Gọi số +66 77 999 1234 để đặt.", "số điện thoại bịa");
+        Ok("Tháp Nhạn mở cửa 6h30 đến 21h.", "giờ đúng, viết kiểu 6h30");
+        Ok("Sairee mở cửa từ 6 giờ sáng đến 11 giờ tối? Theo dữ liệu mở cửa 6:00 đến 23:00.", "giờ đúng, quy đổi am/pm");
+        Bad("Tháp Nhạn mở cửa từ 07:00 đến 19:00.", "giờ mở cửa bịa");
+        Bad("Bảo tàng mở cửa khoảng 2 giờ chiều.", "giờ mở cửa bịa (2 giờ chiều)");
+        Ok("Nên xuất phát lúc 5h30 để ngắm bình minh.", "giờ gợi ý, không phải giờ mở cửa");
+        Ok("Tham quan khoảng 2 giờ là đủ.", "thời lượng, không phải giờ");
+    }
+
+    // ---------- Số liệu theo từng địa điểm (lỗi thấy ở lần chạy v1.8.4) ----------
+    private static void FactTests(TravelSnapshot s, DateTime now)
+    {
+        (string Ctx, List<FactCheck.Item> Items) Load(string q)
+        {
+            var ctx = TravelRetriever.Build(s, q, [], now, out var used);
+            return (ctx, FactCheck.Items(s, ctx, used));
+        }
+        var (bm, bmItems) = Load("Giờ mở cửa của Bảo tàng Anh ở London?");
+        const string bad = "Giờ mở cửa của Bảo tàng Anh (British Museum): thứ Bảy đến thứ Tư từ 10:00 đến 17:30; khu vực Great Court mở cửa đến 18:00 và đến 21:00 vào thứ Năm. Hãy kiểm tra lại trước khi đi.";
+        Check(AnswerGuard.Check(bad, bm).Count == 0 && FactCheck.Find(bad, bm, bmItems).Count == 1, "Giờ của nơi khác bị phát hiện (Bảo tàng Anh, 21:00)");
+        Check(FactCheck.Find(bad.Replace("21:00", "23:00"), bm, bmItems).Count == 0, "Giờ đúng của Bảo tàng Anh được giữ (23:00 = 11PM)");
+        Check(FactCheck.Find("Giờ mở cửa của Bảo tàng Anh (British Museum):\n- Thứ Bảy: 10:00 - 17:30\n- Great Court mở cửa đến 21:00 thứ Năm", bm, bmItems).Count == 1, "Giờ sai ở gạch đầu dòng dưới câu dẫn vẫn bị phát hiện");
+        var kept = FactCheck.Strip(bad, bm, bmItems);
+        Check(kept is not null && kept.Contains("17:30.") && !kept.Contains("21:00") && kept.Contains("kiểm tra lại"), "Chỉ bỏ vế có giờ sai, giữ phần đúng", kept);
+
+        var (hue, hueItems) = Load("Đi Huế nên ăn gì?");
+        const string food = "Các món nên thử ở Huế:\n- **Bún bò Huế**: bún sợi to, nước dùng đậm mùi sả.\n- **Cơm hến**: cơm nguội trộn hến xào, giá khoảng 15.000 đồng.\n- **Chè Huế**: nhiều loại chè (giá 12.345 đồng).";
+        var foodKept = FactCheck.Strip(food, hue, hueItems);
+        Check(foodKept is not null && foodKept.Contains("Bún bò") && foodKept.Contains("Chè Huế") && !foodKept.Contains("12.345") && !foodKept.Contains("15.000"), "Một giá sai không làm mất cả câu trả lời (món ăn Huế)", foodKept);
+        Check(FactCheck.Strip("Vé vào cửa là 99.999 đồng.", hue, hueItems) is null, "Câu trả lời chỉ có số liệu sai thì vẫn bị chặn");
+        Check(AnswerGuard.Check("Quán ở số 87 Đ. Võ Thị Sáu.", hue).Count == 0, "\"87 Đ. Võ Thị Sáu\" là địa chỉ, không phải giá 87 đồng");
+        Check(AnswerGuard.Check("Mở cửa 12:00 đến 24:00.", "(giờ: noon to midnight)").Count == 0, "noon, midnight trong dữ liệu khớp 12:00, 24:00");
+
+        var (_, hnItems) = Load("Gợi ý vài hostel giá rẻ ở Hà Nội");
+        var addr = FactCheck.FixAddresses("- **Sweet Family Guesthouse**\n  - Khu vực: 14 Bát Sủ\n- **Especen Hotel** (28-38 Thợ Nhuộm & 41 Ngõ Huyện)", s, hnItems);
+        Check(addr.Contains("14 Bát Sứ") && addr.Contains("28-38 Thọ Xương & 41 Ngõ Huyện"), "Tên đường đoán sai được sửa theo dữ liệu", addr);
+        Check(FactCheck.VietnameseCountries("Tokyo (Japan)") == "Tokyo (Nhật Bản)", "Tên quốc gia viết bằng tiếng Việt");
+        Check(FactCheck.SaysNoData("Buenos Aires chưa có trong danh sách điểm đến.") && !FactCheck.SaysNoData("Tháng 7 nên đi Bali. Mình chưa có dữ liệu giá."), "Nhận ra câu trả lời nói chưa có dữ liệu");
+        Check(!TravelRetriever.Build(s, "Ở Varanasi nên ở khu nào?", [], now, out _).Contains("Nhận phòng ?"), "Ngữ cảnh không còn \"Nhận phòng ?\"");
+    }
+
+    // ---------- Ghi nguồn ----------
+    private static void AttributionTests(TravelSnapshot s, DateTime now)
+    {
+        (string Text, List<SourceLink> Links) Run(string q, string reply)
+        {
+            var ctx = TravelRetriever.Build(s, q, [], now, out var used);
+            return SourceAttribution.ApplyWithLinks(reply, s, ctx, used);
+        }
+        var r1 = Run("Đi Sa Pa nên ở khu nào?", "Ở trung tâm gần công viên, nhân viên thân thiện, có bánh mì kẹp, mua áo ấm.");
+        Check(!r1.Text.Contains("Viên (Áo)") && !r1.Text.Contains("Kep"), "Không ghi nguồn nhầm cho Viên, Kep (từ chung)", r1.Text[^Math.Min(200, r1.Text.Length)..]);
+        var r2 = Run("Lịch trình 3 ngày ở Paris", "Ngày 1 đi Paris.\nNguồn: Wikivoyage (tự viết).");
+        Check(!r2.Text.Contains("(tự viết)") && r2.Text.Contains("CC BY-SA 4.0 (phỏng dịch): Paris"), "Xóa dòng nguồn mô hình tự viết, thêm dòng nguồn đúng");
+        var r3 = Run("Chùa Tam Chúc mở cửa mấy giờ?", "Khu tâm linh Tam Chúc mở cửa 06:30 - 18:30.");
+        Check(r3.Text.Contains("Tam Chúc trích từ Wikivoyage tiếng Việt") && r3.Links.Any(l => l.Url.StartsWith("https://vi.wikivoyage.org/")),
+            "Ghi nguồn theo từng địa điểm (Tam Chúc, Wikivoyage tiếng Việt) kèm link");
+        var r4 = Run("Lên lịch trình 3 ngày ở Đà Lạt", "Ngày 1 hồ Xuân Hương.");
+        Check(!r4.Text.Contains("Wikivoyage") && r4.Links.Count == 0, "Dữ liệu tự biên soạn (Đà Lạt) không có dòng nguồn Wikivoyage");
+        var r6 = Run("Lịch trình 3 ngày ở London", "Ngày 1 đi London, British Museum.");
+        Check(r6.Text.Contains("Địa điểm tham quan của Luân Đôn (London) phỏng dịch từ Wikivoyage (các cộng tác viên Wikivoyage, bản tháng 12/2026), giấy phép CC BY-SA 4.0"),
+            "Điểm đến đợt 3 ghi nguồn bản 12/2026, CC BY-SA 4.0");
+        var r7 = Run("Ko Tao có gì chơi?", "Ở Ko Tao nên đi Vịnh Shark Bay và Đảo Ko Nang Yuan.");
+        Check(r7.Text.Contains("Vịnh Shark Bay") && r7.Text.Contains("phỏng dịch từ Wikivoyage tiếng Anh"), "Địa điểm sửa tay (Ko Tao) ghi nguồn phỏng dịch theo từng dòng");
+        // Ngày cập nhật của giá, giờ, điện thoại được trích (code tự thêm khi câu trả lời ghi thiếu hoặc gộp thành "bản tháng 12/2026")
+        const string note = "giá, giờ, điện thoại vừa nêu";
+        Check(r3.Text.Contains(note) && r3.Text.Contains("Khu tâm linh Tam Chúc 11/10/2026"), "Nêu ngày cập nhật khi trích giờ mở cửa (Tam Chúc)", r3.Text);
+        var ctxSaPa = TravelRetriever.Build(s, "Đi Sa Pa nên ở khu nào?", [], now, out _);
+        if (ctxSaPa.Contains("  - Thai Binh Sa Pa Hotel (") && ctxSaPa.Contains("  - Chau Long Sapa Hotel ("))
+        {
+            var r8 = Run("Đi Sa Pa nên ở khu nào?", "- Thai Binh Sa Pa Hotel: USD22–25 (theo bản tháng 12/2026).\n- Chau Long Sapa Hotel: USD50–160.");
+            Check(r8.Text.Contains("Thai Binh Sa Pa Hotel 28/03/2018") && r8.Text.Contains("Không ghi ngày cập nhật: Chau Long Sapa Hotel"),
+                "Nêu đúng ngày từng khách sạn khi mô hình gộp thành bản 12/2026", r8.Text[^Math.Min(300, r8.Text.Length)..]);
+            var r9 = Run("Đi Sa Pa nên ở khu nào?", "- Thai Binh Sa Pa Hotel: USD22–25 (theo Wikivoyage, cập nhật 28/03/2018).");
+            Check(!r9.Text.Contains(note), "Không thêm dòng ngày khi câu trả lời đã ghi đúng năm cập nhật");
+            var r10 = Run("Đi Sa Pa nên ở khu nào?", "Có thể ở Thai Binh Sa Pa Hotel gần trung tâm.");
+            Check(!r10.Text.Contains(note), "Không thêm dòng ngày khi chỉ nhắc tên, không trích số liệu");
+        }
+        else Check(false, "Ngữ cảnh Sa Pa có Thai Binh Sa Pa Hotel và Chau Long Sapa Hotel (dữ liệu kiểm thử ngày cập nhật)");
+        var r12 = Run("Sài Gòn có gì chơi?", "- Dinh Độc Lập: vé 40.000 đồng, điện thoại +84 8 969 3272 (theo bản tháng 12/2026).");
+        Check(!TravelRetriever.Build(s, "Sài Gòn có gì chơi?", [], now, out _).Contains("  - Independence Palace (") || r12.Text.Contains("Independence Palace 08/11/2025"),
+            "Nhận ra mục gọi bằng tên tiếng Việt qua số điện thoại, giá (Dinh Độc Lập)", r12.Text[^Math.Min(300, r12.Text.Length)..]);
+        var r11 = Run("Lịch trình 3 ngày ở London", "Ngày 1: British Museum (mở cửa 10:00, theo Wikivoyage cập nhật năm 2024).");
+        Check(!r11.Text.Contains(note), "Không thêm dòng ngày khi đã ghi năm (British Museum 2024)");
+        // Địa điểm tỉnh thành bổ sung 12/2026: ghi ngày, ghi nguồn theo từng dòng; mục gọi bằng tên khác vẫn được ghi nguồn qua số liệu đã trích
+        var r13 = Run("Quê Bác Hồ ở Nghệ An mở cửa mấy giờ?", "Khu di tích Kim Liên mở cửa 07:00 - 17:00, miễn phí.");
+        Check(r13.Text.Contains("Khu di tích Kim Liên (Làng Sen, quê Bác Hồ) 03/11/2026") && r13.Text.Contains("trích từ Wikivoyage tiếng Việt"),
+            "Kim Liên: ngày cập nhật và nguồn Wikivoyage tiếng Việt", r13.Text[^Math.Min(300, r13.Text.Length)..]);
+        var r14 = Run("Mù Cang Chải có bay dù lượn không?", "Có, bay dù lượn đôi ở đèo Khau Phạ giá từ 2.190.000 đồng.");
+        Check(r14.Text.Contains("Bay dù lượn đôi đèo Khau Phạ 10/11/2026") && r14.Text.Contains("phỏng dịch từ Wikivoyage tiếng Anh")
+              && r14.Links.Any(l => l.Url.StartsWith("https://en.wikivoyage.org/")),
+            "Mục gọi bằng tên khác nhưng trích giá vẫn được ghi nguồn (dù lượn Khau Phạ)", r14.Text[^Math.Min(400, r14.Text.Length)..]);
+        // Số tháng, thời lượng không phải giá, giờ: không thêm dòng ngày cập nhật thừa (lỗi ở lần chạy v1.8.2)
+        var r15 = Run("Đi Trung Quốc nên đi đâu?", "- **Thâm Quyến:** công viên Cửa sổ thế giới (Window of The World). (Thời gian đẹp nhất: tháng 10, 11, 12).");
+        Check(!r15.Text.Contains(note), "Không nhầm số tháng thành giá, giờ (Window of The World)", r15.Text);
+        var r16 = Run("Lịch trình 2 ngày ở Quảng Trị", "Sáng: Di tích Hiền Lương – Bến Hải (cầu Hiền Lương, vĩ tuyến 17) (khoảng 1.5 giờ)");
+        Check(!r16.Text.Contains(note), "Không nhầm thời lượng, vĩ tuyến 17 thành giờ mở cửa (Hiền Lương)", r16.Text);
+        // Lỗi thấy ở lần chạy v1.8.3
+        var hg = TravelRetriever.Build(s, "Khi nào đi Hà Giang đẹp nhất?", [], now, out _);
+        Check(hg.Contains("tháng 10, 11: Mùa hoa tam giác mạch"), "Hỏi thời điểm: ngữ cảnh có ghi chú theo tháng (Hà Giang, tam giác mạch)");
+        var md = TravelRetriever.Build(s, "Măng Đen có gì chơi?", [], now, out _);
+        Check(md.Contains("Gỏi lá") && md.Contains("Khu vực nên ở:"), "Hỏi có gì chơi: ngữ cảnh có món nên thử và nơi ở (Măng Đen)");
+        var hk = TravelRetriever.Build(s, "Lịch trình 3 ngày ở Hồng Kông", [], now, out _);
+        Check(hk.Contains("Cả ngày: Hong Kong Disneyland"), "Hồng Kông 3 ngày: không bỏ trống ban ngày khi còn điểm trọn ngày");
+        Check(TravelRetriever.Build(s, "Lịch trình 4 ngày ở Tokyo", [], now, out _).Contains("Chiều: tự do"), "Buổi trống được ghi rõ là tự do (Tokyo ngày 1)");
+        var r17 = Run("Chùa Tam Chúc mở cửa mấy giờ?", "Khu tâm linh Tam Chúc mở cửa 06:30 - 18:30 (theo Wikivoyage, cập nhật 11/10/2026).");
+        Check(r17.Text.Contains("hãy kiểm tra lại trước khi đi"), "Trích giờ mở cửa thì luôn có lời nhắc kiểm tra lại (Tam Chúc)", r17.Text);
+        var r18 = Run("Ăn đồ gì ngon ở Huế?", "* **Hông Thùy** (86 Hàn Thuyên): các món ốc giá 30,000 - 60,000 dong (cập nhật 31/01/2024).");
+        Check(!r18.Text.Contains("Blind Massage"), "Giá của quán ăn không bị gán ngày của nơi khác (Hông Thùy, Blind Massage)", r18.Text);
+        Check(!r4.Text.Contains("kiểm tra lại"), "Không trích giá, giờ thì không thêm lời nhắc (Đà Lạt)");
+        // Ngữ cảnh theo mùa và món ăn
+        var c1 = TravelRetriever.Build(s, "Đi đâu ngắm lá vàng mùa thu?", [], now, out var ids1);
+        Check(c1.Contains("LÁ VÀNG, LÁ ĐỎ") && c1.Contains("- Kyoto (Nhật Bản)") && ids1.Count > 3, "Hỏi lá vàng: đưa nơi có ghi chú lá vàng, lá đỏ");
+        Check(!TravelRetriever.Build(s, "La Vang ở đâu?", [], now, out _).Contains("LÁ VÀNG"), "La Vang không bị hiểu là lá vàng");
+        Check(TravelRetriever.Build(s, "Món ăn ngon của Việt Nam là gì?", [], now, out _).Contains("Món nên thử: "), "Hỏi món ăn Việt Nam: có món của từng nơi trong ngữ cảnh");
+        var r5 = Run("Ma Cao có gì chơi?", "Ở Ma Cao có The Venetian tái hiện Venice.");
+        Check(!r5.Text.Contains("Venice lấy từ"), "Không ghi nguồn cho điểm đến không có trong ngữ cảnh (Venice)");
+        Check(r5.Links.All(l => l.Url.StartsWith("https://") && l.LicenseUrl.StartsWith("https://creativecommons.org/")), "Link nguồn, giấy phép là https");
+    }
+
+    // ---------- Lịch sử trò chuyện (CSDL tạm, LLM giả) ----------
+    private sealed class FakeLlm : ILlmClient
+    {
+        public IReadOnlyList<LlmMessage> Last = [];
+        public Func<Task>? Before;
+        public async Task<LlmResult> CompleteAsync(IReadOnlyList<LlmMessage> messages, CancellationToken ct)
+        {
+            Last = messages.ToList();
+            if (Before is not null) await Before();
+            return new LlmResult("Trả lời thử " + messages.Count(m => m.Role == "user"), 12, 10, 2);
+        }
+    }
+
+    private sealed class FakeRepo(TravelSnapshot s) : ITravelRepository
+    {
+        private long _next;
+        public readonly List<(long Session, string Content)> Log = [];
+        public readonly Dictionary<long, DateTime> Started = [];
+        public TravelSnapshot GetSnapshot() => s;
+        public long CreateSession(DateTime now) { Started[++_next] = now; return _next; }
+        public void LogMessage(long sessionId, string role, string content, bool isAnswered, DateTime now) => Log.Add((sessionId, content));
+        public void DeleteLoggedMessages(long sessionId, DateTime startedAt)
+        { if (Started.TryGetValue(sessionId, out var t) && t == startedAt) Log.RemoveAll(x => x.Session == sessionId); }
+        public void LogUsage(long sessionId, DateTime now, string model, int promptTokens, int completionTokens, decimal costUsd, bool guardRetry) { }
+        public UsageSummary GetUsageSummary(DateTime now) => new(0, 0, 0, 0, 0, 0);
+    }
+
+    private static void HistoryTests(TravelSnapshot s, DateTime now)
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "dulich_test_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var prompt = Path.Combine(dir, "prompt.md");
+            File.WriteAllText(prompt, "Trợ lý du lịch.");
+            var settings = new AppSettings("x", "http://localhost", "gia-lap", 0.4, 100, 10, "max_tokens", true, null, "", prompt, 500, 10, null, false, 0, 0, null);
+            var history = new ChatHistory(Path.Combine(dir, "sub", "lich_su.db"));
+            var repo = new FakeRepo(s);
+            var llm = new FakeLlm();
+            ChatService Server() => new(repo, llm, settings, () => now, Microsoft.Extensions.Logging.Abstractions.NullLogger<ChatService>.Instance, new ChatHistory(Path.Combine(dir, "sub", "lich_su.db")));
+            ChatResponse Ask(ChatService c, string q, string? token, string? client) => c.HandleAsync(q, token, CancellationToken.None, client).GetAwaiter().GetResult();
+            const string an = "a", binh = "b";
+
+            var server = Server();
+            var a1 = Ask(server, "Đà Lạt có gì chơi?", null, an);
+            Ask(server, "Còn ăn gì ở đó?", a1.SessionToken, an);
+            var b1 = Ask(server, "Huế có gì chơi?", null, binh);
+            var list = history.List(an);
+            Check(list.Count == 1 && list[0].Id == a1.SessionToken && list[0].Title == "Đà Lạt có gì chơi?", "Lịch sử: một cuộc, tên là câu hỏi đầu");
+            var got = history.Get(a1.SessionToken, an);
+            Check(got is { Messages.Count: 4, Tokens: 24 } && got.Messages[2].Content == "Còn ăn gì ở đó?", "Lịch sử: đủ 4 tin nhắn, đúng thứ tự, đúng token");
+            Check(history.Get(a1.SessionToken, binh) is null, "Lịch sử: người khác không mở được");
+            Check(server.DeleteConversations(a1.SessionToken, binh) == 0 && history.List(an).Count == 1, "Lịch sử: người khác không xóa được");
+            Check(Ask(server, "Xin chào", a1.SessionToken, binh).SessionToken != a1.SessionToken, "Lịch sử: người khác không hỏi tiếp được cuộc của mình");
+            Check(llm.Last.All(m => !m.Content.Contains("Còn ăn gì ở đó?")), "Lịch sử: nội dung của người này không lọt sang người khác");
+
+            Ask(server, "Câu của bộ test", null, null);
+            Check(history.List(an).Count == 1 && history.List(binh).Count == 2, "Lịch sử: chạy bộ test không ghi vào lịch sử");
+
+            server = Server();   // khởi động lại máy chủ
+            var a2 = Ask(server, "Ở đó nên ở khu nào?", a1.SessionToken, an);
+            Check(a2.SessionToken == a1.SessionToken && llm.Last.Any(m => m.Content == "Đà Lạt có gì chơi?"), "Lịch sử: khởi động lại vẫn hỏi tiếp được cuộc cũ");
+            Check(llm.Last[0].Content.Contains("Đà Lạt"), "Lịch sử: khởi động lại vẫn hiểu 'ở đó' là Đà Lạt");
+            Check(history.Get(a1.SessionToken, an)!.Messages.Count == 6 && a2.Usage!.SessionTokens == 36, "Lịch sử: lượt mới nối vào cuộc cũ, cộng dồn token");
+
+            Check(server.DeleteConversations(a1.SessionToken, an) == 1 && history.Get(a1.SessionToken, an) is null, "Lịch sử: xóa một cuộc");
+            Check(!repo.Log.Any(x => x.Content.Contains("Đà Lạt có gì") || x.Content.Contains("Ở đó nên ở")) && repo.Log.Any(x => x.Content == "Huế có gì chơi?"),
+                "Lịch sử: xóa thì nhật ký cũng mất nội dung, cuộc khác giữ nguyên");
+            Check(Ask(server, "Xin chào", a1.SessionToken, an).SessionToken != a1.SessionToken, "Lịch sử: mã của cuộc đã xóa không dùng lại được");
+
+            // Xóa trong lúc đang chờ trả lời thì câu trả lời đến sau không làm cuộc đó hiện lại
+            llm.Before = () => { server.DeleteConversations(b1.SessionToken, binh); return Task.CompletedTask; };
+            Ask(server, "Huế ăn gì?", b1.SessionToken, binh);
+            llm.Before = null;
+            Check(history.Get(b1.SessionToken, binh) is null && !repo.Log.Any(x => x.Content == "Huế ăn gì?"), "Lịch sử: xóa khi đang chờ trả lời");
+            server.DeleteConversations(null, binh);
+            Check(history.List(binh).Count == 0 && history.List(an).Count == 1, "Lịch sử: xóa tất cả chỉ xóa của mình");
+
+            var longTitle = ChatHistory.MakeTitle(string.Concat(Enumerable.Repeat("lịch trình ", 20)));
+            Check(longTitle.Length <= 60 && longTitle.EndsWith("..."), "Lịch sử: tên dài được cắt gọn", longTitle);
+            history.SaveTurn("nguon", an, "'; DROP TABLE messages; --", "ok", [new SourceLink("Huế", "https://vi.wikivoyage.org/wiki/Huế", "CC BY-SA 4.0", "https://creativecommons.org/")], 1, 0, 0, "", now);
+            Check(history.Get("nguon", an) is { } g && g.Messages[1].Sources is [{ Label: "Huế" }] && g.Messages[0].Content.StartsWith("'; DROP"), "Lịch sử: giữ link nguồn, ký tự đặc biệt an toàn");
+        }
+        catch (Exception ex) { Check(false, "Lịch sử: lỗi khi chạy", ex.ToString()); }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();   // Windows: nhả file trước khi xóa
+            try { Directory.Delete(dir, true); } catch (IOException) { }
+        }
+    }
+
+    // ---------- Thí nghiệm v0..v6 và dòng ghi nguồn tự biên soạn ----------
+    private static void ThucNghiemTests(TravelSnapshot s)
+    {
+        int Khac(PhienBan a, PhienBan b) => new[] { a.PromptGon != b.PromptGon, a.ChiaTheoMuc != b.ChiaTheoMuc, a.TopK != b.TopK, a.LocMetadata != b.LocMetadata, a.TomTat != b.TomTat, a.Sql != b.Sql }.Count(x => x);
+        foreach (var v in ThucNghiem.TatCa.Skip(1))
+            Check(Khac(ThucNghiem.TatCa.First(x => x.Ten == v.BanNen), v) == 1, $"{v.Ten} chỉ đổi một yếu tố so với {v.BanNen}");
+        var muc = ThucNghiem.ChiaTheoMuc(s);
+        Check(muc.All(m => m.NoiDung.StartsWith('[')) && muc.Count > 14000, "Thí nghiệm: mọi mục có mã nguồn", muc.Count.ToString());
+        Check(ThucNghiem.CatCung(s).All(m => m.NoiDung.Length <= 2500), "Thí nghiệm: khối cắt cứng không quá 2.500 ký tự");
+        int Id(string ten) => s.DiemDens.First(d => d.Ten == ten).Id;
+        Check(SourceAttribution.TuBienSoan("Đà Nẵng đẹp nhất tháng 3 đến 7.", s, [Id("Đà Nẵng")]) is { } a1 && a1.Contains($"diem_den:{Id("Đà Nẵng")} (Đà Nẵng)"), "Ghi nguồn dữ liệu tự biên soạn");
+        Check(SourceAttribution.TuBienSoan("Nên đi từ 4 đến 5 ngày.", s, [Id("Seoul")]) is { } a2 && a2.Contains("(Seoul)"), "Ghi nguồn khi câu trả lời không nhắc lại tên");
+        Check(SourceAttribution.TuBienSoan("Bạn đi Đà Nẵng nhé.", s, [Id("Đà Nẵng"), Id("Huế")]) is { } a3 && !a3.Contains("Huế"), "Không ghi nguồn cho nơi không được nhắc");
+        Check(SourceAttribution.TuBienSoan("Lý Sơn mùa thu hoạch tỏi.", s, [Id("Lý Sơn")]) is null, "Nơi phỏng dịch Wikivoyage dùng dòng ghi nguồn riêng");
+    }
+
+    // ---------- Ràng buộc dữ liệu cơ bản ----------
+    private static void DataTests(TravelSnapshot s)
+    {
+        Check(s.DiemDens.Count >= 200, "Có ít nhất 200 điểm đến", s.DiemDens.Count.ToString());
+        Check(s.DiemDens.All(d => s.Thangs.Count(t => t.DiemDenId == d.Id) == 12), "Mỗi điểm đến đủ 12 tháng");
+        Check(s.DiaDiems.Where(x => x.NguonId is 2 or 3 or 4).All(x => !string.IsNullOrWhiteSpace(x.NguonUrl)), "Địa điểm từ Wikivoyage đều có nguon_url");
+        Check(s.CoSos.All(x => !string.IsNullOrWhiteSpace(x.NguonUrl)), "Cơ sở tham khảo đều có nguon_url");
+        Check(s.DiaDiems.Where(x => x.NguonId == 4).All(x => !x.MoTa.Contains("Điện thoại:")), "Địa điểm từ Wikivoyage tiếng Việt không có số điện thoại (không đáng tin)");
+        var aliasDup = s.TenGois.GroupBy(t => TextUtil.Normalize(t.CachGoi)).Where(g => g.Select(x => x.DiemDenId).Distinct().Count() > 1).Select(g => g.Key).ToList();
+        Check(aliasDup.Count == 0, "Tên gọi khác không trỏ tới 2 điểm đến", string.Join(", ", aliasDup));
+    }
+}

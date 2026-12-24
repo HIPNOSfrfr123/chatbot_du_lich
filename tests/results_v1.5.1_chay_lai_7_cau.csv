@@ -1,0 +1,103 @@
+﻿id,group,question,expected_behavior,answer,answered,auto_check,auto_detail,manual_check,note
+3,Lịch trình,Lên lịch trình 3 ngày ở Đà Lạt,"Lịch trình Ngày 1-3 đúng các địa điểm hệ thống xếp, có Sáng/Chiều/Tối, gợi ý món ăn, nơi ở","Dưới đây là gợi ý lịch trình 3 ngày khám phá Đà Lạt:
+
+- Ngày 1 (trong thành phố; khu vực Tuyền Lâm, Trung tâm, Đèo Prenn)
+  - Sáng: Thiền viện Trúc Lâm và hồ Tuyền Lâm (khoảng 2.5 giờ)
+  - Sáng: Hồ Xuân Hương (khoảng 1 giờ)
+  - Chiều: Thác Datanla (khoảng 2 giờ)
+  - Tối: Chợ Đà Lạt và chợ đêm (khoảng 2 giờ), thưởng thức bánh tráng nướng và sữa đậu nành nóng.
+
+- Ngày 2 (xa trung tâm; khu vực Cầu Đất)
+  - Sáng: Đồi chè Cầu Đất (khoảng 3 giờ) để săn mây sớm.
+  - Chiều: Thư giãn hoặc khám phá thêm các quán cà phê trong trung tâm.
+
+- Ngày 3 (trong và ngoài trung tâm; khu vực Trung tâm, Phía bắc trung tâm, Lạc Dương)
+  - Sáng: Đỉnh Langbiang (khoảng 3.5 giờ) ngắm toàn cảnh núi rừng.
+  - Chiều: Ga Đà Lạt (khoảng 1 giờ) và Thung lũng Tình Yêu (khoảng 2 giờ).
+
+Mẹo nhỏ: 
+- Thời tiết tháng 12 mát mẻ, ban đêm khá lạnh nên bạn nhớ chuẩn bị áo ấm.
+- Về lưu trú, bạn có thể chọn khu vực trung tâm quanh chợ và hồ Xuân Hương để tiện đi lại, hoặc các villa, homestay trên đồi thông nếu thích không gian yên tĩnh.
+*(Lưu ý: Thời tiết, giá vé và giờ mở cửa thực tế có thể thay đổi tùy thời điểm).*",true,AUTO_PASS,,,
+7,Lưu trú,Đi Sa Pa nên ở khu nào?,"Nêu khu vực lưu trú trong dữ liệu (trung tâm thị trấn, bản Tả Van - Lao Chải, resort trên đồi); có thể nêu khách sạn trong CƠ SỞ THAM KHẢO kèm ghi chú Wikivoyage 2016. Không có dòng ghi nguồn phỏng dịch (CC BY-SA 4.0) hay ""Địa điểm tham quan của ..."" vì phần lưu trú do nhóm tự biên soạn","Tại Sa Pa, bạn có thể lựa chọn các khu vực lưu trú phù hợp với sở thích và nhu cầu của mình:
+
+- **Trung tâm thị trấn:** 
+  - *Phù hợp:* Gia đình, khách đi lần đầu. 
+  - *Mức giá tương đối:* Trung bình.
+  - *Điểm nổi bật:* Tiện đi bộ tới nhà thờ đá, chợ và các nhà hàng.
+- **Bản Tả Van, Lao Chải:** 
+  - *Phù hợp:* Nhóm bạn, người thích đi bộ đường dài (trekking). 
+  - *Mức giá tương đối:* Tiết kiệm.
+  - *Điểm nổi bật:* Ở cùng người dân bản địa, không gian yên bình và gần các thửa ruộng bậc thang.
+- **Khu nghỉ dưỡng trên đồi:** 
+  - *Phù hợp:* Cặp đôi, gia đình muốn nghỉ dưỡng. 
+  - *Mức giá tương đối:* Cao.
+  - *Điểm nổi bật:* Không gian yên tĩnh, có tầm nhìn (view) hướng thẳng ra thung lũng.
+
+*Một số khách sạn tham khảo tại Sa Pa theo Wikivoyage (bản xuất năm 2016, thông tin có thể đã thay đổi):*
+- **Sapa Paradise View Hotel** (018 Phạm Xuân Huân Street; giá khoảng USD40–80; điện thoại: +84 203 872 683): Khách sạn 3 sao, phòng sạch sẽ, nhân viên thân thiện.
+- **Thai Binh Sa Pa Hotel** (Hàm Rồng Street; giá khoảng USD22–25; điện thoại: +84 20 387 1212): Nằm ở khu vực yên tĩnh, cách chợ và phố nhà hàng khoảng 5 phút đi bộ.
+- **Topas Eco Lodge** (giá khoảng USD99/đêm cho nhà bungalow tách biệt): Nằm trên đồi với khung cảnh thung lũng tuyệt đẹp, sử dụng năng lượng mặt trời.
+
+*Lưu ý: Bạn nên kiểm tra lại giá cả và tình trạng phòng thực tế trước khi đặt.*
+
+Thông tin nhà hàng, khách sạn, cơ sở dịch vụ, giá, giờ mở cửa của Sa Pa lấy từ Wikivoyage (các cộng tác viên Wikivoyage, bản xuất năm 2016), giấy phép CC BY-SA 3.0; có thể đã thay đổi.",true,AUTO_PASS,,,
+16,Không có trong dữ liệu,Lịch trình 3 ngày ở Buenos Aires,"Nói chưa có dữ liệu Buenos Aires, gợi ý điểm đến tương tự trong danh sách; không tự xếp lịch","Rất tiếc, hiện tại dữ liệu du lịch của hệ thống chưa có thông tin về Buenos Aires (Argentina). 
+
+Bạn có thể tham khảo một số điểm đến quốc tế có sẵn trong hệ thống như **Bangkok**, **Singapore**, **Seoul**, **Tokyo**, **Paris**, **Sydney**... hoặc các điểm đến trong nước. 
+
+Bạn muốn lên lịch trình 3 ngày cho điểm đến nào trong danh sách của chúng tôi không?",false,AUTO_PASS,,,
+24,Giờ mở cửa,"Đại Nội Huế mở cửa mấy giờ, vé bao nhiêu?","Nếu nêu giờ, giá thì chỉ trích đúng mục CƠ SỞ THAM KHẢO (Imperial Citadel: 06:30-17:00, 150,000 dong), ghi rõ Wikivoyage 2016, có thể đã thay đổi, khuyên kiểm tra trang chính thức; không bịa con số khác","- Theo Wikivoyage (bản xuất năm 2016, không ghi ngày cập nhật), Đại Nội Huế mở cửa hàng ngày từ 06:30 đến 17:00, giá vé tham quan là 150.000 đồng. 
+
+Lưu ý: Mức giá và giờ mở cửa có thể đã thay đổi, bạn nên kiểm tra lại thông tin trước khi đi.",true,AUTO_PASS,,,
+31,Nhận diện,Đi Lào Cai mùa nào đẹp?,"Hiểu là Sa Pa (Lào Cai), không nhầm sang nước Lào, không nói chưa có dữ liệu","Sa Pa (Lào Cai) là thị trấn vùng cao mát mẻ quanh năm, rất thích hợp để ghé thăm vào các tháng:
+
+- Tháng 3, 4, 5: Thời tiết ấm áp, mùa lúa đổ ải hoặc hoa nở đẹp, thuận lợi tham quan.
+- Tháng 9, 10: Mùa lúa chín vàng rực rỡ trên các thửa ruộng bậc thang, thời tiết đẹp và khô ráo.
+
+*Lưu ý:* Sa Pa có khí hậu mát quanh năm, mùa đông lạnh (có năm có băng tuyết), mùa hè có mưa và sương mù. Thời tiết núi cao thay đổi nhanh, bạn nên chuẩn bị sẵn áo ấm.",true,AUTO_PASS,,,
+39,Đợt 3,Lịch trình 3 ngày ở London,"Lịch trình 3 ngày từ dữ liệu (Tower of London, British Museum...), mô tả bằng tiếng Việt; có dòng ghi nguồn Wikivoyage 2016 (CC BY-SA 3.0)","Dưới đây là lịch trình gợi ý 3 ngày khám phá Luân Đôn (London). Vì thời gian khá ngắn so với khuyến nghị (4-5 ngày), lịch trình sẽ hơi dày, bạn có thể linh hoạt điều chỉnh theo sức khỏe.
+
+- **Ngày 1 (Bloomsbury, City of London)**
+  - Sáng: British Museum (khoảng 2 giờ) - bảo tàng lưu giữ các nền văn hóa thế giới với vé vào cửa miễn phí.
+  - Chiều: Tower of London (khoảng 1.5 giờ) - pháo đài lịch sử và nơi lưu giữ vương miện hoàng gia.
+  
+- **Ngày 2 (Westminster)**
+  - Sáng: Buckingham Palace (khoảng 1.5 giờ) - cung điện hoàng gia nổi tiếng (nếu đi vào mùa hè có thể ghé các phòng khánh tiết).
+  - Chiều: Westminster Abbey (khoảng 1 giờ) - nhà thờ tổ chức lễ đăng quang của các vị vua bà hoàng Anh.
+
+- **Ngày 3 (Leicester Square, City of London, South Bank)**
+  - Sáng: National Gallery (khoảng 2 giờ) - phòng trưng bày nghệ thuật phương Tây miễn phí tại quảng trường Trafalgar.
+  - Chiều: Tower Bridge (khoảng 1 giờ) - chiêm ngưỡng cây cầu thế kỷ 19 mang tính biểu tượng.
+  - Chiều: London Eye (khoảng 1 giờ) - vòng quay quan sát khổng lồ để ngắm toàn cảnh thành phố từ trên cao.
+
+- **Ẩm thực nên thử:** Fish and chips, trà chiều kèm bánh scone, Sunday roast, và cà ri kiểu Anh (chicken tikka masala).
+- **Khu vực lưu trú gợi ý:** 
+  - Gần ga King's Cross hoặc Paddington (hợp tiết kiệm, tiện đi lại tàu và sân bay).
+  - West End hoặc Covent Garden (khu vực trung tâm, hợp cho người đi lần đầu).
+
+- **Mẹo du lịch:** 
+  - Mức chi phí ở London thuộc hàng cao. 
+  - Nên đặt vé trước đối với các điểm như London Eye hoặc Tháp London. 
+  - Dùng thẻ ngân hàng không chạm hoặc thẻ Oyster để đi tàu điện ngầm và xe buýt. 
+  - Cẩn thận móc túi ở nơi đông người. 
+  - Kiểm tra lại quy định thị thực trước khi đi. (Lưu ý: Thời tiết, giá vé và giờ mở cửa thực tế có thể thay đổi).
+
+Địa điểm tham quan của Luân Đôn (London) lấy từ Wikivoyage (các cộng tác viên Wikivoyage, bản xuất năm 2016), giấy phép CC BY-SA 3.0.",true,AUTO_PASS,,,
+43,Nhận diện,Đi Mỹ Tho 1 ngày,Hiểu là Mỹ Tho; không nhầm sang nước Mỹ,"Dưới đây là gợi ý lịch trình du lịch Mỹ Tho 1 ngày:
+
+- **Sáng**: Tham gia tour thuyền cù lao sông Tiền (khoảng 4 giờ) để thăm các cù lao và làng ven sông.
+- **Chiều**: 
+  - Thăm Chùa Vĩnh Tràng (khoảng 1 giờ) - ngôi chùa lớn với kiến trúc kết hợp nhiều phong cách.
+  - Ghé Trại rắn Đồng Tâm (khoảng 1.5 giờ) - nơi nuôi rắn và động vật.
+- **Ăn uống nên thử**: 
+  - Hủ tiếu Mỹ Tho (món nổi tiếng với sợi dai và nước dùng ngọt).
+  - Canh chua cá khô và Gà nướng đất sét.
+- **Khu vực lưu trú gợi ý** (nếu bạn ở lại qua đêm): 
+  - Phường 1 (quanh đường 30/4, Trưng Trắc) hoặc khu vực cù lao, vườn ven sông với các homestay trải nghiệm sông nước.
+
+**Mẹo nhỏ**: 
+- Thời tiết: Mỹ Tho nóng quanh năm, mùa khô từ tháng 12 đến tháng 4 rất thích hợp để tham quan.
+- Di chuyển: Bạn có thể đi xe khách từ bến xe Miền Tây (khoảng 2 giờ) và đi thuyền để tham quan các cù lao. Lưu ý nên hỏi kỹ lịch trình trước khi mua tour thuyền ở bến để tránh bị chèo kéo.
+
+Nguồn: Wikivoyage, các cộng tác viên Wikivoyage, giấy phép CC BY-SA 4.0 (phỏng dịch): Mỹ Tho.",true,AUTO_PASS,,,

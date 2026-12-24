@@ -1,0 +1,8 @@
+# Khóa API, mã quản trị
+.env
+# Lịch sử trò chuyện của người dùng
+data/
+bin/
+obj/
+.vs/
+__pycache__/

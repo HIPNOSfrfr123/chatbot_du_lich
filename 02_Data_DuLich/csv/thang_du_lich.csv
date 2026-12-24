@@ -1,0 +1,2821 @@
+﻿diem_den_id,thang,muc_do,ghi_chu
+1,1,2,"Lạnh, có thể dưới 15 độ C; dịp Tết đông vui"
+1,2,2,"Lạnh, có thể dưới 15 độ C; dịp Tết đông vui"
+1,3,3,"Xuân ấm, có mưa phùn"
+1,4,3,"Xuân ấm, có mưa phùn"
+1,5,2,
+1,6,2,"Nóng, mưa rào nhiều"
+1,7,1,"Nóng, mưa rào nhiều"
+1,8,2,"Nóng, mưa rào nhiều"
+1,9,3,"Mùa thu mát, trời trong, mùa hoa sữa"
+1,10,3,"Mùa thu mát, trời trong, mùa hoa sữa"
+1,11,3,"Mùa thu mát, trời trong, mùa hoa sữa"
+1,12,2,"Lạnh, có thể dưới 15 độ C; dịp Tết đông vui"
+2,1,2,"Lạnh, sương mù, nước biển lạnh"
+2,2,2,"Lạnh, sương mù, nước biển lạnh"
+2,3,2,
+2,4,3,"Trời đẹp, có thể tắm biển"
+2,5,3,"Trời đẹp, có thể tắm biển"
+2,6,3,"Trời đẹp, có thể tắm biển"
+2,7,2,"Mùa mưa bão, có thể bị cấm tàu ra vịnh"
+2,8,1,"Mùa mưa bão, có thể bị cấm tàu ra vịnh"
+2,9,2,"Mùa mưa bão, có thể bị cấm tàu ra vịnh"
+2,10,3,
+2,11,3,
+2,12,2,"Lạnh, sương mù, nước biển lạnh"
+3,1,3,"Mùa lễ hội đầu xuân, đông khách"
+3,2,3,"Mùa lễ hội đầu xuân, đông khách"
+3,3,3,"Mùa lễ hội đầu xuân, đông khách"
+3,4,2,
+3,5,3,"Lúa chín vàng ở Tam Cốc (khoảng cuối tháng 5, đầu tháng 6)"
+3,6,3,"Lúa chín vàng ở Tam Cốc (khoảng cuối tháng 5, đầu tháng 6)"
+3,7,2,"Nóng, có mưa lớn"
+3,8,2,"Nóng, có mưa lớn"
+3,9,2,"Nóng, có mưa lớn"
+3,10,2,
+3,11,2,
+3,12,2,
+4,1,2,"Rất lạnh, có thể có băng giá"
+4,2,2,
+4,3,3,"Mùa hoa, trời mát"
+4,4,3,"Mùa hoa, trời mát"
+4,5,3,"Mùa hoa, trời mát"
+4,6,2,"Mùa mưa, ruộng xanh, có sương mù"
+4,7,2,"Mùa mưa, ruộng xanh, có sương mù"
+4,8,2,"Mùa mưa, ruộng xanh, có sương mù"
+4,9,3,Lúa chín trên ruộng bậc thang (khoảng tháng 9)
+4,10,3,Lúa chín trên ruộng bậc thang (khoảng tháng 9)
+4,11,2,
+4,12,2,"Rất lạnh, có thể có băng giá"
+5,1,3,"Hoa đào, hoa mận nở"
+5,2,3,"Hoa đào, hoa mận nở"
+5,3,3,"Hoa đào, hoa mận nở"
+5,4,2,
+5,5,2,
+5,6,2,"Mưa nhiều, nguy cơ sạt lở"
+5,7,1,"Mưa nhiều, nguy cơ sạt lở"
+5,8,2,"Mưa nhiều, nguy cơ sạt lở"
+5,9,2,Lúa chín ở một số thung lũng
+5,10,3,Mùa hoa tam giác mạch
+5,11,3,Mùa hoa tam giác mạch
+5,12,2,
+6,1,3,"Mùa hoa mận, hoa đào"
+6,2,3,"Mùa hoa mận, hoa đào"
+6,3,2,
+6,4,2,
+6,5,2,
+6,6,2,"Mát hơn đồng bằng, có mưa"
+6,7,2,"Mát hơn đồng bằng, có mưa"
+6,8,2,"Mát hơn đồng bằng, có mưa"
+6,9,2,
+6,10,2,
+6,11,3,"Mùa hoa cải trắng, hoa dã quỳ"
+6,12,3,"Mùa hoa cải trắng, hoa dã quỳ"
+7,1,2,
+7,2,2,
+7,3,3,
+7,4,3,
+7,5,3,
+7,6,3,"Nóng, hợp hoạt động dưới nước như sông Chày - hang Tối"
+7,7,3,"Nóng, hợp hoạt động dưới nước như sông Chày - hang Tối"
+7,8,2,"Nóng, hợp hoạt động dưới nước như sông Chày - hang Tối"
+7,9,2,"Mùa mưa lũ, một số hang và tour có thể tạm dừng"
+7,10,1,"Mùa mưa lũ, một số hang và tour có thể tạm dừng"
+7,11,1,"Mùa mưa lũ, một số hang và tour có thể tạm dừng"
+7,12,2,
+8,1,3,"Mát, ít mưa"
+8,2,3,"Mát, ít mưa"
+8,3,3,"Mát, ít mưa"
+8,4,3,"Mát, ít mưa"
+8,5,2,"Nắng nóng gay gắt, nên tham quan sáng sớm và chiều muộn"
+8,6,2,"Nắng nóng gay gắt, nên tham quan sáng sớm và chiều muộn"
+8,7,2,"Nắng nóng gay gắt, nên tham quan sáng sớm và chiều muộn"
+8,8,2,"Nắng nóng gay gắt, nên tham quan sáng sớm và chiều muộn"
+8,9,2,"Mùa mưa, có thể ngập lụt"
+8,10,1,"Mùa mưa, có thể ngập lụt"
+8,11,1,"Mùa mưa, có thể ngập lụt"
+8,12,2,"Mùa mưa, có thể ngập lụt"
+9,1,2,
+9,2,2,"Trời đẹp, biển êm"
+9,3,3,"Trời đẹp, biển êm"
+9,4,3,"Trời đẹp, biển êm"
+9,5,3,"Trời đẹp, biển êm"
+9,6,3,"Nắng nóng, hợp tắm biển; mùa lễ hội pháo hoa ở một số năm"
+9,7,3,"Nắng nóng, hợp tắm biển; mùa lễ hội pháo hoa ở một số năm"
+9,8,2,"Nắng nóng, hợp tắm biển; mùa lễ hội pháo hoa ở một số năm"
+9,9,2,"Mưa bão, biển động"
+9,10,1,"Mưa bão, biển động"
+9,11,1,"Mưa bão, biển động"
+9,12,2,"Mưa bão, biển động"
+10,1,2,
+10,2,3,
+10,3,3,
+10,4,3,
+10,5,3,
+10,6,2,"Nóng, nên đi phố cổ buổi tối"
+10,7,2,"Nóng, nên đi phố cổ buổi tối"
+10,8,2,"Nóng, nên đi phố cổ buổi tối"
+10,9,2,
+10,10,1,"Mùa lũ, phố cổ có thể ngập"
+10,11,1,"Mùa lũ, phố cổ có thể ngập"
+10,12,2,
+11,1,2,
+11,2,2,
+11,3,3,"Biển đẹp, nắng nhiều"
+11,4,3,"Biển đẹp, nắng nhiều"
+11,5,3,"Biển đẹp, nắng nhiều"
+11,6,3,"Biển đẹp, nắng nhiều"
+11,7,3,"Biển đẹp, nắng nhiều"
+11,8,3,"Biển đẹp, nắng nhiều"
+11,9,2,"Mùa mưa, biển động"
+11,10,1,"Mùa mưa, biển động"
+11,11,1,"Mùa mưa, biển động"
+11,12,2,"Mùa mưa, biển động"
+12,1,2,
+12,2,3,"Biển xanh, hợp đi đảo và lặn"
+12,3,3,"Biển xanh, hợp đi đảo và lặn"
+12,4,3,"Biển xanh, hợp đi đảo và lặn"
+12,5,3,"Biển xanh, hợp đi đảo và lặn"
+12,6,3,"Biển xanh, hợp đi đảo và lặn"
+12,7,3,"Biển xanh, hợp đi đảo và lặn"
+12,8,3,"Biển xanh, hợp đi đảo và lặn"
+12,9,2,
+12,10,2,"Mùa mưa, biển động, có thể không đi đảo được"
+12,11,1,"Mùa mưa, biển động, có thể không đi đảo được"
+12,12,2,"Mùa mưa, biển động, có thể không đi đảo được"
+13,1,3,Hoa mai anh đào nở
+13,2,3,Hoa mai anh đào nở
+13,3,3,
+13,4,2,
+13,5,2,"Mùa mưa, thường mưa buổi chiều"
+13,6,2,"Mùa mưa, thường mưa buổi chiều"
+13,7,2,"Mùa mưa, thường mưa buổi chiều"
+13,8,2,"Mùa mưa, thường mưa buổi chiều"
+13,9,2,"Mùa mưa, thường mưa buổi chiều"
+13,10,2,"Mùa mưa, thường mưa buổi chiều"
+13,11,3,"Hoa dã quỳ nở vàng, cỏ hồng"
+13,12,3,"Mùa đông se lạnh, dịp Festival hoa ở một số năm"
+14,1,3,"Mùa khô, gió tốt cho lướt ván diều"
+14,2,3,"Mùa khô, gió tốt cho lướt ván diều"
+14,3,3,"Mùa khô, gió tốt cho lướt ván diều"
+14,4,3,"Mùa khô, gió tốt cho lướt ván diều"
+14,5,2,"Có mưa rào, biển một số nơi bị sóng"
+14,6,2,"Có mưa rào, biển một số nơi bị sóng"
+14,7,2,"Có mưa rào, biển một số nơi bị sóng"
+14,8,2,"Có mưa rào, biển một số nơi bị sóng"
+14,9,2,"Có mưa rào, biển một số nơi bị sóng"
+14,10,2,"Có mưa rào, biển một số nơi bị sóng"
+14,11,3,"Mùa khô, gió tốt cho lướt ván diều"
+14,12,3,"Mùa khô, gió tốt cho lướt ván diều"
+15,1,3,
+15,2,3,
+15,3,3,
+15,4,3,
+15,5,2,"Mùa mưa, mưa rào ngắn"
+15,6,2,"Mùa mưa, mưa rào ngắn"
+15,7,2,"Mùa mưa, mưa rào ngắn"
+15,8,2,"Mùa mưa, mưa rào ngắn"
+15,9,2,"Mùa mưa, mưa rào ngắn"
+15,10,2,"Mùa mưa, mưa rào ngắn"
+15,11,3,
+15,12,3,
+16,1,3,
+16,2,3,
+16,3,3,
+16,4,2,Nắng nóng
+16,5,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,6,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,7,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,8,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,9,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,10,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,11,2,"Mùa mưa, mưa rào buổi chiều, có thể ngập cục bộ"
+16,12,3,
+17,1,3,"Mùa khô, gần Tết, chợ hoa"
+17,2,2,
+17,3,2,
+17,4,2,
+17,5,2,Mùa trái cây chín rộ
+17,6,2,Mùa trái cây chín rộ
+17,7,2,Mùa trái cây chín rộ
+17,8,2,Mùa trái cây chín rộ
+17,9,3,Mùa nước nổi
+17,10,3,Mùa nước nổi
+17,11,3,Mùa nước nổi
+17,12,3,"Mùa khô, gần Tết, chợ hoa"
+18,1,3,"Mùa khô, biển đẹp nhất"
+18,2,3,"Mùa khô, biển đẹp nhất"
+18,3,3,"Mùa khô, biển đẹp nhất"
+18,4,3,"Mùa khô, biển đẹp nhất"
+18,5,2,"Mùa mưa, biển phía tây động; có thể tắm biển phía đông"
+18,6,2,"Mùa mưa, biển phía tây động; có thể tắm biển phía đông"
+18,7,2,"Mùa mưa, biển phía tây động; có thể tắm biển phía đông"
+18,8,1,"Mùa mưa, biển phía tây động; có thể tắm biển phía đông"
+18,9,1,"Mùa mưa, biển phía tây động; có thể tắm biển phía đông"
+18,10,2,"Mùa mưa, biển phía tây động; có thể tắm biển phía đông"
+18,11,3,"Mùa khô, biển đẹp nhất"
+18,12,3,"Mùa khô, biển đẹp nhất"
+19,1,2,
+19,2,2,
+19,3,3,"Biển êm, nước trong"
+19,4,3,"Biển êm, nước trong"
+19,5,3,"Biển êm, nước trong; Mùa rùa lên đẻ trứng (khoảng tháng 5 đến 10)"
+19,6,3,"Biển êm, nước trong; Mùa rùa lên đẻ trứng (khoảng tháng 5 đến 10)"
+19,7,2,Mùa rùa lên đẻ trứng (khoảng tháng 5 đến 10)
+19,8,2,Mùa rùa lên đẻ trứng (khoảng tháng 5 đến 10)
+19,9,2,Mùa rùa lên đẻ trứng (khoảng tháng 5 đến 10)
+19,10,2,"Mùa rùa lên đẻ trứng (khoảng tháng 5 đến 10); Gió mạnh, tàu có thể ngừng chạy"
+19,11,1,"Gió mạnh, tàu có thể ngừng chạy"
+19,12,2,"Gió mạnh, tàu có thể ngừng chạy"
+20,1,3,
+20,2,3,Mùa hoa cà phê nở trắng
+20,3,3,Mùa hoa cà phê nở trắng
+20,4,2,
+20,5,2,
+20,6,2,"Mùa mưa, thác nhiều nước"
+20,7,2,"Mùa mưa, thác nhiều nước"
+20,8,2,"Mùa mưa, thác nhiều nước"
+20,9,2,"Mùa mưa, thác nhiều nước"
+20,10,2,
+20,11,3,"Mùa thu hoạch cà phê, hoa dã quỳ"
+20,12,3,"Mùa thu hoạch cà phê, hoa dã quỳ"
+21,1,3,"Mùa mát, khô"
+21,2,3,"Mùa mát, khô"
+21,3,2,Rất nóng; Tết té nước Songkran giữa tháng 4
+21,4,1,Rất nóng; Tết té nước Songkran giữa tháng 4
+21,5,2,Rất nóng; Tết té nước Songkran giữa tháng 4
+21,6,2,Mùa mưa
+21,7,2,Mùa mưa
+21,8,2,Mùa mưa
+21,9,2,Mùa mưa
+21,10,2,Mùa mưa
+21,11,3,"Mùa mát, khô"
+21,12,3,"Mùa mát, khô"
+22,1,3,
+22,2,3,
+22,3,1,"Mùa khói bụi, chất lượng không khí kém"
+22,4,1,"Mùa khói bụi, chất lượng không khí kém"
+22,5,2,
+22,6,2,"Mùa mưa, rừng xanh"
+22,7,2,"Mùa mưa, rừng xanh"
+22,8,2,"Mùa mưa, rừng xanh"
+22,9,2,"Mùa mưa, rừng xanh"
+22,10,2,"Mùa mưa, rừng xanh"
+22,11,3,Lễ hội đèn trời và thả đèn hoa đăng (thường vào tháng 11)
+22,12,3,
+23,1,3,"Mùa khô, mát"
+23,2,3,"Mùa khô, mát"
+23,3,2,"Mùa khô, mát"
+23,4,1,Rất nóng
+23,5,1,Rất nóng
+23,6,2,"Mùa mưa, cảnh xanh, ít khách"
+23,7,2,"Mùa mưa, cảnh xanh, ít khách"
+23,8,2,"Mùa mưa, cảnh xanh, ít khách"
+23,9,2,"Mùa mưa, cảnh xanh, ít khách"
+23,10,2,"Mùa mưa, cảnh xanh, ít khách"
+23,11,3,"Mùa khô, mát"
+23,12,3,"Mùa khô, mát"
+24,1,2,Mưa nhiều hơn
+24,2,3,Khô hơn
+24,3,3,Khô hơn
+24,4,3,Khô hơn
+24,5,2,
+24,6,2,Mùa khuyến mãi mua sắm thường diễn ra
+24,7,3,Mùa khuyến mãi mua sắm thường diễn ra
+24,8,3,Mùa khuyến mãi mua sắm thường diễn ra
+24,9,2,
+24,10,2,
+24,11,2,Mưa nhiều hơn
+24,12,2,Mưa nhiều hơn
+25,1,3,
+25,2,3,
+25,3,2,
+25,4,2,
+25,5,2,
+25,6,3,Tương đối ít mưa
+25,7,3,Tương đối ít mưa
+25,8,3,Tương đối ít mưa
+25,9,2,
+25,10,2,Mưa nhiều hơn
+25,11,1,Mưa nhiều hơn
+25,12,3,
+26,1,1,Mùa mưa
+26,2,1,Mùa mưa
+26,3,2,Mùa mưa
+26,4,2,"Mùa khô, nắng đẹp"
+26,5,3,"Mùa khô, nắng đẹp"
+26,6,3,"Mùa khô, nắng đẹp"
+26,7,3,"Mùa khô, nắng đẹp"
+26,8,3,"Mùa khô, nắng đẹp"
+26,9,3,"Mùa khô, nắng đẹp"
+26,10,2,"Mùa khô, nắng đẹp"
+26,11,2,Mùa mưa
+26,12,2,Mùa mưa
+27,1,1,"Rất lạnh, có tuyết"
+27,2,2,"Rất lạnh, có tuyết"
+27,3,2,
+27,4,3,Hoa anh đào (thường đầu tháng 4)
+27,5,3,
+27,6,2,
+27,7,1,"Nóng ẩm, mùa mưa"
+27,8,2,"Nóng ẩm, mùa mưa"
+27,9,2,
+27,10,3,"Lá phong đỏ, trời trong"
+27,11,3,"Lá phong đỏ, trời trong"
+27,12,2,"Rất lạnh, có tuyết"
+28,1,2,
+28,2,2,
+28,3,3,"Hoa anh đào (thường cuối tháng 3, đầu tháng 4)"
+28,4,3,"Hoa anh đào (thường cuối tháng 3, đầu tháng 4)"
+28,5,2,
+28,6,1,Mùa mưa
+28,7,2,Nóng ẩm
+28,8,1,Nóng ẩm
+28,9,2,Có thể có bão
+28,10,3,"Mùa thu, lá vàng đỏ"
+28,11,3,"Mùa thu, lá vàng đỏ"
+28,12,2,
+29,1,2,
+29,2,2,
+29,3,3,Hoa anh đào
+29,4,3,Hoa anh đào
+29,5,2,
+29,6,2,
+29,7,1,Rất nóng ẩm
+29,8,1,Rất nóng ẩm
+29,9,2,
+29,10,2,
+29,11,3,Lá đỏ mùa thu (thường giữa đến cuối tháng 11)
+29,12,2,
+30,1,2,
+30,2,2,
+30,3,3,Mùa xuân
+30,4,3,Mùa xuân
+30,5,2,Mùa mưa
+30,6,2,Mùa mưa
+30,7,2,"Nóng, có thể có bão"
+30,8,1,"Nóng, có thể có bão"
+30,9,2,"Nóng, có thể có bão"
+30,10,3,"Mát mẻ, dễ chịu"
+30,11,3,"Mát mẻ, dễ chịu"
+30,12,3,"Mát mẻ, dễ chịu"
+31,1,2,
+31,2,2,Mùa thu hoạch tỏi
+31,3,2,Mùa thu hoạch tỏi
+31,4,3,"Biển êm, dễ ra đảo (nhóm tự đánh giá)"
+31,5,3,"Biển êm, dễ ra đảo (nhóm tự đánh giá)"
+31,6,3,"Biển êm, dễ ra đảo (nhóm tự đánh giá)"
+31,7,3,"Biển êm, dễ ra đảo (nhóm tự đánh giá)"
+31,8,3,"Biển êm, dễ ra đảo (nhóm tự đánh giá)"
+31,9,2,
+31,10,1,"Gió mùa, bão; tàu dễ bị hủy"
+31,11,1,"Gió mùa, bão; tàu dễ bị hủy"
+31,12,1,"Gió mùa, bão; tàu dễ bị hủy"
+32,1,2,"Lạnh, ít người tắm biển"
+32,2,2,"Lạnh, ít người tắm biển"
+32,3,2,
+32,4,3,
+32,5,3,"Mùa tắm biển Đồ Sơn, Cát Bà; theo dõi tin bão"
+32,6,3,"Mùa tắm biển Đồ Sơn, Cát Bà; theo dõi tin bão"
+32,7,2,"Mùa tắm biển Đồ Sơn, Cát Bà; theo dõi tin bão"
+32,8,2,"Mùa tắm biển Đồ Sơn, Cát Bà; theo dõi tin bão"
+32,9,3,
+32,10,3,
+32,11,2,
+32,12,2,"Lạnh, ít người tắm biển"
+33,1,3,"Mùa khô, dễ đi lại (nhóm tự đánh giá)"
+33,2,3,"Mùa khô, dễ đi lại (nhóm tự đánh giá)"
+33,3,3,"Mùa khô, dễ đi lại (nhóm tự đánh giá)"
+33,4,3,"Mùa khô, dễ đi lại (nhóm tự đánh giá)"
+33,5,2,Mùa trái cây
+33,6,2,Mùa trái cây
+33,7,2,Mùa trái cây
+33,8,2,Mùa trái cây
+33,9,2,
+33,10,2,
+33,11,2,
+33,12,3,"Mùa khô, dễ đi lại (nhóm tự đánh giá)"
+34,1,3,Mùa khô (nhóm tự đánh giá)
+34,2,3,Mùa khô (nhóm tự đánh giá)
+34,3,3,Mùa khô (nhóm tự đánh giá)
+34,4,3,Mùa khô (nhóm tự đánh giá)
+34,5,2,Mùa trái cây
+34,6,2,Mùa trái cây
+34,7,2,Mùa trái cây
+34,8,2,Mùa trái cây
+34,9,2,
+34,10,2,
+34,11,2,
+34,12,3,Mùa khô (nhóm tự đánh giá)
+35,1,3,Mùa khô (nhóm tự đánh giá)
+35,2,3,Mùa khô (nhóm tự đánh giá)
+35,3,3,Mùa khô (nhóm tự đánh giá)
+35,4,3,Mùa khô (nhóm tự đánh giá)
+35,5,2,Mùa trái cây
+35,6,2,Mùa trái cây
+35,7,2,Mùa trái cây
+35,8,2,Mùa trái cây
+35,9,2,
+35,10,2,
+35,11,2,
+35,12,3,Mùa khô (nhóm tự đánh giá)
+36,1,3,Mùa khô (nhóm tự đánh giá)
+36,2,3,Mùa khô (nhóm tự đánh giá)
+36,3,3,Mùa khô (nhóm tự đánh giá)
+36,4,2,Mùa khô (nhóm tự đánh giá)
+36,5,2,
+36,6,2,Mùa mưa
+36,7,2,Mùa mưa
+36,8,2,Mùa mưa
+36,9,2,Mùa mưa
+36,10,2,Mùa mưa
+36,11,3,Mùa khô (nhóm tự đánh giá)
+36,12,3,Mùa khô (nhóm tự đánh giá)
+37,1,3,Mùa khô (nhóm tự đánh giá)
+37,2,3,Mùa khô (nhóm tự đánh giá)
+37,3,3,Mùa khô (nhóm tự đánh giá)
+37,4,2,Mùa khô (nhóm tự đánh giá)
+37,5,2,
+37,6,2,
+37,7,2,
+37,8,1,"Mưa nhiều, đường vào làng trơn"
+37,9,1,"Mưa nhiều, đường vào làng trơn"
+37,10,2,
+37,11,3,Mùa khô (nhóm tự đánh giá)
+37,12,3,Mùa khô (nhóm tự đánh giá)
+38,1,3,"Mùa cao điểm, mát, dễ quan sát thú"
+38,2,3,"Mùa cao điểm, mát, dễ quan sát thú"
+38,3,2,"Nóng, mùa chim làm tổ"
+38,4,2,"Nóng, mùa chim làm tổ"
+38,5,2,"Nóng, mùa chim làm tổ; Bắt đầu mùa mưa, mùa bướm"
+38,6,2,"Bắt đầu mùa mưa, mùa bướm"
+38,7,1,"Cao điểm mùa mưa, sông có thể ngập đường"
+38,8,1,"Cao điểm mùa mưa, sông có thể ngập đường"
+38,9,1,"Cao điểm mùa mưa, sông có thể ngập đường"
+38,10,2,"Mưa giảm, rừng xanh"
+38,11,2,"Mưa giảm, rừng xanh"
+38,12,3,"Mùa cao điểm, mát, dễ quan sát thú"
+39,1,3,"Mát, khô"
+39,2,3,"Mát, khô"
+39,3,1,"Nóng, có khói bụi"
+39,4,1,"Nóng, có khói bụi"
+39,5,2,Mùa mưa
+39,6,2,Mùa mưa
+39,7,2,Mùa mưa
+39,8,2,Mùa mưa
+39,9,2,Mùa mưa
+39,10,2,Mùa mưa
+39,11,3,"Mát, khô"
+39,12,3,"Mát, khô"
+40,1,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+40,2,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+40,3,2,Rất nóng
+40,4,1,Rất nóng
+40,5,2,Rất nóng
+40,6,2,Mùa mưa
+40,7,2,Mùa mưa
+40,8,2,Mùa mưa
+40,9,2,Mùa mưa
+40,10,2,Mùa mưa
+40,11,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+40,12,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+41,1,2,Lạnh nhẹ
+41,2,2,Lạnh nhẹ
+41,3,2,
+41,4,3,
+41,5,3,
+41,6,2,
+41,7,2,"Mùa tắm biển, nóng ẩm"
+41,8,2,"Mùa tắm biển, nóng ẩm"
+41,9,3,
+41,10,3,Liên hoan phim quốc tế Busan (thường vào tháng 10)
+41,11,2,
+41,12,2,Lạnh nhẹ
+42,1,2,Lạnh
+42,2,2,Lạnh
+42,3,2,Tuần lễ Phục Sinh rất đông khách
+42,4,2,Tuần lễ Phục Sinh rất đông khách
+42,5,3,
+42,6,3,"Ấm áp, mùa du lịch"
+42,7,2,"Ấm áp, mùa du lịch"
+42,8,2,"Ấm áp, mùa du lịch"
+42,9,3,
+42,10,2,
+42,11,2,
+42,12,2,Lạnh
+43,1,3,"Mùa khô, biển đẹp"
+43,2,3,"Mùa khô, biển đẹp"
+43,3,3,"Mùa khô, biển đẹp"
+43,4,2,"Mùa khô, biển đẹp"
+43,5,2,
+43,6,2,Mưa nhiều hơn
+43,7,2,Mưa nhiều hơn
+43,8,2,Mưa nhiều hơn
+43,9,1,Mưa nhiều hơn
+43,10,1,Mưa nhiều hơn
+43,11,2,"Mùa khô, biển đẹp; Mưa nhiều hơn"
+43,12,3,"Mùa khô, biển đẹp"
+44,1,3,"Mùa khô; tháng 3, 4 đảo khô và bụi"
+44,2,3,"Mùa khô; tháng 3, 4 đảo khô và bụi"
+44,3,3,"Mùa khô; tháng 3, 4 đảo khô và bụi"
+44,4,2,"Mùa khô; tháng 3, 4 đảo khô và bụi"
+44,5,2,"Mùa mưa, ít chuyến tàu"
+44,6,2,"Mùa mưa, ít chuyến tàu"
+44,7,2,"Mùa mưa, ít chuyến tàu"
+44,8,2,"Mùa mưa, ít chuyến tàu"
+44,9,1,"Mùa mưa, ít chuyến tàu"
+44,10,1,"Mùa mưa, ít chuyến tàu"
+44,11,2,"Mùa khô; tháng 3, 4 đảo khô và bụi"
+44,12,3,"Mùa khô; tháng 3, 4 đảo khô và bụi"
+45,1,2,
+45,2,2,
+45,3,2,
+45,4,2,
+45,5,2,
+45,6,2,
+45,7,2,Mùa bão (typhoon)
+45,8,1,Mùa bão (typhoon)
+45,9,1,Mùa bão (typhoon)
+45,10,3,"Mát, khô (nhóm tự đánh giá)"
+45,11,3,"Mát, khô (nhóm tự đánh giá)"
+45,12,3,"Mát, khô (nhóm tự đánh giá)"
+46,1,3,Mùa khô
+46,2,3,Mùa khô
+46,3,2,Mùa khô
+46,4,2,Mùa khô
+46,5,2,
+46,6,2,
+46,7,2,
+46,8,1,"Nước sông cao, thả phao nguy hiểm hơn"
+46,9,1,"Nước sông cao, thả phao nguy hiểm hơn"
+46,10,2,
+46,11,3,Mùa khô
+46,12,3,Mùa khô
+47,1,3,Khô nhất trong năm; Tết Nguyên đán là mùa cao điểm
+47,2,3,Khô nhất trong năm; Tết Nguyên đán là mùa cao điểm
+47,3,3,
+47,4,2,
+47,5,2,
+47,6,2,
+47,7,2,
+47,8,2,Mưa nhiều
+47,9,2,Mưa nhiều
+47,10,1,Mưa nhiều
+47,11,1,Mưa nhiều
+47,12,2,"Cao điểm Giáng sinh, năm mới"
+48,1,3,Mùa khô (nhóm tự đánh giá)
+48,2,3,Mùa khô (nhóm tự đánh giá)
+48,3,2,Mùa khô (nhóm tự đánh giá)
+48,4,2,
+48,5,2,
+48,6,2,
+48,7,1,"Mưa, đường tới điểm chum số 2, 3 trơn"
+48,8,1,"Mưa, đường tới điểm chum số 2, 3 trơn"
+48,9,1,"Mưa, đường tới điểm chum số 2, 3 trơn"
+48,10,2,
+48,11,3,Mùa khô (nhóm tự đánh giá)
+48,12,3,Mùa khô (nhóm tự đánh giá)
+49,1,3,"Mát, khô (nhóm tự đánh giá)"
+49,2,3,"Mát, khô (nhóm tự đánh giá)"
+49,3,2,
+49,4,2,
+49,5,2,
+49,6,2,"Mùa mưa, đường mòn trơn"
+49,7,2,"Mùa mưa, đường mòn trơn"
+49,8,2,"Mùa mưa, đường mòn trơn"
+49,9,2,"Mùa mưa, đường mòn trơn"
+49,10,2,
+49,11,3,"Mát, khô (nhóm tự đánh giá)"
+49,12,3,"Mát, khô (nhóm tự đánh giá)"
+50,1,3,Mùa khô
+50,2,3,Mùa khô
+50,3,3,Mùa khô
+50,4,3,Mùa khô
+50,5,2,Mùa mưa
+50,6,2,Mùa mưa
+50,7,2,Mùa mưa
+50,8,2,Mùa mưa
+50,9,2,Mùa mưa
+50,10,2,Mùa mưa
+50,11,2,Mùa mưa
+50,12,3,Mùa khô
+51,1,3,Mùa khô (nhóm tự đánh giá)
+51,2,3,Mùa khô (nhóm tự đánh giá)
+51,3,3,Mùa khô (nhóm tự đánh giá)
+51,4,2,Mùa khô (nhóm tự đánh giá)
+51,5,2,Mùa mưa
+51,6,2,Mùa mưa
+51,7,2,Mùa mưa
+51,8,2,Mùa mưa
+51,9,2,Mùa mưa
+51,10,2,Mùa mưa
+51,11,2,Mùa mưa
+51,12,3,Mùa khô (nhóm tự đánh giá)
+52,1,3,Mùa khô (nhóm tự đánh giá)
+52,2,3,Mùa khô (nhóm tự đánh giá)
+52,3,3,Mùa khô (nhóm tự đánh giá)
+52,4,2,Mùa khô (nhóm tự đánh giá)
+52,5,2,Mùa mưa
+52,6,2,Mùa mưa
+52,7,2,Mùa mưa
+52,8,2,Mùa mưa
+52,9,2,Mùa mưa
+52,10,2,Mùa mưa
+52,11,2,Mùa mưa
+52,12,3,Mùa khô (nhóm tự đánh giá)
+53,1,3,Thời tiết đẹp nhất
+53,2,3,
+53,3,2,
+53,4,2,
+53,5,2,Mùa mưa (nhóm tự đánh giá)
+53,6,2,Mùa mưa (nhóm tự đánh giá)
+53,7,2,Mùa mưa (nhóm tự đánh giá)
+53,8,2,Mùa mưa (nhóm tự đánh giá)
+53,9,2,Mùa mưa (nhóm tự đánh giá)
+53,10,2,Mùa mưa (nhóm tự đánh giá)
+53,11,3,
+53,12,3,Thời tiết đẹp nhất
+54,1,3,"Mùa khô, mát (nhóm tự đánh giá)"
+54,2,3,"Mùa khô, mát (nhóm tự đánh giá)"
+54,3,2,
+54,4,2,
+54,5,2,
+54,6,2,Mùa mưa
+54,7,2,Mùa mưa
+54,8,2,Mùa mưa
+54,9,2,Mùa mưa
+54,10,2,Mùa mưa
+54,11,3,"Mùa khô, mát (nhóm tự đánh giá)"
+54,12,3,"Mùa khô, mát (nhóm tự đánh giá)"
+55,1,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+55,2,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+55,3,2,"Nước sông thấp, thuyền từ Siem Reap có thể phải chuyển sang xe"
+55,4,2,"Nước sông thấp, thuyền từ Siem Reap có thể phải chuyển sang xe"
+55,5,2,"Nước sông thấp, thuyền từ Siem Reap có thể phải chuyển sang xe"
+55,6,2,
+55,7,2,
+55,8,2,
+55,9,2,
+55,10,2,
+55,11,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+55,12,3,"Mùa khô, mát hơn (nhóm tự đánh giá)"
+56,1,3,"Nắng, ít mưa; Nhiều sứa, nên mặc đồ bơi chống sứa"
+56,2,3,"Nắng, ít mưa; Nhiều sứa, nên mặc đồ bơi chống sứa"
+56,3,3,"Nắng, ít mưa; Nhiều sứa, nên mặc đồ bơi chống sứa"
+56,4,2,"Nhiều sứa, nên mặc đồ bơi chống sứa"
+56,5,2,"Nhiều sứa, nên mặc đồ bơi chống sứa"
+56,6,2,"Nhiều sứa, nên mặc đồ bơi chống sứa"
+56,7,2,
+56,8,2,
+56,9,2,
+56,10,2,
+56,11,2,
+56,12,3,"Nắng, ít mưa"
+57,1,3,Ít mưa hơn (nhóm tự đánh giá)
+57,2,3,Ít mưa hơn (nhóm tự đánh giá)
+57,3,3,Ít mưa hơn (nhóm tự đánh giá)
+57,4,2,
+57,5,2,
+57,6,2,
+57,7,2,
+57,8,2,
+57,9,2,
+57,10,2,Mưa nhiều (nhóm tự đánh giá)
+57,11,2,Mưa nhiều (nhóm tự đánh giá)
+57,12,2,Mưa nhiều (nhóm tự đánh giá)
+58,1,1,Mưa nhiều (nhóm tự đánh giá)
+58,2,1,Mưa nhiều (nhóm tự đánh giá)
+58,3,2,Mưa nhiều (nhóm tự đánh giá)
+58,4,2,
+58,5,2,Mùa khô (nhóm tự đánh giá)
+58,6,3,Mùa khô (nhóm tự đánh giá)
+58,7,3,Mùa khô (nhóm tự đánh giá)
+58,8,3,Mùa khô (nhóm tự đánh giá)
+58,9,2,Mùa khô (nhóm tự đánh giá)
+58,10,2,
+58,11,2,
+58,12,2,Mưa nhiều (nhóm tự đánh giá)
+59,1,2,
+59,2,2,
+59,3,2,
+59,4,3,"Mát mẻ, hợp đạp xe (nhóm tự đánh giá)"
+59,5,3,"Mát mẻ, hợp đạp xe (nhóm tự đánh giá)"
+59,6,2,
+59,7,2,Nóng; mùa sen nở ở ao Anapji
+59,8,2,Nóng; mùa sen nở ở ao Anapji
+59,9,2,
+59,10,3,"Mát mẻ, hợp đạp xe (nhóm tự đánh giá)"
+59,11,3,"Mát mẻ, hợp đạp xe (nhóm tự đánh giá)"
+59,12,2,
+60,1,2,"Lạnh, có thể có băng giá trên núi cao"
+60,2,2,"Lạnh, có thể có băng giá trên núi cao"
+60,3,2,
+60,4,2,
+60,5,2,
+60,6,2,
+60,7,2,
+60,8,2,"Thác nhiều nước; tháng 9, 10 lúa chín"
+60,9,3,"Thác nhiều nước; tháng 9, 10 lúa chín"
+60,10,3,"Thác nhiều nước; tháng 9, 10 lúa chín"
+60,11,2,
+60,12,2,"Lạnh, có thể có băng giá trên núi cao"
+61,1,2,"Mùa khô, dễ đi lại"
+61,2,2,"Mùa khô, dễ đi lại"
+61,3,2,"Mùa khô, dễ đi lại"
+61,4,2,"Mùa khô, dễ đi lại; Mùa lễ vía Bà Chúa Xứ, rất đông"
+61,5,2,"Mùa lễ vía Bà Chúa Xứ, rất đông"
+61,6,2,
+61,7,2,
+61,8,2,
+61,9,3,"Mùa nước nổi, rừng tràm xanh"
+61,10,3,"Mùa nước nổi, rừng tràm xanh"
+61,11,3,"Mùa nước nổi, rừng tràm xanh"
+61,12,2,"Mùa khô, dễ đi lại"
+62,1,2,"Lạnh, hoa mận nở ở vùng cao"
+62,2,2,"Lạnh, hoa mận nở ở vùng cao"
+62,3,3,"Lúa xanh, thời tiết dễ chịu"
+62,4,3,"Lúa xanh, thời tiết dễ chịu"
+62,5,3,"Lúa xanh, thời tiết dễ chịu"
+62,6,2,
+62,7,2,
+62,8,2,
+62,9,3,Lúa chín
+62,10,3,Lúa chín
+62,11,2,
+62,12,2,"Lạnh, hoa mận nở ở vùng cao"
+63,1,2,
+63,2,2,
+63,3,2,
+63,4,2,
+63,5,3,Lúa chín vụ hè
+63,6,3,Lúa chín vụ hè
+63,7,2,"Mưa nhiều, đường trơn"
+63,8,2,"Mưa nhiều, đường trơn"
+63,9,3,Lúa chín vụ thu
+63,10,3,Lúa chín vụ thu
+63,11,2,
+63,12,2,
+64,1,2,"Lạnh, sương mù"
+64,2,2,"Lạnh, sương mù"
+64,3,2,
+64,4,2,
+64,5,3,Tránh nóng mùa hè
+64,6,3,Tránh nóng mùa hè
+64,7,3,Tránh nóng mùa hè
+64,8,3,Tránh nóng mùa hè
+64,9,2,
+64,10,2,
+64,11,2,
+64,12,2,"Lạnh, sương mù"
+65,1,2,
+65,2,3,Mùa hoa ban
+65,3,3,Mùa hoa ban
+65,4,2,
+65,5,2,"Dịp kỷ niệm chiến thắng (7/5), có thể đông"
+65,6,2,
+65,7,2,"Dịp kỷ niệm chiến thắng (7/5), có thể đông"
+65,8,2,
+65,9,2,
+65,10,3,Lúa chín ở cánh đồng Mường Thanh
+65,11,3,Lúa chín ở cánh đồng Mường Thanh
+65,12,2,
+66,1,2,"Khô, nắng"
+66,2,3,"Khô, nắng"
+66,3,3,"Khô, nắng"
+66,4,3,"Khô, nắng"
+66,5,3,"Khô, nắng"
+66,6,3,"Khô, nắng"
+66,7,2,"Khô, nắng"
+66,8,2,"Khô, nắng"
+66,9,2,
+66,10,1,Mưa nhiều nhất trong năm
+66,11,1,Mưa nhiều nhất trong năm
+66,12,2,
+67,1,1,"Lạnh, biển động"
+67,2,2,
+67,3,2,
+67,4,3,"Biển đẹp, trước mùa bão"
+67,5,3,"Biển đẹp, trước mùa bão"
+67,6,3,"Biển đẹp, trước mùa bão"
+67,7,2,Mùa tắm biển nhưng có thể có bão
+67,8,2,Mùa tắm biển nhưng có thể có bão
+67,9,2,Mùa tắm biển nhưng có thể có bão
+67,10,2,
+67,11,2,
+67,12,1,"Lạnh, biển động"
+68,1,1,Lạnh
+68,2,2,Lạnh
+68,3,2,
+68,4,2,
+68,5,3,Mùa tắm biển
+68,6,3,Mùa tắm biển
+68,7,3,Mùa tắm biển
+68,8,3,Mùa tắm biển
+68,9,2,
+68,10,2,
+68,11,2,
+68,12,1,Lạnh
+69,1,2,
+69,2,2,
+69,3,2,
+69,4,2,
+69,5,2,
+69,6,2,
+69,7,2,Mùa bão
+69,8,1,Mùa bão
+69,9,1,Mùa bão
+69,10,3,"Mát, khô"
+69,11,3,"Mát, khô"
+69,12,3,"Mát, khô"
+70,1,3,"Mùa khô, biển êm"
+70,2,3,"Mùa khô, biển êm"
+70,3,3,"Mùa khô, biển êm"
+70,4,2,"Mùa khô, biển êm"
+70,5,2,"Gió mùa, sóng lớn"
+70,6,2,"Gió mùa, sóng lớn"
+70,7,2,"Gió mùa, sóng lớn"
+70,8,2,"Gió mùa, sóng lớn"
+70,9,1,"Gió mùa, sóng lớn"
+70,10,1,"Gió mùa, sóng lớn"
+70,11,2,"Mùa khô, biển êm"
+70,12,3,"Mùa khô, biển êm"
+71,1,2,
+71,2,2,
+71,3,3,Mùa hoa anh đào
+71,4,3,Mùa hoa anh đào
+71,5,2,
+71,6,1,Mùa mưa
+71,7,2,
+71,8,1,Nóng ẩm
+71,9,2,
+71,10,3,Mùa thu
+71,11,3,Mùa thu
+71,12,2,
+72,1,2,
+72,2,2,
+72,3,2,
+72,4,3,"Hoa cải, thời tiết dễ chịu"
+72,5,3,"Hoa cải, thời tiết dễ chịu"
+72,6,2,
+72,7,2,"Nóng, có thể có bão"
+72,8,1,"Nóng, có thể có bão"
+72,9,3,Mùa thu mát
+72,10,3,Mùa thu mát
+72,11,2,
+72,12,2,
+73,1,1,Rất lạnh
+73,2,2,Rất lạnh
+73,3,2,
+73,4,3,Mùa xuân
+73,5,3,Mùa xuân
+73,6,2,
+73,7,2,Nóng
+73,8,2,Nóng
+73,9,3,"Mùa thu, đẹp nhất"
+73,10,3,"Mùa thu, đẹp nhất"
+73,11,2,
+73,12,2,Rất lạnh
+74,1,2,
+74,2,2,
+74,3,2,
+74,4,3,Mùa xuân
+74,5,3,Mùa xuân
+74,6,1,Mưa dầm
+74,7,1,Nóng ẩm
+74,8,2,Nóng ẩm
+74,9,2,
+74,10,3,Mùa thu; mùa cua lông
+74,11,3,Mùa thu; mùa cua lông
+74,12,2,
+75,1,2,"Mùa hè, tắm biển; cao điểm du lịch"
+75,2,2,"Mùa hè, tắm biển; cao điểm du lịch"
+75,3,3,Mùa thu
+75,4,3,Mùa thu
+75,5,2,Mùa thu
+75,6,2,"Mùa đông, mát"
+75,7,2,"Mùa đông, mát"
+75,8,2,"Mùa đông, mát"
+75,9,3,Mùa xuân
+75,10,3,Mùa xuân
+75,11,3,Mùa xuân
+75,12,2,"Mùa hè, tắm biển; cao điểm du lịch"
+76,1,3,"Mát, khô"
+76,2,3,"Mát, khô"
+76,3,2,Rất nóng
+76,4,1,Rất nóng
+76,5,2,Rất nóng
+76,6,2,
+76,7,2,
+76,8,2,
+76,9,2,
+76,10,2,
+76,11,3,"Mát, khô"
+76,12,3,"Mát, khô"
+77,1,3,"Mát, khô"
+77,2,3,"Mát, khô"
+77,3,1,Khói bụi do đốt nương
+77,4,1,Khói bụi do đốt nương
+77,5,2,
+77,6,2,
+77,7,2,
+77,8,2,
+77,9,2,
+77,10,2,
+77,11,3,"Mát, khô"
+77,12,3,"Mát, khô"
+78,1,3,Ít mưa hơn (nhóm tự đánh giá)
+78,2,3,Ít mưa hơn (nhóm tự đánh giá)
+78,3,2,
+78,4,2,
+78,5,2,
+78,6,3,Ít mưa hơn (nhóm tự đánh giá)
+78,7,3,Ít mưa hơn (nhóm tự đánh giá)
+78,8,2,
+78,9,2,
+78,10,2,Mưa nhiều hơn
+78,11,2,Mưa nhiều hơn
+78,12,2,Mưa nhiều hơn
+79,1,2,
+79,2,2,
+79,3,3,Hoa anh đào
+79,4,3,Hoa anh đào
+79,5,2,
+79,6,2,
+79,7,2,
+79,8,1,Nóng ẩm
+79,9,2,
+79,10,3,Lá đỏ
+79,11,3,Lá đỏ
+79,12,2,
+80,1,3,"Khô, mát, biển êm, mùa cao điểm"
+80,2,3,"Khô, mát, biển êm, mùa cao điểm"
+80,3,3,"Nắng nóng, vẫn đi biển được"
+80,4,2,"Nắng nóng, vẫn đi biển được"
+80,5,2,"Nắng nóng, vẫn đi biển được"
+80,6,2,
+80,7,2,
+80,8,2,
+80,9,2,
+80,10,1,Mưa nhiều nhất
+80,11,2,"Khô, mát, biển êm, mùa cao điểm"
+80,12,3,"Khô, mát, biển êm, mùa cao điểm"
+81,1,2,
+81,2,3,"Khô, nắng, biển đẹp nhất"
+81,3,3,"Khô, nắng, biển đẹp nhất"
+81,4,3,"Khô, nắng, biển đẹp nhất"
+81,5,2,
+81,6,2,
+81,7,3,"Đẹp, hợp nghỉ hè (khác với Phuket đang mưa)"
+81,8,3,"Đẹp, hợp nghỉ hè (khác với Phuket đang mưa)"
+81,9,2,
+81,10,2,"Mưa lớn, biển động"
+81,11,1,"Mưa lớn, biển động"
+81,12,2,"Mưa lớn, biển động"
+82,1,2,
+82,2,3,"Khô, đẹp"
+82,3,3,"Khô, đẹp"
+82,4,3,"Khô, đẹp"
+82,5,2,
+82,6,2,
+82,7,3,"Vẫn đẹp, đông khách hè"
+82,8,3,"Vẫn đẹp, đông khách hè"
+82,9,2,
+82,10,2,"Mưa, biển động, ít tàu"
+82,11,1,"Mưa, biển động, ít tàu"
+82,12,2,"Mưa, biển động, ít tàu"
+83,1,2,
+83,2,2,
+83,3,3,"Nước trong, lặn đẹp"
+83,4,3,"Nước trong, lặn đẹp"
+83,5,3,"Nước trong, lặn đẹp"
+83,6,3,
+83,7,3,"Lặn đẹp, có thể gặp cá mập voi"
+83,8,3,"Lặn đẹp, có thể gặp cá mập voi"
+83,9,2,"Lặn đẹp, có thể gặp cá mập voi"
+83,10,2,
+83,11,1,"Gió mùa đông bắc, tàu dễ hủy"
+83,12,2,"Gió mùa đông bắc, tàu dễ hủy"
+84,1,3,"Mát, sương sớm, đẹp nhất"
+84,2,3,"Mát, khô"
+84,3,1,Khói bụi đốt nương
+84,4,1,Khói bụi đốt nương
+84,5,2,
+84,6,2,
+84,7,2,"Mưa, ruộng xanh, đường trơn"
+84,8,2,"Mưa, ruộng xanh, đường trơn"
+84,9,2,"Mưa, ruộng xanh, đường trơn"
+84,10,2,
+84,11,3,"Mát, sương sớm, đẹp nhất"
+84,12,3,"Mát, sương sớm, đẹp nhất"
+85,1,3,"Biển êm, mùa lặn Similan"
+85,2,3,"Biển êm, mùa lặn Similan"
+85,3,3,"Biển êm, mùa lặn Similan"
+85,4,2,"Đầu, cuối mùa"
+85,5,2,
+85,6,2,"Sóng lớn, Similan đóng cửa"
+85,7,2,"Sóng lớn, Similan đóng cửa"
+85,8,1,"Sóng lớn, Similan đóng cửa"
+85,9,1,"Sóng lớn, Similan đóng cửa"
+85,10,2,
+85,11,2,"Đầu, cuối mùa"
+85,12,3,"Biển êm, mùa lặn Similan"
+86,1,2,
+86,2,3,Ít mưa
+86,3,3,Ít mưa
+86,4,3,Ít mưa
+86,5,3,Ít mưa
+86,6,2,
+86,7,2,
+86,8,2,
+86,9,2,
+86,10,2,
+86,11,1,"Mưa lớn, có thể ngập"
+86,12,2,"Mưa lớn, có thể ngập"
+87,1,3,"Biển trong, lặn ống thở đẹp"
+87,2,3,"Biển trong, lặn ống thở đẹp"
+87,3,3,"Biển trong, lặn ống thở đẹp"
+87,4,3,"Cuối mùa, nóng"
+87,5,2,
+87,6,2,"Gió mùa, ít tàu"
+87,7,2,"Gió mùa, ít tàu"
+87,8,1,"Gió mùa, ít tàu"
+87,9,1,"Gió mùa, ít tàu"
+87,10,2,
+87,11,2,
+87,12,3,"Biển trong, lặn ống thở đẹp"
+88,1,3,"Mát, lạnh về đêm"
+88,2,3,"Mát, lạnh về đêm"
+88,3,1,Khói mù dày
+88,4,1,Khói mù dày
+88,5,2,
+88,6,2,
+88,7,2,
+88,8,2,
+88,9,2,
+88,10,2,
+88,11,3,"Mùa hoa dã quỳ, sương sớm"
+88,12,3,"Mát, lạnh về đêm"
+89,1,3,"Mát, khô"
+89,2,3,"Mát, khô"
+89,3,2,
+89,4,1,Rất nóng
+89,5,2,
+89,6,2,
+89,7,2,
+89,8,2,
+89,9,2,
+89,10,2,Lễ hội cầu lửa Naga (cuối mùa chay Phật giáo)
+89,11,3,"Mát, khô"
+89,12,3,"Mát, khô"
+90,1,3,"Khô, mát"
+90,2,3,"Khô, mát"
+90,3,3,Nóng
+90,4,2,Nóng
+90,5,2,
+90,6,2,
+90,7,2,
+90,8,2,Mưa nhiều
+90,9,1,Mưa nhiều
+90,10,2,Mưa nhiều
+90,11,2,
+90,12,3,"Khô, mát"
+91,1,3,"Khô, biển êm"
+91,2,3,"Khô, biển êm"
+91,3,3,"Khô, biển êm"
+91,4,2,
+91,5,2,
+91,6,2,
+91,7,2,
+91,8,2,Mưa nhiều
+91,9,1,Mưa nhiều
+91,10,2,
+91,11,2,
+91,12,3,"Khô, biển êm"
+92,1,3,"Khô, biển đẹp"
+92,2,3,"Khô, biển đẹp"
+92,3,3,"Khô, biển đẹp"
+92,4,2,
+92,5,2,
+92,6,2,
+92,7,2,
+92,8,1,"Mưa, sóng lớn"
+92,9,1,"Mưa, sóng lớn"
+92,10,2,
+92,11,2,
+92,12,3,"Khô, biển đẹp"
+93,1,3,"Mùa khô, dễ thấy cá heo"
+93,2,3,"Mùa khô, dễ thấy cá heo"
+93,3,3,"Mùa khô, dễ thấy cá heo"
+93,4,2,"Mùa khô, dễ thấy cá heo"
+93,5,2,
+93,6,2,
+93,7,2,
+93,8,2,Nước lớn
+93,9,2,Nước lớn
+93,10,2,Nước lớn
+93,11,2,
+93,12,3,"Mùa khô, dễ thấy cá heo"
+94,1,3,"Mát, khô"
+94,2,3,"Mát, khô"
+94,3,2,
+94,4,1,"Tết Bunpimay té nước, rất nóng"
+94,5,2,
+94,6,2,
+94,7,2,
+94,8,2,
+94,9,2,
+94,10,2,
+94,11,3,"Mát, khô; Lễ hội That Luang (khoảng tháng 11)"
+94,12,3,"Mát, khô"
+95,1,3,"Mát, khô"
+95,2,3,"Mát, khô"
+95,3,2,
+95,4,2,
+95,5,2,
+95,6,2,
+95,7,2,
+95,8,2,
+95,9,2,"Thác nhiều nước, đường trơn"
+95,10,2,"Thác nhiều nước, đường trơn"
+95,11,3,"Mát, khô"
+95,12,3,"Mát, khô"
+96,1,3,"Khô, mát"
+96,2,3,"Khô, mát"
+96,3,2,
+96,4,2,"Rất nóng, lễ Thingyan té nước"
+96,5,2,
+96,6,2,
+96,7,1,Mưa lớn
+96,8,1,Mưa lớn
+96,9,2,
+96,10,2,
+96,11,3,"Khô, mát"
+96,12,3,"Khô, mát"
+97,1,3,"Mát, khô, mùa khinh khí cầu"
+97,2,3,"Mát, khô, mùa khinh khí cầu"
+97,3,2,
+97,4,1,Rất nóng
+97,5,1,Rất nóng
+97,6,2,
+97,7,2,
+97,8,2,
+97,9,2,
+97,10,2,
+97,11,3,"Mát, khô, mùa khinh khí cầu"
+97,12,3,"Mát, khô, mùa khinh khí cầu"
+98,1,3,"Mát, khô"
+98,2,3,"Mát, khô"
+98,3,2,
+98,4,1,Rất nóng
+98,5,1,Rất nóng
+98,6,2,
+98,7,2,
+98,8,2,
+98,9,2,
+98,10,2,
+98,11,3,"Mát, khô"
+98,12,3,"Mát, khô"
+99,1,3,"Mát, đêm lạnh"
+99,2,3,"Mát, đêm lạnh"
+99,3,2,
+99,4,2,
+99,5,2,
+99,6,2,
+99,7,1,
+99,8,1,
+99,9,2,Lễ hội Phaung Daw Oo
+99,10,2,Lễ hội Phaung Daw Oo
+99,11,3,"Mát, đêm lạnh"
+99,12,3,"Mát, đêm lạnh"
+100,1,3,Mùa đẹp
+100,2,3,Mùa đẹp
+100,3,3,Mùa đẹp
+100,4,2,
+100,5,2,
+100,6,2,Nhiều resort đóng cửa
+100,7,1,Nhiều resort đóng cửa
+100,8,1,Nhiều resort đóng cửa
+100,9,2,
+100,10,2,
+100,11,3,Mùa đẹp
+100,12,3,Mùa đẹp
+101,1,3,Ít mưa hơn
+101,2,3,Ít mưa hơn
+101,3,2,
+101,4,2,
+101,5,2,
+101,6,3,Ít mưa hơn
+101,7,3,Ít mưa hơn
+101,8,2,
+101,9,2,
+101,10,2,Mưa nhiều hơn
+101,11,2,Mưa nhiều hơn
+101,12,2,Mưa nhiều hơn
+102,1,2,Mưa nhiều
+102,2,3,"Ít mưa, leo núi tốt"
+102,3,3,"Ít mưa, leo núi tốt"
+102,4,3,"Ít mưa, leo núi tốt"
+102,5,2,
+102,6,2,
+102,7,2,
+102,8,2,
+102,9,2,
+102,10,2,Mưa nhiều
+102,11,1,Mưa nhiều
+102,12,1,Mưa nhiều
+103,1,1,Mưa nhiều
+103,2,2,
+103,3,2,
+103,4,2,
+103,5,3,Ít mưa hơn
+103,6,3,Ít mưa hơn; Lễ hội nhạc rừng nhiệt đới
+103,7,3,Ít mưa hơn; Lễ hội nhạc rừng nhiệt đới
+103,8,3,Ít mưa hơn
+103,9,2,
+103,10,2,
+103,11,2,
+103,12,1,Mưa nhiều
+104,1,2,"Mưa lớn, có thể ngập"
+104,2,2,
+104,3,3,Khô hơn
+104,4,3,Khô hơn
+104,5,3,Khô hơn
+104,6,3,Khô hơn
+104,7,3,Khô hơn
+104,8,3,Khô hơn
+104,9,2,
+104,10,2,
+104,11,1,"Mưa lớn, có thể ngập"
+104,12,1,"Mưa lớn, có thể ngập"
+105,1,1,"Gió mùa, ít tàu"
+105,2,2,
+105,3,2,
+105,4,3,"Biển êm, lặn đẹp"
+105,5,3,"Biển êm, lặn đẹp"
+105,6,3,"Biển êm, lặn đẹp"
+105,7,3,"Biển êm, lặn đẹp"
+105,8,3,"Biển êm, lặn đẹp"
+105,9,2,
+105,10,2,
+105,11,2,
+105,12,1,"Gió mùa, ít tàu"
+106,1,1,"Mưa lớn, có thể ngập"
+106,2,1,"Mưa lớn, có thể ngập"
+106,3,2,
+106,4,2,
+106,5,2,
+106,6,3,Khô
+106,7,3,Khô
+106,8,3,Khô
+106,9,2,
+106,10,2,
+106,11,2,
+106,12,2,
+107,1,1,Mưa nhiều
+107,2,1,Mưa nhiều
+107,3,2,
+107,4,2,
+107,5,2,
+107,6,3,"Khô, đi núi lửa tốt"
+107,7,3,"Khô, đi núi lửa tốt"
+107,8,3,"Khô, đi núi lửa tốt"
+107,9,2,"Khô, đi núi lửa tốt"
+107,10,2,
+107,11,2,
+107,12,2,Mưa nhiều
+108,1,1,"Mưa, Rinjani thường đóng"
+108,2,1,"Mưa, Rinjani thường đóng"
+108,3,2,"Mưa, Rinjani thường đóng"
+108,4,2,
+108,5,2,
+108,6,3,"Khô, mùa leo Rinjani"
+108,7,3,"Khô, mùa leo Rinjani"
+108,8,3,"Khô, mùa leo Rinjani"
+108,9,3,"Khô, mùa leo Rinjani"
+108,10,2,
+108,11,2,
+108,12,2,
+109,1,2,
+109,2,2,
+109,3,2,
+109,4,2,
+109,5,3,Ít mưa hơn
+109,6,3,Ít mưa hơn
+109,7,3,Ít mưa hơn
+109,8,2,
+109,9,2,
+109,10,1,Mưa nhiều
+109,11,1,Mưa nhiều
+109,12,2,
+110,1,1,"Mưa, sóng lớn"
+110,2,1,"Mưa, sóng lớn"
+110,3,2,"Mưa, sóng lớn"
+110,4,2,"Đảo còn xanh, biển êm"
+110,5,3,"Đảo còn xanh, biển êm"
+110,6,3,"Đảo còn xanh, biển êm"
+110,7,3,
+110,8,3,
+110,9,3,"Biển đẹp, lặn tốt"
+110,10,2,"Biển đẹp, lặn tốt"
+110,11,2,"Biển đẹp, lặn tốt"
+110,12,2,
+111,1,1,Mưa nhiều
+111,2,1,Mưa nhiều
+111,3,2,
+111,4,2,
+111,5,2,
+111,6,3,"Khô, bình minh Bromo đẹp"
+111,7,3,"Khô, bình minh Bromo đẹp"
+111,8,3,"Khô, bình minh Bromo đẹp"
+111,9,3,"Khô, bình minh Bromo đẹp"
+111,10,2,
+111,11,2,
+111,12,2,
+112,1,3,"Khô, mát hơn"
+112,2,3,"Khô, mát hơn"
+112,3,3,"Khô, nóng"
+112,4,2,"Khô, nóng"
+112,5,2,"Khô, nóng"
+112,6,2,
+112,7,2,Mưa bão
+112,8,1,Mưa bão
+112,9,1,Mưa bão
+112,10,2,
+112,11,2,
+112,12,3,"Khô, mát hơn"
+113,1,3,Lễ hội Sinulog (tháng 1)
+113,2,3,"Khô, biển đẹp"
+113,3,3,"Khô, biển đẹp"
+113,4,3,"Khô, biển đẹp"
+113,5,3,"Khô, biển đẹp"
+113,6,2,
+113,7,2,
+113,8,2,
+113,9,1,Mùa bão
+113,10,1,Mùa bão
+113,11,2,Mùa bão
+113,12,2,
+114,1,3,"Khô, biển êm"
+114,2,3,"Khô, biển êm"
+114,3,3,"Khô, biển êm"
+114,4,3,"Khô, biển êm"
+114,5,2,
+114,6,2,
+114,7,2,
+114,8,1,"Mưa, bão"
+114,9,1,"Mưa, bão"
+114,10,2,
+114,11,2,
+114,12,3,"Khô, biển êm"
+115,1,3,"Khô, đi sông ngầm tốt"
+115,2,3,"Khô, đi sông ngầm tốt"
+115,3,3,"Khô, đi sông ngầm tốt"
+115,4,3,"Khô, đi sông ngầm tốt"
+115,5,2,
+115,6,2,
+115,7,2,
+115,8,1,"Mưa, có thể đóng sông ngầm"
+115,9,1,"Mưa, có thể đóng sông ngầm"
+115,10,2,
+115,11,2,
+115,12,2,
+116,1,3,"Khô, mát"
+116,2,3,Lễ hội hoa Panagbenga
+116,3,3,"Khô, mát"
+116,4,2,
+116,5,2,
+116,6,2,
+116,7,1,"Mưa lớn, sạt lở"
+116,8,1,"Mưa lớn, sạt lở"
+116,9,2,"Mưa lớn, sạt lở"
+116,10,2,
+116,11,2,
+116,12,3,"Khô, mát"
+117,1,3,"Khô, dễ chịu"
+117,2,3,"Khô, dễ chịu"
+117,3,3,"Khô, dễ chịu"
+117,4,3,
+117,5,2,
+117,6,2,
+117,7,2,
+117,8,1,Mưa bão
+117,9,2,Mưa bão
+117,10,2,
+117,11,2,
+117,12,3,"Khô, dễ chịu"
+118,1,3,Ít mưa
+118,2,3,Ít mưa
+118,3,3,Ít mưa
+118,4,3,Ít mưa
+118,5,2,
+118,6,2,
+118,7,2,
+118,8,2,Lễ hội Kadayawan mùa trái cây
+118,9,2,
+118,10,2,
+118,11,2,
+118,12,2,
+119,1,2,
+119,2,3,Ít mưa hơn
+119,3,3,Ít mưa hơn
+119,4,3,Ít mưa hơn
+119,5,3,Ít mưa hơn
+119,6,2,
+119,7,2,
+119,8,2,
+119,9,2,
+119,10,2,
+119,11,2,
+119,12,1,Mưa nhiều
+120,1,2,
+120,2,2,
+120,3,2,
+120,4,2,"Mùa hội chợ Canton Fair, khách sạn đắt"
+120,5,2,
+120,6,1,"Nóng ẩm, mưa bão"
+120,7,1,"Nóng ẩm, mưa bão"
+120,8,2,"Nóng ẩm, mưa bão"
+120,9,2,
+120,10,3,"Mát, khô, đẹp nhất; Mùa hội chợ Canton Fair, khách sạn đắt"
+120,11,3,"Mát, khô, đẹp nhất"
+120,12,3,"Mát, khô, đẹp nhất"
+121,1,2,
+121,2,2,
+121,3,2,
+121,4,2,
+121,5,2,
+121,6,1,
+121,7,1,Bão
+121,8,2,Bão
+121,9,2,Bão
+121,10,3,"Mát, khô"
+121,11,3,"Mát, khô"
+121,12,3,"Mát, khô"
+122,1,1,"Lạnh, nước sông thấp"
+122,2,2,"Lạnh, nước sông thấp"
+122,3,2,
+122,4,3,
+122,5,3,"Mưa nhiều, sông đầy nước"
+122,6,2,"Mưa nhiều, sông đầy nước"
+122,7,2,
+122,8,2,
+122,9,3,"Mùa thu, đẹp nhất"
+122,10,3,"Mùa thu, đẹp nhất"
+122,11,2,
+122,12,2,
+123,1,1,Lạnh
+123,2,2,Lạnh
+123,3,2,
+123,4,3,"Xanh, mưa nhiều"
+123,5,3,"Xanh, mưa nhiều"
+123,6,2,
+123,7,2,
+123,8,2,
+123,9,3,Mùa thu đẹp nhất
+123,10,3,Mùa thu đẹp nhất
+123,11,2,
+123,12,2,
+124,1,2,Mòng biển về hồ Thúy
+124,2,2,
+124,3,3,"Mùa xuân, hoa nở"
+124,4,3,"Mùa xuân, hoa nở"
+124,5,2,"Mùa xuân, hoa nở"
+124,6,2,
+124,7,2,Mưa nhiều
+124,8,2,Mưa nhiều
+124,9,2,
+124,10,3,
+124,11,3,Mòng biển về hồ Thúy
+124,12,2,Mòng biển về hồ Thúy
+125,1,2,
+125,2,2,
+125,3,2,
+125,4,3,"Xuân, trời trong"
+125,5,3,"Xuân, trời trong"
+125,6,2,
+125,7,2,"Mưa, mây che núi"
+125,8,2,"Mưa, mây che núi"
+125,9,3,"Thu, trời trong"
+125,10,3,"Thu, trời trong"
+125,11,2,"Thu, trời trong"
+125,12,2,
+126,1,2,
+126,2,2,
+126,3,3,"Xuân, hoa nở, trời trong"
+126,4,3,"Xuân, hoa nở, trời trong"
+126,5,3,"Xuân, hoa nở, trời trong"
+126,6,2,
+126,7,2,Mưa
+126,8,2,Mưa
+126,9,2,
+126,10,3,"Thu, trời trong"
+126,11,3,"Thu, trời trong"
+126,12,2,
+127,1,2,
+127,2,2,
+127,3,3,Xuân
+127,4,3,Xuân
+127,5,3,Xuân
+127,6,2,
+127,7,2,"Nóng ẩm, mưa nhiều"
+127,8,2,"Nóng ẩm, mưa nhiều"
+127,9,3,Thu
+127,10,3,Thu
+127,11,2,Thu
+127,12,2,
+128,1,1,"Lạnh, có thể ô nhiễm"
+128,2,2,
+128,3,2,
+128,4,3,Xuân
+128,5,3,Xuân
+128,6,2,
+128,7,1,Rất nóng
+128,8,2,
+128,9,3,"Thu, đẹp nhất"
+128,10,3,"Thu, đẹp nhất"
+128,11,2,
+128,12,2,
+129,1,2,
+129,2,2,
+129,3,3,"Xuân, hoa đào, mùa hái trà"
+129,4,3,"Xuân, hoa đào, mùa hái trà"
+129,5,3,"Xuân, hoa đào, mùa hái trà"
+129,6,1,Mưa dầm
+129,7,2,Nóng ẩm
+129,8,2,Nóng ẩm
+129,9,2,"Thu, hoa quế"
+129,10,3,"Thu, hoa quế"
+129,11,3,"Thu, hoa quế"
+129,12,2,
+130,1,2,
+130,2,2,
+130,3,3,"Xuân, vườn đẹp"
+130,4,3,"Xuân, vườn đẹp"
+130,5,3,"Xuân, vườn đẹp"
+130,6,1,Mưa dầm
+130,7,2,
+130,8,2,
+130,9,2,
+130,10,3,Thu
+130,11,3,Thu
+130,12,2,
+131,1,2,
+131,2,2,
+131,3,3,Xuân
+131,4,3,Xuân
+131,5,2,Xuân
+131,6,2,
+131,7,2,
+131,8,1,Bão
+131,9,1,Bão
+131,10,3,"Thu, đẹp"
+131,11,3,"Thu, đẹp"
+131,12,3,"Thu, đẹp"
+132,1,2,
+132,2,2,
+132,3,3,Xuân
+132,4,3,Xuân
+132,5,2,
+132,6,2,
+132,7,1,Rất nóng
+132,8,1,Rất nóng
+132,9,2,
+132,10,3,Thu
+132,11,3,Thu
+132,12,2,
+133,1,3,"Lễ hội băng tuyết, rất lạnh"
+133,2,3,"Lễ hội băng tuyết, rất lạnh"
+133,3,2,
+133,4,1,"Giao mùa, ít cảnh đẹp"
+133,5,2,
+133,6,2,
+133,7,3,Hè mát
+133,8,3,Hè mát
+133,9,2,
+133,10,2,"Giao mùa, ít cảnh đẹp"
+133,11,2,
+133,12,2,"Lễ hội băng tuyết, rất lạnh"
+134,1,1,"Lạnh, gió"
+134,2,2,"Lạnh, gió"
+134,3,2,
+134,4,2,
+134,5,3,
+134,6,3,"Hè mát, tắm biển"
+134,7,3,"Hè mát, tắm biển"
+134,8,3,"Hè mát, tắm biển; Lễ hội bia quốc tế"
+134,9,3,"Hè mát, tắm biển"
+134,10,2,
+134,11,2,
+134,12,2,
+135,1,3,"Cao điểm Tết, rất đông"
+135,2,3,"Cao điểm Tết, rất đông"
+135,3,3,"Khô, ấm, ít đông hơn Tết"
+135,4,2,"Khô, ấm, ít đông hơn Tết"
+135,5,2,
+135,6,2,
+135,7,2,
+135,8,1,Bão
+135,9,1,Bão
+135,10,2,Bão
+135,11,3,"Khô, ấm, ít đông hơn Tết"
+135,12,3,"Khô, ấm, ít đông hơn Tết"
+136,1,3,"Khô, ấm"
+136,2,3,"Khô, ấm"
+136,3,3,"Khô, ấm"
+136,4,2,
+136,5,2,
+136,6,2,
+136,7,2,"Nóng, bão"
+136,8,1,"Nóng, bão"
+136,9,2,"Nóng, bão"
+136,10,3,"Khô, ấm"
+136,11,3,"Khô, ấm"
+136,12,3,"Khô, ấm"
+137,1,3,"Khô, ấm"
+137,2,3,"Khô, ấm"
+137,3,3,"Khô, ấm"
+137,4,2,
+137,5,2,
+137,6,2,
+137,7,2,"Nóng, bão"
+137,8,1,"Nóng, bão"
+137,9,2,"Nóng, bão"
+137,10,3,
+137,11,3,"Khô, ấm"
+137,12,3,"Khô, ấm"
+138,1,2,
+138,2,2,
+138,3,3,"Ít mưa, ít bão"
+138,4,3,"Ít mưa, ít bão"
+138,5,2,
+138,6,2,
+138,7,2,Bão
+138,8,1,Bão
+138,9,1,Bão
+138,10,3,"Ít mưa, ít bão"
+138,11,3,"Ít mưa, ít bão"
+138,12,3,"Ít mưa, ít bão"
+139,1,2,
+139,2,2,
+139,3,3,"Khô, đẹp"
+139,4,3,"Khô, đẹp"
+139,5,2,
+139,6,2,
+139,7,2,"Bão, sạt lở"
+139,8,1,"Bão, sạt lở"
+139,9,1,"Bão, sạt lở"
+139,10,3,"Khô, đẹp"
+139,11,3,"Khô, đẹp"
+139,12,3,"Khô, đẹp"
+140,1,1,Lạnh
+140,2,2,
+140,3,2,
+140,4,3,Xuân
+140,5,3,Xuân
+140,6,2,
+140,7,2,Mùa mưa
+140,8,2,
+140,9,3,Thu
+140,10,3,Thu
+140,11,2,Thu
+140,12,2,
+141,1,1,
+141,2,2,
+141,3,2,
+141,4,3,"Xuân, liên hoan phim"
+141,5,3,"Xuân, liên hoan phim"
+141,6,2,
+141,7,2,Nóng ẩm
+141,8,2,Nóng ẩm
+141,9,3,
+141,10,3,Thu lá vàng
+141,11,2,Thu lá vàng
+141,12,2,
+142,1,1,Lạnh
+142,2,2,
+142,3,2,
+142,4,3,"Xuân, hoa anh đào quanh thành"
+142,5,3,"Xuân, hoa anh đào quanh thành"
+142,6,2,
+142,7,2,
+142,8,2,
+142,9,3,
+142,10,3,"Lễ hội Hwaseong, lá đỏ"
+142,11,2,
+142,12,2,
+143,1,2,
+143,2,2,
+143,3,3,Hoa anh đào
+143,4,3,Hoa anh đào
+143,5,2,
+143,6,1,Mùa mưa
+143,7,2,Mùa mưa
+143,8,2,"Lễ tưởng niệm 6/8, rất đông"
+143,9,2,
+143,10,3,Lá đỏ Miyajima
+143,11,3,Lá đỏ Miyajima
+143,12,2,
+144,1,2,Trượt tuyết
+144,2,3,Lễ hội tuyết
+144,3,2,Trượt tuyết
+144,4,1,"Giao mùa, tuyết tan hoặc lạnh ẩm"
+144,5,2,
+144,6,3,
+144,7,3,"Hoa oải hương Furano, hè mát"
+144,8,3,
+144,9,2,
+144,10,2,
+144,11,1,"Giao mùa, tuyết tan hoặc lạnh ẩm"
+144,12,2,Trượt tuyết
+145,1,2,
+145,2,2,
+145,3,3,Hoa anh đào
+145,4,3,Hoa anh đào
+145,5,2,
+145,6,1,Mùa mưa
+145,7,2,Mùa mưa
+145,8,2,Có thể có bão
+145,9,2,Có thể có bão
+145,10,3,Thu
+145,11,3,Thu
+145,12,2,
+146,1,2,
+146,2,2,
+146,3,3,Hoa anh đào ở lâu đài
+146,4,3,Hoa anh đào ở lâu đài
+146,5,2,
+146,6,2,
+146,7,2,
+146,8,1,Rất nóng
+146,9,2,
+146,10,3,Thu
+146,11,3,Thu
+146,12,2,
+147,1,2,"Trời trong, lạnh, ngâm onsen"
+147,2,2,"Trời trong, lạnh, ngâm onsen"
+147,3,2,
+147,4,3,
+147,5,3,
+147,6,1,"Hoa cẩm tú cầu, mưa"
+147,7,2,"Hoa cẩm tú cầu, mưa"
+147,8,2,
+147,9,2,
+147,10,3,
+147,11,3,"Lá đỏ, dễ thấy núi Phú Sĩ"
+147,12,2,"Trời trong, lạnh, ngâm onsen"
+148,1,1,"Lạnh, tuyết"
+148,2,1,"Lạnh, tuyết"
+148,3,2,
+148,4,2,
+148,5,3,"Xuân muộn, xanh mát"
+148,6,2,
+148,7,2,
+148,8,2,
+148,9,2,
+148,10,3,Lá đỏ
+148,11,3,Lá đỏ
+148,12,2,
+149,1,2,"Tuyết, yukitsuri"
+149,2,2,"Tuyết, yukitsuri"
+149,3,2,
+149,4,3,"Hoa anh đào ở lâu đài, vườn"
+149,5,3,
+149,6,1,
+149,7,2,
+149,8,2,
+149,9,2,
+149,10,3,
+149,11,3,Lá đỏ
+149,12,2,
+150,1,2,"Mát, mùa hoa anh đào sớm nhất Nhật Bản"
+150,2,2,"Mát, mùa hoa anh đào sớm nhất Nhật Bản"
+150,3,2,
+150,4,3,"Ấm, ít bão"
+150,5,3,"Ấm, ít bão"
+150,6,2,
+150,7,2,Bão
+150,8,1,Bão
+150,9,1,Bão
+150,10,3,"Ấm, ít bão"
+150,11,3,"Ấm, ít bão"
+150,12,2,
+151,1,2,
+151,2,2,
+151,3,3,Hoa anh đào
+151,4,3,Hoa anh đào
+151,5,2,
+151,6,1,
+151,7,2,
+151,8,2,
+151,9,2,
+151,10,3,Thu
+151,11,3,Thu
+151,12,2,Chợ Giáng sinh ở kho gạch đỏ
+152,1,2,Lễ hội ánh sáng Luminarie
+152,2,2,
+152,3,3,Hoa anh đào
+152,4,3,Hoa anh đào
+152,5,2,
+152,6,1,
+152,7,2,
+152,8,2,
+152,9,2,
+152,10,3,Thu
+152,11,3,Thu
+152,12,2,Lễ hội ánh sáng Luminarie
+153,1,2,"Tuyết, làng mái tranh đẹp"
+153,2,2,"Tuyết, làng mái tranh đẹp"
+153,3,2,
+153,4,3,Lễ hội Takayama mùa xuân
+153,5,3,
+153,6,2,
+153,7,2,
+153,8,2,
+153,9,2,
+153,10,3,"Lễ hội mùa thu, lá đỏ"
+153,11,3,
+153,12,2,
+154,1,2,
+154,2,2,
+154,3,2,
+154,4,3,
+154,5,3,
+154,6,3,Hoa cẩm tú cầu
+154,7,2,Tắm biển Yuigahama
+154,8,2,Tắm biển Yuigahama
+154,9,2,
+154,10,2,
+154,11,3,Lá đỏ muộn
+154,12,2,Lá đỏ muộn
+155,1,3,"Mát nhưng ô nhiễm không khí, sương mù"
+155,2,3,"Mát, khô, đẹp"
+155,3,3,"Mát, khô, đẹp"
+155,4,2,
+155,5,1,Cực nóng
+155,6,1,Cực nóng
+155,7,2,Gió mùa
+155,8,2,Gió mùa
+155,9,2,Gió mùa
+155,10,2,"Mát, khô, đẹp"
+155,11,3,"Mát nhưng ô nhiễm không khí, sương mù"
+155,12,3,"Mát nhưng ô nhiễm không khí, sương mù"
+156,1,3,Sương mù sáng sớm
+156,2,3,"Mát, trời trong"
+156,3,2,"Mát, trời trong"
+156,4,2,
+156,5,1,Cực nóng
+156,6,1,Cực nóng
+156,7,2,
+156,8,2,
+156,9,2,
+156,10,2,"Mát, trời trong"
+156,11,3,"Mát, trời trong"
+156,12,3,Sương mù sáng sớm
+157,1,3,"Mát, đêm lạnh; lễ hội diều"
+157,2,3,"Mát, khô"
+157,3,2,"Mát, khô"
+157,4,2,
+157,5,1,Cực nóng
+157,6,1,Cực nóng
+157,7,2,
+157,8,2,
+157,9,2,
+157,10,2,"Mát, khô"
+157,11,3,"Mát, khô"
+157,12,3,"Mát, đêm lạnh; lễ hội diều"
+158,1,3,"Khô, dễ chịu"
+158,2,3,"Khô, dễ chịu"
+158,3,2,
+158,4,2,
+158,5,2,
+158,6,2,"Gió mùa, mưa rất lớn"
+158,7,1,"Gió mùa, mưa rất lớn"
+158,8,1,"Gió mùa, mưa rất lớn; Lễ hội Ganesh Chaturthi (theo âm lịch)"
+158,9,2,"Gió mùa, mưa rất lớn; Lễ hội Ganesh Chaturthi (theo âm lịch)"
+158,10,2,
+158,11,3,"Khô, dễ chịu"
+158,12,3,"Khô, dễ chịu"
+159,1,3,"Lạnh, sương mù"
+159,2,3,"Mát, khô"
+159,3,2,"Mát, khô"
+159,4,2,
+159,5,1,
+159,6,1,
+159,7,2,Nước sông lên cao
+159,8,2,Nước sông lên cao
+159,9,2,Nước sông lên cao
+159,10,2,"Mát, khô"
+159,11,3,"Lễ Dev Deepawali, rất đông"
+159,12,3,"Lạnh, sương mù"
+160,1,2,
+160,2,2,
+160,3,3,"Mùa xuân, hoa đỗ quyên"
+160,4,3,"Mùa xuân, hoa đỗ quyên"
+160,5,2,
+160,6,2,
+160,7,1,"Gió mùa, mây che núi"
+160,8,1,"Gió mùa, mây che núi"
+160,9,2,
+160,10,3,"Trời trong nhất, lễ hội Dashain, Tihar"
+160,11,3,"Trời trong nhất, lễ hội Dashain, Tihar"
+160,12,2,
+161,1,2,"Mát, trong"
+161,2,2,"Mát, trong"
+161,3,3,Hoa đỗ quyên trên núi
+161,4,3,Hoa đỗ quyên trên núi
+161,5,2,
+161,6,2,
+161,7,1,Mưa nhiều
+161,8,1,Mưa nhiều
+161,9,2,
+161,10,3,"Trời trong, ngắm núi đẹp nhất"
+161,11,3,"Trời trong, ngắm núi đẹp nhất"
+161,12,2,"Mát, trong"
+162,1,3,"Khô, bờ tây nam đẹp"
+162,2,3,"Khô, bờ tây nam đẹp"
+162,3,3,"Khô, bờ tây nam đẹp"
+162,4,2,
+162,5,1,Gió mùa tây nam
+162,6,1,Gió mùa tây nam
+162,7,2,
+162,8,2,
+162,9,2,
+162,10,2,
+162,11,2,
+162,12,3,"Khô, bờ tây nam đẹp"
+163,1,3,"Khô, mát"
+163,2,3,"Khô, mát"
+163,3,3,"Khô, mát"
+163,4,3,"Khô, mát"
+163,5,2,
+163,6,2,
+163,7,2,"Lễ hội Esala Perahera, rất đông"
+163,8,2,"Lễ hội Esala Perahera, rất đông"
+163,9,2,
+163,10,1,Mưa nhiều
+163,11,1,Mưa nhiều
+163,12,2,Mưa nhiều
+164,1,3,"Mát, đẹp nhất; Lễ hội mua sắm"
+164,2,3,"Mát, đẹp nhất"
+164,3,3,"Mát, đẹp nhất"
+164,4,2,
+164,5,2,
+164,6,2,Cực nóng
+164,7,1,Cực nóng
+164,8,1,Cực nóng
+164,9,2,Cực nóng
+164,10,2,
+164,11,3,"Mát, đẹp nhất"
+164,12,3,"Mát, đẹp nhất; Lễ hội mua sắm"
+165,1,3,"Mát, đẹp"
+165,2,3,"Mát, đẹp"
+165,3,3,"Mát, đẹp"
+165,4,2,
+165,5,2,
+165,6,2,Cực nóng
+165,7,1,Cực nóng
+165,8,1,Cực nóng
+165,9,2,Cực nóng
+165,10,2,
+165,11,3,"Mát, đẹp"
+165,12,3,"Mát, đẹp; Giải đua F1 Abu Dhabi (thường tháng 12)"
+166,1,1,"Lạnh, mưa"
+166,2,2,"Lạnh, mưa"
+166,3,2,
+166,4,3,Lễ hội hoa tulip
+166,5,3,"Ấm, dễ chịu"
+166,6,2,"Ấm, dễ chịu"
+166,7,2,"Nóng, rất đông"
+166,8,2,"Nóng, rất đông"
+166,9,3,"Ấm, dễ chịu"
+166,10,3,"Ấm, dễ chịu"
+166,11,2,
+166,12,2,
+167,1,2,"Lạnh, ngày ngắn"
+167,2,2,"Lạnh, ngày ngắn"
+167,3,2,
+167,4,2,
+167,5,3,"Ấm, ngày dài"
+167,6,3,"Ấm, ngày dài"
+167,7,3,"Ấm, ngày dài"
+167,8,3,"Ấm, ngày dài"
+167,9,3,"Ấm, ngày dài"
+167,10,2,
+167,11,2,
+167,12,2,"Chợ Giáng sinh, đèn trang trí"
+168,1,2,
+168,2,2,
+168,3,2,
+168,4,3,"Ấm, dễ chịu"
+168,5,3,"Ấm, dễ chịu"
+168,6,2,"Ấm, dễ chịu"
+168,7,2,"Nóng, đông khách"
+168,8,1,"Nóng, đông khách"
+168,9,3,"Thu, bớt đông"
+168,10,3,"Thu, bớt đông"
+168,11,2,
+168,12,2,Giáng sinh ở Vatican
+169,1,2,
+169,2,2,Lễ hội hóa trang Carnevale
+169,3,2,
+169,4,3,Dễ chịu
+169,5,3,Dễ chịu
+169,6,2,Dễ chịu
+169,7,2,"Nóng, rất đông"
+169,8,1,"Nóng, rất đông"
+169,9,3,Dễ chịu
+169,10,3,Dễ chịu
+169,11,2,Có thể ngập acqua alta
+169,12,2,Có thể ngập acqua alta
+170,1,2,
+170,2,2,
+170,3,2,
+170,4,3,Dễ chịu
+170,5,3,Dễ chịu
+170,6,2,Dễ chịu
+170,7,2,"Rất nóng, đông"
+170,8,1,"Rất nóng, đông"
+170,9,3,Dễ chịu; Mùa thu hoạch nho Tuscany
+170,10,3,Dễ chịu; Mùa thu hoạch nho Tuscany
+170,11,2,
+170,12,2,
+171,1,2,
+171,2,2,
+171,3,2,
+171,4,2,
+171,5,3,"Ấm, dễ chịu"
+171,6,3,"Ấm, dễ chịu"
+171,7,2,"Nóng, đông, tắm biển"
+171,8,2,"Nóng, đông, tắm biển"
+171,9,3,"Ấm, dễ chịu; Lễ hội La Mercè (cuối tháng 9)"
+171,10,3,"Ấm, dễ chịu"
+171,11,2,
+171,12,2,
+172,1,2,"Lạnh, khô, nắng"
+172,2,2,
+172,3,2,
+172,4,3,Dễ chịu
+172,5,3,Dễ chịu
+172,6,3,Dễ chịu
+172,7,2,Rất nóng
+172,8,1,Rất nóng
+172,9,3,Dễ chịu
+172,10,3,Dễ chịu
+172,11,2,
+172,12,2,"Lạnh, khô, nắng"
+173,1,2,"Lạnh, ẩm"
+173,2,2,
+173,3,2,
+173,4,3,"Mùa tulip, Ngày Nhà vua 27/4"
+173,5,3,"Ấm, ngày dài"
+173,6,3,"Ấm, ngày dài"
+173,7,3,"Ấm, ngày dài"
+173,8,3,"Ấm, ngày dài"
+173,9,3,"Ấm, ngày dài"
+173,10,2,
+173,11,2,
+173,12,2,"Lạnh, ẩm"
+174,1,1,"Lạnh, xám"
+174,2,2,"Lạnh, xám"
+174,3,2,
+174,4,2,
+174,5,3,"Ấm, ngày dài"
+174,6,3,"Ấm, ngày dài"
+174,7,3,"Ấm, ngày dài"
+174,8,3,"Ấm, ngày dài"
+174,9,3,"Ấm, ngày dài"
+174,10,2,
+174,11,2,
+174,12,2,Chợ Giáng sinh
+175,1,2,Lạnh
+175,2,2,Lạnh
+175,3,2,
+175,4,3,Dễ chịu
+175,5,3,Dễ chịu
+175,6,2,Dễ chịu
+175,7,2,Rất đông
+175,8,2,Rất đông
+175,9,3,Dễ chịu
+175,10,3,Dễ chịu
+175,11,2,
+175,12,3,Chợ Giáng sinh
+176,1,2,"Mùa vũ hội, lạnh"
+176,2,2,"Mùa vũ hội, lạnh"
+176,3,2,
+176,4,3,Dễ chịu
+176,5,3,Dễ chịu
+176,6,2,Dễ chịu
+176,7,2,
+176,8,2,
+176,9,3,Dễ chịu
+176,10,3,Dễ chịu
+176,11,2,
+176,12,3,Chợ Giáng sinh
+177,1,1,"Lạnh, hợp ngâm khoáng nóng"
+177,2,2,"Lạnh, hợp ngâm khoáng nóng"
+177,3,2,
+177,4,3,Dễ chịu
+177,5,3,Dễ chịu
+177,6,2,Dễ chịu
+177,7,2,Nóng
+177,8,2,Nóng
+177,9,3,Dễ chịu
+177,10,3,Dễ chịu
+177,11,2,
+177,12,2,"Lạnh, hợp ngâm khoáng nóng"
+178,1,2,
+178,2,2,
+178,3,2,
+178,4,2,
+178,5,3,Dễ chịu
+178,6,3,"Ấm, bơi hồ"
+178,7,3,"Ấm, bơi hồ"
+178,8,3,"Ấm, bơi hồ"
+178,9,3,Dễ chịu
+178,10,2,
+178,11,2,
+178,12,2,Chợ Giáng sinh
+179,1,2,Tuyết trên núi
+179,2,2,Tuyết trên núi
+179,3,2,
+179,4,2,
+179,5,3,Dễ chịu
+179,6,3,"Đẹp nhất, lên núi"
+179,7,3,"Đẹp nhất, lên núi"
+179,8,3,"Đẹp nhất, lên núi"
+179,9,3,"Đẹp nhất, lên núi"
+179,10,2,Dễ chịu
+179,11,2,
+179,12,2,Tuyết trên núi
+180,1,2,
+180,2,2,
+180,3,2,
+180,4,2,
+180,5,3,"Ấm, vườn bia"
+180,6,3,"Ấm, vườn bia"
+180,7,3,"Ấm, vườn bia"
+180,8,2,"Ấm, vườn bia"
+180,9,3,Oktoberfest (cuối tháng 9 đến đầu tháng 10)
+180,10,2,Oktoberfest (cuối tháng 9 đến đầu tháng 10)
+180,11,2,
+180,12,2,Chợ Giáng sinh
+181,1,2,"Mát, mưa, vắng khách"
+181,2,2,"Mát, mưa, vắng khách"
+181,3,2,
+181,4,3,Dễ chịu
+181,5,3,Dễ chịu
+181,6,2,Dễ chịu
+181,7,1,"Rất nóng, mùa đi đảo"
+181,8,1,"Rất nóng, mùa đi đảo"
+181,9,3,Dễ chịu
+181,10,3,Dễ chịu
+181,11,2,
+181,12,2,"Mát, mưa, vắng khách"
+182,1,2,"Mát, mưa"
+182,2,2,
+182,3,2,
+182,4,3,Dễ chịu
+182,5,3,Dễ chịu
+182,6,3,Lễ hội Thánh Anthony
+182,7,2,"Nóng, đông"
+182,8,2,"Nóng, đông"
+182,9,3,Dễ chịu
+182,10,3,Dễ chịu
+182,11,2,
+182,12,2,"Mát, mưa"
+183,1,2,"Rất lạnh, tuyết, cảnh mùa đông đẹp"
+183,2,2,"Rất lạnh, tuyết, cảnh mùa đông đẹp"
+183,3,2,
+183,4,2,
+183,5,2,Dễ chịu
+183,6,3,"Ấm, ngày dài"
+183,7,3,"Ấm, ngày dài"
+183,8,3,"Ấm, ngày dài"
+183,9,3,Dễ chịu
+183,10,2,
+183,11,2,
+183,12,2,"Rất lạnh, tuyết, cảnh mùa đông đẹp"
+184,1,2,"Rất lạnh, ngày ngắn"
+184,2,2,"Rất lạnh, ngày ngắn"
+184,3,2,
+184,4,2,
+184,5,2,
+184,6,3,"Đêm trắng, lễ hội Cánh buồm đỏ"
+184,7,3,"Hè ấm, đài phun nước Peterhof"
+184,8,3,"Hè ấm, đài phun nước Peterhof"
+184,9,2,
+184,10,2,
+184,11,2,
+184,12,2,"Rất lạnh, ngày ngắn"
+185,1,2,"Ngày rất ngắn, bão tuyết"
+185,2,2,"Cực quang, ít khắc nghiệt hơn đông"
+185,3,2,"Cực quang, ít khắc nghiệt hơn đông"
+185,4,2,
+185,5,2,
+185,6,3,"Ngày dài, đường núi mở"
+185,7,3,"Ngày dài, đường núi mở"
+185,8,3,"Ngày dài, đường núi mở"
+185,9,2,"Cực quang, ít khắc nghiệt hơn đông"
+185,10,2,"Cực quang, ít khắc nghiệt hơn đông"
+185,11,2,
+185,12,2,"Ngày rất ngắn, bão tuyết"
+186,1,2,
+186,2,2,
+186,3,2,
+186,4,2,
+186,5,3,"Dễ chịu, ngày dài"
+186,6,3,"Dễ chịu, ngày dài"
+186,7,3,"Dễ chịu, ngày dài"
+186,8,3,"Lễ hội Fringe, rất đông"
+186,9,3,"Dễ chịu, ngày dài"
+186,10,2,
+186,11,2,
+186,12,2,Hogmanay mừng năm mới
+187,1,2,Mưa
+187,2,2,Mưa
+187,3,2,
+187,4,3,
+187,5,3,
+187,6,2,"Sương mù, mát lạnh"
+187,7,2,"Sương mù, mát lạnh"
+187,8,2,"Sương mù, mát lạnh"
+187,9,3,"Ấm, trong nhất"
+187,10,3,"Ấm, trong nhất"
+187,11,2,
+187,12,2,Mưa
+188,1,2,
+188,2,2,
+188,3,3,"Ấm, ít mưa"
+188,4,3,"Ấm, ít mưa"
+188,5,3,"Ấm, ít mưa"
+188,6,2,Sương mù ven biển
+188,7,2,"Nóng, đông khách"
+188,8,2,"Nóng, đông khách"
+188,9,3,"Ấm, ít mưa"
+188,10,3,"Ấm, ít mưa"
+188,11,3,"Ấm, ít mưa"
+188,12,2,
+189,1,2,"Mát, đêm lạnh"
+189,2,2,
+189,3,3,Dễ chịu
+189,4,3,Dễ chịu
+189,5,3,Dễ chịu
+189,6,2,Cực nóng
+189,7,1,Cực nóng
+189,8,1,Cực nóng
+189,9,2,
+189,10,3,Dễ chịu
+189,11,3,Dễ chịu
+189,12,2,"Mát, đêm lạnh"
+190,1,2,Lạnh
+190,2,2,Lạnh
+190,3,2,Lễ hội hoa anh đào
+190,4,3,Lễ hội hoa anh đào
+190,5,3,
+190,6,2,
+190,7,1,Nóng ẩm
+190,8,1,Nóng ẩm
+190,9,3,Thu đẹp
+190,10,3,Thu đẹp
+190,11,2,Thu đẹp
+190,12,2,
+191,1,1,"Rất lạnh, tuyết"
+191,2,1,"Rất lạnh, tuyết"
+191,3,2,
+191,4,2,
+191,5,2,
+191,6,3,"Ấm, đi Niagara đẹp"
+191,7,3,"Ấm, đi Niagara đẹp"
+191,8,3,"Ấm, đi Niagara đẹp"
+191,9,3,"Ấm, đi Niagara đẹp"
+191,10,3,Lá phong đỏ
+191,11,2,
+191,12,2,
+192,1,2,"Trượt tuyết Whistler, thành phố mưa"
+192,2,2,"Trượt tuyết Whistler, thành phố mưa"
+192,3,2,"Trượt tuyết Whistler, thành phố mưa"
+192,4,2,
+192,5,2,
+192,6,3,"Khô, nắng"
+192,7,3,"Khô, nắng"
+192,8,3,"Khô, nắng"
+192,9,3,"Khô, nắng"
+192,10,2,
+192,11,1,Mưa nhiều
+192,12,1,"Trượt tuyết Whistler, thành phố mưa"
+193,1,3,"Khô, nắng"
+193,2,3,"Khô, nắng"
+193,3,3,"Khô, nắng"
+193,4,3,"Khô, nắng"
+193,5,2,
+193,6,2,Mưa chiều
+193,7,2,Mưa chiều
+193,8,2,Mưa chiều
+193,9,2,Mưa chiều
+193,10,2,
+193,11,3,Lễ Ngày của người chết (Día de Muertos)
+193,12,3,"Khô, nắng"
+194,1,2,"Nóng ẩm, mùa hè, đông khách"
+194,2,2,"Carnival (theo lịch từng năm), nóng"
+194,3,2,"Carnival (theo lịch từng năm), nóng"
+194,4,2,
+194,5,3,"Ấm, khô hơn"
+194,6,3,"Ấm, khô hơn"
+194,7,3,"Ấm, khô hơn"
+194,8,3,"Ấm, khô hơn"
+194,9,3,"Ấm, khô hơn"
+194,10,3,"Ấm, khô hơn"
+194,11,2,
+194,12,2,"Nóng ẩm, mùa hè, đông khách"
+195,1,2,"Giải quần vợt Úc mở rộng; Hè, có ngày rất nóng"
+195,2,2,"Hè, có ngày rất nóng"
+195,3,3,Dễ chịu
+195,4,3,Dễ chịu
+195,5,2,
+195,6,2,Đông lạnh
+195,7,2,Đông lạnh
+195,8,2,Đông lạnh
+195,9,2,
+195,10,3,Dễ chịu
+195,11,3,Dễ chịu
+195,12,2,"Hè, có ngày rất nóng"
+196,1,3,"Hè ấm, ngày dài"
+196,2,3,"Hè ấm, ngày dài"
+196,3,3,"Hè ấm, ngày dài"
+196,4,2,
+196,5,2,
+196,6,2,"Đông mát, mưa"
+196,7,1,"Đông mát, mưa"
+196,8,2,"Đông mát, mưa"
+196,9,2,
+196,10,2,
+196,11,2,
+196,12,3,"Hè ấm, ngày dài"
+197,1,3,"Hè, đi bộ, du thuyền"
+197,2,3,"Hè, đi bộ, du thuyền"
+197,3,2,
+197,4,2,Lá thu vàng Arrowtown
+197,5,2,
+197,6,2,
+197,7,3,Mùa trượt tuyết
+197,8,3,Mùa trượt tuyết
+197,9,2,
+197,10,2,
+197,11,2,
+197,12,3,"Hè, đi bộ, du thuyền"
+198,1,3,"Mát, đêm lạnh, cao điểm"
+198,2,3,"Ấm, dễ chịu"
+198,3,3,"Ấm, dễ chịu"
+198,4,2,
+198,5,2,
+198,6,1,Rất nóng
+198,7,1,Rất nóng
+198,8,1,Rất nóng
+198,9,2,
+198,10,3,"Ấm, dễ chịu"
+198,11,3,"Ấm, dễ chịu"
+198,12,3,"Mát, đêm lạnh, cao điểm"
+199,1,2,"Ngày ấm, đêm lạnh"
+199,2,2,
+199,3,3,Dễ chịu
+199,4,3,Dễ chịu
+199,5,3,Dễ chịu
+199,6,2,
+199,7,1,Rất nóng
+199,8,1,Rất nóng
+199,9,2,
+199,10,3,Dễ chịu
+199,11,3,Dễ chịu
+199,12,2,"Ngày ấm, đêm lạnh"
+200,1,3,"Hè khô, nắng"
+200,2,3,"Hè khô, nắng"
+200,3,3,"Hè khô, nắng"
+200,4,2,
+200,5,2,
+200,6,1,"Mưa, mát"
+200,7,1,"Mùa xem cá voi Hermanus; Mưa, mát"
+200,8,2,Mùa xem cá voi Hermanus
+200,9,2,Mùa xem cá voi Hermanus
+200,10,2,Mùa xem cá voi Hermanus
+200,11,3,"Hè khô, nắng"
+200,12,3,"Hè khô, nắng"
+201,1,1,"Lạnh, biển động"
+201,2,1,"Lạnh, biển động"
+201,3,2,
+201,4,3,"Dễ chịu, bớt đông"
+201,5,3,"Mùa biển đẹp, rất đông, có thể có bão"
+201,6,3,"Mùa biển đẹp, rất đông, có thể có bão"
+201,7,2,"Mùa biển đẹp, rất đông, có thể có bão"
+201,8,2,"Mùa biển đẹp, rất đông, có thể có bão"
+201,9,3,"Dễ chịu, bớt đông"
+201,10,3,"Dễ chịu, bớt đông"
+201,11,2,
+201,12,2,"Lạnh, biển động"
+202,1,2,
+202,2,2,
+202,3,2,
+202,4,3,"Biển êm, nắng"
+202,5,3,"Biển êm, nắng"
+202,6,3,"Biển êm, nắng"
+202,7,3,"Biển êm, nắng"
+202,8,2,
+202,9,2,"Mưa bão, biển động"
+202,10,1,"Mưa bão, biển động"
+202,11,1,"Mưa bão, biển động"
+202,12,2,"Mưa bão, biển động"
+203,1,2,Đón bình minh đầu năm ở Mũi Điện
+203,2,2,
+203,3,3,"Nắng, biển êm"
+203,4,3,"Nắng, biển êm"
+203,5,3,"Nắng, biển êm"
+203,6,3,"Nắng, biển êm"
+203,7,3,"Nắng, biển êm"
+203,8,2,
+203,9,2,
+203,10,1,"Mưa lũ, bão"
+203,11,1,"Mưa lũ, bão"
+203,12,2,
+204,1,3,Mùa khô
+204,2,3,Mùa khô
+204,3,3,Mùa khô
+204,4,2,Mùa khô
+204,5,2,
+204,6,2,
+204,7,2,
+204,8,2,"Mưa nhiều, biển có thể động"
+204,9,2,"Mưa nhiều, biển có thể động"
+204,10,2,"Mưa nhiều, biển có thể động"
+204,11,2,
+204,12,3,Mùa khô
+205,1,3,"Mùa khô, biển lặng"
+205,2,3,"Mùa khô, biển lặng"
+205,3,3,"Mùa khô, biển lặng"
+205,4,3,"Mùa khô, biển lặng"
+205,5,2,
+205,6,2,
+205,7,1,"Gió mùa tây nam, sóng lớn"
+205,8,1,"Gió mùa tây nam, sóng lớn"
+205,9,1,"Gió mùa tây nam, sóng lớn"
+205,10,2,
+205,11,2,
+205,12,2,"Mùa khô, biển lặng"
+206,1,3,Có thể có mai anh đào (tùy năm)
+206,2,3,Có thể có mai anh đào (tùy năm)
+206,3,3,"Mùa khô, trời trong"
+206,4,2,"Mùa khô, trời trong"
+206,5,2,
+206,6,2,Mưa nhiều
+206,7,2,Mưa nhiều
+206,8,1,Mưa nhiều
+206,9,1,Mưa nhiều
+206,10,2,Mưa nhiều
+206,11,2,
+206,12,3,"Mùa khô, trời trong"
+207,1,2,Lạnh
+207,2,2,
+207,3,3,Mùa lễ hội Đền Hùng (Giỗ Tổ mùng 10 tháng 3 âm lịch)
+207,4,3,Mùa lễ hội Đền Hùng (Giỗ Tổ mùng 10 tháng 3 âm lịch)
+207,5,2,
+207,6,2,"Nóng, mưa rào"
+207,7,2,"Nóng, mưa rào"
+207,8,2,"Nóng, mưa rào"
+207,9,3,"Thu mát, sương sớm trên đồi chè Long Cốc"
+207,10,3,"Thu mát, sương sớm trên đồi chè Long Cốc"
+207,11,3,"Thu mát, sương sớm trên đồi chè Long Cốc"
+207,12,2,Lạnh
+208,1,2,Lạnh
+208,2,2,
+208,3,3,Mùa chè xuân
+208,4,3,Mùa chè xuân
+208,5,2,
+208,6,2,"Nóng, mưa rào"
+208,7,2,"Nóng, mưa rào"
+208,8,2,"Nóng, mưa rào"
+208,9,3,"Thu mát, hợp đi hồ Núi Cốc, ATK"
+208,10,3,"Thu mát, hợp đi hồ Núi Cốc, ATK"
+208,11,3,"Thu mát, hợp đi hồ Núi Cốc, ATK"
+208,12,2,Lạnh
+209,1,2,"Lạnh, sương mù"
+209,2,2,"Lạnh, sương mù"
+209,3,2,
+209,4,3,"Cây cối xanh, chưa mưa nhiều"
+209,5,3,"Cây cối xanh, chưa mưa nhiều"
+209,6,2,
+209,7,2,Mưa nhiều
+209,8,2,Mưa nhiều
+209,9,3,"Thu, trời trong, đẹp nhất"
+209,10,3,"Thu, trời trong, đẹp nhất"
+209,11,3,"Thu, trời trong, đẹp nhất"
+209,12,2,"Lạnh, sương mù"
+210,1,2,Lạnh
+210,2,2,
+210,3,3,"Xuân, hợp đi Na Hang"
+210,4,3,"Xuân, hợp đi Na Hang"
+210,5,2,
+210,6,2,"Nóng, mưa nhiều"
+210,7,2,"Nóng, mưa nhiều"
+210,8,2,"Nóng, mưa nhiều"
+210,9,3,Lễ hội Thành Tuyên dịp Trung thu (rằm tháng 8 âm lịch) với nhiều mô hình đèn lồng lớn
+210,10,3,Lễ hội Thành Tuyên dịp Trung thu (rằm tháng 8 âm lịch) với nhiều mô hình đèn lồng lớn
+210,11,3,
+210,12,2,Lạnh
+211,1,2,"Rất lạnh, có năm Mẫu Sơn có băng giá"
+211,2,3,"Mùa lễ hội đầu xuân (đền Kỳ Cùng, đền Tả Phủ)"
+211,3,3,"Mùa lễ hội đầu xuân (đền Kỳ Cùng, đền Tả Phủ)"
+211,4,2,
+211,5,2,
+211,6,2,Mưa nhiều
+211,7,2,Mưa nhiều
+211,8,2,Mưa nhiều
+211,9,3,Lúa chín ở thung lũng Bắc Sơn
+211,10,3,Lúa chín ở thung lũng Bắc Sơn
+211,11,3,
+211,12,2,"Rất lạnh, có năm Mẫu Sơn có băng giá"
+212,1,2,"Mùa lễ hội đầu xuân (Tây Yên Tử, chùa Vĩnh Nghiêm); Lạnh"
+212,2,2,"Mùa lễ hội đầu xuân (Tây Yên Tử, chùa Vĩnh Nghiêm)"
+212,3,3,"Mùa lễ hội đầu xuân (Tây Yên Tử, chùa Vĩnh Nghiêm)"
+212,4,3,
+212,5,2,
+212,6,3,"Mùa vải thiều chín, thăm vườn Lục Ngạn"
+212,7,3,"Mùa vải thiều chín, thăm vườn Lục Ngạn"
+212,8,2,
+212,9,2,
+212,10,3,Thời tiết dễ chịu
+212,11,3,Thời tiết dễ chịu
+212,12,2,Lạnh
+213,1,2,Lạnh
+213,2,3,Mùa lễ hội đầu xuân (hội Lim)
+213,3,3,Mùa lễ hội đầu xuân (hội Lim)
+213,4,2,
+213,5,2,
+213,6,2,"Nóng, mưa rào"
+213,7,2,"Nóng, mưa rào"
+213,8,2,"Nóng, mưa rào"
+213,9,3,Thời tiết dễ chịu
+213,10,3,Thời tiết dễ chịu
+213,11,3,Thời tiết dễ chịu
+213,12,2,Lạnh
+214,1,2,Lạnh
+214,2,3,Lễ hội mùa xuân Côn Sơn
+214,3,3,Lễ hội mùa xuân Côn Sơn
+214,4,2,
+214,5,2,
+214,6,3,Mùa vải thiều Thanh Hà
+214,7,2,
+214,8,2,
+214,9,3,Lễ hội mùa thu Kiếp Bạc (tháng 8 âm lịch)
+214,10,3,Lễ hội mùa thu Kiếp Bạc (tháng 8 âm lịch)
+214,11,2,
+214,12,2,Lạnh
+215,1,2,Làng hoa Xuân Quan nhộn nhịp trước Tết
+215,2,3,"Mùa lễ hội đầu xuân (đền Đa Hòa, Dạ Trạch)"
+215,3,3,"Mùa lễ hội đầu xuân (đền Đa Hòa, Dạ Trạch)"
+215,4,2,
+215,5,2,
+215,6,2,
+215,7,3,Mùa nhãn lồng
+215,8,3,Mùa nhãn lồng
+215,9,2,
+215,10,3,
+215,11,3,
+215,12,2,Làng hoa Xuân Quan nhộn nhịp trước Tết
+216,1,2,Lễ hội chùa Keo mùa xuân (mùng 4 tháng Giêng âm lịch)
+216,2,3,Lễ hội chùa Keo mùa xuân (mùng 4 tháng Giêng âm lịch)
+216,3,3,
+216,4,2,
+216,5,2,Mùa biển Cồn Đen
+216,6,2,Mùa biển Cồn Đen
+216,7,2,Mùa biển Cồn Đen
+216,8,1,Có thể có bão
+216,9,2,Có thể có bão
+216,10,3,Lễ hội chùa Keo mùa thu (khoảng 13 đến 15 tháng 9 âm lịch)
+216,11,3,Lễ hội chùa Keo mùa thu (khoảng 13 đến 15 tháng 9 âm lịch)
+216,12,2,
+217,1,2,Chim di cư trú đông ở vườn quốc gia Xuân Thủy
+217,2,3,Lễ khai ấn đền Trần đầu xuân; Chim di cư trú đông ở vườn quốc gia Xuân Thủy
+217,3,3,Chim di cư trú đông ở vườn quốc gia Xuân Thủy
+217,4,3,Lễ hội Phủ Dầy (tháng 3 âm lịch)
+217,5,2,
+217,6,2,
+217,7,2,
+217,8,2,Có thể có bão
+217,9,2,Có thể có bão
+217,10,3,
+217,11,3,Chim di cư trú đông ở vườn quốc gia Xuân Thủy
+217,12,3,Chim di cư trú đông ở vườn quốc gia Xuân Thủy
+218,1,2,Lạnh
+218,2,3,"Mùa lễ hội đầu xuân (chùa Tam Chúc, đền Trần Thương, hội chùa Đọi)"
+218,3,3,"Mùa lễ hội đầu xuân (chùa Tam Chúc, đền Trần Thương, hội chùa Đọi)"
+218,4,2,
+218,5,2,
+218,6,2,"Nóng, mưa rào"
+218,7,2,"Nóng, mưa rào"
+218,8,2,"Nóng, mưa rào"
+218,9,2,
+218,10,3,
+218,11,3,
+218,12,2,Lạnh
+219,1,2,"Lạnh, sương mù"
+219,2,2,"Lạnh, sương mù"
+219,3,2,
+219,4,2,
+219,5,3,"Mùa nước đổ, ruộng bậc thang như gương"
+219,6,3,"Mùa nước đổ, ruộng bậc thang như gương"
+219,7,2,"Ruộng xanh, mưa nhiều"
+219,8,2,"Ruộng xanh, mưa nhiều"
+219,9,3,Lúa chín vàng; hoa chi pâu nở trên Tà Chì Nhù
+219,10,3,Lúa chín vàng; hoa chi pâu nở trên Tà Chì Nhù
+219,11,2,
+219,12,2,"Lạnh, sương mù"
+220,1,2,"Lạnh, có thể có băng giá trên đèo"
+220,2,2,"Hoa đào, hoa mận nở"
+220,3,3,"Hoa đào, hoa mận nở"
+220,4,3,
+220,5,2,
+220,6,2,
+220,7,1,"Mưa lớn, dễ sạt lở"
+220,8,1,"Mưa lớn, dễ sạt lở"
+220,9,3,"Lúa chín, trời trong"
+220,10,3,"Lúa chín, trời trong"
+220,11,3,
+220,12,2,"Lạnh, có thể có băng giá trên đèo"
+221,1,2,"Lạnh, mưa phùn"
+221,2,2,"Lạnh, mưa phùn; Mùa lễ hội đầu xuân"
+221,3,2,Mùa lễ hội đầu xuân
+221,4,3,
+221,5,3,"Mùa biển (Hải Tiến, Sầm Sơn)"
+221,6,3,"Mùa biển (Hải Tiến, Sầm Sơn)"
+221,7,3,"Mùa biển (Hải Tiến, Sầm Sơn)"
+221,8,3,"Mùa biển (Hải Tiến, Sầm Sơn)"
+221,9,2,Có thể có bão
+221,10,1,Có thể có bão
+221,11,2,
+221,12,2,"Lạnh, mưa phùn"
+222,1,2,"Lạnh, mưa phùn"
+222,2,2,"Lạnh, mưa phùn"
+222,3,2,
+222,4,3,
+222,5,3,"Mùa tắm biển Cửa Lò, nắng nóng, có đợt gió Lào; Lễ hội Làng Sen dịp 19/5 ở Kim Liên"
+222,6,3,"Mùa tắm biển Cửa Lò, nắng nóng, có đợt gió Lào"
+222,7,3,"Mùa tắm biển Cửa Lò, nắng nóng, có đợt gió Lào"
+222,8,3,"Mùa tắm biển Cửa Lò, nắng nóng, có đợt gió Lào"
+222,9,2,"Mưa bão, có thể có lũ"
+222,10,1,"Mưa bão, có thể có lũ"
+222,11,1,"Mưa bão, có thể có lũ"
+222,12,2,"Lạnh, mưa phùn"
+223,1,2,"Lạnh, mưa phùn"
+223,2,2,"Đầu năm âm lịch nhiều người hành hương chùa Hương Tích; Lạnh, mưa phùn"
+223,3,2,Đầu năm âm lịch nhiều người hành hương chùa Hương Tích
+223,4,3,
+223,5,3,"Mùa tắm biển Thiên Cầm, Xuân Thành; nắng nóng"
+223,6,3,"Mùa tắm biển Thiên Cầm, Xuân Thành; nắng nóng"
+223,7,3,"Mùa tắm biển Thiên Cầm, Xuân Thành; nắng nóng"
+223,8,3,"Mùa tắm biển Thiên Cầm, Xuân Thành; nắng nóng"
+223,9,2,"Mưa bão, lũ"
+223,10,1,"Mưa bão, lũ"
+223,11,1,"Mưa bão, lũ"
+223,12,2,"Lạnh, mưa phùn"
+224,1,2,
+224,2,2,
+224,3,3,"Dễ chịu, hợp đi các di tích"
+224,4,3,"Dễ chịu, hợp đi các di tích"
+224,5,3,"Nắng nóng, gió Lào; hợp tắm biển Cửa Tùng, Cửa Việt"
+224,6,3,"Nắng nóng, gió Lào; hợp tắm biển Cửa Tùng, Cửa Việt"
+224,7,3,"Nắng nóng, gió Lào; hợp tắm biển Cửa Tùng, Cửa Việt; Dịp 27/7 nhiều đoàn về viếng nghĩa trang, Thành cổ"
+224,8,3,"Nắng nóng, gió Lào; hợp tắm biển Cửa Tùng, Cửa Việt"
+224,9,2,"Mùa mưa lũ, bão"
+224,10,1,"Mùa mưa lũ, bão"
+224,11,1,"Mùa mưa lũ, bão"
+224,12,2,"Mùa mưa lũ, bão"
+225,1,2,
+225,2,2,
+225,3,3,"Nắng, biển êm; Ngày tưởng niệm vụ thảm sát Sơn Mỹ (16/3)"
+225,4,3,"Nắng, biển êm"
+225,5,3,"Nắng, biển êm"
+225,6,3,"Nắng, biển êm"
+225,7,3,"Nắng, biển êm"
+225,8,3,"Nắng, biển êm"
+225,9,2,Mưa bão
+225,10,1,Mưa bão
+225,11,1,Mưa bão
+225,12,2,Mưa bão
+226,1,3,"Mùa khô, trời đẹp"
+226,2,3,"Mùa khô, trời đẹp"
+226,3,3,"Mùa khô, trời đẹp"
+226,4,2,
+226,5,2,
+226,6,2,Mùa mưa
+226,7,2,Mùa mưa
+226,8,1,Mùa mưa
+226,9,1,Mùa mưa
+226,10,2,Mùa mưa
+226,11,3,"Hoa dã quỳ nở vàng, lễ hội hoa dã quỳ ở núi lửa Chư Đăng Ya"
+226,12,3,"Mùa khô, trời đẹp"
+227,1,3,"Mùa khô, đường dễ đi"
+227,2,3,"Mùa khô, đường dễ đi"
+227,3,3,"Mùa khô, đường dễ đi"
+227,4,2,
+227,5,2,
+227,6,2,"Mùa mưa, đường trơn"
+227,7,2,"Mùa mưa, đường trơn"
+227,8,1,"Mùa mưa, đường trơn"
+227,9,1,"Mùa mưa, đường trơn"
+227,10,2,Thác nhiều nước
+227,11,3,"Mùa khô, đường dễ đi; Thác nhiều nước"
+227,12,3,"Mùa khô, đường dễ đi"
+228,1,3,Mùa khô
+228,2,3,Mùa khô
+228,3,3,Mùa khô; Mùa thu hoạch điều
+228,4,3,Mùa khô; Mùa thu hoạch điều
+228,5,2,
+228,6,2,"Mùa mưa, đường rừng lầy"
+228,7,2,"Mùa mưa, đường rừng lầy"
+228,8,2,"Mùa mưa, đường rừng lầy"
+228,9,2,"Mùa mưa, đường rừng lầy"
+228,10,2,"Mùa mưa, đường rừng lầy"
+228,11,2,
+228,12,3,Mùa khô
+229,1,3,"Mùa khô, hợp đi dã ngoại"
+229,2,3,"Mùa khô, hợp đi dã ngoại"
+229,3,3,"Mùa khô, hợp đi dã ngoại"
+229,4,3,"Mùa khô, hợp đi dã ngoại"
+229,5,2,
+229,6,2,"Mùa mưa, mưa rào buổi chiều; thác nhiều nước"
+229,7,2,"Mùa mưa, mưa rào buổi chiều; thác nhiều nước"
+229,8,2,"Mùa mưa, mưa rào buổi chiều; thác nhiều nước"
+229,9,2,"Mùa mưa, mưa rào buổi chiều; thác nhiều nước"
+229,10,2,"Mùa mưa, mưa rào buổi chiều; thác nhiều nước"
+229,11,2,
+229,12,3,"Mùa khô, hợp đi dã ngoại"
+230,1,3,Mùa khô
+230,2,3,Mùa khô
+230,3,3,Mùa khô
+230,4,2,Mùa khô
+230,5,3,"Mùa trái cây Lái Thiêu (măng cụt, sầu riêng)"
+230,6,3,"Mùa trái cây Lái Thiêu (măng cụt, sầu riêng)"
+230,7,3,"Mùa trái cây Lái Thiêu (măng cụt, sầu riêng)"
+230,8,2,"Mùa trái cây Lái Thiêu (măng cụt, sầu riêng)"
+230,9,2,
+230,10,2,
+230,11,2,
+230,12,3,Mùa khô
+231,1,3,Mùa khô
+231,2,2,Mùa khô
+231,3,2,Mùa khô
+231,4,2,Mùa khô
+231,5,2,Mùa mưa
+231,6,2,Mùa mưa
+231,7,2,Mùa mưa
+231,8,2,Mùa mưa
+231,9,3,"Mùa nước nổi, rừng tràm ngập nước"
+231,10,3,"Mùa nước nổi, rừng tràm ngập nước"
+231,11,3,"Mùa nước nổi, rừng tràm ngập nước"
+231,12,3,Mùa khô
+232,1,3,Làng hoa Sa Đéc rực rỡ trước Tết; Mùa khô
+232,2,3,Làng hoa Sa Đéc rực rỡ trước Tết; Mùa khô
+232,3,2,Mùa khô
+232,4,2,Mùa khô
+232,5,2,Mùa sen nở
+232,6,2,Mùa sen nở
+232,7,2,Mùa sen nở
+232,8,2,Mùa sen nở
+232,9,3,"Mùa nước nổi (cá linh, bông điên điển)"
+232,10,3,"Mùa nước nổi (cá linh, bông điên điển)"
+232,11,3,"Mùa nước nổi (cá linh, bông điên điển)"
+232,12,2,Mùa khô
+233,1,3,Mùa khô
+233,2,3,Mùa khô
+233,3,3,Mùa khô
+233,4,3,Tết Chôl Chnăm Thmây của người Khmer (giữa tháng 4)
+233,5,2,
+233,6,2,
+233,7,2,
+233,8,2,
+233,9,2,
+233,10,2,
+233,11,3,"Lễ hội Ok Om Bok, đua ghe ngo (rằm tháng 10 âm lịch)"
+233,12,3,Mùa khô
+234,1,3,Mùa khô
+234,2,3,Mùa khô
+234,3,3,Mùa khô
+234,4,3,Mùa khô
+234,5,2,
+234,6,2,
+234,7,2,
+234,8,2,
+234,9,2,Mùa nước nổi
+234,10,2,Mùa nước nổi
+234,11,2,Mùa nước nổi
+234,12,3,Mùa khô
+235,1,3,Mùa khô
+235,2,3,Mùa khô
+235,3,3,Mùa khô; Giỗ cha Trương Bửu Diệp (12/3) ở Tắc Sậy rất đông
+235,4,3,Mùa khô
+235,5,2,
+235,6,2,
+235,7,2,
+235,8,2,
+235,9,2,
+235,10,2,
+235,11,2,
+235,12,3,Mùa khô

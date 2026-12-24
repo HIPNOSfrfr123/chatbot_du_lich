@@ -1,0 +1,636 @@
+﻿luu_tru_id,diem_den_id,khu_vuc,loai_hinh,phu_hop,muc_gia,mo_ta
+1,1,"Phố cổ, quanh hồ Hoàn Kiếm","Khách sạn nhỏ, hostel","Đi một mình, nhóm bạn, khách lần đầu",2,"Tiện đi bộ tới hồ, phố ăn uống; khá ồn về đêm."
+2,1,Tây Hồ,"Khách sạn, căn hộ dịch vụ","Cặp đôi, gia đình",2,"Yên tĩnh hơn, nhiều quán cà phê ven hồ; cần đi xe vào trung tâm."
+3,1,"Ba Đình, Hoàn Kiếm (khách sạn lớn)",Khách sạn cao cấp,"Gia đình, công tác",3,"Tiện nghi đầy đủ, gần các di tích lớn."
+4,2,Bãi Cháy,"Khách sạn, resort","Gia đình, nhóm bạn",2,"Gần bãi tắm, khu vui chơi và bến tàu."
+5,2,Ngủ đêm trên du thuyền,Du thuyền,"Cặp đôi, gia đình",3,"Trải nghiệm ngủ giữa vịnh, ngắm bình minh trên biển."
+6,2,Hồng Gai,Khách sạn bình dân,"Đi một mình, tiết kiệm",1,"Khu dân cư, nhiều quán ăn địa phương."
+7,3,Tam Cốc,"Homestay, bungalow","Cặp đôi, nhóm bạn",1,"Giữa đồng lúa và núi đá, gần Hang Múa."
+8,3,Trung tâm Ninh Bình,Khách sạn,Gia đình,2,"Tiện đi lại, nhiều dịch vụ."
+9,3,"Khu Tràng An, Bái Đính",Resort,"Gia đình, cặp đôi",3,"Không gian rộng, gần các điểm tham quan chính."
+10,4,Trung tâm thị trấn,Khách sạn,"Gia đình, khách lần đầu",2,"Tiện đi bộ tới nhà thờ đá, chợ, nhà hàng."
+11,4,"Bản Tả Van, Lao Chải",Homestay,"Nhóm bạn, đi bộ đường dài",1,"Ở cùng người dân, gần ruộng bậc thang."
+12,4,Khu nghỉ dưỡng trên đồi,Resort,"Cặp đôi, gia đình",3,"View thung lũng, yên tĩnh."
+13,5,Thành phố Hà Giang,"Khách sạn, hostel",Khách bắt đầu cung đường,1,"Nơi nghỉ đêm đầu, thuê xe máy."
+14,5,Đồng Văn,"Homestay, nhà nghỉ",Nhóm bạn,1,Gần phố cổ và đèo Mã Pì Lèng.
+15,5,"Du Già, Mèo Vạc",Homestay,"Nhóm bạn, khám phá",1,Không gian bản làng yên bình.
+16,6,Thị trấn Mộc Châu,"Khách sạn, nhà nghỉ",Gia đình,1,"Tiện đi lại, gần chợ."
+17,6,"Khu đồi chè, bản Áng","Homestay, bungalow","Cặp đôi, nhóm bạn",2,"Gần thiên nhiên, có chỗ cắm trại."
+18,7,Phong Nha,"Homestay, khách sạn nhỏ","Nhóm bạn, khám phá",1,Gần bến thuyền và các hang.
+19,7,Đồng Hới,Khách sạn ven biển,Gia đình,2,"Nhiều dịch vụ, gần biển Nhật Lệ."
+20,8,"Khu phố Tây (Phạm Ngũ Lão, Chu Văn An)","Khách sạn, hostel","Nhóm bạn, đi một mình",1,"Sôi động, nhiều quán ăn, gần sông Hương."
+21,8,Ven sông Hương,Khách sạn cao cấp,"Gia đình, cặp đôi",3,"View sông, gần cầu Trường Tiền."
+22,8,Ngoại ô gần các lăng,Homestay nhà vườn,"Cặp đôi, thích yên tĩnh",2,"Nhà vườn xứ Huế, không gian xanh."
+23,9,Ven biển Mỹ Khê,"Khách sạn, căn hộ","Gia đình, nhóm bạn",2,"Gần biển, nhiều nhà hàng hải sản."
+24,9,Ven sông Hàn,Khách sạn,"Cặp đôi, công tác",2,"Trung tâm, tiện ngắm cầu Rồng."
+25,9,Khu resort Non Nước,Resort,"Gia đình, nghỉ dưỡng",3,"Yên tĩnh, có bãi biển riêng, gần Hội An."
+26,10,Quanh phố cổ,"Khách sạn nhỏ, homestay","Cặp đôi, gia đình",2,"Đi bộ ra phố cổ, tiện ngắm phố đèn lồng buổi tối."
+27,10,"Ven biển An Bàng, Cửa Đại","Resort, villa","Gia đình, nghỉ dưỡng",3,"Gần biển, yên tĩnh."
+28,10,"Cẩm Thanh, làng quê",Homestay,"Nhóm bạn, thích yên bình",1,"Giữa ruộng lúa, rừng dừa."
+29,11,"Ven biển trung tâm (đường Xuân Diệu, An Dương Vương)",Khách sạn,"Gia đình, nhóm bạn",2,Gần biển và quán ăn.
+30,11,"Bán đảo Phương Mai, Nhơn Lý","Resort, homestay",Cặp đôi,2,"Gần Kỳ Co, Eo Gió, không gian hoang sơ."
+31,12,Đường Trần Phú ven biển,Khách sạn,"Gia đình, nhóm bạn",2,"Đối diện biển, trung tâm."
+32,12,"Bãi Dài, Cam Ranh",Resort,"Gia đình, nghỉ dưỡng",3,"Gần sân bay, biển riêng, yên tĩnh."
+33,12,"Phố Tây (Biệt Thự, Hùng Vương)","Khách sạn nhỏ, hostel","Đi một mình, tiết kiệm",1,"Sôi động, nhiều quán ăn."
+34,13,Trung tâm quanh chợ và hồ Xuân Hương,"Khách sạn, hostel","Khách lần đầu, nhóm bạn",2,"Tiện đi bộ ra chợ đêm, hồ."
+35,13,"Villa, homestay trên đồi thông","Homestay, villa","Nhóm bạn, gia đình",2,"Không gian yên tĩnh, có view đồi; cần xe đi lại."
+36,13,Ven hồ Tuyền Lâm,Resort,"Cặp đôi, nghỉ dưỡng",3,"Gần rừng thông và hồ, rất yên tĩnh."
+37,14,Ven biển Mũi Né (đường Nguyễn Đình Chiểu),"Resort, khách sạn","Gia đình, cặp đôi",2,"Resort sát biển, nhiều nhà hàng."
+38,14,Trung tâm Phan Thiết,Khách sạn,Tiết kiệm,1,"Gần chợ, ga tàu."
+39,15,Bãi Sau,"Khách sạn, căn hộ","Gia đình, nhóm bạn",2,Gần bãi tắm chính.
+40,15,Bãi Trước,Khách sạn,Cặp đôi,2,"Gần trung tâm, ngắm hoàng hôn."
+41,15,"Long Hải, Hồ Tràm",Resort,Nghỉ dưỡng,3,"Cách trung tâm một đoạn, yên tĩnh."
+42,16,Quận 1 (trung tâm),Khách sạn mọi hạng,"Khách lần đầu, gia đình",2,"Gần hầu hết điểm tham quan, nhiều nhà hàng."
+43,16,"Phố Tây Bùi Viện, Phạm Ngũ Lão","Hostel, khách sạn nhỏ","Đi một mình, nhóm bạn",1,"Sôi động về đêm, giá dễ chịu."
+44,16,"Quận 3, Thảo Điền","Căn hộ dịch vụ, khách sạn","Cặp đôi, gia đình",2,Yên tĩnh hơn trung tâm.
+45,17,Bến Ninh Kiều,Khách sạn,"Gia đình, cặp đôi",2,"Trung tâm, gần bến thuyền đi chợ nổi."
+46,17,Phong Điền,Homestay nhà vườn,"Nhóm bạn, trải nghiệm",1,"Giữa vườn cây, trải nghiệm sông nước."
+47,18,"Dương Đông, Bãi Trường","Khách sạn, resort","Gia đình, nhóm bạn",2,"Trung tâm, gần chợ đêm, ngắm hoàng hôn."
+48,18,"Nam đảo (An Thới, Bãi Sao)",Resort,"Cặp đôi, gia đình",3,"Gần cáp treo Hòn Thơm, biển đẹp."
+49,18,Bắc đảo,Resort lớn,Gia đình có trẻ nhỏ,3,"Gần khu vui chơi, vườn thú."
+50,19,Thị trấn Côn Sơn,"Khách sạn, nhà nghỉ","Gia đình, nhóm bạn",2,Gần di tích và chợ.
+51,19,Ven biển,Resort,"Cặp đôi, nghỉ dưỡng",3,"Không gian riêng tư, biển hoang sơ."
+52,20,Trung tâm thành phố,Khách sạn,"Gia đình, công tác",1,"Gần bảo tàng, quán cà phê."
+53,20,"Buôn làng, ven hồ Lắk",Homestay nhà dài,"Nhóm bạn, trải nghiệm",1,Trải nghiệm văn hóa bản địa.
+54,21,Sukhumvit,Khách sạn mọi hạng,"Gia đình, nhóm bạn",2,"Gần tàu điện BTS, nhiều nhà hàng."
+55,21,"Siam, Pratunam",Khách sạn,Khách thích mua sắm,2,"Trung tâm mua sắm, đi lại thuận tiện."
+56,21,"Khao San, phố cổ","Hostel, khách sạn nhỏ","Đi một mình, tiết kiệm",1,"Gần cung điện và chùa, sôi động về đêm."
+57,21,Ven sông Chao Phraya,Khách sạn cao cấp,Cặp đôi,3,"View sông, có thuyền đưa đón."
+58,22,Trong phố cổ,"Khách sạn nhỏ, hostel","Đi một mình, nhóm bạn",1,Đi bộ tới chùa và chợ Chủ nhật.
+59,22,Nimman,"Khách sạn, căn hộ","Cặp đôi, người trẻ",2,"Nhiều quán cà phê, nhà hàng hiện đại."
+60,22,"Ngoại ô, vùng núi",Resort,Nghỉ dưỡng,3,Yên tĩnh giữa thiên nhiên.
+61,23,Trung tâm gần Pub Street,"Khách sạn, hostel","Nhóm bạn, đi một mình",1,"Sôi động, tiện ăn uống."
+62,23,Ven sông Siem Reap,"Khách sạn, resort","Gia đình, cặp đôi",2,"Yên tĩnh hơn, gần trung tâm."
+63,24,"Marina Bay, trung tâm",Khách sạn cao cấp,"Cặp đôi, gia đình",3,Gần các điểm biểu tượng.
+64,24,"Bugis, Chinatown","Khách sạn tầm trung, hostel","Nhóm bạn, tiết kiệm",2,"Gần ga MRT, nhiều đồ ăn bình dân."
+65,24,Sentosa,Resort,Gia đình có trẻ nhỏ,3,"Gần khu vui chơi, bãi biển."
+66,25,Bukit Bintang,Khách sạn mọi hạng,"Nhóm bạn, mua sắm",2,"Trung tâm mua sắm, gần phố ăn đêm."
+67,25,KLCC,Khách sạn cao cấp,"Cặp đôi, gia đình",3,View tháp đôi.
+68,25,Chinatown,"Hostel, khách sạn nhỏ",Tiết kiệm,1,"Gần Central Market, giá dễ chịu."
+69,26,Ubud,"Villa, homestay","Cặp đôi, thích văn hóa",2,"Giữa rừng và ruộng, yên tĩnh."
+70,26,"Seminyak, Kuta","Khách sạn, resort","Nhóm bạn, thích biển",2,"Gần biển, nhiều nhà hàng."
+71,26,"Nusa Dua, Uluwatu",Resort cao cấp,"Gia đình, nghỉ dưỡng",3,"Biển êm, khu nghỉ dưỡng lớn."
+72,27,Myeongdong,Khách sạn,"Khách lần đầu, mua sắm",2,"Trung tâm, đi lại dễ dàng."
+73,27,Hongdae,"Hostel, khách sạn nhỏ","Người trẻ, nhóm bạn",1,"Sôi động, nghệ thuật đường phố."
+74,27,"Jongno, khu hanok",Nhà truyền thống hanok,"Cặp đôi, thích văn hóa",2,"Gần cung điện, trải nghiệm truyền thống."
+75,27,Gangnam,Khách sạn cao cấp,"Gia đình, công tác",3,"Hiện đại, nhiều trung tâm thương mại."
+76,28,Shinjuku,Khách sạn,Khách lần đầu,2,"Đầu mối giao thông, nhiều nhà hàng."
+77,28,"Asakusa, Ueno","Khách sạn nhỏ, hostel","Tiết kiệm, thích không khí cổ",1,"Gần chùa Senso-ji, giá dễ chịu."
+78,28,"Ginza, Tokyo Station",Khách sạn cao cấp,"Gia đình, cặp đôi",3,"Trung tâm, tiện đi tàu cao tốc."
+79,29,Gần ga Kyoto,Khách sạn,Khách lần đầu,2,Tiện đi tàu và xe buýt.
+80,29,"Gion, Higashiyama",Ryokan (nhà trọ truyền thống),Cặp đôi,3,"Không gian truyền thống, gần phố cổ."
+81,29,Khu Kawaramachi,"Khách sạn nhỏ, hostel","Nhóm bạn, tiết kiệm",1,"Trung tâm ăn uống, mua sắm."
+82,30,"Ga Đài Bắc, Tây Môn Đinh","Khách sạn, hostel","Khách lần đầu, nhóm bạn",2,"Đầu mối tàu điện, đi lại tiện."
+83,30,Tín Nghĩa,Khách sạn cao cấp,"Gia đình, cặp đôi",3,"Gần Taipei 101, khu hiện đại."
+84,31,Trung tâm đảo Lớn,"Nhà nghỉ, khách sạn nhỏ","Nhóm bạn, gia đình",1,"Gần cảng và chợ, tiện đi các điểm bằng xe máy."
+85,31,Ven biển đảo Lớn,Homestay,"Cặp đôi, nhóm bạn",1,"Gần biển, trải nghiệm đời sống ngư dân."
+86,32,Trung tâm thành phố,Khách sạn mọi hạng,"Gia đình, công tác",2,Tiện đi ăn uống và ra ga tàu.
+87,32,Đảo Cát Bà,"Khách sạn, homestay","Nhóm bạn, cặp đôi",2,Hợp nếu muốn tắm biển và ở lại trên đảo.
+88,33,Trung tâm thành phố,"Nhà nghỉ, khách sạn tầm trung","Đi một mình, gia đình",1,Tiện ăn uống và đi lại.
+89,33,"Ngoài trung tâm, cù lao","Homestay, resort","Gia đình, cặp đôi",2,"Yên tĩnh, gần vườn cây và sông nước."
+90,34,"Phường 1 (quanh đường 30/4, Trưng Trắc)","Khách sạn, nhà nghỉ","Đi một mình, gia đình",1,Gần bến thuyền và bờ sông.
+91,34,"Cù lao, vườn ven sông",Homestay,"Nhóm bạn, gia đình",1,"Trải nghiệm sông nước, ăn cơm nhà vườn."
+92,35,Trung tâm thành phố,Khách sạn,"Gia đình, công tác",1,"Tiện đi lại, gần bến phà."
+93,35,Cù lao An Bình,Homestay nhà vườn,"Nhóm bạn, gia đình",1,"Ở giữa vườn cây, trải nghiệm sông nước; nhớ mang màn hoặc thuốc chống muỗi."
+94,36,"Trung tâm (Trần Hầu, Mạc Thiên Tích, Chi Lăng)","Khách sạn, nhà trọ",Mọi đối tượng,1,"Đi bộ ra chợ, chợ đêm và bờ sông."
+95,36,Gần biển Mũi Nai,"Khách sạn, nhà nghỉ",Gia đình,1,Gần bãi tắm.
+96,37,Trung tâm thị xã,Khách sạn,"Gia đình, nhóm bạn",1,Tiện đi các điểm trong thị xã.
+97,37,Làng Kon Kơ Tu (cách khoảng 7 km),"Nhà gỗ, homestay","Nhóm bạn, khám phá",1,Ở trong làng dân tộc.
+98,38,Gần trụ sở vườn,"Nhà nghỉ của vườn, lều cắm trại","Gia đình, nhóm bạn",2,Tiện đi các tour sáng sớm và xem thú đêm; được cắm trại ở bãi cỏ gần trụ sở với lều riêng.
+99,38,Bờ Nam Cát Tiên,"Nhà nghỉ, homestay","Đi một mình, tiết kiệm",1,Rẻ hơn nhưng xa các hoạt động sáng sớm.
+100,39,Phố cổ,"Nhà nghỉ, khách sạn boutique","Cặp đôi, gia đình",2,Đi bộ tới chùa và chợ đêm.
+101,39,Gần chợ đêm,"Nhà nghỉ, hostel","Đi một mình, tiết kiệm",1,Tiện ăn uống buổi tối.
+102,39,Ven sông,Khách sạn,Cặp đôi,2,Ngắm sông Mekong hoặc Nam Khan.
+103,40,BKK1,"Khách sạn, căn hộ","Gia đình, công tác",2,"Khu yên tĩnh, nhiều nhà hàng."
+104,40,"Quanh Hoàng cung, phố 278","Khách sạn, hostel","Đi một mình, nhóm bạn",1,Đi bộ tới Hoàng cung và bờ sông.
+105,41,Haeundae,Khách sạn mọi hạng,"Gia đình, cặp đôi",2,Gần biển.
+106,41,"Trung tâm (Nampo, Seomyeon)","Khách sạn, nhà nghỉ","Nhóm bạn, đi một mình",1,"Tiện tàu điện ngầm, chợ."
+107,41,"Suyeong, Gwangalli",Khách sạn,Cặp đôi,2,Ngắm cầu Gwangan buổi tối.
+108,42,Các quận trung tâm,Khách sạn,"Cặp đôi, gia đình",3,Gần điểm tham quan nhưng chi phí cao.
+109,42,"Ngoài trung tâm, gần ga Metro/RER","Khách sạn, căn hộ","Nhóm bạn, tiết kiệm",2,"Chi phí hợp lý hơn, đi tàu vào trung tâm."
+110,43,Ao Nang,Khách sạn mọi hạng,"Gia đình, nhóm bạn",2,"Trung tâm du lịch, nhiều nhà hàng, có thuyền đi Railay."
+111,43,Railay East,"Khách sạn, resort",Cặp đôi,3,"Yên tĩnh, chỉ đi bằng thuyền."
+112,43,Ton Sai,"Nhà nghỉ, bungalow","Đi một mình, leo núi",1,"Đơn giản, gần vách đá leo núi."
+113,44,"Saladan, Klong Dao","Khách sạn, resort",Gia đình,2,"Thuận tiện nhất, gần bến tàu."
+114,44,"Long Beach (Phra Ae), Klong Khong, Klong Nin","Resort, bungalow","Cặp đôi, nhóm bạn",2,Bãi biển dài; chỗ ở lùi xa biển thường rẻ hơn.
+115,44,"Kantiang, Mai Pai (phía nam)",Resort,Cặp đôi,3,Yên tĩnh nhưng xa và đường khó đi.
+116,45,Bán đảo Ma Cao,Khách sạn mọi hạng,"Đi một mình, nhóm bạn",2,Gần khu di sản.
+117,45,"Taipa, Cotai","Khách sạn, resort lớn","Gia đình, cặp đôi",3,"Khu nghỉ dưỡng, mua sắm."
+118,45,Coloane,Khách sạn nhỏ,Cặp đôi,2,"Yên tĩnh, gần biển."
+119,46,Trung tâm thị trấn,"Nhà nghỉ, hostel","Nhóm bạn, đi một mình",1,"Gần quán ăn và điểm thuê phao, kayak."
+120,46,Ven sông Nam Song,"Bungalow, khách sạn","Cặp đôi, gia đình",2,"Ngắm núi đá vôi, yên tĩnh hơn."
+121,47,George Town,"Hostel, khách sạn","Đi một mình, nhóm bạn",1,Gần phố cổ và hàng ăn.
+122,47,"Batu Ferringhi, Tanjung Bungah","Khách sạn biển, resort","Gia đình, cặp đôi",3,Gần biển.
+123,47,Balik Pulau,Homestay,Khám phá,1,Giữa ruộng lúa và làng quê.
+124,48,Phonsavan,Nhà nghỉ đơn giản đến khách sạn,Mọi đối tượng,1,Điểm dừng chân duy nhất gần các điểm chum.
+125,48,Đồi quanh Phonsavan,Khách sạn boutique,Cặp đôi,2,"Yên tĩnh, có tầm nhìn."
+126,49,Bờ đông (Ban Sop Houn),Bungalow ven sông,"Cặp đôi, nhóm bạn",1,Nhìn ra sông Nam Ou.
+127,49,"Bờ tây, trung tâm","Nhà nghỉ, bungalow tre","Đi một mình, tiết kiệm",1,Gần bến xe và bến thuyền.
+128,50,Quanh vòng xoay đường 30/4,"Khách sạn, nhà nghỉ","Gia đình, nhóm bạn",1,Nhiều khách sạn và nhà nghỉ có máy lạnh; một số nơi đã cũ.
+129,50,Gần núi Bà Đen,Nhà nghỉ,Nhóm bạn,1,Tiện leo núi sáng sớm (nhóm bổ sung).
+130,51,Trung tâm thành phố,"Khách sạn, nhà nghỉ",Mọi đối tượng,1,"Đi bộ được, gần bến tàu (nhóm bổ sung)."
+131,51,Năm Căn,Nhà nghỉ,Nhóm bạn,1,Gần đường thủy đi Đất Mũi (nhóm bổ sung).
+132,52,Trung tâm thành phố,Khách sạn bình dân,"Đi một mình, gia đình",1,"Phòng có máy lạnh, gần trung tâm."
+133,52,Cần Thơ (đi về trong ngày),Khách sạn,Mọi đối tượng,2,"Nhiều lựa chọn hơn, cách khoảng 1 giờ xe (nhóm bổ sung)."
+134,53,"Bãi biển, Walking Street",Khách sạn mọi hạng,Nhóm bạn,2,"Gần quán bar, sôi động về đêm."
+135,53,Jomtien,"Khách sạn, căn hộ",Gia đình,2,"Yên tĩnh hơn, hợp gia đình."
+136,53,"Pratumnak, Naklua",Khách sạn,Cặp đôi,2,Yên tĩnh.
+137,54,"Đường Mae Nam Kwai, gần cầu","Nhà nghỉ, phòng trên bè","Đi một mình, nhóm bạn",1,"Nhiều nhà nghỉ, có phòng trên bè nổi trên sông."
+138,54,Ngoài thị trấn,Resort,"Gia đình, cặp đôi",2,"Yên tĩnh, gần thiên nhiên."
+139,55,Trung tâm quanh chợ,"Nhà nghỉ, hostel, khách sạn",Mọi đối tượng,1,Đi bộ tới chợ và bờ sông.
+140,55,Ven sông Sangker,"Khách sạn, căn hộ dịch vụ",Gia đình,2,Yên tĩnh hơn.
+141,56,"Pantai Cenang, thị trấn Kuah","Khách sạn, nhà nghỉ","Nhóm bạn, tiết kiệm",1,Nhiều lựa chọn bình dân.
+142,56,Pantai Tengah,Resort trọn gói,Gia đình,2,Resort hợp gia đình.
+143,56,Vịnh Datai,Resort cao cấp,Cặp đôi,3,Resort đắt nhất đảo.
+144,57,Tanah Rata,"Hostel, khách sạn","Đi một mình, nhóm bạn",1,"Phổ biến với dân ba lô, gần các đường mòn."
+145,57,"Brinchang, Kea Farm",Khách sạn,Gia đình,2,Gần nông trại và chợ.
+146,57,"Gần sân golf, hồ Ringlet",Resort,Cặp đôi,3,Yên tĩnh.
+147,58,Sosrowijayan,"Nhà nghỉ, hostel","Đi một mình, tiết kiệm",1,Gần Malioboro và ga tàu.
+148,58,Prawirotaman,"Khách sạn, nhà nghỉ","Cặp đôi, nhóm bạn",2,"Nhiều quán cà phê, yên tĩnh hơn."
+149,59,"Gần ga tàu, trung tâm","Nhà nghỉ, motel","Đi một mình, tiết kiệm",1,"Tiện đi bộ, đạp xe tới các di tích."
+150,59,Khu hồ Bomun,Khách sạn cao cấp,"Gia đình, cặp đôi",3,Khu nghỉ dưỡng.
+151,59,Quanh Bulguksa,Nhà nghỉ,Nhóm bạn,2,"Gần chùa, tiện đi sớm."
+152,60,Thành phố Cao Bằng,"Khách sạn, nhà nghỉ","Gia đình, nhóm bạn",1,Điểm xuất phát đi các hướng.
+153,60,Gần thác Bản Giốc,Homestay,"Nhóm bạn, cặp đôi",1,"Ngắm thác buổi sáng sớm, yên tĩnh."
+154,61,"Trung tâm, gần chợ và bờ sông","Khách sạn, nhà nghỉ",Mọi đối tượng,1,"Tiện đi chợ, làng bè."
+155,61,Chân núi Sam,Nhà nghỉ,Người đi hành hương,1,Gần miếu Bà Chúa Xứ.
+156,62,"Bản Lác, Poom Coọng",Homestay nhà sàn,"Nhóm bạn, gia đình",1,"Ở nhà sàn, xem văn nghệ dân tộc."
+157,62,Ven thung lũng,Resort,"Cặp đôi, gia đình",2,"View đồng lúa, yên tĩnh."
+158,63,"Bản Đôn, bản Kho Mường","Homestay, bungalow","Nhóm bạn, cặp đôi",1,Giữa ruộng bậc thang.
+159,63,Ven khu bảo tồn,Resort sinh thái,Gia đình,2,"View núi, tiện nghi hơn."
+160,64,Thị trấn Tam Đảo,"Khách sạn, nhà nghỉ","Gia đình, nhóm bạn",1,Gần nhà thờ đá và thác Bạc.
+161,64,Ven núi,"Homestay, villa","Nhóm bạn, cặp đôi",2,View thung lũng.
+162,65,Trung tâm thành phố,"Khách sạn, nhà nghỉ",Mọi đối tượng,1,"Đi bộ tới đồi A1, bảo tàng."
+163,65,Bản ven thành phố,Homestay,Nhóm bạn,1,Trải nghiệm nhà sàn người Thái.
+164,66,Thành phố Phan Rang,Khách sạn,"Gia đình, nhóm bạn",1,"Trung tâm, tiện đi các hướng."
+165,66,"Vĩnh Hy, ven biển","Homestay, resort","Cặp đôi, nhóm bạn",2,"Gần biển, yên tĩnh."
+166,67,Trung tâm đảo,"Nhà nghỉ, khách sạn","Nhóm bạn, gia đình",1,Gần bến tàu và chợ.
+167,67,Gần bãi Hồng Vàn,"Homestay, resort",Cặp đôi,2,Gần bãi biển đẹp.
+168,68,Ven biển trung tâm,Khách sạn,Gia đình,1,"Gần bãi tắm, tiện ăn uống."
+169,68,Khu nghỉ dưỡng phía nam,Resort,"Cặp đôi, gia đình",3,Yên tĩnh hơn.
+170,69,Tsim Sha Tsui,Khách sạn mọi hạng,Đi lần đầu,3,"Trung tâm, gần cảng và mua sắm."
+171,69,"Mong Kok, Yau Ma Tei","Khách sạn nhỏ, nhà nghỉ","Tiết kiệm, nhóm bạn",2,"Gần chợ đêm, MTR."
+172,69,"Central, Wan Chai, Causeway Bay",Khách sạn,"Công tác, cặp đôi",3,Trên đảo Hồng Kông.
+173,70,Patong,Khách sạn mọi hạng,Nhóm bạn,2,Sôi động về đêm.
+174,70,"Kata, Karon","Resort, khách sạn",Gia đình,2,"Yên tĩnh hơn, biển đẹp."
+175,70,Phố cổ Phuket,"Hostel, khách sạn nhỏ",Tiết kiệm,1,"Gần quán ăn địa phương, xa biển."
+176,71,Namba,Khách sạn mọi hạng,"Nhóm bạn, đi lần đầu",2,"Gần Dotonbori, nhiều quán ăn."
+177,71,Umeda,Khách sạn,"Công tác, gia đình",3,Đầu mối tàu điện lớn.
+178,71,Shin-Osaka,Khách sạn,Đi tàu Shinkansen,2,Tiện đi các thành phố khác.
+179,72,Thành phố Jeju,Khách sạn mọi hạng,Đi lần đầu,2,"Gần sân bay, nhiều nhà hàng."
+180,72,Seogwipo,Khách sạn,Gia đình,2,Gần thác và bờ biển phía nam.
+181,72,Khu Jungmun,Resort,"Cặp đôi, gia đình",3,Khu nghỉ dưỡng cao cấp.
+182,73,"Vương Phủ Tỉnh, Đông Thành",Khách sạn,Đi lần đầu,2,"Gần Cố Cung, hutong."
+183,73,Hutong cổ,Nhà nghỉ tứ hợp viện,"Cặp đôi, nhóm bạn",2,Trải nghiệm phố cổ.
+184,73,Tam Lý Đồn,Khách sạn,"Gia đình, công tác",3,"Khu hiện đại, nhiều nhà hàng."
+185,74,"Quanh Bến Thượng Hải, đường Nam Kinh",Khách sạn,Đi lần đầu,2,Gần các điểm chính.
+186,74,Tĩnh An,Khách sạn,"Công tác, cặp đôi",3,Khu trung tâm hiện đại.
+187,74,Phố Đông,Khách sạn cao tầng,Gia đình,3,"View sông, gần đài quan sát."
+188,75,"CBD, Circular Quay",Khách sạn,Đi lần đầu,3,Gần Nhà hát Opera và phà.
+189,75,Darling Harbour,Khách sạn,Gia đình,3,"Nhiều nhà hàng, điểm vui chơi."
+190,75,Bondi,"Khách sạn, hostel",Nhóm bạn,2,Gần biển.
+191,76,Đảo trung tâm,"Nhà nghỉ, khách sạn",Mọi đối tượng,1,Đạp xe tới các chùa.
+192,76,Ven sông,Khách sạn boutique,Cặp đôi,2,View chùa bên sông.
+193,77,Trung tâm gần tháp đồng hồ,"Khách sạn, hostel",Mọi đối tượng,1,Gần chợ đêm.
+194,77,Ven sông Kok,Resort,"Cặp đôi, gia đình",2,Yên tĩnh.
+195,78,"Phố cổ, gần phố Jonker","Nhà nghỉ, khách sạn boutique","Cặp đôi, nhóm bạn",2,Đi bộ tới các di tích.
+196,78,Ven sông Malacca,Khách sạn,Gia đình,2,Yên tĩnh hơn.
+197,79,Gần ga Kintetsu Nara,Khách sạn,Mọi đối tượng,2,Đi bộ tới công viên.
+198,79,Ở Kyoto hoặc Osaka,Khách sạn,Đi trong ngày,2,"Nhiều lựa chọn hơn, đi tàu khoảng 45 phút."
+199,80,Trung tâm gần chợ đêm,"Khách sạn, nhà nghỉ",Nhóm bạn,2,Tiện ăn uống.
+200,80,Dọc bãi biển,Resort,Gia đình,3,"Gần biển, yên tĩnh."
+201,80,Khao Takiab,"Khách sạn, căn hộ","Gia đình, ở dài ngày",2,"Phía nam, yên tĩnh, gần núi Khao Takiab."
+202,81,Chaweng,"Khách sạn, resort",Nhóm bạn,2,"Sôi động, nhiều quán bar."
+203,81,"Bophut, Mae Nam",Resort,"Gia đình, cặp đôi",3,Yên tĩnh hơn.
+204,81,Lamai,"Resort, bungalow","Cặp đôi, nhóm bạn",2,"Bãi biển lớn thứ hai, bớt ồn hơn Chaweng."
+205,82,Haad Rin,"Bungalow, hostel",Nhóm bạn,1,"Gần khu tiệc, ồn ào."
+206,82,"Thong Nai Pan, bờ tây",Resort,Cặp đôi,2,Yên tĩnh.
+207,82,Srithanu,"Bungalow, khu yoga","Người thích yoga, thiền",2,"Bờ tây yên tĩnh, nhiều trung tâm yoga."
+208,83,Sairee,"Nhà nghỉ, resort","Nhóm bạn, học lặn",2,Trung tâm lặn và quán ăn.
+209,83,Các vịnh phía đông,Bungalow,Cặp đôi,2,Yên tĩnh.
+210,83,Chalok Baan Kao,"Nhà nghỉ, trường lặn",Học lặn,2,"Vịnh phía nam, gần nhiều trường lặn."
+211,84,Trung tâm thị trấn,"Nhà nghỉ, hostel",Nhóm bạn,1,Gần phố đi bộ.
+212,84,"Ven sông, đồi",Bungalow,Cặp đôi,2,Yên tĩnh.
+213,84,Bản Santichon và ven núi,"Homestay, bungalow",Cặp đôi,2,"Yên tĩnh, view núi."
+214,85,Bang Niang,"Resort, khách sạn",Gia đình,2,"Gần chợ, nhà hàng."
+215,85,Khao Lak trung tâm,Khách sạn,Nhóm bạn,2,Tiện đi tour.
+216,85,Bãi Nang Thong,Resort,Gia đình,2,"Gần trung tâm, bãi biển dài."
+217,86,Trung tâm gần chợ Kim Yong,Khách sạn,Mọi đối tượng,1,"Tiện mua sắm, ăn uống."
+218,86,Gần ga tàu,Khách sạn,Đi tàu,1,Tiện di chuyển.
+219,86,Gần Lee Gardens Plaza,Khách sạn,Mua sắm,1,"Trung tâm mua sắm, ăn uống."
+220,87,Pattaya Beach,"Resort, bungalow","Gia đình, nhóm bạn",2,"Bãi chính, gần bến."
+221,87,Sunrise Beach,Bungalow,Cặp đôi,2,Ngắm bình minh.
+222,87,Sunset Beach,Bungalow,Cặp đôi,2,"Ngắm hoàng hôn, yên tĩnh."
+223,88,Quanh hồ Jong Kham,"Nhà nghỉ, khách sạn",Mọi đối tượng,1,"Trung tâm, ngắm chùa bên hồ."
+224,88,Ngoại ô,Resort,Cặp đôi,2,Yên tĩnh.
+225,88,Ban Rak Thai,Homestay,Cặp đôi,2,"Bản bên hồ, trồng trà."
+226,89,Ven sông Mekong,"Nhà nghỉ, khách sạn",Mọi đối tượng,1,Ngắm sông.
+227,89,Trung tâm,Khách sạn,"Đi tàu, đi xe",1,Tiện di chuyển.
+228,89,Gần cầu Hữu Nghị,Khách sạn,Đi tiếp sang Lào,1,Tiện qua cửa khẩu.
+229,90,Ven sông,"Nhà nghỉ, bungalow","Nhóm bạn, cặp đôi",1,Ngắm hoàng hôn trên sông.
+230,90,Trung tâm,Khách sạn,Gia đình,1,Tiện đi lại.
+231,90,Bên kia sông (đường Teuk Chhou),"Bungalow, homestay",Nhóm bạn,1,"Yên tĩnh, ven sông, có kayak."
+232,91,Gần chợ cua,"Nhà nghỉ, bungalow",Mọi đối tượng,1,Gần biển.
+233,91,Trên đồi,Resort,Cặp đôi,2,View biển.
+234,91,Vườn quốc gia Kep,Bungalow sinh thái,Cặp đôi,2,Giữa rừng trên đồi.
+235,92,Bãi Otres,Bungalow,Nhóm bạn,1,Yên tĩnh hơn trung tâm.
+236,92,Đảo Koh Rong,"Bungalow, resort",Cặp đôi,2,Biển đẹp.
+237,92,Koh Rong Samloem,Bungalow,Cặp đôi,2,Đảo yên tĩnh hơn Koh Rong.
+238,93,Ven sông,Nhà nghỉ,Mọi đối tượng,1,Ngắm hoàng hôn.
+239,93,Đảo Koh Trong,Homestay,Nhóm bạn,1,Trải nghiệm làng quê.
+240,93,Trung tâm ven sông,Khách sạn nhỏ,Mọi đối tượng,1,Ngắm hoàng hôn trên Mekong.
+241,94,"Ven sông Mekong, trung tâm","Khách sạn, nhà nghỉ",Mọi đối tượng,1,Gần chợ đêm.
+242,94,Gần That Luang,Khách sạn,Gia đình,2,Yên tĩnh.
+243,94,Gần chợ đêm ven sông,"Nhà nghỉ, khách sạn",Nhóm bạn,1,"Đi bộ ra bờ sông, chợ đêm."
+244,95,Trung tâm,"Khách sạn, nhà nghỉ",Mọi đối tượng,1,Tiện thuê xe.
+245,95,Cao nguyên Bolaven,Homestay,Nhóm bạn,1,"Gần thác, đồn điền cà phê."
+246,95,Champasak,Nhà nghỉ,Thăm Wat Phou,1,Thị trấn nhỏ bên sông gần đền.
+247,96,Trung tâm (Downtown),Khách sạn,Mọi đối tượng,2,"Gần chùa Sule, chợ Bogyoke."
+248,96,Gần hồ Kandawgyi,Khách sạn,Gia đình,3,Yên tĩnh.
+249,96,Gần chùa Shwedagon,Khách sạn,Gia đình,2,Tiện ngắm chùa lúc hoàng hôn.
+250,97,Nyaung U,"Nhà nghỉ, khách sạn",Tiết kiệm,1,Nhiều quán ăn.
+251,97,"New Bagan, Old Bagan",Khách sạn,"Gia đình, cặp đôi",2,Gần đền.
+252,97,Old Bagan,Khách sạn trong vùng di tích,Cặp đôi,3,Sát đền chùa.
+253,98,Trung tâm,Khách sạn,Mọi đối tượng,1,Tiện đi lại.
+254,98,Gần đồi Mandalay,Khách sạn,Gia đình,2,Yên tĩnh.
+255,98,Quanh hào thành cung điện,Khách sạn,Mọi đối tượng,2,Gần cung điện Mandalay.
+256,99,Nyaungshwe,"Nhà nghỉ, khách sạn",Mọi đối tượng,1,Trung tâm đi thuyền.
+257,99,Trên hồ,Resort nhà sàn,Cặp đôi,3,Ở giữa hồ.
+258,99,Ven hồ phía bắc,Khách sạn,Gia đình,2,Gần Nyaungshwe.
+259,100,Dọc bãi Ngapali,Resort,"Cặp đôi, gia đình",3,Sát biển.
+260,100,Làng Lintha,Nhà nghỉ,Tiết kiệm,2,Gần làng chài.
+261,100,Gần làng Gyeiktaw,Nhà nghỉ,Tiết kiệm,1,Gần làng chài.
+262,101,Phố cổ,Khách sạn boutique,Cặp đôi,2,Gần tranh tường.
+263,101,Phố mới,Khách sạn,Gia đình,1,Nhiều quán ăn.
+264,101,Gần ga Ipoh,Khách sạn,Đi tàu,1,Tiện tàu ETS.
+265,102,Trung tâm,Khách sạn,Mọi đối tượng,2,Gần bến tàu.
+266,102,Tanjung Aru,Resort,Gia đình,3,Ngắm hoàng hôn.
+267,102,Gần chân núi Kinabalu,"Nhà nghỉ, resort",Leo núi,2,"Ở Kundasang, khí hậu mát."
+268,103,Ven sông (Waterfront),"Khách sạn, nhà nghỉ",Mọi đối tượng,2,Đi bộ tới phố cổ.
+269,103,Trung tâm mới,Khách sạn,Gia đình,2,Gần trung tâm mua sắm.
+270,103,"Gần đường Carpenter, phố cổ",Nhà nghỉ,Tiết kiệm,1,Phố cổ người Hoa.
+271,104,Kuala Tahan,"Nhà nghỉ, chalet",Nhóm bạn,1,Đối diện cổng vườn.
+272,104,Trong vườn,Resort,Gia đình,2,Gần đường mòn.
+273,104,Trong khu Mutiara,Resort,Gia đình,2,Ngay trong vườn quốc gia.
+274,105,Air Batang (ABC),Chalet,Nhóm bạn,1,Bình dân.
+275,105,Juara,"Chalet, resort",Cặp đôi,2,Bãi biển bờ đông.
+276,105,Salang,Chalet,Nhóm bạn,1,Lặn ống thở ngay bờ.
+277,106,"Trung tâm (Menteng, Thamrin)",Khách sạn,Mọi đối tượng,2,Gần Monas.
+278,106,Kota,Khách sạn,Tiết kiệm,1,Gần phố cổ.
+279,106,Kemang,Khách sạn,Nhóm bạn,2,"Nhiều nhà hàng, quán bar."
+280,107,"Trung tâm (Braga, Asia Afrika)",Khách sạn,Mọi đối tượng,2,Gần phố cổ.
+281,107,"Dago, Lembang",Resort,Gia đình,2,"Mát, view núi."
+282,107,Lembang,"Villa, resort",Gia đình,2,"Mát, gần núi lửa."
+283,108,Kuta Lombok,"Nhà nghỉ, resort",Nhóm bạn,2,Gần biển phía nam.
+284,108,Senggigi,Resort,Gia đình,2,"Bờ tây, hoàng hôn."
+285,108,Quần đảo Gili,"Bungalow, resort","Nhóm bạn, cặp đôi",2,"Đảo không có xe máy, lặn ống thở với rùa."
+286,109,Trung tâm,Khách sạn,Mọi đối tượng,1,Tiện di chuyển.
+287,109,Gần Merdeka Walk,Khách sạn,Gia đình,2,Nhiều quán ăn.
+288,109,Bukit Lawang,Nhà nghỉ rừng,Xem đười ươi,1,Bên sông cạnh vườn quốc gia Gunung Leuser.
+289,110,Labuan Bajo,"Khách sạn, nhà nghỉ",Mọi đối tượng,2,Điểm xuất phát tour.
+290,110,Ngủ trên tàu,Tàu liveaboard,Nhóm bạn,3,Tour nhiều ngày.
+291,110,Đồi phía trên Labuan Bajo,Khách sạn view vịnh,Cặp đôi,3,Ngắm hoàng hôn trên vịnh.
+292,111,Trung tâm Malang,Khách sạn,Mọi đối tượng,1,Tiện đi lại.
+293,111,Batu,Resort,Gia đình,2,"Mát, view núi."
+294,111,Gần núi Bromo (Cemoro Lawang),Nhà nghỉ,Ngắm bình minh,1,"Sát miệng núi lửa, rất lạnh ban đêm."
+295,112,"Makati, BGC",Khách sạn,"Gia đình, công tác",3,"An toàn, hiện đại."
+296,112,"Malate, Ermita",Khách sạn,Tiết kiệm,2,Gần Intramuros.
+297,112,Intramuros,Khách sạn di sản,Cặp đôi,2,Trong thành cổ.
+298,113,Trung tâm thành phố,Khách sạn,Mọi đối tượng,2,Gần di tích.
+299,113,Đảo Mactan,Resort,"Gia đình, cặp đôi",3,"Gần biển, sân bay."
+300,113,Moalboal,"Resort, nhà nghỉ",Lặn biển,2,Gần rạn san hô và đàn cá mòi.
+301,114,Station 2,Khách sạn,Nhóm bạn,2,"Trung tâm, sôi động."
+302,114,Station 1,Resort,Cặp đôi,3,Bãi cát đẹp nhất.
+303,114,Station 3,"Nhà nghỉ, khách sạn",Tiết kiệm,1,"Yên tĩnh, giá dễ chịu hơn."
+304,115,Trung tâm,Khách sạn,Mọi đối tượng,2,Gần sân bay.
+305,115,Sabang,Resort,Cặp đôi,2,Gần sông ngầm.
+306,115,Sabang,Bungalow,Tham quan sông ngầm,2,Gần bến thuyền vào sông ngầm.
+307,116,Gần đường Session,Khách sạn,Mọi đối tượng,2,Trung tâm.
+308,116,Camp John Hay,Resort,Gia đình,3,Giữa rừng thông.
+309,116,Gần công viên Burnham,"Nhà nghỉ, khách sạn",Mọi đối tượng,1,"Trung tâm, đi bộ ra chợ."
+310,117,Phố cổ,Khách sạn trong nhà cổ,Cặp đôi,2,Kiến trúc thuộc địa.
+311,117,Ngoài phố cổ,Nhà nghỉ,Tiết kiệm,1,Rẻ hơn.
+312,117,Gần quảng trường Salcedo,Khách sạn,Gia đình,2,Xem nhạc nước buổi tối.
+313,118,Trung tâm,Khách sạn,Mọi đối tượng,2,Tiện đi lại.
+314,118,Đảo Samal,Resort,Gia đình,3,Gần biển.
+315,118,Lanang,Khách sạn,Gia đình,2,"Khu mới, gần trung tâm thương mại."
+316,119,Trung tâm,Khách sạn,Mọi đối tượng,2,Đi bộ tới thánh đường.
+317,119,Gadong,Khách sạn,Gia đình,2,Gần chợ đêm.
+318,119,Kampong Ayer,Homestay làng nước,Trải nghiệm,2,Nhà sàn trên nước.
+319,120,Thiên Hà,Khách sạn,"Gia đình, công tác",3,Khu hiện đại.
+320,120,"Việt Tú, Lệ Loan",Khách sạn,Tiết kiệm,2,"Gần phố cổ, ẩm thực."
+321,120,Đảo Sa Diện,Khách sạn,Cặp đôi,2,"Kiến trúc cổ, yên tĩnh."
+322,121,Phúc Điền,Khách sạn,Công tác,3,Trung tâm.
+323,121,La Hồ,Khách sạn,"Mua sắm, qua Hồng Kông",2,Gần cửa khẩu.
+324,121,Nam Sơn (Nanshan),Khách sạn,Gia đình,3,"Gần công viên chủ đề, biển."
+325,122,Trung tâm gần hồ,Khách sạn,Mọi đối tượng,2,Đi bộ ra sông.
+326,122,Ven sông Ly,Khách sạn,Cặp đôi,2,Ngắm núi.
+327,122,Ruộng bậc thang Long Tích,Nhà nghỉ trên núi,Cặp đôi,2,"Ở bản Bình An, Đại Trại ngắm ruộng."
+328,123,Phố Tây (West Street),"Khách sạn, hostel",Nhóm bạn,1,Sôi động.
+329,123,Ven sông Ngộ Long,Khách sạn boutique,Cặp đôi,2,Yên tĩnh.
+330,123,Làng ven sông Ngộ Long,Nhà nghỉ sân vườn,Cặp đôi,2,Giữa ruộng và núi.
+331,124,Gần hồ Thúy,Khách sạn,Mọi đối tượng,2,Trung tâm.
+332,124,Gần ga,Khách sạn,Đi tàu,1,Tiện di chuyển.
+333,124,Gần hồ Thúy,"Nhà nghỉ, khách sạn",Tiết kiệm,1,"Trung tâm, yên tĩnh."
+334,125,Phố cổ,"Nhà nghỉ, khách sạn sân vườn","Cặp đôi, nhóm bạn",2,Nhà gỗ cổ.
+335,125,Thúc Hà,Nhà nghỉ,Yên tĩnh,2,Ít đông hơn.
+336,125,Bạch Sa,Nhà nghỉ,Yên tĩnh,2,Làng cổ gần núi tuyết.
+337,126,Phố cổ Đại Lý,"Nhà nghỉ, khách sạn",Mọi đối tượng,2,Gần quán ăn.
+338,126,Ven hồ Nhĩ Hải,Khách sạn view hồ,Cặp đôi,2,Ngắm hồ.
+339,126,Làng Hỉ Châu,Nhà nghỉ cổ,Cặp đôi,2,Nhà người Bạch cổ.
+340,127,Xuân Hy Lộ,Khách sạn,Mọi đối tượng,2,Trung tâm mua sắm.
+341,127,Gần Khoan Trách Hạng Tử,Khách sạn boutique,Cặp đôi,2,Phố cổ.
+342,127,Gần chùa Văn Thù,"Hostel, nhà nghỉ",Tiết kiệm,1,"Yên tĩnh, gần phố ăn uống."
+343,128,Trong tường thành,Khách sạn,Mọi đối tượng,2,Gần tháp chuông.
+344,128,Gần chùa Đại Nhạn,Khách sạn,Gia đình,2,Gần nhạc nước.
+345,128,Gần tháp Chuông,Khách sạn,Đi lần đầu,2,"Trung tâm, gần phố Hồi."
+346,129,Quanh Tây Hồ,Khách sạn,"Cặp đôi, gia đình",3,Đi bộ ra hồ.
+347,129,Trung tâm,Khách sạn,Tiết kiệm,2,Tiện tàu điện.
+348,129,Gần đồi trà Long Tỉnh,Nhà nghỉ,Cặp đôi,2,Giữa đồi trà.
+349,130,Quanh phố Bình Giang,"Nhà nghỉ, khách sạn",Cặp đôi,2,Phố cổ ven kênh.
+350,130,Khu công nghiệp Tô Châu,Khách sạn,Gia đình,3,"Hiện đại, gần hồ Kim Kê."
+351,130,Gần phố Sơn Đường,Nhà nghỉ ven kênh,Cặp đôi,2,Phố cổ có đèn lồng buổi tối.
+352,131,Trung Sơn Lộ,Khách sạn,Mọi đối tượng,2,Gần bến phà.
+353,131,Cổ Lãng Tự,Nhà nghỉ boutique,Cặp đôi,3,Trên đảo.
+354,131,Tăng Thố An,Nhà nghỉ,Nhóm bạn,2,Làng chài nhiều quán ăn.
+355,132,Giải Phóng Bi,Khách sạn,Mọi đối tượng,2,Trung tâm.
+356,132,Gần Hồng Nhai Động,Khách sạn view sông,Cặp đôi,3,Cảnh đêm.
+357,132,Gần Giải Phóng Bi,Khách sạn cao tầng,Mọi đối tượng,2,View thành phố đêm.
+358,133,Phố Trung Ương,Khách sạn,Mọi đối tượng,2,Phố đi bộ.
+359,133,Gần ga,Khách sạn,Tiết kiệm,1,Tiện di chuyển.
+360,133,Gần đảo Thái Dương,Khách sạn,Gia đình,2,Gần khu băng tuyết.
+361,134,Ven biển phố cổ,Khách sạn,Mọi đối tượng,2,Gần cầu Sạn Kiều.
+362,134,Quảng trường Ngũ Tứ,Khách sạn,Gia đình,3,Khu mới.
+363,134,Bát Đại Quan,Khách sạn biệt thự,Cặp đôi,3,Khu biệt thự cổ yên tĩnh.
+364,135,Vịnh Á Long,Resort,"Gia đình, cặp đôi",3,Biển đẹp nhất.
+365,135,Đại Đông Hải,Khách sạn,Nhóm bạn,2,Gần thành phố.
+366,135,Vịnh Tam Á,Khách sạn,Tiết kiệm,2,"Gần thành phố, ngắm hoàng hôn."
+367,136,Trung Tây khu,"Nhà nghỉ, khách sạn",Mọi đối tượng,2,"Gần đền miếu, quán ăn."
+368,136,An Bình,Khách sạn,Gia đình,2,Gần pháo đài.
+369,136,Gần phố Thần Nông,Nhà nghỉ boutique,Cặp đôi,2,Phố cổ về đêm đẹp.
+370,137,Gần sông Ái Hà,Khách sạn,Mọi đối tượng,2,Trung tâm.
+371,137,Gần ga Cao Hùng,Khách sạn,Tiết kiệm,1,Tiện di chuyển.
+372,137,Gần Pier-2,Khách sạn,Nhóm bạn,2,Khu nghệ thuật ven cảng.
+373,138,Trung tâm gần ga,Khách sạn,Mọi đối tượng,2,Tiện đi Thái Lỗ Các.
+374,138,Ven biển Thất Tinh Đàm,Nhà nghỉ,Cặp đôi,2,Ngắm biển.
+375,138,Gần chợ đêm Đông Đại Môn,Nhà nghỉ,Nhóm bạn,1,Trung tâm.
+376,139,Thiên Tường,Khách sạn,Mọi đối tượng,2,Trong vườn quốc gia.
+377,139,Hoa Liên,Khách sạn,Đi trong ngày,2,Nhiều lựa chọn.
+378,139,Hoa Liên,Khách sạn,Đi về trong ngày,2,Nhiều lựa chọn.
+379,140,Songdo,Khách sạn,Gia đình,3,Hiện đại.
+380,140,Gần sân bay,Khách sạn,Quá cảnh,2,Tiện bay sớm.
+381,140,Đảo Yeongjong,Khách sạn,Quá cảnh,2,"Gần sân bay, có resort casino."
+382,141,Làng hanok,Nhà khách hanok,"Cặp đôi, gia đình",2,Ngủ nhà truyền thống.
+383,141,Gần ga,Khách sạn,Tiết kiệm,1,Tiện di chuyển.
+384,141,Gần chợ Nambu,Nhà nghỉ,Nhóm bạn,1,Gần chợ đêm.
+385,142,Gần pháo đài,Khách sạn,Mọi đối tượng,2,Đi bộ tới Hwaseong.
+386,142,Ở Seoul,Khách sạn,Đi trong ngày,2,Nhiều lựa chọn.
+387,142,Gần ga Suwon,Khách sạn,Mọi đối tượng,2,Tiện tàu về Seoul.
+388,143,Gần ga Hiroshima,Khách sạn,Mọi đối tượng,2,Tiện tàu.
+389,143,Gần công viên Hòa bình,Khách sạn,Gia đình,2,Trung tâm.
+390,143,Miyajima,Ryokan,Cặp đôi,3,"Ngủ trên đảo, ngắm cổng torii buổi tối."
+391,144,Gần ga Sapporo,Khách sạn,Mọi đối tượng,2,Tiện tàu.
+392,144,Susukino,Khách sạn,Nhóm bạn,2,Khu ăn chơi.
+393,144,Gần công viên Odori,Khách sạn,Gia đình,2,Gần lễ hội tuyết.
+394,145,Hakata,Khách sạn,Mọi đối tượng,2,Gần ga.
+395,145,Tenjin,Khách sạn,Mua sắm,2,Trung tâm.
+396,145,Nakasu,Khách sạn,Nhóm bạn,2,Gần yatai bên sông.
+397,146,Gần ga Nagoya,Khách sạn,Mọi đối tượng,2,Tiện tàu.
+398,146,Sakae,Khách sạn,Mua sắm,2,Trung tâm.
+399,146,Kanayama,Khách sạn,Tiết kiệm,2,"Gần đền Atsuta, tiện tàu."
+400,147,Hakone-Yumoto,"Ryokan, khách sạn",Mọi đối tượng,3,"Gần ga, suối nóng."
+401,147,Gora,Ryokan,Cặp đôi,3,Yên tĩnh.
+402,147,Ven hồ Ashi,Khách sạn,Gia đình,3,"View hồ, núi Phú Sĩ."
+403,148,Gần ga Nikko,"Nhà nghỉ, khách sạn",Mọi đối tượng,2,Tiện đi đền.
+404,148,Hồ Chuzenji,Ryokan,Cặp đôi,3,Ngắm hồ.
+405,148,Hồ Chuzenji,"Ryokan, khách sạn",Cặp đôi,3,"Ngắm hồ, gần thác Kegon."
+406,149,Gần ga Kanazawa,Khách sạn,Mọi đối tượng,2,Tiện tàu.
+407,149,Gần phố Higashi Chaya,Nhà nghỉ kiểu Nhật,Cặp đôi,2,Phố cổ.
+408,149,Gần Korinbo,Khách sạn,Mọi đối tượng,2,"Trung tâm, gần lâu đài, vườn."
+409,150,"Phố Kokusai, Naha",Khách sạn,Mọi đối tượng,2,Trung tâm.
+410,150,Bờ tây đảo,Resort,Gia đình,3,Gần biển.
+411,150,Đảo Kerama,Nhà nghỉ,Lặn biển,2,"Đi phà từ Naha, biển rất trong."
+412,151,Minato Mirai,Khách sạn,"Gia đình, cặp đôi",3,View cảng.
+413,151,Gần ga Yokohama,Khách sạn,Mọi đối tượng,2,Tiện tàu.
+414,151,Gần khu phố Tàu,Khách sạn,Nhóm bạn,2,Gần ga Motomachi-Chukagai.
+415,152,Sannomiya,Khách sạn,Mọi đối tượng,2,Trung tâm.
+416,152,Harborland,Khách sạn,Cặp đôi,3,View cảng.
+417,152,Arima Onsen,Ryokan,Cặp đôi,3,Suối nước nóng cổ.
+418,153,Phố cổ,"Ryokan, nhà nghỉ",Cặp đôi,2,Không khí truyền thống.
+419,153,Gần ga,Khách sạn,Mọi đối tượng,2,"Tiện tàu, xe."
+420,153,Shirakawa-go,Nhà nghỉ mái tranh (minshuku),Trải nghiệm,2,Ngủ trong nhà gassho truyền thống.
+421,154,Gần ga Kamakura,"Nhà nghỉ, khách sạn",Mọi đối tượng,2,Đi bộ tới chùa.
+422,154,"Ở Tokyo, Yokohama",Khách sạn,Đi trong ngày,2,Nhiều lựa chọn.
+423,154,Enoshima,"Khách sạn, ryokan",Cặp đôi,2,"Đảo nhỏ có ngọn hải đăng, hang động."
+424,155,Connaught Place,Khách sạn,Mọi đối tượng,2,"Trung tâm, gần tàu điện."
+425,155,Paharganj,Nhà nghỉ,Tiết kiệm,1,Gần ga New Delhi.
+426,155,"South Delhi (Hauz Khas, Saket)",Khách sạn,Gia đình,2,"Yên tĩnh, gần Qutub Minar."
+427,156,Gần cổng đông Taj Mahal,Khách sạn,Mọi đối tượng,2,Đi bộ ngắm bình minh.
+428,156,Taj Ganj,Nhà nghỉ,Tiết kiệm,1,Gần Taj Mahal.
+429,156,Fatehabad Road,Khách sạn,Gia đình,2,"Nhiều khách sạn tầm trung, cao cấp."
+430,157,Phố cổ,Khách sạn di sản (haveli),Cặp đôi,2,Kiến trúc truyền thống.
+431,157,C-Scheme,Khách sạn,Gia đình,2,Hiện đại.
+432,157,Gần cổng Ajmeri,"Nhà nghỉ, haveli",Tiết kiệm,1,Gần phố cổ.
+433,158,Colaba,Khách sạn,Mọi đối tượng,2,Gần Cổng Ấn Độ.
+434,158,Bandra,Khách sạn,Gia đình,3,Khu hiện đại.
+435,158,Bandra West,Khách sạn,Nhóm bạn,3,"Khu sôi động, quán ăn."
+436,159,Ven sông (ghat),Nhà nghỉ,Nhóm bạn,1,Ngắm sông Hằng.
+437,159,Cantonment,Khách sạn,Gia đình,2,Yên tĩnh hơn.
+438,159,Assi Ghat,"Nhà nghỉ, khách sạn",Nhóm bạn,1,Yên tĩnh hơn khu trung tâm ghat.
+439,160,Thamel,"Nhà nghỉ, khách sạn",Nhóm bạn,1,Trung tâm du lịch.
+440,160,Gần Boudhanath,Nhà khách,Yên tĩnh,1,Không khí tâm linh.
+441,160,"Patan, Bhaktapur",Nhà khách cổ,Cặp đôi,1,Ở trong phố cổ Newar.
+442,161,Lakeside,"Nhà nghỉ, khách sạn",Mọi đối tượng,1,Ven hồ Phewa.
+443,161,Sarangkot,Nhà nghỉ,Cặp đôi,2,Ngắm bình minh trên núi.
+444,161,"Bản Dhampus, Australian Camp",Nhà nghỉ trên núi (tea house),Trekking,1,"Trek ngắn, ngắm Annapurna."
+445,162,Colombo 3 (Kollupitiya),Khách sạn,Mọi đối tượng,2,Gần biển.
+446,162,Mount Lavinia,Khách sạn,Cặp đôi,2,Bãi biển phía nam.
+447,162,Galle Face,Khách sạn ven biển,Gia đình,3,Ngắm hoàng hôn.
+448,163,Quanh hồ Kandy,"Khách sạn, nhà nghỉ",Mọi đối tượng,2,Gần đền.
+449,163,Trên đồi,Khách sạn,Cặp đôi,2,View thành phố.
+450,163,Ven hồ Kandy,Khách sạn,Gia đình,2,Đi bộ tới đền.
+451,164,Downtown Dubai,Khách sạn,"Cặp đôi, gia đình",3,Gần Burj Khalifa.
+452,164,"Deira, Bur Dubai",Khách sạn,Tiết kiệm,2,Gần chợ cổ.
+453,164,"Dubai Marina, JBR","Khách sạn, căn hộ","Gia đình, nhóm bạn",3,"Gần biển, nhiều nhà hàng."
+454,165,Corniche,Khách sạn,Mọi đối tượng,3,Ven biển.
+455,165,Đảo Yas,Resort,Gia đình,3,Gần công viên giải trí.
+456,165,Saadiyat,Resort,Cặp đôi,3,Gần bảo tàng Louvre và biển.
+457,166,Sultanahmet,Khách sạn,Đi lần đầu,2,Gần các di tích chính.
+458,166,"Beyoğlu (Taksim, Galata)",Khách sạn,Nhóm bạn,2,Sôi động.
+459,166,Kadıköy (bờ châu Á),Khách sạn,Nhóm bạn,2,"Khu địa phương, nhiều quán ăn, đi phà sang trung tâm."
+460,167,"West End, Covent Garden",Khách sạn,Đi lần đầu,3,Trung tâm.
+461,167,South Kensington,Khách sạn,Gia đình,3,Gần các bảo tàng.
+462,167,"Gần ga King's Cross, Paddington",Khách sạn,Tiết kiệm,2,"Tiện tàu, sân bay."
+463,168,Centro Storico,Khách sạn,Đi lần đầu,3,Đi bộ tới di tích.
+464,168,Trastevere,"Nhà nghỉ, căn hộ",Cặp đôi,2,Phố cổ nhiều quán ăn.
+465,168,Gần ga Termini,Khách sạn,Tiết kiệm,2,"Tiện tàu, sân bay; cẩn thận đồ đạc."
+466,169,"San Marco, Cannaregio",Khách sạn,Cặp đôi,3,Trong lòng thành phố.
+467,169,Mestre,Khách sạn,Tiết kiệm,2,"Đất liền, đi tàu vào."
+468,169,Lido,Khách sạn,Gia đình,3,"Đảo có bãi biển, đi thuyền vào trung tâm."
+469,170,Trung tâm lịch sử,Khách sạn,Đi lần đầu,3,Gần Duomo.
+470,170,Oltrarno,"Căn hộ, nhà nghỉ",Cặp đôi,2,"Bên kia sông, yên tĩnh."
+471,170,Gần ga Santa Maria Novella,Khách sạn,Tiết kiệm,2,Tiện tàu.
+472,171,Eixample,Khách sạn,Mọi đối tượng,3,Gần công trình Gaudí.
+473,171,Khu Gothic,"Khách sạn, hostel",Nhóm bạn,2,Phố cổ.
+474,171,Gràcia,"Căn hộ, khách sạn",Cặp đôi,2,"Khu địa phương, quảng trường nhỏ."
+475,172,"Sol, Gran Vía",Khách sạn,Đi lần đầu,2,Trung tâm.
+476,172,Salamanca,Khách sạn,Gia đình,3,"Sang trọng, yên tĩnh."
+477,172,"Malasaña, Chueca","Khách sạn, căn hộ",Nhóm bạn,2,Khu sôi động.
+478,173,Vòng kênh đào,Khách sạn,Cặp đôi,3,Trung tâm.
+479,173,Khu bảo tàng,Khách sạn,Gia đình,3,Gần Rijksmuseum.
+480,173,De Pijp,Khách sạn,Nhóm bạn,2,Gần chợ Albert Cuyp.
+481,174,Mitte,Khách sạn,Đi lần đầu,2,Trung tâm.
+482,174,"Kreuzberg, Friedrichshain","Hostel, khách sạn",Nhóm bạn,2,Sôi động.
+483,174,Prenzlauer Berg,"Khách sạn, căn hộ",Gia đình,2,"Yên tĩnh, nhiều quán cà phê."
+484,175,Phố cổ (Staré Město),Khách sạn,Đi lần đầu,2,Trung tâm.
+485,175,Malá Strana,Khách sạn,Cặp đôi,3,Dưới chân lâu đài.
+486,175,Vinohrady,"Căn hộ, khách sạn",Cặp đôi,2,"Khu dân cư đẹp, gần trung tâm."
+487,176,Innere Stadt,Khách sạn,Đi lần đầu,3,Trung tâm cổ.
+488,176,Gần ga Westbahnhof,Khách sạn,Tiết kiệm,2,Tiện di chuyển.
+489,176,"Neubau, Mariahilf",Khách sạn,Nhóm bạn,2,"Gần khu bảo tàng, phố mua sắm."
+490,177,"Quận V, VI (Pest)",Khách sạn,Đi lần đầu,2,Trung tâm.
+491,177,Buda,Khách sạn,Cặp đôi,2,"Yên tĩnh, gần lâu đài."
+492,177,Quận VII (khu Do Thái),"Hostel, khách sạn",Nhóm bạn,1,Gần ruin bar.
+493,178,Phố cổ,Khách sạn,Mọi đối tượng,3,Trung tâm.
+494,178,Gần ga chính,Khách sạn,Đi tàu,3,Tiện di chuyển.
+495,178,Zurich West,Khách sạn,Nhóm bạn,3,"Khu công nghiệp cũ cải tạo, sôi động."
+496,179,Phố cổ,Khách sạn,Mọi đối tượng,3,Gần cầu Chapel.
+497,179,Ven hồ,Khách sạn,Cặp đôi,3,"View hồ, núi."
+498,179,"Ven hồ Weggis, Vitznau",Khách sạn,Cặp đôi,3,Làng ven hồ dưới chân Rigi.
+499,180,Altstadt,Khách sạn,Đi lần đầu,3,Trung tâm.
+500,180,Gần ga chính,Khách sạn,Tiết kiệm,2,Tiện tàu.
+501,180,Schwabing,Khách sạn,Gia đình,3,"Khu đại học, gần Vườn Anh."
+502,181,Plaka,Khách sạn,Đi lần đầu,2,Dưới chân Acropolis.
+503,181,Syntagma,Khách sạn,Mọi đối tượng,2,Trung tâm.
+504,181,Koukaki,"Căn hộ, khách sạn",Cặp đôi,2,"Gần Acropolis, yên tĩnh."
+505,182,"Baixa, Chiado",Khách sạn,Đi lần đầu,2,Trung tâm.
+506,182,Alfama,"Nhà nghỉ, căn hộ",Cặp đôi,2,Phố cổ.
+507,182,Príncipe Real,Khách sạn boutique,Cặp đôi,3,"Khu đẹp, yên tĩnh."
+508,183,Trung tâm quanh Kremlin,Khách sạn,Đi lần đầu,3,Đi bộ tới Quảng trường Đỏ.
+509,183,Gần ga tàu điện ngầm,Khách sạn,Tiết kiệm,2,Tiện đi lại.
+510,183,Arbat,Khách sạn,Nhóm bạn,2,Phố đi bộ cổ.
+511,184,Quanh đại lộ Nevsky,Khách sạn,Mọi đối tượng,2,Trung tâm.
+512,184,Gần Hermitage,Khách sạn,Cặp đôi,3,Ven sông Neva.
+513,184,"Gần sông Neva, đảo Vasilievsky",Khách sạn,Gia đình,2,Gần Hermitage.
+514,185,Trung tâm Reykjavík,"Khách sạn, nhà nghỉ",Mọi đối tượng,3,Gần nhà thờ Hallgrímskirkja.
+515,185,Ngoại ô,"Nhà nghỉ, cabin",Tự lái,3,Thuận đường đi tour.
+516,185,"Vùng Selfoss, Vík","Nhà nghỉ, cabin",Tự lái,3,Dọc bờ biển nam.
+517,186,Phố cổ,Khách sạn,Đi lần đầu,3,Gần Royal Mile.
+518,186,Phố mới,Khách sạn,Gia đình,3,Gần Princes Street.
+519,186,Leith,Khách sạn,Nhóm bạn,2,Khu cảng nhiều nhà hàng.
+520,187,Union Square,Khách sạn,Đi lần đầu,3,Trung tâm.
+521,187,Fisherman's Wharf,Khách sạn,Gia đình,3,Gần bến tàu.
+522,187,Gần quảng trường Union,Khách sạn,Đi lần đầu,3,"Trung tâm, gần xe cáp."
+523,188,Hollywood,Khách sạn,Đi lần đầu,3,Gần điểm tham quan.
+524,188,Santa Monica,Khách sạn,Gia đình,3,Gần biển.
+525,188,Little Saigon (Quận Cam),Khách sạn,Gia đình người Việt,2,"Gần Disneyland, nhiều món Việt."
+526,189,The Strip,"Khách sạn, resort",Mọi đối tượng,3,Trung tâm giải trí.
+527,189,Downtown,Khách sạn,Tiết kiệm,2,Gần phố Fremont.
+528,189,"Ngoài Strip (Henderson, Summerlin)",Khách sạn,Gia đình,2,"Yên tĩnh, gần hẻm núi Red Rock."
+529,190,"Downtown, Penn Quarter",Khách sạn,Đi lần đầu,3,Gần National Mall.
+530,190,Arlington,Khách sạn,Gia đình,2,Gần tàu điện.
+531,190,Dupont Circle,Khách sạn,Cặp đôi,3,"Khu đẹp, gần tàu điện."
+532,191,Downtown,Khách sạn,Đi lần đầu,3,Gần tháp CN.
+533,191,Yorkville,Khách sạn,Cặp đôi,3,Sang trọng.
+534,191,Gần Union Station,Khách sạn,Đi lần đầu,3,"Gần tháp CN, tàu đi Niagara."
+535,192,Downtown,Khách sạn,Đi lần đầu,3,Trung tâm.
+536,192,West End,Khách sạn,Cặp đôi,3,Gần công viên Stanley.
+537,192,Kitsilano,"Nhà nghỉ, khách sạn",Nhóm bạn,2,Gần bãi biển.
+538,193,Centro Histórico,Khách sạn,Đi lần đầu,2,Gần Zócalo.
+539,193,"Roma, Condesa","Khách sạn, căn hộ",Cặp đôi,2,Nhiều quán ăn.
+540,193,Coyoacán,"Nhà nghỉ, khách sạn",Cặp đôi,2,"Khu thuộc địa yên tĩnh, gần nhà Frida Kahlo."
+541,194,Copacabana,Khách sạn,Đi lần đầu,2,Gần biển.
+542,194,"Ipanema, Leblon",Khách sạn,Cặp đôi,3,"An toàn hơn, sang trọng."
+543,194,Botafogo,"Khách sạn, hostel",Nhóm bạn,2,"Gần tàu điện ngầm, giá hợp lý."
+544,195,CBD,Khách sạn,Đi lần đầu,3,"Trung tâm, gần tram miễn phí."
+545,195,Southbank,Khách sạn,Gia đình,3,Ven sông.
+546,195,"Fitzroy, Carlton","Khách sạn, căn hộ",Cặp đôi,3,"Nhiều quán cà phê, gần trung tâm."
+547,196,CBD,Khách sạn,Đi lần đầu,3,Gần bến phà.
+548,196,Ponsonby,Nhà nghỉ,Cặp đôi,3,Nhiều quán ăn.
+549,196,Devonport,Nhà nghỉ B&B,Cặp đôi,3,Làng ven biển đi phà vào trung tâm.
+550,197,Trung tâm thị trấn,"Khách sạn, nhà nghỉ",Nhóm bạn,3,Gần quán ăn.
+551,197,Ven hồ,Khách sạn,Cặp đôi,3,"View hồ, núi."
+552,197,Arrowtown,"Nhà nghỉ, khách sạn",Cặp đôi,3,"Thị trấn cổ yên tĩnh, cách khoảng 20 phút."
+553,198,Trung tâm (Downtown),Khách sạn,Mọi đối tượng,2,Gần bảo tàng.
+554,198,Giza,Khách sạn,Gia đình,2,Ngắm kim tự tháp.
+555,198,Zamalek,Khách sạn,Gia đình,3,"Đảo giữa sông Nile, yên tĩnh."
+556,199,Medina (riad),Nhà khách riad,Cặp đôi,2,Nhà truyền thống có sân trong.
+557,199,Gueliz,Khách sạn,Gia đình,2,Khu mới.
+558,199,Hivernage,"Khách sạn, resort",Gia đình,3,Khu hiện đại gần medina.
+559,200,V&A Waterfront,Khách sạn,Gia đình,3,"An toàn, nhiều nhà hàng."
+560,200,"Sea Point, Camps Bay",Khách sạn,Cặp đôi,3,Ven biển.
+561,200,"Gardens, Tamboerskloof","Nhà nghỉ, khách sạn",Cặp đôi,2,"Dưới chân núi Bàn, gần trung tâm."
+562,201,Thị trấn Cát Bà,"Khách sạn, nhà nghỉ",Mọi đối tượng,1,"Gần bãi Cát Cò, nhiều quán ăn, bến tàu đi vịnh."
+563,201,Vịnh Lan Hạ,"Du thuyền ngủ đêm, resort trên đảo nhỏ","Cặp đôi, gia đình",3,"Ngủ trên vịnh, yên tĩnh."
+564,202,Ven bãi biển Lăng Cô,"Resort, khách sạn","Gia đình, cặp đôi",3,"Resort sát biển, yên tĩnh."
+565,202,Thị trấn Lăng Cô,Nhà nghỉ,Tiết kiệm,1,Gần đầm Lập An và quán hải sản.
+566,203,Trung tâm Tuy Hòa (ven biển),Khách sạn,Mọi đối tượng,2,Gần quảng trường Nghinh Phong và tháp Nhạn.
+567,203,Gần Gành Đá Đĩa (Tuy An),Homestay,Nhóm bạn,1,Tiện ngắm bình minh ở gành.
+568,204,Trung tâm (gần bến tàu),Khách sạn,Khách đi tiếp ra đảo,1,"Tiện bắt tàu sớm đi Phú Quốc, Nam Du."
+569,204,Khu lấn biển,Khách sạn,Gia đình,2,"Khu mới, gần công viên ven biển."
+570,205,Đảo Củ Tron (đảo lớn),"Nhà nghỉ, homestay",Nhóm bạn,1,"Nhiều chỗ ở nhất, gần bến tàu."
+571,205,Đảo nhỏ,"Homestay, cắm trại",Nhóm bạn trẻ,1,"Hoang sơ, dịch vụ hạn chế."
+572,206,Thị trấn Măng Đen,"Homestay, nhà gỗ, khách sạn nhỏ","Gia đình, nhóm bạn",1,"Giữa rừng thông, gần hồ Đăk Ke."
+573,206,Ven đồi thông,"Homestay, glamping",Cặp đôi,2,"Yên tĩnh, view rừng."
+574,207,TP Việt Trì,Khách sạn,Mọi đối tượng,1,"Gần Đền Hùng, tiện về Hà Nội."
+575,207,"Tân Sơn (Long Cốc, Xuân Sơn)",Homestay,Nhóm bạn,1,"Gần đồi chè, rừng; dịch vụ còn đơn giản."
+576,208,TP Thái Nguyên,Khách sạn,Mọi đối tượng,1,"Trung tâm, gần bảo tàng."
+577,208,Hồ Núi Cốc,"Khu nghỉ, nhà nghỉ ven hồ",Gia đình,2,"Yên tĩnh, cảnh hồ."
+578,209,Bản Pác Ngòi (ven hồ Ba Bể),Homestay nhà sàn,"Gia đình, nhóm bạn",1,"Ngủ nhà sàn người Tày, sát hồ."
+579,209,Chợ Rã,Nhà nghỉ,Tiết kiệm,1,"Thị trấn gần hồ, có chợ."
+580,210,TP Tuyên Quang,Khách sạn,Mọi đối tượng,1,"Trung tâm, gần sông Lô."
+581,210,Mỹ Lâm,"Khách sạn, khu nghỉ khoáng nóng",Gia đình,2,Tắm khoáng tại chỗ.
+582,210,Na Hang – Lâm Bình,Homestay,Nhóm bạn,1,"Gần lòng hồ, bản người Tày."
+583,211,TP Lạng Sơn,Khách sạn,Mọi đối tượng,1,"Gần chợ Kỳ Lừa, động Tam Thanh."
+584,211,Mẫu Sơn,"Nhà nghỉ, khu nghỉ trên núi",Nhóm bạn,2,Ngủ lại ngắm mây; mùa đông rất lạnh.
+585,211,Bắc Sơn,Homestay nhà sàn,Nhóm bạn,1,Bản người Tày dưới chân núi Nà Lay.
+586,212,TP Bắc Giang,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi các hướng."
+587,212,Tây Yên Tử (Sơn Động),"Khách sạn, homestay",Khách hành hương,2,"Gần ga cáp treo, khí hậu mát."
+588,213,TP Bắc Ninh,Khách sạn,Mọi đối tượng,1,Phần lớn khách đi trong ngày từ Hà Nội; nếu ở lại thì chọn trung tâm.
+589,213,Từ Sơn,Khách sạn,Khách đi lễ hội,1,"Gần đền Đô, làng Đình Bảng."
+590,214,TP Hải Dương,Khách sạn,Mọi đối tượng,1,"Trung tâm, gần ga tàu."
+591,214,Chí Linh,"Khách sạn, khu nghỉ",Khách hành hương,1,Gần Côn Sơn – Kiếp Bạc.
+592,215,TP Hưng Yên,Khách sạn,Mọi đối tượng,1,Gần Phố Hiến.
+593,215,Văn Giang (Ecopark),"Khách sạn, căn hộ",Gia đình,2,"Gần Hà Nội, khu đô thị sinh thái."
+594,216,TP Thái Bình,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi chùa Keo, đền Trần."
+595,216,Thái Thụy (gần Cồn Đen),"Nhà nghỉ, homestay",Nhóm bạn,1,"Gần biển, rừng ngập mặn."
+596,217,TP Nam Định,Khách sạn,Mọi đối tượng,1,"Gần đền Trần, phố cổ, ga tàu."
+597,217,Giao Thủy (gần vườn quốc gia Xuân Thủy),"Nhà nghỉ, homestay",Nhóm bạn,1,Tiện xem chim sáng sớm.
+598,218,TP Phủ Lý,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi Tam Chúc, Đọi Sơn."
+599,218,Khu Tam Chúc,"Khách sạn, khu nghỉ",Khách hành hương,2,Gần quần thể chùa Tam Chúc.
+600,219,Thị trấn Mù Cang Chải,"Nhà nghỉ, homestay",Mọi đối tượng,1,Gần các điểm ngắm ruộng; mùa lúa chín nên đặt trước.
+601,219,Tú Lệ,"Homestay, khu nghỉ có tắm khoáng",Nhóm bạn,1,"Thung lũng lúa nếp, có suối khoáng nóng."
+602,219,TP Yên Bái,Khách sạn,Gia đình,1,"Tiện đi hồ Thác Bà, đền Đông Cuông."
+603,220,TP Lai Châu,Khách sạn,Mọi đối tượng,1,"Trung tâm, gần động Pu Sam Cáp."
+604,220,Sin Suối Hồ,Homestay nhà gỗ,Nhóm bạn,1,"Bản người Mông, có người dẫn đường địa phương."
+605,221,TP Thanh Hóa,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi các di tích phía tây và ra ga."
+606,221,Biển Hải Tiến,"Khu nghỉ, khách sạn ven biển",Gia đình,2,Yên tĩnh hơn Sầm Sơn.
+607,222,Trung tâm TP Vinh,Khách sạn,Mọi đối tượng,2,"Tiện đi Kim Liên, Cửa Lò và ra ga, sân bay."
+608,222,Cửa Lò,"Khách sạn, nhà nghỉ ven biển",Gia đình,2,Sát biển; mùa hè nên đặt trước.
+609,222,Con Cuông (gần Pù Mát),"Homestay, nhà sàn",Nhóm bạn,1,"Gần vườn quốc gia, trải nghiệm bản làng."
+610,223,TP Hà Tĩnh,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi các điểm trong tỉnh."
+611,223,"Biển Thiên Cầm, Xuân Thành","Khách sạn, khu nghỉ ven biển",Gia đình,2,"Sát biển, yên tĩnh."
+612,224,TP Đông Hà,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi các di tích và ga tàu."
+613,224,"Biển Cửa Tùng, Cửa Việt","Nhà nghỉ, khu nghỉ nhỏ",Gia đình,1,"Gần Hiền Lương, Vịnh Mốc; mùa hè đông khách."
+614,225,TP Quảng Ngãi,Khách sạn,Mọi đối tượng,1,"Trung tâm, tiện đi Sơn Mỹ, Mỹ Khê."
+615,225,Biển Mỹ Khê,"Khách sạn, nhà nghỉ ven biển",Gia đình,1,Gần khu chứng tích Sơn Mỹ.
+616,226,Trung tâm Pleiku,Khách sạn,Mọi đối tượng,1,"Gần quảng trường, quán ăn."
+617,226,"Ven Biển Hồ, đồi chè",Homestay,"Cặp đôi, nhóm bạn",1,"Yên tĩnh, gần thiên nhiên."
+618,227,TP Gia Nghĩa,Khách sạn,Mọi đối tượng,1,"Trung tâm tỉnh cũ, tiện đi Tà Đùng."
+619,227,Hồ Tà Đùng,"Homestay, khu cắm trại",Nhóm bạn,1,Ngủ lại ngắm bình minh trên hồ.
+620,228,TP Đồng Xoài,Khách sạn,Mọi đối tượng,1,Trung tâm tỉnh cũ.
+621,228,Phước Long (gần núi Bà Rá),"Khách sạn, nhà nghỉ",Nhóm bạn,1,"Gần cáp treo núi Bà Rá, hồ Thác Mơ."
+622,229,TP Biên Hòa,Khách sạn,Mọi đối tượng,2,"Trung tâm, gần Văn miếu Trấn Biên, Bửu Long."
+623,229,"Hồ Trị An, Giang Điền","Khu nghỉ, khu cắm trại","Gia đình, nhóm bạn",2,Nghỉ cuối tuần gần TP Hồ Chí Minh.
+624,230,TP Thủ Dầu Một,Khách sạn,Mọi đối tượng,2,"Trung tâm, gần chùa Hội Khánh."
+625,230,"Thuận An, Dĩ An",Khách sạn,"Khách công tác, gia đình",2,"Gần TP Hồ Chí Minh cũ, nhiều lựa chọn."
+626,231,TP Tân An,Khách sạn,Mọi đối tượng,1,"Trung tâm tỉnh cũ, gần cao tốc."
+627,231,Làng nổi Tân Lập,"Nhà nghỉ trong khu du lịch, homestay",Nhóm bạn,1,Ngủ lại ngắm rừng tràm sáng sớm.
+628,232,TP Cao Lãnh,Khách sạn,Mọi đối tượng,1,"Trung tâm, gần khu di tích Nguyễn Sinh Sắc."
+629,232,Sa Đéc,"Khách sạn, homestay",Gia đình,1,"Gần làng hoa, nhà cổ."
+630,233,TP Trà Vinh,Khách sạn,Mọi đối tượng,1,"Trung tâm nhiều cây cổ thụ, gần ao Bà Om."
+631,233,Biển Ba Động,"Nhà nghỉ, khu nghỉ nhỏ",Gia đình,1,"Gần biển, yên tĩnh."
+632,234,TP Vị Thanh,Khách sạn,Mọi đối tượng,1,"Trung tâm tỉnh cũ, ven sông Xà No."
+633,234,TP Cần Thơ,Khách sạn,Khách đi trong ngày,2,Nhiều lựa chọn; đi Ngã Bảy khoảng 45 phút.
+634,235,TP Bạc Liêu,Khách sạn,Mọi đối tượng,1,"Trung tâm, gần nhà Công tử Bạc Liêu."
+635,235,Ven biển Nhà Mát,"Nhà nghỉ, khu nghỉ nhỏ",Gia đình,1,Gần cánh đồng điện gió.

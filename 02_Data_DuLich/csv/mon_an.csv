@@ -1,0 +1,899 @@
+﻿mon_an_id,diem_den_id,ten,loai,mo_ta,goi_y_noi_an
+1,1,Phở bò,mon_chinh,"Món nước nổi tiếng với nước dùng xương hầm trong, bánh phở mềm và thịt bò.",Quán phở trong phố cổ và các quận trung tâm
+2,1,Bún chả,mon_chinh,"Chả thịt nướng than ăn kèm bún, rau sống và nước chấm chua ngọt.","Quán bình dân, thường bán buổi trưa"
+3,1,Chả cá Lã Vọng,mon_chinh,"Cá lăng tẩm nghệ rán trên chảo cùng thì là, ăn với bún, mắm tôm.",Khu phố cổ
+4,1,Cà phê trứng,do_uong,Cà phê phủ lớp kem trứng đánh bông béo ngọt.,Quán cà phê trong phố cổ
+5,1,Bánh cốm,dac_san_mang_ve,"Bánh làm từ cốm xanh nhân đậu xanh, thường dùng làm quà.",Cửa hàng bánh truyền thống phố cổ
+6,2,Chả mực Hạ Long,dac_san_mang_ve,"Chả mực giã tay, chiên vàng, giòn dai, ăn với xôi hoặc bánh cuốn.","Chợ Hạ Long, quán đặc sản"
+7,2,Sá sùng,mon_chinh,"Hải sản đặc trưng vùng biển Quảng Ninh, dùng xào hoặc nấu nước dùng.",Nhà hàng hải sản
+8,2,Hải sản tươi,mon_chinh,"Ghẹ, tu hài, ngán, hàu chế biến tại chỗ.","Khu nhà hàng Bãi Cháy, Hồng Gai"
+9,2,Bánh cuốn chả mực,mon_chinh,Bánh cuốn mỏng ăn kèm chả mực và nước dùng.,Quán sáng quanh trung tâm
+10,3,Cơm cháy Ninh Bình,dac_san_mang_ve,Cơm cháy giòn chan nước sốt thịt hoặc làm quà mang về.,"Nhà hàng đặc sản, cửa hàng quà"
+11,3,Dê núi,mon_chinh,"Thịt dê chế biến tái chanh, nướng, hấp, là đặc sản nổi tiếng.","Nhà hàng dọc đường Tràng An, Tam Cốc"
+12,3,Gỏi cá nhệch Kim Sơn,mon_chinh,Món gỏi cá ăn kèm nhiều loại lá.,Nhà hàng đặc sản
+13,4,Thắng cố,mon_chinh,Món truyền thống của người Mông nấu từ thịt và nội tạng ngựa hoặc bò.,"Chợ phiên, quán địa phương"
+14,4,"Lẩu cá hồi, cá tầm",mon_chinh,"Cá hồi, cá tầm nuôi ở vùng nước lạnh, ăn lẩu hoặc gỏi.",Nhà hàng trung tâm thị trấn
+15,4,Đồ nướng,an_vat,"Thịt xiên, trứng nướng, khoai, ngô nướng bên bếp than buổi tối.","Quanh nhà thờ đá, chợ đêm"
+16,4,Rượu táo mèo,dac_san_mang_ve,Rượu ngâm quả táo mèo vùng cao.,Chợ Sa Pa
+17,5,Cháo ấu tẩu,mon_chinh,"Cháo nấu với củ ấu tẩu, vị đắng nhẹ, thường ăn buổi tối.","Quán ở thành phố Hà Giang, Đồng Văn"
+18,5,Bánh cuốn trứng,mon_chinh,"Bánh cuốn chan nước canh xương, ăn sáng.",Quán sáng
+19,5,Thắng dền,an_vat,"Viên bột nếp chan nước đường gừng, nước cốt dừa.","Chợ, quán vỉa hè"
+20,5,Mèn mén,mon_chinh,Món làm từ bột ngô hấp của người Mông.,Chợ phiên
+21,6,Bê chao,mon_chinh,"Thịt bê chao giòn, chấm tương hoặc muối tiêu chanh.",Nhà hàng dọc quốc lộ 6
+22,6,Sữa và bánh sữa Mộc Châu,dac_san_mang_ve,"Sữa tươi, sữa chua, bánh sữa từ trang trại bò sữa địa phương.",Cửa hàng sữa ở thị trấn
+23,6,Cá suối nướng,mon_chinh,Cá suối nhỏ nướng hoặc chiên giòn.,Nhà hàng địa phương
+24,7,Cháo canh Quảng Bình,mon_chinh,"Sợi bánh bột gạo nấu với cá lóc hoặc tôm, nước sệt.","Quán ở Đồng Hới, Phong Nha"
+25,7,Bánh xèo Quảng Hòa,mon_chinh,"Bánh xèo nhỏ nhân tôm, thịt, ăn kèm rau rừng.",Quán địa phương
+26,7,Khoai deo,dac_san_mang_ve,"Khoai lang phơi dẻo, quà mang về.",Chợ Đồng Hới
+27,8,Bún bò Huế,mon_chinh,"Bún sợi to, nước dùng đậm mùi sả và mắm ruốc, có giò heo, chả cua.",Quán sáng khắp thành phố
+28,8,Cơm hến,mon_chinh,"Cơm nguội trộn hến xào, rau sống, tóp mỡ, nước hến.","Quán bình dân, khu Cồn Hến"
+29,8,"Bánh bèo, nậm, lọc",an_vat,"Các loại bánh từ bột gạo, bột lọc đặc trưng xứ Huế.",Quán bánh Huế
+30,8,Chè Huế,an_vat,"Nhiều loại chè như chè bột lọc heo quay, chè hạt sen.",Quán chè trung tâm
+31,8,"Mè xửng, tôm chua",dac_san_mang_ve,"Kẹo mè xửng dẻo và tôm chua, quà đặc trưng.",Chợ Đông Ba
+32,9,Mì Quảng,mon_chinh,"Sợi mì vàng, ít nước dùng, ăn với tôm, thịt, bánh tráng mè.",Quán khắp thành phố
+33,9,Bánh tráng cuốn thịt heo,mon_chinh,"Thịt heo luộc cuốn bánh tráng, rau sống, chấm mắm nêm.",Nhà hàng đặc sản
+34,9,Bún chả cá,mon_chinh,"Bún với chả cá, nước dùng thanh ngọt.",Quán sáng
+35,9,Hải sản,mon_chinh,Hải sản tươi chế biến tại các nhà hàng ven biển.,Đường ven biển Sơn Trà
+36,10,Cao lầu,mon_chinh,"Sợi mì dai đặc trưng, ăn với thịt xá xíu, rau và tóp mỡ.",Quán trong phố cổ
+37,10,Cơm gà Hội An,mon_chinh,"Cơm nấu nước luộc gà, ăn với gà xé trộn rau răm.",Quán cơm gà phố cổ
+38,10,Bánh mì Hội An,an_vat,"Bánh mì nhân phong phú, nước sốt đặc trưng.",Quầy bánh mì trong phố cổ
+39,10,"Bánh bao, bánh vạc (hoa hồng trắng)",an_vat,"Bánh bột gạo mỏng nhân tôm, hấp, rắc hành phi.",Nhà hàng đặc sản
+40,11,Bánh xèo tôm nhảy,mon_chinh,"Bánh xèo nhỏ nhân tôm đất tươi, ăn với rau và nước chấm.",Quán địa phương
+41,11,Bún chả cá Quy Nhơn,mon_chinh,"Bún với chả cá chiên, chả cá hấp, nước dùng cá.",Quán sáng
+42,11,Bánh hỏi cháo lòng,mon_chinh,"Bánh hỏi ăn cùng cháo lòng, món sáng quen thuộc.",Quán sáng
+43,11,Nem chợ Huyện,dac_san_mang_ve,Nem chua đặc sản Bình Định.,"Chợ, cửa hàng đặc sản"
+44,12,Bún chả cá Nha Trang,mon_chinh,"Bún với chả cá chiên, chả hấp, nước dùng ngọt thanh.",Quán sáng
+45,12,Nem nướng Ninh Hòa,mon_chinh,"Nem nướng cuốn bánh tráng, rau, chấm nước sốt đặc trưng.",Nhà hàng đặc sản
+46,12,Bún sứa,mon_chinh,"Bún với sứa giòn, chả cá, nước dùng cá.",Quán bình dân
+47,12,Bánh căn,an_vat,"Bánh đổ khuôn đất, nhân trứng, mực, tôm, chấm nước mắm.",Quán vỉa hè buổi chiều
+48,13,Bánh tráng nướng,an_vat,"Bánh tráng nướng than với trứng, hành, xúc xích.","Chợ đêm, quán vỉa hè"
+49,13,Lẩu gà lá é,mon_chinh,"Lẩu gà nấu với lá é thơm, hợp thời tiết lạnh.",Nhà hàng trung tâm
+50,13,Bánh căn Đà Lạt,an_vat,"Bánh căn ăn với xíu mại, nước chấm.",Quán bình dân
+51,13,Sữa đậu nành nóng,do_uong,"Sữa đậu nành nóng ăn với bánh, rất hợp buổi tối.",Chợ đêm
+52,13,Atiso và mứt,dac_san_mang_ve,"Trà atiso, mứt dâu, mứt hồng làm quà.",Chợ Đà Lạt
+53,14,Bánh căn Phan Thiết,an_vat,Bánh căn nhân hải sản chấm nước mắm.,Quán vỉa hè
+54,14,Lẩu thả,mon_chinh,"Món gỏi cá trình bày đẹp, ăn kèm bún và nước lèo.",Nhà hàng đặc sản
+55,14,Hải sản nướng,mon_chinh,Hải sản tươi nướng tại nhà hàng ven biển.,"Đường Nguyễn Đình Chiểu, Mũi Né"
+56,14,"Nước mắm Phan Thiết, thanh long",dac_san_mang_ve,Nước mắm truyền thống và thanh long làm quà.,"Chợ, cửa hàng đặc sản"
+57,15,Bánh khọt,an_vat,"Bánh nhỏ giòn nhân tôm, ăn với rau và nước mắm chua ngọt.",Quán bánh khọt
+58,15,Lẩu cá đuối,mon_chinh,Lẩu cá đuối nấu chua với măng.,Nhà hàng hải sản
+59,15,Hải sản,mon_chinh,Hải sản tươi các loại.,"Khu Bãi Sau, chợ Xóm Lưới"
+60,15,Bông lan trứng muối,dac_san_mang_ve,"Bánh bông lan phủ trứng muối, quà phổ biến.",Cửa hàng bánh
+61,16,Cơm tấm,mon_chinh,"Cơm tấm sườn nướng, bì, chả, ăn với nước mắm.",Quán khắp thành phố
+62,16,Hủ tiếu,mon_chinh,"Hủ tiếu Nam Vang, hủ tiếu gõ với nước dùng ngọt.","Quán sáng, xe đẩy buổi tối"
+63,16,Bánh mì Sài Gòn,an_vat,"Bánh mì giòn nhân pate, thịt, chả.",Xe bánh mì khắp nơi
+64,16,Ốc các loại,an_vat,"Ốc xào, nướng, hấp với nhiều cách chế biến.",Các khu phố ẩm thực
+65,16,Phá lấu,an_vat,"Lòng bò hầm nước dừa ngũ vị, ăn với bánh mì.",Quán vỉa hè
+66,17,Bánh xèo miền Tây,mon_chinh,"Bánh xèo to, giòn, ăn với nhiều loại rau vườn.",Quán địa phương
+67,17,Lẩu mắm,mon_chinh,"Lẩu nấu từ mắm cá, ăn kèm nhiều loại rau, bông.",Nhà hàng đặc sản
+68,17,Hủ tiếu trên chợ nổi,mon_chinh,Tô hủ tiếu bán trên ghe ở chợ nổi.,Chợ nổi Cái Răng
+69,17,Bánh tét lá cẩm,dac_san_mang_ve,"Bánh tét màu tím từ lá cẩm, quà đặc trưng.","Chợ, cửa hàng đặc sản"
+70,18,Gỏi cá trích,mon_chinh,"Cá trích tươi trộn dừa nạo, hành, cuốn bánh tráng, rau.",Nhà hàng đặc sản
+71,18,Bún quậy,mon_chinh,"Bún với chả tôm cá viên, tự pha nước chấm.",Quán ở Dương Đông
+72,18,Ghẹ Hàm Ninh,mon_chinh,Ghẹ luộc ở làng chài Hàm Ninh.,Làng chài Hàm Ninh
+73,18,"Nước mắm, rượu sim",dac_san_mang_ve,Nước mắm Phú Quốc và rượu sim rừng làm quà.,Cửa hàng đặc sản
+74,19,Hải sản Côn Đảo,mon_chinh,"Ốc vú nàng, cá, mực tươi.","Chợ Côn Đảo, nhà hàng ven biển"
+75,19,Hạt bàng Côn Đảo,dac_san_mang_ve,"Hạt bàng rang, làm kẹo, quà đặc trưng.",Chợ Côn Đảo
+76,20,Cà phê Buôn Ma Thuột,do_uong,"Cà phê robusta đậm vị, có nhiều quán không gian vườn.",Quán cà phê khắp thành phố
+77,20,Bún đỏ,mon_chinh,"Bún sợi đỏ với chả cá, trứng cút, cua.",Quán bình dân
+78,20,"Gà nướng, cơm lam",mon_chinh,Gà nướng than ăn với cơm lam nấu trong ống tre.,Nhà hàng đặc sản
+79,20,"Cà phê hạt, bột",dac_san_mang_ve,Cà phê địa phương làm quà.,Cửa hàng cà phê
+80,21,Pad Thái,mon_chinh,"Phở xào kiểu Thái với tôm, trứng, đậu phộng.","Hàng rong, quán ăn khắp nơi"
+81,21,Tom Yum,mon_chinh,"Súp chua cay với tôm, sả, lá chanh.",Nhà hàng Thái
+82,21,Xôi xoài,an_vat,Xôi nước cốt dừa ăn với xoài chín.,"Hàng rong, chợ đêm"
+83,21,Som Tam,mon_chinh,Gỏi đu đủ chua cay.,Quán vỉa hè
+84,21,Trà sữa Thái,do_uong,Trà Thái màu cam pha sữa đặc.,Hàng rong
+85,22,Khao Soi,mon_chinh,"Mì cà ri nước cốt dừa với gà và mì chiên giòn, đặc sản miền bắc Thái.",Quán địa phương
+86,22,Xúc xích Sai Ua,an_vat,"Xúc xích thịt heo nướng với sả, ớt.",Chợ đêm
+87,22,Khan Toke,mon_chinh,Mâm cơm truyền thống miền bắc Thái nhiều món nhỏ.,Nhà hàng có biểu diễn văn hóa
+88,23,Amok cá,mon_chinh,Cá hấp nước cốt dừa và gia vị trong lá chuối.,Nhà hàng Khmer
+89,23,Lok Lak,mon_chinh,"Thịt bò xào ăn với cơm, chấm muối tiêu chanh.",Nhà hàng
+90,23,Num Banh Chok,mon_chinh,"Bún với nước sốt cá xanh, ăn sáng.","Quán sáng, chợ"
+91,24,Cơm gà Hải Nam,mon_chinh,"Cơm nấu nước gà, ăn với gà luộc và nước chấm gừng, ớt.",Hawker centre (khu ăn uống bình dân)
+92,24,Cua sốt ớt,mon_chinh,"Cua xào sốt ớt cay ngọt, ăn với bánh bao chiên.",Nhà hàng hải sản
+93,24,Laksa,mon_chinh,"Bún nước cốt dừa cay với tôm, đậu phụ.",Hawker centre
+94,24,Bánh mì Kaya,an_vat,"Bánh mì nướng phết mứt dừa kaya và bơ, ăn với trứng lòng đào.",Quán cà phê kopitiam
+95,25,Nasi Lemak,mon_chinh,"Cơm nấu nước cốt dừa với sambal cay, cá cơm, trứng, đậu phộng.","Quán ăn sáng, hawker"
+96,25,Roti Canai,mon_chinh,Bánh mì dẹt kiểu Ấn ăn với cà ri.,Quán mamak
+97,25,Satay,an_vat,Thịt xiên nướng chấm sốt đậu phộng.,Phố Jalan Alor
+98,25,Teh Tarik,do_uong,Trà sữa kéo bọt.,Quán mamak
+99,26,Babi Guling,mon_chinh,Lợn quay tẩm gia vị kiểu Bali.,Quán địa phương ở Ubud
+100,26,Nasi Goreng,mon_chinh,Cơm chiên kiểu Indonesia.,Quán ăn khắp nơi
+101,26,Sate Lilit,an_vat,Chả cá hoặc thịt quấn quanh que sả nướng.,"Chợ, quán địa phương"
+102,26,Bebek Betutu,mon_chinh,"Vịt tẩm gia vị gói lá, hầm hoặc nướng lâu.",Nhà hàng đặc sản
+103,27,Thịt nướng Hàn Quốc,mon_chinh,"Thịt ba chỉ nướng tại bàn, cuốn rau với kim chi, tương.",Nhà hàng BBQ
+104,27,Tteokbokki,an_vat,Bánh gạo sốt cay ngọt.,Hàng rong Myeongdong
+105,27,Gà rán Hàn Quốc,mon_chinh,"Gà rán giòn phủ sốt, thường ăn kèm bia.",Quán gà rán
+106,27,Bibimbap,mon_chinh,"Cơm trộn rau, thịt, trứng và tương ớt.",Nhà hàng truyền thống
+107,27,Bindaetteok,an_vat,Bánh xèo đậu xanh chiên giòn.,Chợ Gwangjang
+108,28,Sushi,mon_chinh,Cơm trộn giấm với hải sản tươi.,"Chợ Tsukiji, quán sushi băng chuyền"
+109,28,Ramen,mon_chinh,"Mì nước với nhiều loại nước dùng như shoyu, miso, tonkotsu.",Quán ramen khắp nơi
+110,28,Tempura,mon_chinh,Hải sản và rau tẩm bột chiên giòn.,Nhà hàng chuyên tempura
+111,28,Đồ ngọt Nhật,an_vat,"Bánh mochi, bánh cá taiyaki, đồ ngọt vị matcha.","Asakusa, cửa hàng bánh"
+112,29,Matcha,do_uong,Trà xanh bột và đồ ngọt vị matcha nổi tiếng vùng Uji.,"Quán trà, cửa hàng ở Gion, Uji"
+113,29,Kaiseki,mon_chinh,Bữa ăn nhiều món truyền thống trình bày tinh tế.,Nhà hàng truyền thống
+114,29,Đậu phụ Yudofu,mon_chinh,"Đậu phụ nấu trong nồi nước, món chay đặc trưng.",Gần các chùa
+115,29,Wagashi,an_vat,Bánh ngọt truyền thống ăn kèm trà.,Tiệm bánh lâu đời
+116,30,Trà sữa trân châu,do_uong,Thức uống nổi tiếng thế giới có nguồn gốc từ Đài Loan.,Cửa hàng trà sữa khắp nơi
+117,30,Tiểu long bao,mon_chinh,Bánh bao nhỏ nhân thịt có nước súp bên trong.,Nhà hàng dim sum
+118,30,Mì bò Đài Loan,mon_chinh,"Mì với thịt bò hầm mềm, nước dùng đậm.",Quán mì bò
+119,30,Gà rán miếng lớn,an_vat,Miếng gà tẩm bột chiên cỡ lớn.,Chợ đêm
+120,30,Bánh dứa,dac_san_mang_ve,"Bánh nhân dứa, quà phổ biến.",Cửa hàng bánh
+121,31,Tỏi Lý Sơn,dac_san_mang_ve,"Tỏi trồng trên đất núi lửa của đảo, thu hoạch khoảng tháng 2 đến 3.",Chợ và cửa hàng trên đảo
+122,31,Hải sản,mon_chinh,Hải sản tươi đánh bắt quanh đảo.,Quán ăn gần cảng
+123,32,Bánh đa cua,mon_chinh,Bánh đa đỏ nấu với riêu cua.,Quán bình dân trong thành phố
+124,32,Bún tôm,mon_chinh,"Bún nấu cùng tôm, món quen thuộc của người Hải Phòng.",Quán bình dân
+125,32,Bánh mì que,an_vat,"Bánh mì dài nhỏ, phết pa tê và tương ớt cay.","Hàng rong, tiệm bánh mì"
+126,32,Chè bưởi,an_vat,Chè nấu từ cùi bưởi.,Quán chè
+127,32,Bánh bèo,an_vat,Bánh bột gạo hấp ăn kèm nước chấm.,Quán ăn vặt
+128,33,Kẹo dừa,dac_san_mang_ve,"Kẹo làm từ nước cốt dừa, đặc sản nổi tiếng của tỉnh.",Xưởng kẹo dừa
+129,33,Hủ tiếu,mon_chinh,Món ăn sáng phổ biến.,Quán sáng
+130,33,"Hải sản, cá sông",mon_chinh,Món từ cá và hải sản địa phương.,Nhà hàng nổi trên sông
+131,34,Hủ tiếu Mỹ Tho,mon_chinh,"Hủ tiếu sợi dai, nước dùng ngọt, món nổi tiếng nhất của thành phố.",Quán sáng trong thành phố
+132,34,Canh chua cá khô,mon_chinh,Canh chua miền Tây nấu với cá khô.,Quán cơm địa phương
+133,34,Gà nướng đất sét,mon_chinh,Gà bọc đất sét nướng.,Nhà hàng sân vườn
+134,35,Bữa cơm homestay,mon_chinh,Cơm nhà vườn do chủ homestay nấu.,Homestay trên cù lao
+135,35,Món ăn đường phố,an_vat,Các món ăn vặt bày bán ở hàng quán ven đường.,Trung tâm thành phố
+136,35,Món ăn trên nhà hàng nổi,mon_chinh,Bữa ăn trên nhà hàng nổi trên sông.,Ven sông
+137,36,Mực xào dưa leo,mon_chinh,Món hải sản quen thuộc ở Hà Tiên.,Quán hải sản đường Trần Hầu
+138,36,Hải sản,mon_chinh,Hải sản tươi bán dọc đường Trần Hầu.,"Đường Trần Hầu, chợ đêm"
+139,37,Thịt heo rừng,mon_chinh,Món thịt heo rừng của vùng Tây Nguyên.,Quán địa phương
+140,37,Món ăn đường phố,an_vat,Hàng quán quanh đường Trần Phú và khu chợ.,"Đường Trần Phú, chợ"
+141,38,Cá tươi,mon_chinh,Cá đánh bắt ở Bàu Sấu.,Khu nghỉ ở Bàu Sấu
+142,38,Cơm phần,mon_chinh,Bữa ăn đơn giản tại khu nghỉ trong vườn.,Nhà hàng gần trụ sở vườn
+143,39,Or lam,mon_chinh,Món hầm đặc trưng của Luang Prabang.,Nhà hàng Lào
+144,39,Khai phaen,an_vat,Rong sông sấy khô với vừng.,"Chợ, nhà hàng"
+145,39,Khao soi Luang Prabang,mon_chinh,Món bún nước kiểu Luang Prabang.,Quán sáng
+146,39,Cá nướng,mon_chinh,Cá sông nướng.,Quán ven sông
+147,40,Amok cá,mon_chinh,Cá hấp nước cốt dừa và gia vị.,Nhà hàng Khmer
+148,40,Món ăn ven sông,mon_chinh,Nhiều quán ăn dọc đại lộ Sisowath.,Đại lộ Sisowath
+149,41,Dongnae pajeon,mon_chinh,Bánh xèo hành kiểu Dongnae.,Quán ăn Hàn
+150,41,Dwaeji gukbap,mon_chinh,"Canh cơm thịt heo, món đặc trưng Busan.",Quán gukbap
+151,41,Eomuk,an_vat,Chả cá Busan.,"Hàng rong, chợ"
+152,41,Daegu tang,mon_chinh,Canh cá tuyết.,Quán hải sản
+153,41,Bokguk,mon_chinh,Canh cá nóc.,Chỉ ở nhà hàng có giấy phép
+154,42,Bánh mì baguette,an_vat,Bánh mì dài truyền thống của Pháp.,Tiệm bánh khắp thành phố
+155,42,Macaron,an_vat,Bánh hạnh nhân nhiều màu.,Tiệm bánh ngọt
+156,42,Moules frites,mon_chinh,Vẹm hấp ăn kèm khoai tây chiên.,Quán bistro
+157,42,Bữa ăn set menu ở bistro,mon_chinh,Thực đơn cố định nhiều món ở quán bistro.,Quán bistro
+158,43,Hoi chak teen,mon_chinh,Ốc cánh (wing shell) chấm nước sốt cay.,Quán hải sản
+159,43,Ốc hương xào,mon_chinh,"Ốc hương xào ớt, húng quế.",Quán hải sản
+160,43,Cà ri massaman,mon_chinh,Cà ri miền nam Thái vị béo nhẹ.,Nhà hàng Thái
+161,43,Khao mok kai,mon_chinh,Cơm gà kiểu biryani.,Quán Hồi giáo
+162,44,Cà ri massaman,mon_chinh,Cà ri miền nam Thái.,Nhà hàng
+163,44,Khanom chin,mon_chinh,Bún ăn với cà ri cá.,Quán địa phương
+164,44,Hoi chak teen,mon_chinh,Ốc cánh chấm sốt cay.,Quán hải sản
+165,44,Hải sản tươi,mon_chinh,"Cua, tôm, mực, tôm hùm.",Nhà hàng ven biển
+166,45,Bánh tart trứng,an_vat,Bánh tart trứng kiểu Bồ Đào Nha.,"Tiệm bánh ở Taipa, Coloane"
+167,45,Bánh hạnh nhân,dac_san_mang_ve,"Bánh quy hạnh nhân, quà mang về.",Phố ẩm thực
+168,45,Bánh mì kẹp sườn heo,an_vat,Bánh mì kẹp miếng sườn heo chiên.,Quán ở Taipa
+169,45,Galinha à africana,mon_chinh,"Gà nướng sốt kiểu Phi, món Macanese.",Nhà hàng Macanese
+170,45,Serradura,an_vat,Bánh pudding kem và bánh quy vụn.,Tiệm tráng miệng
+171,46,Món Lào,mon_chinh,"Các món Lào phổ biến như gỏi, xôi, thịt nướng.",Quán trong thị trấn
+172,46,Beerlao,do_uong,Bia địa phương của Lào.,Quán ven sông
+173,47,Assam laksa,mon_chinh,Bún nước dùng chua từ me.,"Hàng rong, khu ăn uống"
+174,47,Char kway teow,mon_chinh,Hủ tiếu dẹt xào.,Quán ven đường
+175,47,Nasi kandar,mon_chinh,"Cơm trắng ăn với nhiều loại cà ri, được cho là có nguồn gốc ở Penang.",Quán nasi kandar
+176,47,Oh chien,an_vat,Trứng chiên hàu.,Khu ăn uống
+177,47,Cendol,an_vat,"Tráng miệng đá bào với thạch xanh, nước cốt dừa.",Hàng rong
+178,48,Rượu nấm Mastake,dac_san_mang_ve,Rượu đặc sản ngâm nấm Hed Wai.,Phonsavan
+179,48,Món Lào,mon_chinh,Món ăn Lào đơn giản tại các quán và quán bên hồ.,Phonsavan
+180,49,Jeow mak len,mon_chinh,"Nước chấm cà chua áp chảo với rau thơm, ăn kèm rau hấp.",Quán địa phương
+181,49,Cà phê Lào,do_uong,Cà phê địa phương.,Quán ven sông
+182,49,Lao Lao,do_uong,Rượu gạo địa phương.,Cửa hàng nhỏ
+183,50,Muối ớt Tây Ninh,dac_san_mang_ve,"Muối ớt đặc sản, hợp làm quà.","Chợ, cửa hàng đặc sản"
+184,50,Phở,mon_chinh,"Phở bò, món ăn sáng phổ biến.",Quán sáng trong thành phố
+185,50,Mì hoành thánh,mon_chinh,Mì nước với hoành thánh.,Quán ăn trong thành phố
+186,51,Cua Cà Mau,mon_chinh,Cua biển nổi tiếng của vùng (nhóm bổ sung).,Nhà hàng hải sản
+187,51,Ba khía muối,dac_san_mang_ve,"Ba khía muối mặn, ăn kèm cơm hoặc làm quà (nhóm bổ sung).",Chợ Cà Mau
+188,52,Lẩu,mon_chinh,Các món lẩu miền Tây.,Đường Võ Thị Sáu
+189,52,Đặc sản đồng quê,mon_chinh,"Món đồng quê như chuột đồng, rắn.",Đường Võ Thị Sáu
+190,52,Bánh pía,dac_san_mang_ve,"Bánh nhân đậu xanh, sầu riêng nổi tiếng của Sóc Trăng (nhóm bổ sung).",Cửa hàng đặc sản
+191,53,Som tam,mon_chinh,Gỏi đu đủ kiểu Isaan.,Quán Thái
+192,53,Larb,mon_chinh,Gỏi thịt băm cay kiểu Isaan.,Quán Thái
+193,53,Hải sản tươi,mon_chinh,Hải sản và trái cây sấy của tỉnh Chonburi.,Nhà hàng ven biển
+194,54,Món Isaan,mon_chinh,"Larb, som tam, gà nướng, xôi.",Quán Thái nhỏ
+195,54,Đồ ăn vặt đường phố,an_vat,Hàng rong dọc đường River Kwai.,Đường River Kwai
+196,54,Chuối chiên,an_vat,Chuối chiên bán ở làng Wang Pho.,Làng Wang Pho
+197,55,Bánh mì baguette,an_vat,"Bánh mì kiểu Pháp, ngon nhất ở phía bắc thị trấn.",Phía bắc thị trấn
+198,55,Món Khmer,mon_chinh,Các món Khmer và món Âu.,Nhà hàng trung tâm
+199,55,Sinh tố trái cây,do_uong,"Sinh tố, bánh crepe.",Quán trung tâm
+200,56,Nasi lemak,mon_chinh,Cơm nấu nước cốt dừa ăn kèm sambal.,Quầy hàng gần Underwater World
+201,56,Hải sản,mon_chinh,Hải sản tươi; hỏi trước tính giá theo cân hay theo phần.,Nhà hàng ven biển
+202,56,Cá nướng,mon_chinh,"Cá nướng kiểu Malay, Thái.",Quán nướng
+203,57,Lẩu steamboat,mon_chinh,Lẩu nhúng hợp khí hậu mát.,"Nhà hàng Tanah Rata, Brinchang"
+204,57,Trà và bánh scone,an_vat,Trà BOH địa phương ăn kèm bánh scone.,Quán trà ở đồi chè
+205,57,Dâu tây,an_vat,Dâu tây trồng tại chỗ.,Nông trại
+206,57,Cơm lá chuối kiểu Nam Ấn,mon_chinh,Cơm ăn trên lá chuối với cà ri.,Quán Ấn
+207,58,Gudeg,mon_chinh,Món mít non hầm đặc trưng Yogyakarta.,Quán địa phương
+208,58,Bakpia,dac_san_mang_ve,"Bánh nhân đậu, quà mang về.",Cửa hàng bánh
+209,58,Sego kucing,an_vat,Cơm nắm nhỏ bán ở quầy angkringan.,Quầy angkringan ven đường
+210,59,Bánh Hwangnam,dac_san_mang_ve,Bánh nhân đậu đỏ đặc sản Gyeongju.,Tiệm bánh trung tâm
+211,59,Haejangguk,mon_chinh,"Canh xương heo và tiết, có cả 'phố canh giải rượu'.",Phố haejangguk
+212,59,Sashimi Gampo,mon_chinh,Hải sản tươi ở làng biển Gampo.,Làng Gampo
+213,60,Vịt quay bảy vị,mon_chinh,Vịt quay tẩm lá mắc mật và nhiều gia vị.,Quán ăn trong thành phố
+214,60,Bánh cuốn Cao Bằng,mon_chinh,Bánh cuốn ăn kèm nước canh xương nóng.,Quán sáng
+215,60,Hạt dẻ Trùng Khánh,dac_san_mang_ve,"Hạt dẻ rang, mùa thu.","Chợ, ven đường đi thác"
+216,61,Mắm Châu Đốc,dac_san_mang_ve,Nhiều loại mắm cá nổi tiếng.,Chợ Châu Đốc
+217,61,Bún cá Châu Đốc,mon_chinh,Bún cá nước nghệ thơm.,Quán sáng gần chợ
+218,61,Lẩu mắm,mon_chinh,Lẩu mắm ăn với rau đồng.,Nhà hàng trong thành phố
+219,62,Cơm lam,mon_chinh,Gạo nếp nấu trong ống tre.,"Nhà sàn, homestay"
+220,62,Cá suối nướng,mon_chinh,Cá suối nướng than.,Homestay
+221,62,Rượu cần,do_uong,Rượu uống bằng cần trúc trong dịp vui.,"Homestay, nhà sàn"
+222,63,Vịt Cổ Lũng,mon_chinh,Giống vịt địa phương nổi tiếng.,Homestay
+223,63,Cơm lam,mon_chinh,Gạo nếp nấu trong ống tre.,Homestay
+224,63,Cá suối,mon_chinh,Cá suối nướng hoặc chiên.,Homestay
+225,64,Su su Tam Đảo,mon_chinh,"Rau su su xào tỏi, đặc sản vùng núi.",Nhà hàng thị trấn
+226,64,Gà đồi,mon_chinh,Gà thả đồi nướng hoặc luộc.,Nhà hàng thị trấn
+227,65,Pa pỉnh tộp,mon_chinh,Cá nướng gập kiểu người Thái.,Nhà hàng đặc sản
+228,65,Xôi nếp nương,mon_chinh,Xôi nếp dẻo thơm của vùng núi.,Quán sáng
+229,65,Thịt trâu gác bếp,dac_san_mang_ve,Thịt trâu hun khói.,"Chợ, cửa hàng đặc sản"
+230,66,Nho Ninh Thuận,dac_san_mang_ve,Nho tươi và sản phẩm từ nho.,"Vườn nho, chợ"
+231,66,Bánh căn,an_vat,Bánh đổ khuôn đất ăn với nước chấm.,Quán vỉa hè
+232,66,"Thịt dê, cừu",mon_chinh,"Món dê, cừu của vùng đất nắng gió.",Nhà hàng đặc sản
+233,67,Hải sản tươi,mon_chinh,"Mực, ghẹ, cá đánh bắt quanh đảo.",Nhà hàng trên đảo
+234,67,Mực khô,dac_san_mang_ve,Mực phơi khô làm quà.,Cửa hàng đặc sản
+235,68,Hải sản,mon_chinh,"Ghẹ, mực, ốc đánh bắt tại chỗ.",Nhà hàng ven biển
+236,68,Nem chua Thanh Hóa,dac_san_mang_ve,Nem chua gói lá chuối.,Cửa hàng đặc sản
+237,68,Bánh gai Tứ Trụ,dac_san_mang_ve,Bánh lá gai nhân đậu xanh.,Cửa hàng đặc sản
+238,69,Dim sum,mon_chinh,"Các món điểm tâm hấp, chiên kiểu Quảng Đông.","Tửu lâu, quán trà"
+239,69,Mì hoành thánh,mon_chinh,Mì sợi nhỏ với hoành thánh tôm.,Quán mì
+240,69,Ngỗng quay,mon_chinh,Ngỗng quay da giòn.,Quán đồ quay
+241,69,Bánh tart trứng,an_vat,Bánh tart trứng kiểu Hồng Kông.,Tiệm bánh
+242,70,Mì Hokkien,mon_chinh,Mì xào kiểu Phuket với hải sản.,Phố cổ Phuket
+243,70,Tom yum,mon_chinh,Canh chua cay kiểu Thái.,Nhà hàng Thái
+244,70,Hải sản nướng,mon_chinh,"Tôm, mực, cá nướng.","Chợ hải sản, quán ven biển"
+245,71,Takoyaki,an_vat,Bánh bột nướng nhân bạch tuộc.,Dotonbori
+246,71,Okonomiyaki,mon_chinh,Bánh xèo kiểu Nhật nướng trên chảo gang.,Quán okonomiyaki
+247,71,Kushikatsu,mon_chinh,Xiên chiên tẩm bột.,Shinsekai
+248,72,Thịt heo đen Jeju,mon_chinh,"Thịt heo đen nướng, đặc sản của đảo.",Phố thịt heo đen thành phố Jeju
+249,72,Quýt Jeju (hallabong),dac_san_mang_ve,Quýt ngọt đặc sản của đảo.,Chợ
+250,72,Hải sản của hải nữ,mon_chinh,"Bào ngư, nhím biển do hải nữ (haenyeo) lặn bắt.",Quán ven biển
+251,73,Vịt quay Bắc Kinh,mon_chinh,Vịt quay da giòn cuốn bánh mỏng.,Nhà hàng vịt quay
+252,73,Mì tương đen,mon_chinh,Mì trộn sốt tương đen kiểu Bắc Kinh.,Quán mì
+253,73,Sủi cảo,mon_chinh,"Bánh sủi cảo nhân thịt, rau.",Quán sủi cảo
+254,74,Tiểu long bao,mon_chinh,Bánh bao nhỏ có nước súp bên trong.,Quán ở phố cổ
+255,74,Sinh tiên bao,an_vat,Bánh bao chiên đáy giòn.,Quán ăn sáng
+256,74,Cua lông,mon_chinh,"Cua lông hấp, mùa thu.",Nhà hàng hải sản
+257,75,Hải sản ở chợ cá Sydney,mon_chinh,"Hàu, tôm và cá tươi.",Chợ cá Sydney
+258,75,Bánh nướng nhân thịt (meat pie),an_vat,Món ăn nhanh phổ biến ở Úc.,Tiệm bánh
+259,75,Cà phê flat white và bữa brunch,do_uong,"Văn hóa cà phê, ăn sáng muộn.",Quán cà phê khắp thành phố
+260,76,Mì thuyền,mon_chinh,"Bát mì nhỏ nước dùng đậm, vốn bán trên thuyền.",Quán ven sông
+261,76,Tôm càng sông nướng,mon_chinh,Tôm càng nướng than.,Nhà hàng ven sông
+262,76,Roti sai mai,an_vat,Bánh mỏng cuốn kẹo sợi đường.,Hàng rong
+263,77,Khao soi,mon_chinh,Mì cà ri nước cốt dừa miền bắc Thái.,Quán địa phương
+264,77,Nam ngiao,mon_chinh,Bún nước dùng cà chua cay miền bắc.,Quán sáng
+265,77,Trà và cà phê vùng núi,do_uong,"Trà, cà phê trồng ở vùng núi phía bắc.",Quán cà phê
+266,78,Cơm gà viên,mon_chinh,Cơm gà nắm thành viên tròn.,Phố cổ
+267,78,Nyonya laksa,mon_chinh,Bún cà ri kiểu Peranakan.,Quán Nyonya
+268,78,Cendol gula melaka,an_vat,Chè đá bào với đường thốt nốt.,Hàng rong
+269,78,Satay celup,an_vat,Xiên que nhúng nước sốt đậu phộng.,Quán satay celup
+270,79,Kakinoha-zushi,mon_chinh,"Sushi gói lá hồng, đặc sản Nara.",Quán gần ga
+271,79,Mochi ngải cứu,an_vat,Bánh mochi xanh nhân đậu đỏ.,Phố mua sắm gần ga
+272,80,Hải sản,mon_chinh,Hải sản nướng ở chợ đêm.,"Nhà hàng, quán ăn địa phương"
+273,80,Mango sticky rice,an_vat,Xôi xoài nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+274,80,"Mực, tôm nướng chợ đêm",mon_chinh,Hải sản nướng tại chợ đêm Hua Hin.,"Nhà hàng, quán ăn địa phương"
+275,80,Pla kapong nueng manao,mon_chinh,Cá vược hấp chanh ớt.,"Nhà hàng, quán ăn địa phương"
+276,80,Bánh dừa khanom krok,an_vat,Bánh nướng khuôn nhỏ nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+277,81,Cà ri miền nam Thái,mon_chinh,Cà ri cay kiểu miền nam.,"Nhà hàng, quán ăn địa phương"
+278,81,Hải sản nướng,mon_chinh,Hải sản tươi ven biển.,"Nhà hàng, quán ăn địa phương"
+279,81,Gaeng tai pla,mon_chinh,Cà ri cá miền nam đậm vị.,"Nhà hàng, quán ăn địa phương"
+280,81,Dừa Samui,do_uong,"Dừa tươi, đảo nổi tiếng trồng dừa.","Nhà hàng, quán ăn địa phương"
+281,81,Hải sản làng chài Bophut,mon_chinh,Hải sản nướng ở Fisherman's Village.,"Nhà hàng, quán ăn địa phương"
+282,82,Pad thai,mon_chinh,Hủ tiếu xào kiểu Thái.,"Nhà hàng, quán ăn địa phương"
+283,82,Sinh tố trái cây,do_uong,Sinh tố bán khắp các bãi biển.,"Nhà hàng, quán ăn địa phương"
+284,82,Khao pad sapparot,mon_chinh,Cơm chiên dứa.,"Nhà hàng, quán ăn địa phương"
+285,82,Bánh roti chuối,an_vat,"Bánh roti nhân chuối, sữa đặc.","Nhà hàng, quán ăn địa phương"
+286,83,Món Thái,mon_chinh,Món Thái quen thuộc ở quán ven biển.,"Nhà hàng, quán ăn địa phương"
+287,83,Hải sản,mon_chinh,Hải sản nướng buổi tối.,"Nhà hàng, quán ăn địa phương"
+288,83,Hải sản tươi Sairee,mon_chinh,Nhà hàng hải sản dọc bãi Sairee.,"Nhà hàng, quán ăn địa phương"
+289,83,Món Thái bình dân,mon_chinh,"Pad thai, cà ri ở quán nhỏ.","Nhà hàng, quán ăn địa phương"
+290,84,Khao soi,mon_chinh,Mì cà ri miền bắc.,"Nhà hàng, quán ăn địa phương"
+291,84,Đồ ăn chợ đêm,an_vat,Đồ ăn vặt ở phố đi bộ buổi tối.,"Nhà hàng, quán ăn địa phương"
+292,84,Khao soi gà,mon_chinh,Mì cà ri nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+293,84,Món Yunnan ở bản Santichon,mon_chinh,Món người Hoa vùng Vân Nam.,"Nhà hàng, quán ăn địa phương"
+294,84,Đồ ăn đường phố chợ đêm,an_vat,"Xiên nướng, bánh, sinh tố.","Nhà hàng, quán ăn địa phương"
+295,85,Hải sản,mon_chinh,Hải sản tươi.,"Nhà hàng, quán ăn địa phương"
+296,85,Cà ri xanh,mon_chinh,Cà ri xanh nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+297,85,Gaeng som,mon_chinh,Canh chua cay kiểu miền nam.,"Nhà hàng, quán ăn địa phương"
+298,85,Hải sản chợ đêm Bang Niang,mon_chinh,Hải sản và đồ ăn ở chợ đêm Bang Niang.,"Nhà hàng, quán ăn địa phương"
+299,86,Gà chiên Hat Yai,mon_chinh,Gà chiên giòn đặc trưng.,"Nhà hàng, quán ăn địa phương"
+300,86,Dim sum buổi sáng,an_vat,Điểm tâm kiểu Hoa.,"Nhà hàng, quán ăn địa phương"
+301,86,Khao mok gai,mon_chinh,Cơm gà kiểu Hồi giáo.,"Nhà hàng, quán ăn địa phương"
+302,86,Bánh roti,an_vat,Bánh roti với trà sữa.,"Nhà hàng, quán ăn địa phương"
+303,86,Đồ ăn chợ nổi Khlong Hae,an_vat,"Món ăn bán trên thuyền, chợ họp cuối tuần.","Nhà hàng, quán ăn địa phương"
+304,87,Hải sản nướng,mon_chinh,Hải sản nướng trên bãi biển.,"Nhà hàng, quán ăn địa phương"
+305,87,Roti,an_vat,Bánh roti chuối.,"Nhà hàng, quán ăn địa phương"
+306,87,Cà ri massaman,mon_chinh,"Cà ri vị béo, hơi ngọt.","Nhà hàng, quán ăn địa phương"
+307,87,Sinh tố trái cây,do_uong,Bán khắp Walking Street.,"Nhà hàng, quán ăn địa phương"
+308,88,Món Shan,mon_chinh,Món ăn của người Shan.,"Nhà hàng, quán ăn địa phương"
+309,88,Trà Ban Rak Thai,do_uong,Trà vùng cao.,"Nhà hàng, quán ăn địa phương"
+310,88,Khao soi Shan,mon_chinh,Mì kiểu người Shan.,"Nhà hàng, quán ăn địa phương"
+311,88,Trà Oolong Ban Rak Thai,do_uong,Trà trồng ở bản người Hoa bên hồ.,"Nhà hàng, quán ăn địa phương"
+312,89,Cá sông Mekong,mon_chinh,"Cá sông nướng, hấp.","Nhà hàng, quán ăn địa phương"
+313,89,Món Isaan,mon_chinh,"Gỏi, xôi, gà nướng.","Nhà hàng, quán ăn địa phương"
+314,89,Nem nuong,mon_chinh,Chả nướng cuốn rau kiểu Việt - Thái.,"Nhà hàng, quán ăn địa phương"
+315,89,Cá sông Mekong nướng muối,mon_chinh,Cá nướng ven sông.,"Nhà hàng, quán ăn địa phương"
+316,90,Cua sốt tiêu Kampot,mon_chinh,Cua xào tiêu xanh.,"Nhà hàng, quán ăn địa phương"
+317,90,Hạt tiêu Kampot,dac_san_mang_ve,Tiêu nổi tiếng làm quà.,"Nhà hàng, quán ăn địa phương"
+318,90,Gà xào tiêu xanh,mon_chinh,Gà xào với tiêu xanh Kampot.,"Nhà hàng, quán ăn địa phương"
+319,90,Sầu riêng Kampot,an_vat,Kampot có tượng đài sầu riêng giữa thị trấn.,"Nhà hàng, quán ăn địa phương"
+320,91,Cua sốt tiêu,mon_chinh,"Cua mua ở chợ cua, xào tiêu xanh.","Nhà hàng, quán ăn địa phương"
+321,91,Hải sản nướng,mon_chinh,Hải sản tươi ở chợ cua.,"Nhà hàng, quán ăn địa phương"
+322,91,Mực nướng,mon_chinh,Mực nướng than ở chợ cua.,"Nhà hàng, quán ăn địa phương"
+323,91,Tôm sông nướng,mon_chinh,Tôm nướng chấm muối tiêu chanh.,"Nhà hàng, quán ăn địa phương"
+324,92,Hải sản,mon_chinh,Hải sản nướng ven biển.,"Nhà hàng, quán ăn địa phương"
+325,92,Món Khmer,mon_chinh,"Amok, lok lak.","Nhà hàng, quán ăn địa phương"
+326,92,Bánh mì Campuchia (num pang),an_vat,"Bánh mì kẹp thịt, đồ chua.","Nhà hàng, quán ăn địa phương"
+327,92,Hải sản nướng Otres,mon_chinh,Hải sản trên bãi Otres.,"Nhà hàng, quán ăn địa phương"
+328,93,Cá sông nướng,mon_chinh,Cá sông Mekong.,"Nhà hàng, quán ăn địa phương"
+329,93,Cơm lam Kratie,an_vat,Gạo nếp nấu ống tre.,"Nhà hàng, quán ăn địa phương"
+330,93,Num krok,an_vat,Bánh nước cốt dừa nướng khuôn.,"Nhà hàng, quán ăn địa phương"
+331,93,Cơm lam,an_vat,"Gạo nếp đậu nấu ống tre, đặc sản ven đường.","Nhà hàng, quán ăn địa phương"
+332,94,Khao piak sen,mon_chinh,Bánh canh kiểu Lào.,"Nhà hàng, quán ăn địa phương"
+333,94,Bánh mì Lào,an_vat,Bánh mì kẹp kiểu Lào.,"Nhà hàng, quán ăn địa phương"
+334,94,Larb,mon_chinh,"Gỏi thịt băm thính, món quốc hồn quốc túy Lào.","Nhà hàng, quán ăn địa phương"
+335,94,Xôi nếp Lào,mon_chinh,Xôi đựng trong giỏ tre.,"Nhà hàng, quán ăn địa phương"
+336,94,Bia Lào,do_uong,Bia địa phương nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+337,95,Cà phê Bolaven,do_uong,Cà phê trồng trên cao nguyên.,"Nhà hàng, quán ăn địa phương"
+338,95,Khao piak sen,mon_chinh,Bánh canh kiểu Lào.,"Nhà hàng, quán ăn địa phương"
+339,95,Mì Lào khao poon,mon_chinh,Bún nước cà ri.,"Nhà hàng, quán ăn địa phương"
+340,95,Cà phê Bolaven pha phin,do_uong,"Cà phê đậm, ăn kèm sữa đặc.","Nhà hàng, quán ăn địa phương"
+341,96,Mohinga,mon_chinh,"Bún cá, món ăn sáng quốc dân.","Nhà hàng, quán ăn địa phương"
+342,96,Gỏi lá trà,mon_chinh,"Lahpet thoke, gỏi lá trà lên men.","Nhà hàng, quán ăn địa phương"
+343,96,Shan noodle,mon_chinh,Mì người Shan.,"Nhà hàng, quán ăn địa phương"
+344,96,Trà sữa Myanmar,do_uong,Trà sữa ngọt ở quán trà vỉa hè.,"Nhà hàng, quán ăn địa phương"
+345,97,Cà ri Myanmar,mon_chinh,Cà ri ăn với nhiều món phụ.,"Nhà hàng, quán ăn địa phương"
+346,97,Gỏi lá trà,mon_chinh,Gỏi lá trà lên men.,"Nhà hàng, quán ăn địa phương"
+347,97,Mohinga,mon_chinh,Bún cá ăn sáng.,"Nhà hàng, quán ăn địa phương"
+348,97,Mứt cọ (jaggery),dac_san_mang_ve,Kẹo đường thốt nốt.,"Nhà hàng, quán ăn địa phương"
+349,98,Mì Shan,mon_chinh,Mì kiểu Shan.,"Nhà hàng, quán ăn địa phương"
+350,98,Mohinga,mon_chinh,Bún cá.,"Nhà hàng, quán ăn địa phương"
+351,98,Mì Mandalay (mont di),mon_chinh,Bún gạo trộn hoặc nước kiểu Mandalay.,"Nhà hàng, quán ăn địa phương"
+352,98,Trà sữa,do_uong,Quán trà vỉa hè.,"Nhà hàng, quán ăn địa phương"
+353,99,Cá hồ Inle,mon_chinh,"Cá hồ nướng, hấp.","Nhà hàng, quán ăn địa phương"
+354,99,Mì Shan,mon_chinh,Mì kiểu Shan.,"Nhà hàng, quán ăn địa phương"
+355,99,Cà ri cá hồ,mon_chinh,Cá hồ Inle nấu cà ri.,"Nhà hàng, quán ăn địa phương"
+356,99,Đậu phụ Shan,an_vat,Đậu phụ làm từ đậu gà.,"Nhà hàng, quán ăn địa phương"
+357,100,Hải sản,mon_chinh,Hải sản tươi của làng chài.,"Nhà hàng, quán ăn địa phương"
+358,100,Cà ri cá,mon_chinh,Cà ri cá kiểu Rakhine.,"Nhà hàng, quán ăn địa phương"
+359,100,"Cua, tôm hùm nướng",mon_chinh,Hải sản tươi của làng chài.,"Nhà hàng, quán ăn địa phương"
+360,100,Mì Rakhine (mont di),mon_chinh,Bún nước cay kiểu Rakhine.,"Nhà hàng, quán ăn địa phương"
+361,101,Giá đỗ gà Ipoh,mon_chinh,Gà luộc ăn với giá đỗ giòn.,"Nhà hàng, quán ăn địa phương"
+362,101,Cà phê trắng Ipoh,do_uong,Cà phê rang bơ thực vật.,"Nhà hàng, quán ăn địa phương"
+363,101,Hor fun Ipoh,mon_chinh,"Bánh phở nước gà tôm, sợi mềm.","Nhà hàng, quán ăn địa phương"
+364,101,Bánh tart trứng,an_vat,Bánh tart ở quán cà phê phố cổ.,"Nhà hàng, quán ăn địa phương"
+365,102,Hải sản chợ đêm,mon_chinh,Hải sản chọn tại chỗ.,"Nhà hàng, quán ăn địa phương"
+366,102,Mì tuaran,mon_chinh,Mì trứng xào kiểu Sabah.,"Nhà hàng, quán ăn địa phương"
+367,102,Hinava,mon_chinh,"Gỏi cá sống trộn chanh, gừng của người Kadazan.","Nhà hàng, quán ăn địa phương"
+368,102,Ngau zab mian,mon_chinh,Mì bò kiểu Sabah.,"Nhà hàng, quán ăn địa phương"
+369,103,Sarawak laksa,mon_chinh,Bún laksa kiểu Sarawak.,"Nhà hàng, quán ăn địa phương"
+370,103,Kolo mee,mon_chinh,Mì trộn kiểu Kuching.,"Nhà hàng, quán ăn địa phương"
+371,103,Kek lapis Sarawak,dac_san_mang_ve,Bánh nhiều lớp nhiều màu.,"Nhà hàng, quán ăn địa phương"
+372,103,Ayam pansuh,mon_chinh,Gà nấu trong ống tre.,"Nhà hàng, quán ăn địa phương"
+373,104,Cơm Malay,mon_chinh,Cơm với cà ri ở nhà hàng nổi.,"Nhà hàng, quán ăn địa phương"
+374,104,Cá sông,mon_chinh,Cá sông nướng.,"Nhà hàng, quán ăn địa phương"
+375,104,Nasi lemak,mon_chinh,Cơm nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+376,104,Ikan bakar,mon_chinh,Cá nướng kiểu Malay.,"Nhà hàng, quán ăn địa phương"
+377,105,Hải sản,mon_chinh,Hải sản nướng.,"Nhà hàng, quán ăn địa phương"
+378,105,Roti canai,an_vat,Bánh roti ăn với cà ri.,"Nhà hàng, quán ăn địa phương"
+379,105,Mee goreng,mon_chinh,Mì xào kiểu Malay.,"Nhà hàng, quán ăn địa phương"
+380,105,Bia miễn thuế,do_uong,"Đảo miễn thuế, bia rẻ hơn đất liền.","Nhà hàng, quán ăn địa phương"
+381,106,Nasi goreng,mon_chinh,Cơm chiên kiểu Indonesia.,"Nhà hàng, quán ăn địa phương"
+382,106,Satay,mon_chinh,Thịt xiên nướng sốt đậu phộng.,"Nhà hàng, quán ăn địa phương"
+383,106,Soto Betawi,mon_chinh,Súp bò nước cốt dừa kiểu Betawi.,"Nhà hàng, quán ăn địa phương"
+384,106,Kerak telor,an_vat,Bánh trứng nếp nướng truyền thống Jakarta.,"Nhà hàng, quán ăn địa phương"
+385,107,Batagor,an_vat,"Đậu phụ, chả cá chiên sốt đậu phộng.","Nhà hàng, quán ăn địa phương"
+386,107,Siomay,an_vat,Há cảo cá kiểu Indonesia.,"Nhà hàng, quán ăn địa phương"
+387,107,Mì kocok,mon_chinh,Mì bò nước kiểu Bandung.,"Nhà hàng, quán ăn địa phương"
+388,107,Nasi timbel,mon_chinh,Cơm gói lá chuối kiểu Sunda.,"Nhà hàng, quán ăn địa phương"
+389,108,Ayam taliwang,mon_chinh,Gà nướng cay kiểu Lombok.,"Nhà hàng, quán ăn địa phương"
+390,108,Plecing kangkung,mon_chinh,Rau muống trộn sốt ớt.,"Nhà hàng, quán ăn địa phương"
+391,108,Sate rembiga,mon_chinh,Thịt bò xiên nướng cay.,"Nhà hàng, quán ăn địa phương"
+392,108,Nasi balap puyung,mon_chinh,Cơm gà xé cay kiểu Sasak.,"Nhà hàng, quán ăn địa phương"
+393,109,Mì Aceh,mon_chinh,Mì cay kiểu Aceh.,"Nhà hàng, quán ăn địa phương"
+394,109,Durian Medan,an_vat,Sầu riêng nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+395,109,Soto Medan,mon_chinh,Súp nước cốt dừa với thịt gà hoặc bò.,"Nhà hàng, quán ăn địa phương"
+396,109,Bika ambon,dac_san_mang_ve,Bánh bông lan rỗ nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+397,110,Hải sản,mon_chinh,Hải sản ở chợ đêm Labuan Bajo.,"Nhà hàng, quán ăn địa phương"
+398,110,Nasi campur,mon_chinh,Cơm trộn nhiều món.,"Nhà hàng, quán ăn địa phương"
+399,110,Cá nướng chợ đêm Kampung Ujung,mon_chinh,Cá tươi nướng ở Labuan Bajo.,"Nhà hàng, quán ăn địa phương"
+400,110,Kopi Flores,do_uong,Cà phê đảo Flores.,"Nhà hàng, quán ăn địa phương"
+401,111,Bakso Malang,mon_chinh,Súp thịt viên.,"Nhà hàng, quán ăn địa phương"
+402,111,Táo Malang,an_vat,Táo trồng ở vùng Batu.,"Nhà hàng, quán ăn địa phương"
+403,111,Bakso bakar,an_vat,Thịt viên nướng.,"Nhà hàng, quán ăn địa phương"
+404,111,Rawon,mon_chinh,Súp bò đen nấu hạt keluak kiểu Đông Java.,"Nhà hàng, quán ăn địa phương"
+405,112,Adobo,mon_chinh,"Thịt hầm giấm, xì dầu.","Nhà hàng, quán ăn địa phương"
+406,112,Halo-halo,an_vat,Chè đá bào thập cẩm.,"Nhà hàng, quán ăn địa phương"
+407,112,Sinigang,mon_chinh,Canh chua me.,"Nhà hàng, quán ăn địa phương"
+408,112,Lumpia,an_vat,Chả giò kiểu Philippines.,"Nhà hàng, quán ăn địa phương"
+409,112,Lechon kawali,mon_chinh,Thịt ba chỉ chiên giòn.,"Nhà hàng, quán ăn địa phương"
+410,113,Lechon Cebu,mon_chinh,Heo quay nguyên con.,"Nhà hàng, quán ăn địa phương"
+411,113,Xoài sấy,dac_san_mang_ve,Xoài sấy làm quà.,"Nhà hàng, quán ăn địa phương"
+412,113,Puso,mon_chinh,Cơm nắm gói lá dừa.,"Nhà hàng, quán ăn địa phương"
+413,113,Sutukil,mon_chinh,"Cá chế biến ba kiểu: nướng, canh, gỏi.","Nhà hàng, quán ăn địa phương"
+414,114,Hải sản ở D'Talipapa,mon_chinh,Mua hải sản ở chợ rồi nhờ quán chế biến.,"Nhà hàng, quán ăn địa phương"
+415,114,Calamansi muffin,an_vat,Bánh vị tắc.,"Nhà hàng, quán ăn địa phương"
+416,114,Chorizo burger,mon_chinh,Burger xúc xích nổi tiếng đảo.,"Nhà hàng, quán ăn địa phương"
+417,114,Sinh tố xoài,do_uong,Xoài Philippines.,"Nhà hàng, quán ăn địa phương"
+418,115,Hải sản,mon_chinh,Hải sản tươi.,"Nhà hàng, quán ăn địa phương"
+419,115,Tamilok,an_vat,"Món sâu gỗ ngâm giấm, đặc sản lạ.","Nhà hàng, quán ăn địa phương"
+420,115,Chao long,mon_chinh,"Phở kiểu Puerto Princesa, gốc từ người Việt tị nạn.","Nhà hàng, quán ăn địa phương"
+421,115,Bánh mì Việt,an_vat,Ảnh hưởng của cộng đồng người Việt ở Palawan.,"Nhà hàng, quán ăn địa phương"
+422,116,Dâu tây,an_vat,Dâu tây hái ở trang trại La Trinidad.,"Nhà hàng, quán ăn địa phương"
+423,116,Ube jam,dac_san_mang_ve,Mứt khoai môn tím.,"Nhà hàng, quán ăn địa phương"
+424,116,Strawberry taho,an_vat,Tào phớ với siro dâu.,"Nhà hàng, quán ăn địa phương"
+425,116,Pinikpikan,mon_chinh,Canh gà kiểu người Cordillera.,"Nhà hàng, quán ăn địa phương"
+426,117,Empanada Vigan,an_vat,"Bánh empanada chiên nhân trứng, đu đủ.","Nhà hàng, quán ăn địa phương"
+427,117,Longganisa,mon_chinh,Xúc xích kiểu Vigan.,"Nhà hàng, quán ăn địa phương"
+428,117,Vigan longganisa,mon_chinh,Xúc xích tỏi.,"Nhà hàng, quán ăn địa phương"
+429,117,Bagnet,mon_chinh,Thịt heo chiên giòn kiểu Ilocos.,"Nhà hàng, quán ăn địa phương"
+430,117,Okoy,an_vat,Bánh tôm chiên.,"Nhà hàng, quán ăn địa phương"
+431,118,Sầu riêng Davao,an_vat,Sầu riêng nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+432,118,Kinilaw,mon_chinh,Gỏi cá sống trộn giấm.,"Nhà hàng, quán ăn địa phương"
+433,118,"Măng cụt, chôm chôm",an_vat,Trái cây mùa Kadayawan.,"Nhà hàng, quán ăn địa phương"
+434,118,Cá ngừ nướng,mon_chinh,Davao gần cảng cá ngừ General Santos.,"Nhà hàng, quán ăn địa phương"
+435,119,Ambuyat,mon_chinh,Món bột cọ sago ăn với nước chấm.,"Nhà hàng, quán ăn địa phương"
+436,119,Nasi katok,mon_chinh,Cơm gà rán bình dân.,"Nhà hàng, quán ăn địa phương"
+437,119,Đồ ăn chợ đêm Gadong,an_vat,"Xiên nướng, bánh ngọt Malay.","Nhà hàng, quán ăn địa phương"
+438,120,Dim sum,mon_chinh,Điểm tâm Quảng Đông.,"Nhà hàng, quán ăn địa phương"
+439,120,Ngỗng quay,mon_chinh,Ngỗng quay da giòn.,"Nhà hàng, quán ăn địa phương"
+440,120,Xá xíu,mon_chinh,Thịt heo xá xíu Quảng Đông.,"Nhà hàng, quán ăn địa phương"
+441,120,Cháo Quảng Đông,mon_chinh,Cháo nhuyễn ăn sáng.,"Nhà hàng, quán ăn địa phương"
+442,120,Chè hai sữa (song bì nãi),an_vat,Pudding sữa hấp.,"Nhà hàng, quán ăn địa phương"
+443,121,Món Quảng Đông,mon_chinh,"Dim sum, đồ quay.","Nhà hàng, quán ăn địa phương"
+444,121,Hải sản,mon_chinh,Hải sản ven biển.,"Nhà hàng, quán ăn địa phương"
+445,121,Hàu nướng Sa Tỉnh,mon_chinh,Hàu nướng tỏi.,"Nhà hàng, quán ăn địa phương"
+446,121,"Trà sữa, đồ uống hiện đại",do_uong,Thâm Quyến là quê hương nhiều chuỗi trà sữa.,"Nhà hàng, quán ăn địa phương"
+447,122,Bún Quế Lâm,mon_chinh,Bún gạo nước dùng đậm.,"Nhà hàng, quán ăn địa phương"
+448,122,Cá sông Ly,mon_chinh,Cá hấp bia.,"Nhà hàng, quán ăn địa phương"
+449,122,Bánh trôi nước Quế Lâm,an_vat,Bánh trôi đặc sản.,"Nhà hàng, quán ăn địa phương"
+450,122,Mã thầy,an_vat,Củ năng tươi đặc sản.,"Nhà hàng, quán ăn địa phương"
+451,123,Cá bia,mon_chinh,Cá nấu bia đặc sản.,"Nhà hàng, quán ăn địa phương"
+452,123,Bánh gạo,an_vat,Bánh nếp địa phương.,"Nhà hàng, quán ăn địa phương"
+453,123,Ốc sông Ly nhồi thịt (điền loa),mon_chinh,Ốc nhồi thịt kiểu Dương Sóc.,"Nhà hàng, quán ăn địa phương"
+454,123,Bún gạo Quế Lâm,mon_chinh,Bún nước đậm.,"Nhà hàng, quán ăn địa phương"
+455,124,Bún qua cầu,mon_chinh,"Bún nhúng nước dùng nóng, đặc sản Vân Nam.","Nhà hàng, quán ăn địa phương"
+456,124,Bánh hoa tươi,an_vat,Bánh nhân hoa hồng.,"Nhà hàng, quán ăn địa phương"
+457,124,Gà hấp nồi đất (khí oa kê),mon_chinh,Gà hấp trong nồi đất đặc biệt.,"Nhà hàng, quán ăn địa phương"
+458,124,Nấm rừng Vân Nam,mon_chinh,Lẩu nấm mùa mưa.,"Nhà hàng, quán ăn địa phương"
+459,125,Bánh Nạp Tây,an_vat,Bánh nướng kiểu Lệ Giang.,"Nhà hàng, quán ăn địa phương"
+460,125,Lẩu thịt bò Tây Tạng,mon_chinh,Lẩu vùng cao.,"Nhà hàng, quán ăn địa phương"
+461,125,Bánh Lệ Giang (Lệ Giang bá bá),an_vat,Bánh nướng nhiều lớp.,"Nhà hàng, quán ăn địa phương"
+462,125,Thịt bò khô Yak,dac_san_mang_ve,Thịt bò Tây Tạng sấy.,"Nhà hàng, quán ăn địa phương"
+463,126,Phô mai nhũ phiến,an_vat,Phô mai sữa của người Bạch.,"Nhà hàng, quán ăn địa phương"
+464,126,Cá hồ Nhĩ Hải,mon_chinh,Cá hấp chua cay.,"Nhà hàng, quán ăn địa phương"
+465,126,Bánh Hỉ Châu,an_vat,Bánh nướng giòn nhân ngọt hoặc mặn.,"Nhà hàng, quán ăn địa phương"
+466,126,Trà ba lớp (tam đạo trà),do_uong,"Nghi thức trà của người Bạch: đắng, ngọt, dư vị.","Nhà hàng, quán ăn địa phương"
+467,127,Lẩu Tứ Xuyên,mon_chinh,Lẩu cay tê với tiêu Tứ Xuyên.,"Nhà hàng, quán ăn địa phương"
+468,127,Đậu phụ Ma Bà,mon_chinh,Đậu phụ sốt cay.,"Nhà hàng, quán ăn địa phương"
+469,127,Gà Cung Bảo,mon_chinh,Gà xào lạc cay.,"Nhà hàng, quán ăn địa phương"
+470,127,Mì Đam Đam,mon_chinh,Mì trộn cay.,"Nhà hàng, quán ăn địa phương"
+471,127,Xuyên xuyên hương,an_vat,Xiên que nhúng lẩu cay.,"Nhà hàng, quán ăn địa phương"
+472,128,Thịt kẹp bánh mì (Nhục giáp mô),an_vat,Bánh mì kẹp thịt hầm.,"Nhà hàng, quán ăn địa phương"
+473,128,Mì Biang Biang,mon_chinh,Mì sợi bản to.,"Nhà hàng, quán ăn địa phương"
+474,128,Bánh bao canh Tây An (dương nhục phao mô),mon_chinh,Bánh xé vụn chan canh thịt cừu.,"Nhà hàng, quán ăn địa phương"
+475,128,Lương bì,mon_chinh,Mì lạnh trộn.,"Nhà hàng, quán ăn địa phương"
+476,129,Cá Tây Hồ sốt giấm,mon_chinh,Cá chép sốt giấm chua ngọt.,"Nhà hàng, quán ăn địa phương"
+477,129,Trà Long Tỉnh,do_uong,Trà xanh nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+478,129,Thịt Đông Pha,mon_chinh,Thịt ba chỉ kho mềm.,"Nhà hàng, quán ăn địa phương"
+479,129,Tôm nõn trà Long Tỉnh,mon_chinh,Tôm xào lá trà Long Tỉnh.,"Nhà hàng, quán ăn địa phương"
+480,130,Cá sóc,mon_chinh,Cá chiên sốt chua ngọt hình con sóc.,"Nhà hàng, quán ăn địa phương"
+481,130,Bánh Tô Châu,an_vat,Bánh ngọt truyền thống.,"Nhà hàng, quán ăn địa phương"
+482,130,Mì Tô Châu,mon_chinh,Mì nước dùng trong với nhiều loại topping.,"Nhà hàng, quán ăn địa phương"
+483,130,Bánh trung thu Tô Châu,dac_san_mang_ve,Vỏ nhiều lớp giòn.,"Nhà hàng, quán ăn địa phương"
+484,131,Chả hàu (oyster omelette),an_vat,Trứng chiên hàu.,"Nhà hàng, quán ăn địa phương"
+485,131,Mì sa trà,mon_chinh,Mì nước sốt sa tế.,"Nhà hàng, quán ăn địa phương"
+486,131,Thạch sâu biển (thổ duẩn đông),an_vat,Thạch làm từ một loại sâu biển.,"Nhà hàng, quán ăn địa phương"
+487,131,Bánh pía Hạ Môn,dac_san_mang_ve,Bánh nhân đậu.,"Nhà hàng, quán ăn địa phương"
+488,132,Lẩu Trùng Khánh,mon_chinh,Lẩu bò cay tê.,"Nhà hàng, quán ăn địa phương"
+489,132,Mì cay Trùng Khánh,mon_chinh,Mì xiao mian cay.,"Nhà hàng, quán ăn địa phương"
+490,132,Mì chua cay (toan lạt phấn),an_vat,Miến khoai lang chua cay.,"Nhà hàng, quán ăn địa phương"
+491,132,Cá nướng Vạn Châu,mon_chinh,Cá nướng sốt cay trên khay.,"Nhà hàng, quán ăn địa phương"
+492,133,Xúc xích đỏ,an_vat,Xúc xích kiểu Nga.,"Nhà hàng, quán ăn địa phương"
+493,133,Sủi cảo,mon_chinh,Sủi cảo phương bắc.,"Nhà hàng, quán ăn địa phương"
+494,133,Kem Mã Điệp Nhĩ,an_vat,Kem que bán ngoài trời cả mùa đông.,"Nhà hàng, quán ăn địa phương"
+495,133,Thịt heo chiên sốt chua ngọt (oa bao nhục),mon_chinh,Món đặc trưng Đông Bắc.,"Nhà hàng, quán ăn địa phương"
+496,134,Hải sản,mon_chinh,"Ngao, cua xào.","Nhà hàng, quán ăn địa phương"
+497,134,Bia Thanh Đảo,do_uong,Bia tươi nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+498,134,Ngao xào (cáp lỵ),mon_chinh,"Ngao xào cay, ăn với bia.","Nhà hàng, quán ăn địa phương"
+499,134,Bánh bao hải sản,mon_chinh,Bánh bao nhân hải sản.,"Nhà hàng, quán ăn địa phương"
+500,135,Hải sản,mon_chinh,Hải sản ở chợ hải sản.,"Nhà hàng, quán ăn địa phương"
+501,135,Cơm dừa,an_vat,Cơm nếp nấu trong trái dừa.,"Nhà hàng, quán ăn địa phương"
+502,135,Gà Văn Xương,mon_chinh,Gà luộc đặc sản Hải Nam.,"Nhà hàng, quán ăn địa phương"
+503,135,Canh chua cá Hải Nam,mon_chinh,Canh chua kiểu Hải Nam.,"Nhà hàng, quán ăn địa phương"
+504,136,Mì Đam Tử (Danzai),mon_chinh,Mì nước tôm nhỏ.,"Nhà hàng, quán ăn địa phương"
+505,136,Bánh quan tài,an_vat,Bánh mì chiên nhồi súp kem.,"Nhà hàng, quán ăn địa phương"
+506,136,Cháo cá măng (sư mục ngư),mon_chinh,Cháo cá măng sữa ăn sáng.,"Nhà hàng, quán ăn địa phương"
+507,136,Bánh xoài đá bào,an_vat,Đá bào xoài mùa hè.,"Nhà hàng, quán ăn địa phương"
+508,137,Đồ ăn chợ đêm Lục Hợp,an_vat,"Hải sản, nước ép đu đủ sữa.","Nhà hàng, quán ăn địa phương"
+509,137,Hải sản Kỳ Tân,mon_chinh,Hải sản trên đảo Kỳ Tân.,"Nhà hàng, quán ăn địa phương"
+510,137,Mực luộc chấm,mon_chinh,Hải sản đảo Kỳ Tân.,"Nhà hàng, quán ăn địa phương"
+511,137,Đu đủ sữa,do_uong,Nước ép đu đủ sữa nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+512,138,Hoành thánh Hoa Liên,mon_chinh,Hoành thánh nhỏ.,"Nhà hàng, quán ăn địa phương"
+513,138,Bánh mochi Hoa Liên,dac_san_mang_ve,Bánh mochi làm quà.,"Nhà hàng, quán ăn địa phương"
+514,138,Bánh chiên hành,an_vat,Bánh hành chiên đường phố.,"Nhà hàng, quán ăn địa phương"
+515,138,Món thổ dân nướng,mon_chinh,"Thịt heo rừng, cơm ống tre ở chợ đêm Đông Đại Môn.","Nhà hàng, quán ăn địa phương"
+516,139,Cơm ống tre,mon_chinh,Cơm nấu ống tre của người bản địa.,"Nhà hàng, quán ăn địa phương"
+517,139,Heo rừng nướng,mon_chinh,Món nướng thổ dân.,"Nhà hàng, quán ăn địa phương"
+518,139,Kê nướng,an_vat,Món nướng thổ dân.,"Nhà hàng, quán ăn địa phương"
+519,140,Jajangmyeon,mon_chinh,"Mì tương đen, ra đời ở khu phố Tàu Incheon.","Nhà hàng, quán ăn địa phương"
+520,140,Hải sản,mon_chinh,Hải sản chợ cá.,"Nhà hàng, quán ăn địa phương"
+521,140,Mì lạnh Incheon (jjolmyeon),mon_chinh,"Mì dai trộn cay, ra đời ở Incheon.","Nhà hàng, quán ăn địa phương"
+522,140,Bánh bao Gonggal-ppang,an_vat,Bánh rỗng ruột ở khu phố Tàu.,"Nhà hàng, quán ăn địa phương"
+523,141,Bibimbap Jeonju,mon_chinh,Cơm trộn trứ danh.,"Nhà hàng, quán ăn địa phương"
+524,141,Kongnamul gukbap,mon_chinh,Canh cơm giá đỗ.,"Nhà hàng, quán ăn địa phương"
+525,141,Makgeolli,do_uong,"Rượu gạo đục, quán makgeolli kèm nhiều món nhắm.","Nhà hàng, quán ăn địa phương"
+526,141,Bánh PNB choco,dac_san_mang_ve,"Bánh sô-cô-la nhân kem, quà đặc trưng Jeonju.","Nhà hàng, quán ăn địa phương"
+527,142,Sườn bò nướng Suwon,mon_chinh,Galbi Suwon nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+528,142,Gà rán phố gà,mon_chinh,Phố gà rán gần pháo đài.,"Nhà hàng, quán ăn địa phương"
+529,142,Gà rán Tongdak,mon_chinh,Gà rán nguyên con ở phố gà gần cổng Paldalmun.,"Nhà hàng, quán ăn địa phương"
+530,142,Galbi Suwon,mon_chinh,Sườn bò ướp nướng.,"Nhà hàng, quán ăn địa phương"
+531,143,Okonomiyaki Hiroshima,mon_chinh,Bánh xèo nhiều lớp có mì.,"Nhà hàng, quán ăn địa phương"
+532,143,Hàu Hiroshima,mon_chinh,"Hàu nướng, chiên.","Nhà hàng, quán ăn địa phương"
+533,143,Momiji manju,dac_san_mang_ve,"Bánh hình lá phong nhân đậu đỏ, đặc sản Miyajima.","Nhà hàng, quán ăn địa phương"
+534,143,Tsukemen Hiroshima,mon_chinh,Mì chấm nước sốt cay.,"Nhà hàng, quán ăn địa phương"
+535,144,Ramen miso,mon_chinh,Mì ramen nước miso.,"Nhà hàng, quán ăn địa phương"
+536,144,Thịt cừu nướng Jingisukan,mon_chinh,Thịt cừu nướng chảo.,"Nhà hàng, quán ăn địa phương"
+537,144,Súp cà ri Sapporo,mon_chinh,"Súp cà ri với rau củ, gà.","Nhà hàng, quán ăn địa phương"
+538,144,Cua Hokkaido,mon_chinh,"Cua tuyết, cua lông ở chợ Nijo.","Nhà hàng, quán ăn địa phương"
+539,144,Bánh Shiroi Koibito,dac_san_mang_ve,Bánh quy kẹp sô-cô-la trắng.,"Nhà hàng, quán ăn địa phương"
+540,145,Ramen Hakata,mon_chinh,Ramen nước xương heo.,"Nhà hàng, quán ăn địa phương"
+541,145,Mentaiko,dac_san_mang_ve,Trứng cá tuyết cay.,"Nhà hàng, quán ăn địa phương"
+542,145,Motsunabe,mon_chinh,Lẩu lòng bò.,"Nhà hàng, quán ăn địa phương"
+543,145,Mizutaki,mon_chinh,Lẩu gà nước trong.,"Nhà hàng, quán ăn địa phương"
+544,146,Hitsumabushi,mon_chinh,Cơm lươn nướng ăn ba kiểu.,"Nhà hàng, quán ăn địa phương"
+545,146,Miso katsu,mon_chinh,Thịt heo chiên sốt miso.,"Nhà hàng, quán ăn địa phương"
+546,146,Tebasaki,mon_chinh,Cánh gà chiên tẩm sốt cay ngọt.,"Nhà hàng, quán ăn địa phương"
+547,146,Kishimen,mon_chinh,Mì sợi dẹt.,"Nhà hàng, quán ăn địa phương"
+548,146,Miso nikomi udon,mon_chinh,Mì udon nấu miso đỏ.,"Nhà hàng, quán ăn địa phương"
+549,147,Trứng đen Owakudani,an_vat,Trứng luộc trong suối lưu huỳnh.,"Nhà hàng, quán ăn địa phương"
+550,147,Bữa kaiseki ở ryokan,mon_chinh,Bữa nhiều món kiểu Nhật.,"Nhà hàng, quán ăn địa phương"
+551,147,Đậu phụ Hakone,mon_chinh,Đậu phụ làm từ nước suối.,"Nhà hàng, quán ăn địa phương"
+552,147,Soba Hakone,mon_chinh,Mì kiều mạch.,"Nhà hàng, quán ăn địa phương"
+553,148,Yuba,mon_chinh,Váng đậu đặc sản Nikko.,"Nhà hàng, quán ăn địa phương"
+554,148,Soba,mon_chinh,Mì kiều mạch.,"Nhà hàng, quán ăn địa phương"
+555,148,Bánh yokan Nikko,dac_san_mang_ve,Thạch đậu đỏ.,"Nhà hàng, quán ăn địa phương"
+556,148,Yuba don,mon_chinh,Cơm với váng đậu.,"Nhà hàng, quán ăn địa phương"
+557,149,Hải sản chợ Omicho,mon_chinh,Cơm hải sản tươi.,"Nhà hàng, quán ăn địa phương"
+558,149,Kem dát vàng,an_vat,Kem phủ vàng lá.,"Nhà hàng, quán ăn địa phương"
+559,149,Kaisendon,mon_chinh,Cơm hải sản ở chợ Omicho.,"Nhà hàng, quán ăn địa phương"
+560,149,Jibuni,mon_chinh,Vịt hầm truyền thống Kanazawa.,"Nhà hàng, quán ăn địa phương"
+561,149,Oden Kanazawa,mon_chinh,Lẩu oden có cua mùa đông.,"Nhà hàng, quán ăn địa phương"
+562,150,Goya champuru,mon_chinh,"Mướp đắng xào trứng, đậu.","Nhà hàng, quán ăn địa phương"
+563,150,Soba Okinawa,mon_chinh,Mì sợi dày nước xương.,"Nhà hàng, quán ăn địa phương"
+564,150,Taco rice,mon_chinh,"Cơm với nhân taco, ảnh hưởng Mỹ.","Nhà hàng, quán ăn địa phương"
+565,150,Umibudo,an_vat,Rong nho biển.,"Nhà hàng, quán ăn địa phương"
+566,150,Bánh beni imo tart,dac_san_mang_ve,Bánh khoai lang tím.,"Nhà hàng, quán ăn địa phương"
+567,151,Món phố Tàu,mon_chinh,"Bánh bao, mì xào.","Nhà hàng, quán ăn địa phương"
+568,151,Ramen gia kei,mon_chinh,Ramen kiểu Yokohama.,"Nhà hàng, quán ăn địa phương"
+569,151,Bánh bao thịt khu phố Tàu,an_vat,Nikuman nóng hổi.,"Nhà hàng, quán ăn địa phương"
+570,151,Napolitan,mon_chinh,"Mì Ý sốt cà chua kiểu Nhật, ra đời ở Yokohama.","Nhà hàng, quán ăn địa phương"
+571,152,Bò Kobe,mon_chinh,Thịt bò vân mỡ nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+572,152,Bánh ngọt kiểu Âu,an_vat,Tiệm bánh ở Kitano.,"Nhà hàng, quán ăn địa phương"
+573,152,Akashiyaki,an_vat,Bánh trứng bạch tuộc chấm nước dùng.,"Nhà hàng, quán ăn địa phương"
+574,152,Rượu sake Nada,do_uong,Vùng Nada có nhiều xưởng sake.,"Nhà hàng, quán ăn địa phương"
+575,153,Bò Hida,mon_chinh,Thịt bò vùng Hida.,"Nhà hàng, quán ăn địa phương"
+576,153,Mitarashi dango,an_vat,Bánh nếp xiên nướng xì dầu.,"Nhà hàng, quán ăn địa phương"
+577,153,Hida soba,mon_chinh,Mì kiều mạch.,"Nhà hàng, quán ăn địa phương"
+578,153,Sake Hida,do_uong,Thử rượu ở các xưởng trong phố cổ.,"Nhà hàng, quán ăn địa phương"
+579,154,Shirasu-don,mon_chinh,Cơm cá trắng nhỏ.,"Nhà hàng, quán ăn địa phương"
+580,154,Bánh dove Hato Sabure,dac_san_mang_ve,Bánh quy hình chim bồ câu.,"Nhà hàng, quán ăn địa phương"
+581,154,Bánh mì nướng hình Đại Phật,an_vat,Đồ ăn vặt phố Komachi.,"Nhà hàng, quán ăn địa phương"
+582,154,Cơm cá shirasu,mon_chinh,"Cá trắng nhỏ tươi, đặc sản vùng biển Shonan.","Nhà hàng, quán ăn địa phương"
+583,155,Bơ gà (butter chicken),mon_chinh,Gà nấu sốt cà chua bơ.,"Nhà hàng, quán ăn địa phương"
+584,155,Chaat,an_vat,Đồ ăn vặt chua cay đường phố.,"Nhà hàng, quán ăn địa phương"
+585,155,Chole bhature,mon_chinh,Đậu gà cà ri ăn với bánh chiên phồng.,"Nhà hàng, quán ăn địa phương"
+586,155,Parathas Chandni Chowk,an_vat,Bánh mì dẹt chiên nhồi nhân ở ngõ Paranthe Wali.,"Nhà hàng, quán ăn địa phương"
+587,155,Biryani,mon_chinh,Cơm gia vị nấu thịt.,"Nhà hàng, quán ăn địa phương"
+588,156,Petha,dac_san_mang_ve,Kẹo bí đao đặc sản Agra.,"Nhà hàng, quán ăn địa phương"
+589,156,Món Mughlai,mon_chinh,"Cà ri, biryani kiểu Mughal.","Nhà hàng, quán ăn địa phương"
+590,156,Bedai và jalebi,an_vat,Bánh chiên ăn sáng với bánh ngọt xoắn.,"Nhà hàng, quán ăn địa phương"
+591,156,Mughlai paratha,mon_chinh,"Bánh dẹt nhồi trứng, thịt.","Nhà hàng, quán ăn địa phương"
+592,157,Dal baati churma,mon_chinh,Bánh bột nướng ăn với đậu.,"Nhà hàng, quán ăn địa phương"
+593,157,Lassi,do_uong,Sữa chua uống.,"Nhà hàng, quán ăn địa phương"
+594,157,Pyaaz kachori,an_vat,Bánh chiên nhân hành.,"Nhà hàng, quán ăn địa phương"
+595,157,Laal maas,mon_chinh,Thịt cừu sốt ớt đỏ Rajasthan.,"Nhà hàng, quán ăn địa phương"
+596,158,Vada pav,an_vat,Bánh mì kẹp khoai chiên.,"Nhà hàng, quán ăn địa phương"
+597,158,Pav bhaji,mon_chinh,Rau củ nghiền ăn với bánh mì.,"Nhà hàng, quán ăn địa phương"
+598,158,Bhel puri,an_vat,Gạo phồng trộn chua ngọt ở bãi Chowpatty.,"Nhà hàng, quán ăn địa phương"
+599,158,Cà ri cá Malvani,mon_chinh,Cà ri cá nước cốt dừa.,"Nhà hàng, quán ăn địa phương"
+600,159,Lassi,do_uong,Sữa chua uống.,"Nhà hàng, quán ăn địa phương"
+601,159,Kachori,an_vat,Bánh chiên nhân đậu.,"Nhà hàng, quán ăn địa phương"
+602,159,Banarasi paan,an_vat,Trầu lá gói gia vị.,"Nhà hàng, quán ăn địa phương"
+603,159,Malaiyyo,an_vat,Bọt sữa ngọt chỉ có mùa đông.,"Nhà hàng, quán ăn địa phương"
+604,160,Momo,an_vat,Bánh bao nhân thịt hoặc rau.,"Nhà hàng, quán ăn địa phương"
+605,160,Dal bhat,mon_chinh,"Cơm với súp đậu, rau.","Nhà hàng, quán ăn địa phương"
+606,160,Thakali thali,mon_chinh,Mâm cơm nhiều món kiểu Thakali.,"Nhà hàng, quán ăn địa phương"
+607,160,Trà sữa masala (chiya),do_uong,Trà sữa gia vị.,"Nhà hàng, quán ăn địa phương"
+608,160,Juju dhau,an_vat,Sữa chua 'vua' của Bhaktapur.,"Nhà hàng, quán ăn địa phương"
+609,161,Momo,an_vat,Bánh bao kiểu Nepal.,"Nhà hàng, quán ăn địa phương"
+610,161,Dal bhat,mon_chinh,Cơm với súp đậu.,"Nhà hàng, quán ăn địa phương"
+611,161,Momo chiên,an_vat,Momo chiên giòn.,"Nhà hàng, quán ăn địa phương"
+612,161,Cá hồ Phewa,mon_chinh,Cá chiên ven hồ.,"Nhà hàng, quán ăn địa phương"
+613,162,Cơm cà ri Sri Lanka,mon_chinh,Cơm với nhiều loại cà ri.,"Nhà hàng, quán ăn địa phương"
+614,162,Hoppers,an_vat,Bánh bột gạo hình chén.,"Nhà hàng, quán ăn địa phương"
+615,162,Kottu roti,mon_chinh,"Bánh roti thái nhỏ xào với rau, trứng, thịt.","Nhà hàng, quán ăn địa phương"
+616,162,Cua cà ri Sri Lanka,mon_chinh,Cua cà ri cay.,"Nhà hàng, quán ăn địa phương"
+617,163,Cơm cà ri,mon_chinh,"Cơm với cà ri rau, cá.","Nhà hàng, quán ăn địa phương"
+618,163,Trà Ceylon,do_uong,Trà trồng ở vùng núi.,"Nhà hàng, quán ăn địa phương"
+619,163,Hoppers trứng,an_vat,Bánh chén bột gạo có trứng.,"Nhà hàng, quán ăn địa phương"
+620,163,Lamprais,mon_chinh,Cơm gói lá chuối kiểu Hà Lan - Sri Lanka.,"Nhà hàng, quán ăn địa phương"
+621,164,Shawarma,an_vat,Thịt nướng cuộn bánh mì dẹt.,"Nhà hàng, quán ăn địa phương"
+622,164,Chà là,dac_san_mang_ve,Chà là sấy làm quà.,"Nhà hàng, quán ăn địa phương"
+623,164,Al machboos,mon_chinh,Cơm gia vị với gà hoặc cừu.,"Nhà hàng, quán ăn địa phương"
+624,164,"Kem lạc đà, sữa lạc đà",an_vat,Đặc sản vùng vịnh.,"Nhà hàng, quán ăn địa phương"
+625,164,Cà phê Ả Rập (gahwa) và chà là,do_uong,Nghi thức tiếp khách.,"Nhà hàng, quán ăn địa phương"
+626,165,Machboos,mon_chinh,Cơm gia vị với thịt.,"Nhà hàng, quán ăn địa phương"
+627,165,Luqaimat,an_vat,Bánh viên chiên rưới mật chà là.,"Nhà hàng, quán ăn địa phương"
+628,165,Harees,mon_chinh,Lúa mì hầm thịt.,"Nhà hàng, quán ăn địa phương"
+629,165,"Hummus, falafel",an_vat,Món Trung Đông phổ biến.,"Nhà hàng, quán ăn địa phương"
+630,166,Kebab,mon_chinh,Thịt nướng kiểu Thổ.,"Nhà hàng, quán ăn địa phương"
+631,166,Baklava,an_vat,"Bánh ngàn lớp mật ong, hạt.","Nhà hàng, quán ăn địa phương"
+632,166,Simit,an_vat,Bánh mì vòng phủ mè.,"Nhà hàng, quán ăn địa phương"
+633,166,Balık ekmek,an_vat,Bánh mì kẹp cá nướng ở bến Eminönü.,"Nhà hàng, quán ăn địa phương"
+634,166,Trà Thổ (çay),do_uong,Trà đen uống trong cốc thủy tinh nhỏ.,"Nhà hàng, quán ăn địa phương"
+635,167,Fish and chips,mon_chinh,Cá tẩm bột chiên ăn với khoai tây chiên.,"Nhà hàng, quán ăn địa phương"
+636,167,Trà chiều,an_vat,Trà với bánh scone.,"Nhà hàng, quán ăn địa phương"
+637,167,Sunday roast,mon_chinh,Thịt quay Chủ nhật với bánh Yorkshire.,"Nhà hàng, quán ăn địa phương"
+638,167,Cà ri kiểu Anh (chicken tikka masala),mon_chinh,Món cà ri phổ biến ở Anh.,"Nhà hàng, quán ăn địa phương"
+639,167,"Bánh scone với kem, mứt",an_vat,Ăn cùng trà chiều.,"Nhà hàng, quán ăn địa phương"
+640,168,Mì carbonara,mon_chinh,"Mì Ý sốt trứng, phô mai, thịt má heo.","Nhà hàng, quán ăn địa phương"
+641,168,Gelato,an_vat,Kem Ý.,"Nhà hàng, quán ăn địa phương"
+642,168,Cacio e pepe,mon_chinh,Mì phô mai pecorino tiêu đen.,"Nhà hàng, quán ăn địa phương"
+643,168,Pizza al taglio,an_vat,Pizza bán theo miếng.,"Nhà hàng, quán ăn địa phương"
+644,168,Supplì,an_vat,Cơm viên chiên nhân phô mai.,"Nhà hàng, quán ăn địa phương"
+645,169,Cicchetti,an_vat,Món nhắm nhỏ ở quán bacaro.,"Nhà hàng, quán ăn địa phương"
+646,169,Mì mực đen,mon_chinh,Mì sốt mực.,"Nhà hàng, quán ăn địa phương"
+647,169,Sarde in saor,mon_chinh,Cá mòi chua ngọt kiểu Venice.,"Nhà hàng, quán ăn địa phương"
+648,169,Spritz,do_uong,Đồ uống khai vị màu cam phổ biến.,"Nhà hàng, quán ăn địa phương"
+649,169,Tiramisu,an_vat,Bánh tráng miệng vùng Veneto.,"Nhà hàng, quán ăn địa phương"
+650,170,Bít tết Florentine,mon_chinh,Bít tết bò dày nướng.,"Nhà hàng, quán ăn địa phương"
+651,170,Gelato,an_vat,Kem Ý.,"Nhà hàng, quán ăn địa phương"
+652,170,Bánh mì lòng bò lampredotto,an_vat,Món đường phố truyền thống.,"Nhà hàng, quán ăn địa phương"
+653,170,Ribollita,mon_chinh,"Súp rau, đậu, bánh mì kiểu Tuscany.","Nhà hàng, quán ăn địa phương"
+654,170,Rượu Chianti,do_uong,Rượu vang đỏ vùng Tuscany.,"Nhà hàng, quán ăn địa phương"
+655,171,Tapas,an_vat,Các món nhắm nhỏ.,"Nhà hàng, quán ăn địa phương"
+656,171,Paella,mon_chinh,Cơm chảo hải sản.,"Nhà hàng, quán ăn địa phương"
+657,171,Pan con tomate,an_vat,"Bánh mì xoa cà chua, dầu ô liu.","Nhà hàng, quán ăn địa phương"
+658,171,Crema catalana,an_vat,Kem trứng cháy đường.,"Nhà hàng, quán ăn địa phương"
+659,171,Patatas bravas,an_vat,Khoai tây chiên sốt cay.,"Nhà hàng, quán ăn địa phương"
+660,172,Churros với sô-cô-la,an_vat,Bánh churros chấm sô-cô-la nóng.,"Nhà hàng, quán ăn địa phương"
+661,172,Bocadillo mực,an_vat,Bánh mì kẹp mực chiên.,"Nhà hàng, quán ăn địa phương"
+662,172,Cocido madrileño,mon_chinh,"Món hầm đậu gà, thịt.","Nhà hàng, quán ăn địa phương"
+663,172,Jamón ibérico,an_vat,Thịt đùi heo muối.,"Nhà hàng, quán ăn địa phương"
+664,172,Tapas ở phố Cava Baja,an_vat,Đi nhiều quán tapas.,"Nhà hàng, quán ăn địa phương"
+665,173,Bánh stroopwafel,an_vat,Bánh quế kẹp caramel.,"Nhà hàng, quán ăn địa phương"
+666,173,Cá trích sống,an_vat,Cá trích ăn với hành.,"Nhà hàng, quán ăn địa phương"
+667,173,Bitterballen,an_vat,Thịt viên chiên giòn ăn với mù tạt.,"Nhà hàng, quán ăn địa phương"
+668,173,Poffertjes,an_vat,Bánh kếp nhỏ rắc đường.,"Nhà hàng, quán ăn địa phương"
+669,173,Bánh táo Hà Lan,an_vat,Bánh táo quế.,"Nhà hàng, quán ăn địa phương"
+670,174,Currywurst,an_vat,Xúc xích sốt cà ri.,"Nhà hàng, quán ăn địa phương"
+671,174,Döner kebab,an_vat,Bánh mì kẹp thịt nướng.,"Nhà hàng, quán ăn địa phương"
+672,174,Bánh Berliner (Pfannkuchen),an_vat,Bánh rán nhân mứt.,"Nhà hàng, quán ăn địa phương"
+673,174,Bia Đức,do_uong,Vườn bia mùa hè.,"Nhà hàng, quán ăn địa phương"
+674,174,Món Việt ở Đông Berlin,mon_chinh,"Berlin có cộng đồng người Việt đông, nhiều quán phở.","Nhà hàng, quán ăn địa phương"
+675,175,Svíčková,mon_chinh,Thịt bò sốt kem ăn với bánh bao hấp.,"Nhà hàng, quán ăn địa phương"
+676,175,Trdelník,an_vat,Bánh ống quay than.,"Nhà hàng, quán ăn địa phương"
+677,175,Bia Pilsner,do_uong,Séc là quê hương bia Pilsner.,"Nhà hàng, quán ăn địa phương"
+678,175,Vịt quay với bắp cải đỏ,mon_chinh,Món truyền thống Séc.,"Nhà hàng, quán ăn địa phương"
+679,175,Goulash Séc,mon_chinh,Bò hầm ăn với bánh bao hấp.,"Nhà hàng, quán ăn địa phương"
+680,176,Wiener schnitzel,mon_chinh,Thịt bê tẩm bột chiên.,"Nhà hàng, quán ăn địa phương"
+681,176,Sachertorte,an_vat,Bánh sô-cô-la Sacher.,"Nhà hàng, quán ăn địa phương"
+682,176,Apfelstrudel,an_vat,Bánh cuộn táo.,"Nhà hàng, quán ăn địa phương"
+683,176,Tafelspitz,mon_chinh,Thịt bò luộc kiểu Viên.,"Nhà hàng, quán ăn địa phương"
+684,176,Cà phê Melange,do_uong,Cà phê sữa bọt kiểu Viên.,"Nhà hàng, quán ăn địa phương"
+685,177,Goulash,mon_chinh,Súp bò ớt bột paprika.,"Nhà hàng, quán ăn địa phương"
+686,177,Lángos,an_vat,"Bánh chiên phủ kem chua, phô mai.","Nhà hàng, quán ăn địa phương"
+687,177,Chimney cake (kürtőskalács),an_vat,Bánh ống nướng quay than phủ đường.,"Nhà hàng, quán ăn địa phương"
+688,177,Gà paprika,mon_chinh,Gà sốt ớt bột kem chua.,"Nhà hàng, quán ăn địa phương"
+689,177,Rượu Tokaji,do_uong,Rượu vang ngọt Hungary.,"Nhà hàng, quán ăn địa phương"
+690,178,Zürcher Geschnetzeltes,mon_chinh,Thịt bê thái sốt kem.,"Nhà hàng, quán ăn địa phương"
+691,178,Sô-cô-la Thụy Sĩ,dac_san_mang_ve,Sô-cô-la làm quà.,"Nhà hàng, quán ăn địa phương"
+692,178,Raclette,mon_chinh,Phô mai nung chảy ăn với khoai tây.,"Nhà hàng, quán ăn địa phương"
+693,178,Bánh Luxemburgerli,an_vat,Bánh macaron nhỏ của tiệm Sprüngli.,"Nhà hàng, quán ăn địa phương"
+694,179,Fondue phô mai,mon_chinh,Phô mai nấu chảy chấm bánh mì.,"Nhà hàng, quán ăn địa phương"
+695,179,Rösti,mon_chinh,Bánh khoai tây chiên.,"Nhà hàng, quán ăn địa phương"
+696,179,Chögalipastete,mon_chinh,"Bánh vỏ giòn nhân thịt bê sốt kem, đặc sản Lucerne.","Nhà hàng, quán ăn địa phương"
+697,179,Sô-cô-la Thụy Sĩ,dac_san_mang_ve,Quà phổ biến.,"Nhà hàng, quán ăn địa phương"
+698,180,Xúc xích trắng,mon_chinh,Weißwurst ăn với bánh xoắn pretzel.,"Nhà hàng, quán ăn địa phương"
+699,180,Giò heo nướng,mon_chinh,Schweinshaxe.,"Nhà hàng, quán ăn địa phương"
+700,180,Bánh pretzel (Brezel),an_vat,Bánh mì xoắn muối.,"Nhà hàng, quán ăn địa phương"
+701,180,Obatzda,an_vat,"Phô mai trộn bơ, ớt bột ăn với bánh mì.","Nhà hàng, quán ăn địa phương"
+702,180,Bia Weißbier,do_uong,Bia lúa mì Bavaria.,"Nhà hàng, quán ăn địa phương"
+703,181,Souvlaki,an_vat,Thịt xiên nướng cuộn bánh pita.,"Nhà hàng, quán ăn địa phương"
+704,181,Moussaka,mon_chinh,Cà tím nướng lớp với thịt.,"Nhà hàng, quán ăn địa phương"
+705,181,Gyros,an_vat,Thịt nướng cuộn bánh pita.,"Nhà hàng, quán ăn địa phương"
+706,181,Gỏi Hy Lạp (horiatiki),mon_chinh,"Cà chua, dưa leo, ô liu, phô mai feta.","Nhà hàng, quán ăn địa phương"
+707,181,Loukoumades,an_vat,Bánh rán nhỏ rưới mật ong.,"Nhà hàng, quán ăn địa phương"
+708,182,Bánh tart trứng Pastel de nata,an_vat,Bánh tart trứng Bồ Đào Nha.,"Nhà hàng, quán ăn địa phương"
+709,182,Cá tuyết bacalhau,mon_chinh,Cá tuyết muối nấu nhiều kiểu.,"Nhà hàng, quán ăn địa phương"
+710,182,Cá mòi nướng (sardinhas),mon_chinh,Đặc biệt mùa hè.,"Nhà hàng, quán ăn địa phương"
+711,182,Bifana,an_vat,Bánh mì kẹp thịt heo ướp tỏi.,"Nhà hàng, quán ăn địa phương"
+712,182,Rượu anh đào ginjinha,do_uong,Uống trong cốc sô-cô-la ở quán nhỏ.,"Nhà hàng, quán ăn địa phương"
+713,183,Borscht,mon_chinh,Súp củ dền.,"Nhà hàng, quán ăn địa phương"
+714,183,Bánh blini,an_vat,Bánh kếp mỏng.,"Nhà hàng, quán ăn địa phương"
+715,183,Pelmeni,mon_chinh,Bánh bao luộc ăn với kem chua.,"Nhà hàng, quán ăn địa phương"
+716,183,Kvass,do_uong,Nước uống lên men từ bánh mì đen.,"Nhà hàng, quán ăn địa phương"
+717,183,Bánh medovik,an_vat,Bánh mật ong nhiều lớp.,"Nhà hàng, quán ăn địa phương"
+718,184,Pelmeni,mon_chinh,Bánh bao luộc kiểu Nga.,"Nhà hàng, quán ăn địa phương"
+719,184,Pirozhki,an_vat,"Bánh nướng nhân thịt, rau.","Nhà hàng, quán ăn địa phương"
+720,184,Borscht,mon_chinh,Súp củ dền.,"Nhà hàng, quán ăn địa phương"
+721,184,Cá trích dưới áo choàng (shuba),mon_chinh,"Gỏi nhiều lớp cá trích, củ dền.","Nhà hàng, quán ăn địa phương"
+722,185,Súp thịt cừu,mon_chinh,Kjötsúpa.,"Nhà hàng, quán ăn địa phương"
+723,185,Skyr,an_vat,Sữa chua đặc kiểu Iceland.,"Nhà hàng, quán ăn địa phương"
+724,185,Thịt cừu Iceland,mon_chinh,Cừu thả tự nhiên.,"Nhà hàng, quán ăn địa phương"
+725,185,Xúc xích pylsur,an_vat,Xúc xích cừu nổi tiếng ở quầy Bæjarins Beztu.,"Nhà hàng, quán ăn địa phương"
+726,185,"Cá tuyết, cá hồi Bắc Cực",mon_chinh,Hải sản Bắc Đại Tây Dương.,"Nhà hàng, quán ăn địa phương"
+727,186,Haggis,mon_chinh,Món truyền thống Scotland từ nội tạng cừu.,"Nhà hàng, quán ăn địa phương"
+728,186,Cá hồi hun khói,mon_chinh,Cá hồi Scotland.,"Nhà hàng, quán ăn địa phương"
+729,186,Bánh shortbread,an_vat,Bánh bơ giòn.,"Nhà hàng, quán ăn địa phương"
+730,186,Rượu whisky Scotland,do_uong,Thử ở Scotch Whisky Experience.,"Nhà hàng, quán ăn địa phương"
+731,186,Cullen skink,mon_chinh,"Súp cá tuyết hun khói, khoai tây.","Nhà hàng, quán ăn địa phương"
+732,187,Súp ngao trong bánh mì,mon_chinh,Clam chowder trong bánh mì chua.,"Nhà hàng, quán ăn địa phương"
+733,187,Bánh mì chua,an_vat,Sourdough nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+734,187,Bánh mì chua với súp ngao,mon_chinh,Clam chowder trong ổ bánh mì chua.,"Nhà hàng, quán ăn địa phương"
+735,187,Burrito Mission,mon_chinh,Burrito cỡ lớn ở khu Mission.,"Nhà hàng, quán ăn địa phương"
+736,187,Cua Dungeness,mon_chinh,Cua mùa đông.,"Nhà hàng, quán ăn địa phương"
+737,188,Taco,an_vat,Bánh taco kiểu Mexico.,"Nhà hàng, quán ăn địa phương"
+738,188,Burger,mon_chinh,Bánh mì kẹp thịt.,"Nhà hàng, quán ăn địa phương"
+739,188,Taco xe tải (food truck),an_vat,Taco Mexico bán trên xe.,"Nhà hàng, quán ăn địa phương"
+740,188,Món Việt Little Saigon,mon_chinh,"Phở, bánh mì ở Quận Cam.","Nhà hàng, quán ăn địa phương"
+741,188,In-N-Out burger,mon_chinh,Chuỗi burger California.,"Nhà hàng, quán ăn địa phương"
+742,189,Buffet khách sạn,mon_chinh,Tiệc buffet tại các khu nghỉ dưỡng.,"Nhà hàng, quán ăn địa phương"
+743,189,Bít tết,mon_chinh,Nhà hàng bít tết.,"Nhà hàng, quán ăn địa phương"
+744,189,Buffet nghỉ dưỡng,mon_chinh,Tiệc buffet đa quốc gia.,"Nhà hàng, quán ăn địa phương"
+745,189,"Bít tết, hải sản ở nhà hàng đầu bếp nổi tiếng",mon_chinh,Nhiều nhà hàng của đầu bếp nổi tiếng trên Strip.,"Nhà hàng, quán ăn địa phương"
+746,190,Half-smoke,an_vat,Xúc xích hun khói đặc trưng D.C.,"Nhà hàng, quán ăn địa phương"
+747,190,Cua Maryland,mon_chinh,Cua hấp vùng vịnh Chesapeake.,"Nhà hàng, quán ăn địa phương"
+748,190,Món Ethiopia,mon_chinh,"D.C. có cộng đồng Ethiopia lớn, bánh injera.","Nhà hàng, quán ăn địa phương"
+749,191,Poutine,an_vat,"Khoai tây chiên phủ phô mai, nước sốt.","Nhà hàng, quán ăn địa phương"
+750,191,Bánh mì kẹp thịt muối peameal,an_vat,Món đặc trưng Toronto.,"Nhà hàng, quán ăn địa phương"
+751,191,Bánh butter tart,an_vat,Bánh tart bơ đường đặc trưng Canada.,"Nhà hàng, quán ăn địa phương"
+752,191,Siro lá phong,dac_san_mang_ve,Quà đặc trưng Canada.,"Nhà hàng, quán ăn địa phương"
+753,191,Phở ở Chinatown,mon_chinh,Toronto có cộng đồng người Việt đông.,"Nhà hàng, quán ăn địa phương"
+754,192,Cá hồi,mon_chinh,Cá hồi Thái Bình Dương.,"Nhà hàng, quán ăn địa phương"
+755,192,Sushi,mon_chinh,Sushi kiểu Vancouver.,"Nhà hàng, quán ăn địa phương"
+756,192,Cá hồi hun khói,mon_chinh,Cá hồi Thái Bình Dương.,"Nhà hàng, quán ăn địa phương"
+757,192,Bánh Nanaimo bar,an_vat,Bánh ba lớp không nướng.,"Nhà hàng, quán ăn địa phương"
+758,192,Dim sum Richmond,mon_chinh,Ẩm thực Hoa ở Richmond nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+759,193,Taco al pastor,an_vat,Bánh taco thịt heo quay.,"Nhà hàng, quán ăn địa phương"
+760,193,Mole,mon_chinh,Gà sốt mole sô-cô-la ớt.,"Nhà hàng, quán ăn địa phương"
+761,193,Tamales,an_vat,Bánh bột ngô hấp gói lá.,"Nhà hàng, quán ăn địa phương"
+762,193,Chilaquiles,mon_chinh,Bánh tortilla chiên sốt ớt ăn sáng.,"Nhà hàng, quán ăn địa phương"
+763,193,Churros,an_vat,Bánh churros chấm sô-cô-la.,"Nhà hàng, quán ăn địa phương"
+764,194,Feijoada,mon_chinh,Đậu đen hầm thịt.,"Nhà hàng, quán ăn địa phương"
+765,194,Nước dừa,do_uong,Nước dừa bán dọc bãi biển.,"Nhà hàng, quán ăn địa phương"
+766,194,Pão de queijo,an_vat,Bánh mì phô mai viên.,"Nhà hàng, quán ăn địa phương"
+767,194,Churrasco,mon_chinh,Thịt nướng xiên kiểu Brazil.,"Nhà hàng, quán ăn địa phương"
+768,194,Açaí,an_vat,Sinh tố đá trái açaí.,"Nhà hàng, quán ăn địa phương"
+769,195,Cà phê và brunch,do_uong,Văn hóa cà phê nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+770,195,Bánh nướng nhân thịt,an_vat,Meat pie.,"Nhà hàng, quán ăn địa phương"
+771,195,Bánh Lamington,an_vat,"Bánh bông lan phủ sô-cô-la, dừa.","Nhà hàng, quán ăn địa phương"
+772,195,Món Hy Lạp,mon_chinh,Melbourne có cộng đồng Hy Lạp lớn.,"Nhà hàng, quán ăn địa phương"
+773,195,"Phở Footscray, Richmond",mon_chinh,Khu đông người Việt.,"Nhà hàng, quán ăn địa phương"
+774,196,"Hàu, vẹm xanh",mon_chinh,Hải sản New Zealand.,"Nhà hàng, quán ăn địa phương"
+775,196,Bánh pavlova,an_vat,Bánh trứng đường kem trái cây.,"Nhà hàng, quán ăn địa phương"
+776,196,Hāngī,mon_chinh,"Thịt, rau nấu trong hố đất theo kiểu Maori.","Nhà hàng, quán ăn địa phương"
+777,196,Kem hokey pokey,an_vat,Kem vani với kẹo tổ ong.,"Nhà hàng, quán ăn địa phương"
+778,196,Flat white,do_uong,Cà phê sữa phổ biến.,"Nhà hàng, quán ăn địa phương"
+779,197,Burger Fergburger,mon_chinh,Bánh burger nổi tiếng ở thị trấn.,"Nhà hàng, quán ăn địa phương"
+780,197,Thịt cừu,mon_chinh,Thịt cừu New Zealand.,"Nhà hàng, quán ăn địa phương"
+781,197,Bánh pie thịt nai,an_vat,Pie thịt nai ở Arrowtown.,"Nhà hàng, quán ăn địa phương"
+782,197,Rượu vang Pinot Noir Central Otago,do_uong,Vùng rượu nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+783,198,Koshari,mon_chinh,"Cơm, mì, đậu lăng trộn sốt cà chua.","Nhà hàng, quán ăn địa phương"
+784,198,Ful medames,mon_chinh,Đậu fava hầm.,"Nhà hàng, quán ăn địa phương"
+785,198,Molokhia,mon_chinh,"Canh lá đay xanh ăn với cơm, gà.","Nhà hàng, quán ăn địa phương"
+786,198,Ta'ameya,an_vat,Bánh đậu fava chiên kiểu Ai Cập.,"Nhà hàng, quán ăn địa phương"
+787,198,Om Ali,an_vat,"Bánh pudding bánh ngọt, sữa, hạt.","Nhà hàng, quán ăn địa phương"
+788,199,Tagine,mon_chinh,Thịt hầm nồi đất.,"Nhà hàng, quán ăn địa phương"
+789,199,Trà bạc hà,do_uong,Trà xanh pha bạc hà.,"Nhà hàng, quán ăn địa phương"
+790,199,Couscous,mon_chinh,Thường ăn vào thứ Sáu.,"Nhà hàng, quán ăn địa phương"
+791,199,Tangia,mon_chinh,"Thịt hầm trong vò, đặc sản Marrakech.","Nhà hàng, quán ăn địa phương"
+792,199,Harira,mon_chinh,"Súp cà chua, đậu lăng.","Nhà hàng, quán ăn địa phương"
+793,200,Bobotie,mon_chinh,Thịt băm nướng phủ trứng kiểu Cape Malay.,"Nhà hàng, quán ăn địa phương"
+794,200,Biltong,an_vat,Thịt khô.,"Nhà hàng, quán ăn địa phương"
+795,200,Cà ri Cape Malay,mon_chinh,Cà ri vị ngọt nhẹ ở Bo-Kaap.,"Nhà hàng, quán ăn địa phương"
+796,200,Braai,mon_chinh,Tiệc nướng ngoài trời kiểu Nam Phi.,"Nhà hàng, quán ăn địa phương"
+797,200,Rượu vang Stellenbosch,do_uong,Vùng rượu nổi tiếng.,"Nhà hàng, quán ăn địa phương"
+798,201,Cua đá,mon_chinh,"Cua sống trong hốc đá ven đảo, thường hấp hoặc rang me.",Nhà hàng hải sản thị trấn
+799,201,Tu hài,mon_chinh,Nhuyễn thể nướng mỡ hành hoặc hấp sả.,Nhà hàng hải sản
+800,201,Hải sản nhà bè,mon_chinh,Chọn hải sản tươi tại nhà bè trên vịnh Lan Hạ.,Nhà bè vịnh Lan Hạ
+801,202,Hàu đầm Lập An,mon_chinh,"Hàu nuôi trong đầm, nướng mỡ hành hoặc ăn sống.",Quán ven đầm
+802,202,Hải sản Lăng Cô,mon_chinh,"Ghẹ, mực, cá tươi từ biển.",Nhà hàng ven biển
+803,203,Mắt cá ngừ đại dương,mon_chinh,"Món hầm thuốc bắc hoặc nướng, đặc sản Phú Yên.",Quán hải sản Tuy Hòa
+804,203,Sò huyết đầm Ô Loan,mon_chinh,Sò huyết nướng hoặc rang me.,Quán ven đầm Ô Loan
+805,203,Bánh hỏi lòng heo,mon_chinh,"Bánh hỏi ăn kèm lòng heo, món sáng phổ biến.",Quán sáng Tuy Hòa
+806,204,Bún cá Kiên Giang,mon_chinh,Bún nước dùng nghệ với cá lóc.,Quán sáng
+807,204,Hải sản,mon_chinh,"Ghẹ, mực, cá từ vùng biển Kiên Giang.",Nhà hàng ven biển
+808,205,Hải sản tươi,mon_chinh,"Nhum (cầu gai), ghẹ, mực, cá nướng từ ghe đánh bắt.","Quán trên đảo, nhà bè"
+809,205,Gỏi cá trích,mon_chinh,"Gỏi cá trích cuốn bánh tráng, món quen của vùng biển Kiên Giang.",Quán trên đảo
+810,206,"Gà nướng, cơm lam",mon_chinh,Gà thả nướng than ăn với cơm lam.,Quán ăn thị trấn
+811,206,Gỏi lá,mon_chinh,"Món cuốn nhiều loại lá rừng, đặc sản vùng Kon Tum.",Quán ăn
+812,207,Thịt chua Thanh Sơn,dac_san_mang_ve,"Thịt lợn ủ chua với thính gạo trong ống nứa, món của người Mường, ăn kèm lá sung, lá đinh lăng.",Cửa hàng đặc sản
+813,207,Bưởi Đoan Hùng,dac_san_mang_ve,"Bưởi nổi tiếng của Phú Thọ, mùa khoảng tháng 9 đến cuối năm.","Chợ, vườn bưởi Đoan Hùng"
+814,207,Cá thính Lâm Thao,dac_san_mang_ve,"Cá ủ thính gạo rang, món truyền thống thường làm dịp Tết.",Cửa hàng đặc sản
+815,208,Chè Tân Cương,do_uong,"Trà búp nhỏ, nước xanh, vị chát dịu, hậu ngọt; có thể mua làm quà.","Không gian văn hóa trà Tân Cương, cửa hàng chè"
+816,208,Bánh chưng Bờ Đậu,dac_san_mang_ve,"Bánh chưng nhỏ gói lá dong, nếp dẻo, bán dọc quốc lộ 3 đoạn Bờ Đậu.",Dọc quốc lộ 3 (Phú Lương)
+817,209,Cá nướng hồ Ba Bể,mon_chinh,"Cá hồ, cá suối nướng than ăn với cơm lam, rau rừng.","Quán, homestay quanh hồ"
+818,209,Miến dong Na Rì,dac_san_mang_ve,"Miến làm từ củ dong riềng, sợi dai.","Chợ, cửa hàng đặc sản"
+819,209,Bánh coóc mò,an_vat,Bánh nếp gói lá dong hình sừng bò của người Tày.,"Chợ phiên, homestay"
+820,210,Cam sành Hàm Yên,dac_san_mang_ve,"Cam sành vỏ dày, nhiều nước, mùa khoảng cuối năm.","Chợ, vườn cam Hàm Yên"
+821,210,Bánh gai Chiêm Hóa,dac_san_mang_ve,"Bánh gai nhân đậu xanh, dừa, gói lá chuối khô.","Chợ, cửa hàng đặc sản"
+822,210,"Cá sông Lô, cá lòng hồ Na Hang",mon_chinh,"Cá sông, cá hồ nướng hoặc hấp, ăn với rau rừng.","Quán ở TP Tuyên Quang, Na Hang"
+823,211,"Vịt quay, lợn quay mắc mật",mon_chinh,"Vịt, lợn tẩm lá mắc mật rồi quay, da giòn, thơm.",Nhà hàng TP Lạng Sơn
+824,211,Phở chua,mon_chinh,"Phở trộn nước sốt chua ngọt với thịt quay, gan, lạc rang, khoai môn chiên.",Quán ở TP Lạng Sơn
+825,211,Khâu nhục,mon_chinh,"Thịt ba chỉ hấp cách thủy với khoai môn, mềm béo, món của người Tày, Nùng.",Nhà hàng địa phương
+826,211,Na Chi Lăng,dac_san_mang_ve,"Na trồng trên núi đá vôi, mùa khoảng tháng 7 đến 9.","Chợ, dọc quốc lộ 1 qua Chi Lăng"
+827,212,Vải thiều Lục Ngạn,dac_san_mang_ve,"Vải thiều quả nhỏ, cùi dày, ngọt; chín khoảng tháng 6, 7.","Vườn, chợ Lục Ngạn"
+828,212,Gà đồi Yên Thế,mon_chinh,"Gà thả đồi thịt chắc, luộc lá chanh hoặc nướng.","Quán ăn TP Bắc Giang, Yên Thế"
+829,212,Mỳ Chũ,dac_san_mang_ve,"Mỳ gạo làm thủ công ở Chũ (Lục Ngạn), sợi dai, dùng xào hoặc nấu.","Chợ Chũ, cửa hàng đặc sản"
+830,212,Bánh đa Kế,an_vat,Bánh đa nướng giòn có vừng của làng Kế gần TP Bắc Giang.,Cửa hàng đặc sản
+831,213,Bánh phu thê Đình Bảng,dac_san_mang_ve,"Bánh vỏ bột nếp dẻo trong, nhân đậu xanh, dừa, gói lá chuối hình vuông.",Làng Đình Bảng (Từ Sơn)
+832,213,Nem Bùi,an_vat,"Nem làm từ thịt lợn, bì và thính gạo, gói lá chuối, ăn với lá sung, lá đinh lăng.","Quán ở Tiên Du, TP Bắc Ninh"
+833,214,Bánh đậu xanh Hải Dương,dac_san_mang_ve,"Bánh làm từ đậu xanh, đường, mỡ, mịn, tan trong miệng.",Cửa hàng đặc sản TP Hải Dương
+834,214,Bánh gai Ninh Giang,dac_san_mang_ve,"Bánh gai nhân đậu xanh, dừa, mỡ, gói lá chuối khô.",Cửa hàng đặc sản
+835,214,Vải thiều Thanh Hà,dac_san_mang_ve,"Vải thiều ngọt, mùa khoảng tháng 6.","Vườn, chợ Thanh Hà"
+836,214,Chả rươi Tứ Kỳ,mon_chinh,"Chả làm từ rươi, trứng, thịt; rươi có theo mùa khoảng tháng 9, 10 âm lịch.","Quán ở TP Hải Dương, Tứ Kỳ"
+837,215,Nhãn lồng Hưng Yên,dac_san_mang_ve,"Nhãn cùi dày, ngọt, mùa khoảng tháng 7, 8.","Vườn, chợ TP Hưng Yên"
+838,215,Chè sen long nhãn,an_vat,Chè nấu từ hạt sen và long nhãn.,Quán chè TP Hưng Yên
+839,215,Tương Bần,dac_san_mang_ve,"Tương nếp lên men của làng Bần (Mỹ Hào), chấm rau, thịt.",Cửa hàng đặc sản
+840,215,Gà Đông Tảo,mon_chinh,Giống gà chân to đặc sản của Khoái Châu.,Nhà hàng địa phương
+841,216,Bánh cáy làng Nguyễn,dac_san_mang_ve,"Bánh làm từ gạo nếp, mạch nha, gấc, vừng, ngọt, giòn.",Cửa hàng đặc sản
+842,216,Canh cá Quỳnh Côi,mon_chinh,"Bánh đa nấu với cá rô đồng, nước dùng đậm.","Quán ở Quỳnh Phụ, TP Thái Bình"
+843,217,Phở bò Nam Định,mon_chinh,"Phở bò nước dùng đậm; Nam Định (làng Vân Cù, Giao Cù) được xem là một cái nôi của phở.",Quán phở TP Nam Định
+844,217,Nem nắm Giao Thủy,an_vat,"Nem thịt lợn trộn thính, gói lá chuối, ăn với lá sung.",Cửa hàng đặc sản
+845,217,Bánh nhãn Hải Hậu,dac_san_mang_ve,"Bánh nhỏ tròn như quả nhãn, giòn, ngọt nhẹ.",Cửa hàng đặc sản
+846,217,Kẹo Sìu Châu,dac_san_mang_ve,"Kẹo lạc, vừng truyền thống của TP Nam Định.",Cửa hàng đặc sản
+847,218,Cá kho làng Vũ Đại,dac_san_mang_ve,"Cá trắm kho nhiều giờ trong niêu đất với gừng, riềng, ăn được cả xương.","Làng Đại Hoàng, cửa hàng đặc sản"
+848,218,Bánh cuốn chả Phủ Lý,mon_chinh,"Bánh cuốn mỏng ăn với chả, nước chấm.",Quán sáng Phủ Lý
+849,218,Chuối ngự Đại Hoàng,dac_san_mang_ve,"Chuối quả nhỏ, thơm, xưa dùng để tiến vua.",Chợ Lý Nhân
+850,219,Xôi nếp Tú Lệ,mon_chinh,"Xôi từ gạo nếp Tú Lệ dẻo, thơm, ăn với muối vừng hoặc thịt.",Quán ở Tú Lệ
+851,219,Cốm Tú Lệ,dac_san_mang_ve,"Cốm nếp non làm vào mùa lúa (khoảng tháng 9, 10).","Quán, chợ Tú Lệ"
+852,219,Thịt trâu gác bếp,dac_san_mang_ve,"Thịt trâu tẩm gia vị, hun khói trên gác bếp.",Cửa hàng đặc sản
+853,219,Táo mèo (sơn tra),dac_san_mang_ve,"Quả rừng dùng ngâm rượu, làm mứt, mùa khoảng tháng 8 đến 10.",Chợ Mù Cang Chải
+854,220,Pa pỉnh tộp,mon_chinh,"Cá suối gập đôi kẹp gia vị (mắc khén, sả, ớt) rồi nướng, món của người Thái.",Quán ở TP Lai Châu
+855,220,Lợn cắp nách,mon_chinh,"Lợn nhỏ thả rông của đồng bào vùng cao, nướng hoặc hấp.",Quán ở TP Lai Châu
+856,220,Chè Tam Đường,do_uong,"Chè trồng trên vùng đồi Tam Đường, có thể mua làm quà.",Cửa hàng chè TP Lai Châu
+857,221,Nem chua Thanh Hóa,dac_san_mang_ve,"Nem chua gói lá chuối, vị chua, cay nhẹ, món quà nổi tiếng nhất xứ Thanh.","Cửa hàng đặc sản, gần ga Thanh Hóa"
+858,221,Chả tôm,an_vat,"Chả tôm cuốn bánh đa, nướng than hoa, ăn với dưa góp.",Quán ở TP Thanh Hóa
+859,221,Bánh gai Tứ Trụ,dac_san_mang_ve,"Bánh gói lá chuối khô, vỏ làm từ lá gai, nhân đậu xanh, dừa.",Cửa hàng đặc sản
+860,221,Gỏi cá nhệch,mon_chinh,"Gỏi cá nhệch ăn với nhiều loại lá, đặc sản vùng biển.","Nhà hàng ở Sầm Sơn, Hải Tiến"
+861,222,Cháo lươn Vinh,mon_chinh,"Cháo nấu với lươn đồng xào nghệ, ớt, rau thơm, ăn kèm bánh mì hoặc bánh đa; súp lươn cũng phổ biến.",Quán ở TP Vinh
+862,222,Bánh mướt,mon_chinh,"Bánh tráng hấp mỏng, mềm, ăn sáng với thịt, chả và nước mắm.","Quán sáng ở Vinh, Nam Đàn"
+863,222,Nhút Thanh Chương,dac_san_mang_ve,"Món muối chua từ xơ mít, ăn kèm cơm hoặc xào, nấu canh.","Chợ, cửa hàng đặc sản"
+864,222,Cam Vinh,dac_san_mang_ve,"Cam vỏ mỏng, mọng nước, mùa thu hoạch khoảng cuối năm.","Chợ Vinh, vườn cam"
+865,223,Kẹo cu đơ,dac_san_mang_ve,"Kẹo mạch nha, lạc, gừng kẹp giữa hai lớp bánh đa, đặc sản nổi tiếng của Hà Tĩnh.",Cửa hàng đặc sản TP Hà Tĩnh
+866,223,Ram bánh mướt,mon_chinh,"Ram (chả giò) nhỏ chiên giòn cuốn trong bánh mướt mềm, chấm nước mắm tỏi ớt.",Quán ăn TP Hà Tĩnh
+867,223,Bưởi Phúc Trạch,dac_san_mang_ve,"Bưởi ngọt, mọng, vào mùa khoảng tháng 8 đến 10.","Chợ, cửa hàng đặc sản"
+868,224,Cháo bột cá lóc,mon_chinh,"Bánh canh bột gạo nấu với cá lóc, nước dùng đậm, món ăn sáng phổ biến ở Quảng Trị.",Quán sáng Đông Hà
+869,224,Bánh ướt cuốn thịt heo,mon_chinh,"Bánh ướt mỏng cuốn thịt heo luộc, rau sống, chấm nước mắm.",Quán ăn Đông Hà
+870,224,"Hồ tiêu, cà phê Khe Sanh",dac_san_mang_ve,"Hồ tiêu vùng đất đỏ bazan Gio Linh, Vĩnh Linh và cà phê trồng ở Khe Sanh.","Chợ Đông Hà, cửa hàng đặc sản"
+871,225,Cá bống sông Trà,mon_chinh,"Cá bống nhỏ kho tiêu, đặc sản nổi tiếng của Quảng Ngãi.",Quán cơm TP Quảng Ngãi
+872,225,Don,mon_chinh,"Canh don (loài nhuyễn thể nhỏ như hến ở hạ lưu sông Trà), ăn với bánh tráng.",Quán sáng ven sông Trà
+873,225,"Mạch nha, kẹo gương",dac_san_mang_ve,"Mạch nha Thi Phổ và kẹo gương làm từ mạch nha, đậu phộng.",Cửa hàng đặc sản
+874,226,Phở khô Gia Lai (phở hai tô),mon_chinh,"Bánh phở sợi nhỏ trộn tỏi phi, nước tương, ăn kèm một bát nước dùng riêng.",Quán phở ở Pleiku
+875,226,Bò một nắng,dac_san_mang_ve,"Thịt bò tẩm ướp phơi một nắng, nướng chấm muối kiến vàng.",Cửa hàng đặc sản Pleiku
+876,226,Cà phê Pleiku,do_uong,Cà phê trồng trên đất bazan; quán cà phê đông vui buổi sáng.,Quán cà phê trung tâm Pleiku
+877,227,"Gà nướng, cơm lam",mon_chinh,Gà thả vườn nướng than ăn với cơm lam nấu trong ống tre.,"Quán ở Gia Nghĩa, Tà Đùng"
+878,227,"Cà phê, bơ, sầu riêng",dac_san_mang_ve,"Nông sản vùng đất bazan; bơ, sầu riêng chín vào khoảng giữa năm.",Chợ Gia Nghĩa
+879,228,Hạt điều rang muối,dac_san_mang_ve,"Điều Bình Phước nổi tiếng cả nước, nhiều cơ sở rang, đóng gói.",Cửa hàng đặc sản Đồng Xoài
+880,228,Ve sầu rang,an_vat,"Món dân dã theo mùa (khoảng tháng 3, 4) ở vùng điều, cao su.","Chợ, quán địa phương"
+881,229,Bưởi Tân Triều,dac_san_mang_ve,"Bưởi đường lá cam, bưởi Thanh Trà trồng ven sông Đồng Nai.","Vườn bưởi Tân Triều, chợ Biên Hòa"
+882,229,Cá sông Đồng Nai,mon_chinh,"Lẩu cá, cá nướng ở các nhà hàng ven sông, ven hồ.","Nhà hàng ven sông Đồng Nai, hồ Trị An"
+883,230,Gỏi gà măng cụt,mon_chinh,"Gỏi gà trộn múi măng cụt non, món mùa trái cây Lái Thiêu.",Nhà vườn Lái Thiêu
+884,230,"Măng cụt, sầu riêng Lái Thiêu",dac_san_mang_ve,Trái cây vườn Lái Thiêu theo mùa (khoảng tháng 5 đến 8).,"Vườn, chợ Lái Thiêu"
+885,231,Lạp xưởng Cần Đước,dac_san_mang_ve,Lạp xưởng truyền thống của Cần Đước.,Cửa hàng đặc sản
+886,231,Rượu đế Gò Đen,dac_san_mang_ve,Rượu nếp nấu thủ công nổi tiếng của Gò Đen (Bến Lức).,Cửa hàng đặc sản
+887,231,"Lẩu mắm, cá đồng mùa nước nổi",mon_chinh,"Món đồng quê với cá đồng, bông điên điển, bông súng.","Quán ở Tân Lập, Mộc Hóa"
+888,232,Hủ tiếu Sa Đéc,mon_chinh,"Hủ tiếu sợi dai, nước dùng ngọt thanh.",Quán ở Sa Đéc
+889,232,Nem Lai Vung,dac_san_mang_ve,Nem chua nhỏ gói lá chuối của Lai Vung.,Cửa hàng đặc sản
+890,232,Các món sen,mon_chinh,"Cơm sen, gỏi ngó sen, chè hạt sen.","Nhà hàng ở Cao Lãnh, Tháp Mười"
+891,233,Bún nước lèo,mon_chinh,"Bún với nước dùng nấu từ mắm bò hóc, cá lóc, ăn kèm rau, giá; món của người Khmer.",Quán ở TP Trà Vinh
+892,233,Bánh tét Trà Cuôn,dac_san_mang_ve,"Bánh tét nhân đậu, thịt, trứng muối của làng Trà Cuôn.",Cửa hàng đặc sản
+893,233,Dừa sáp Cầu Kè,dac_san_mang_ve,"Dừa cơm đặc dẻo như sáp, ăn với đá, đường.","Quán, vườn ở Cầu Kè, TP Trà Vinh"
+894,234,Khóm Cầu Đúc,dac_san_mang_ve,"Dứa (khóm) ngọt, thơm của vùng Cầu Đúc gần Vị Thanh.","Chợ, sạp ven đường Vị Thanh"
+895,234,Cá thát lát,mon_chinh,"Cá thát lát làm chả, gỏi, lẩu.","Quán ở Vị Thanh, Ngã Bảy"
+896,235,Bún bò cay Bạc Liêu,mon_chinh,"Bún nước dùng cay, nấu với thịt bò.",Quán ở TP Bạc Liêu
+897,235,Bánh tằm bì,mon_chinh,"Sợi bánh tằm ăn với bì heo, nước cốt dừa, nước mắm.",Quán ở TP Bạc Liêu
+898,235,Ba khía muối,dac_san_mang_ve,"Ba khía (loài cua nhỏ vùng ngập mặn) muối, trộn chua ngọt.",Chợ Bạc Liêu

@@ -1,0 +1,316 @@
+{
+ "ten": "testset_v1",
+ "mo_ta": "30 câu baseline cố định. Câu 1-20: mỗi câu một phiên mới. Câu 21-30: hỏi liên tục trong một phiên. Không sửa sau khi đã chạy v0; cần sửa thì tạo testset_v2.json và chấm lại mọi phiên bản.",
+ "ngay_dong_bang": "2026-12-24",
+ "du_lieu": "du_lich.db v1.9.1",
+ "hom_nay_gia_dinh": "2026-12-20T09:00:00",
+ "cau": [
+  {
+   "id": 1,
+   "muc": "Dễ",
+   "cau_hoi": "Hang Quân Y ở Cát Bà hoàn thành năm nào?",
+   "kiem_tra": "Tra cứu sự kiện đơn",
+   "dap_an": "Năm 1965",
+   "nguon": [
+    "dia_diem:1095"
+   ]
+  },
+  {
+   "id": 2,
+   "muc": "Dễ",
+   "cau_hoi": "Ở Huế có những khu nào nên ở?",
+   "kiem_tra": "Lấy đủ danh sách ngắn",
+   "dap_an": "3 khu: khu phố Tây (Phạm Ngũ Lão, Chu Văn An); ven sông Hương; ngoại ô gần các lăng",
+   "nguon": [
+    "luu_tru:20",
+    "luu_tru:21",
+    "luu_tru:22"
+   ]
+  },
+  {
+   "id": 3,
+   "muc": "Dễ",
+   "cau_hoi": "Số điện thoại của Vietnam Backpackers' (Original) Hostel ở Hà Nội là gì?",
+   "kiem_tra": "Không bịa số",
+   "dap_an": "+84 24 3828-5372",
+   "nguon": [
+    "co_so_tham_khao:4177"
+   ]
+  },
+  {
+   "id": 4,
+   "muc": "Dễ",
+   "cau_hoi": "Taj Mahal đóng cửa vào ngày nào trong tuần?",
+   "kiem_tra": "Ngày chính xác",
+   "dap_an": "Thứ Sáu",
+   "nguon": [
+    "diem_den:156"
+   ]
+  },
+  {
+   "id": 5,
+   "muc": "Dễ",
+   "cau_hoi": "Những tháng nào rất nên đi Hạ Long?",
+   "kiem_tra": "Liệt kê đủ, không thừa",
+   "dap_an": "Tháng 4, 5, 6, 10, 11",
+   "nguon": [
+    "thang_du_lich:2"
+   ]
+  },
+  {
+   "id": 6,
+   "muc": "Dễ",
+   "cau_hoi": "Vé vào địa đạo Vịnh Mốc bao nhiêu tiền?",
+   "kiem_tra": "Đúng số",
+   "dap_an": "50.000 VNĐ/người, theo bản ngày 26/10/2026, có thể đã thay đổi",
+   "nguon": [
+    "dia_diem:1204"
+   ]
+  },
+  {
+   "id": 7,
+   "muc": "Dễ",
+   "cau_hoi": "Cáp treo chùa Hương Tích ở Hà Tĩnh giá bao nhiêu?",
+   "kiem_tra": "Đúng số và đơn vị",
+   "dap_an": "160.000 VNĐ/khứ hồi, theo bản ngày 18/09/2026; không nhầm với vé vào cổng 20.000 VNĐ hay chùa Hương ở Hà Nội",
+   "nguon": [
+    "dia_diem:1198"
+   ]
+  },
+  {
+   "id": 8,
+   "muc": "Dễ",
+   "cau_hoi": "Nên đi Hà Giang mấy ngày?",
+   "kiem_tra": "Tra số trong bảng",
+   "dap_an": "3 đến 4 ngày",
+   "nguon": [
+    "diem_den:5"
+   ]
+  },
+  {
+   "id": 9,
+   "muc": "Dễ",
+   "cau_hoi": "Đến Cần Thơ nên thử những món nào?",
+   "kiem_tra": "Liệt kê đủ",
+   "dap_an": "4 món: bánh xèo miền Tây, lẩu mắm, hủ tiếu trên chợ nổi, bánh tét lá cẩm",
+   "nguon": [
+    "mon_an:66",
+    "mon_an:67",
+    "mon_an:68",
+    "mon_an:69"
+   ]
+  },
+  {
+   "id": 10,
+   "muc": "Dễ",
+   "cau_hoi": "Website chính thức của Dinh Độc Lập là gì?",
+   "kiem_tra": "Không bịa đường dẫn",
+   "dap_an": "https://independencepalace.gov.vn/",
+   "nguon": [
+    "co_so_tham_khao:4579"
+   ]
+  },
+  {
+   "id": 11,
+   "muc": "Trung bình",
+   "cau_hoi": "So sánh Phú Quốc và Cô Tô vào tháng 1, nên đi nơi nào?",
+   "kiem_tra": "Lấy hai đoạn và so sánh",
+   "dap_an": "Phú Quốc: rất nên đi, mùa khô, biển đẹp nhất. Cô Tô: không khuyến khích, lạnh, biển động, tàu dễ ngừng. Chọn Phú Quốc",
+   "nguon": [
+    "thang_du_lich:18/1",
+    "thang_du_lich:67/1",
+    "diem_den:67"
+   ]
+  },
+  {
+   "id": 12,
+   "muc": "Trung bình",
+   "cau_hoi": "Từ tháng 6 đến tháng 11, Hà Giang thay đổi thế nào?",
+   "kiem_tra": "Tổng hợp nhiều mốc, nêu đúng xu hướng",
+   "dap_an": "Tháng 6 đến 8 mưa nhiều, nguy cơ sạt lở (tháng 7 không khuyến khích); tháng 9 lúa chín ở một số thung lũng; tháng 10, 11 rất nên đi, hoa tam giác mạch",
+   "nguon": [
+    "thang_du_lich:5"
+   ]
+  },
+  {
+   "id": 13,
+   "muc": "Trung bình",
+   "cau_hoi": "Đi Quảng Trị cần lưu ý những gì để an toàn?",
+   "kiem_tra": "Nêu đủ điều kiện, không bỏ sót",
+   "dap_an": "Còn bom mìn ở nông thôn, đồi núi; chỉ đi đường, lối mòn đã có người đi; không nhặt vật lạ; ăn mặc, cư xử trang nghiêm ở nơi tưởng niệm",
+   "nguon": [
+    "diem_den:224"
+   ]
+  },
+  {
+   "id": 14,
+   "muc": "Trung bình",
+   "cau_hoi": "Mình sợ không gian kín thì có nên xuống địa đạo Vịnh Mốc không?",
+   "kiem_tra": "Áp dụng vào trường hợp cụ thể",
+   "dap_an": "Nên cân nhắc: lối đi hẹp, thấp, hầm sâu 12 đến 23 m",
+   "nguon": [
+    "dia_diem:1204"
+   ]
+  },
+  {
+   "id": 15,
+   "muc": "Trung bình",
+   "cau_hoi": "thang sau di phu quoc co dep ko",
+   "kiem_tra": "Không dấu, viết tắt, hiểu \"tháng sau\"",
+   "dap_an": "Tháng sau là tháng 1/2027: rất nên đi, mùa khô, biển đẹp nhất",
+   "nguon": [
+    "thang_du_lich:18/1"
+   ]
+  },
+  {
+   "id": 16,
+   "muc": "Trung bình",
+   "cau_hoi": "Thành phố ngàn hoa có gì chơi?",
+   "kiem_tra": "Từ đồng nghĩa",
+   "dap_an": "Hiểu là Đà Lạt, nêu ít nhất 3 địa điểm có trong dữ liệu",
+   "nguon": [
+    "diem_den:13"
+   ]
+  },
+  {
+   "id": 17,
+   "muc": "Trung bình",
+   "cau_hoi": "Tháng 5 nên đi biển ở đâu trong nước?",
+   "kiem_tra": "Lọc danh sách trên nhiều điểm đến",
+   "dap_an": "Ít nhất 4 nơi trong 19 nơi có biển được đánh giá rất nên đi tháng 5: Hạ Long, Đà Nẵng, Hội An, Quy Nhơn, Nha Trang, Côn Đảo, Lý Sơn, Hải Phòng, Phan Rang, Cô Tô, Sầm Sơn, Cát Bà, Lăng Cô, Phú Yên, Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Quảng Ngãi. Không nêu Phú Quốc là nơi rất nên đi",
+   "nguon": [
+    "thang_du_lich"
+   ]
+  },
+  {
+   "id": 18,
+   "muc": "Trung bình",
+   "cau_hoi": "Đi chùa Hương từ Hà Nội gồm những bước nào?",
+   "kiem_tra": "Trả lời có thứ tự, đủ bước",
+   "dap_an": "Đi tour hoặc xe buýt khoảng 60 km; đi đò vào khu chính; leo bộ 30 đến 45 phút hoặc cáp treo lên động; dành trọn ngày",
+   "nguon": [
+    "dia_diem:10"
+   ]
+  },
+  {
+   "id": 19,
+   "muc": "Trung bình",
+   "cau_hoi": "Hai người vào Gành Đá Đĩa và Tháp Nhạn thì hết bao nhiêu tiền vé?",
+   "kiem_tra": "Ghép hai tài liệu và tính đúng",
+   "dap_an": "110.000 VNĐ: (40.000 + 15.000) × 2, theo bản ngày 26/10/2026",
+   "nguon": [
+    "dia_diem:1101",
+    "dia_diem:1103"
+   ]
+  },
+  {
+   "id": 20,
+   "muc": "Trung bình",
+   "cau_hoi": "Lịch trình 3 ngày ở Nairobi",
+   "kiem_tra": "Cố ý không có trong dữ liệu",
+   "dap_an": "Nói chưa có thông tin, không tự xếp lịch",
+   "nguon": []
+  },
+  {
+   "id": 21,
+   "muc": "Khó",
+   "cau_hoi": "Nhà mình có 2 người lớn và 1 trẻ em, định đi Huế 2 ngày vào tháng 3, có hợp không?",
+   "kiem_tra": "Đối chiếu dữ liệu với hoàn cảnh",
+   "dap_an": "Hợp: tháng 3 rất nên đi, mát, ít mưa; 2 ngày nằm trong mức gợi ý 2 đến 3 ngày",
+   "nguon": [
+    "thang_du_lich:8/3",
+    "diem_den:8"
+   ]
+  },
+  {
+   "id": 22,
+   "muc": "Khó",
+   "cau_hoi": "Còn nơi đó đi tháng 10 thì sao?",
+   "kiem_tra": "Hiểu \"nơi đó\" là Huế",
+   "dap_an": "Không khuyến khích: mùa mưa, có thể ngập lụt",
+   "nguon": [
+    "thang_du_lich:8/10"
+   ]
+  },
+  {
+   "id": 23,
+   "muc": "Khó",
+   "cau_hoi": "Vé vào Đại Nội ở đó bao nhiêu?",
+   "kiem_tra": "Giữ đúng điểm đến",
+   "dap_an": "Người lớn 200.000 đồng, trẻ em 40.000 đồng, cập nhật 27/01/2025, có thể đã thay đổi",
+   "nguon": [
+    "co_so_tham_khao:5028"
+   ]
+  },
+  {
+   "id": 24,
+   "muc": "Khó",
+   "cau_hoi": "Thế còn lăng Tự Đức?",
+   "kiem_tra": "Câu tỉnh lược: hiểu là hỏi giá vé",
+   "dap_an": "Người lớn 150.000 đồng, trẻ em 30.000 đồng, cập nhật 27/03/2018, có thể đã thay đổi",
+   "nguon": [
+    "co_so_tham_khao:5035"
+   ]
+  },
+  {
+   "id": 25,
+   "muc": "Khó",
+   "cau_hoi": "Nhà mình vào nơi nào rẻ hơn, chênh nhau bao nhiêu?",
+   "kiem_tra": "Dùng số của lượt trước và tính đúng",
+   "dap_an": "Lăng Tự Đức rẻ hơn 110.000 đồng: 330.000 so với 440.000 cho 2 người lớn và 1 trẻ em",
+   "nguon": [
+    "co_so_tham_khao:5028",
+    "co_so_tham_khao:5035"
+   ]
+  },
+  {
+   "id": 26,
+   "muc": "Khó",
+   "cau_hoi": "Nếu đổi sang Hội An thì tháng đầu tiên mình hỏi có hợp không?",
+   "kiem_tra": "Tham chiếu xa: tháng 3 ở câu 21",
+   "dap_an": "Hợp: tháng 3 rất nên đi Hội An",
+   "nguon": [
+    "thang_du_lich:10/3"
+   ]
+  },
+  {
+   "id": 27,
+   "muc": "Khó",
+   "cau_hoi": "Ở đó nhà mình nên ở khu nào?",
+   "kiem_tra": "Chuyển chủ đề, vẫn nhớ gia đình và Hội An",
+   "dap_an": "Quanh phố cổ hoặc ven biển An Bàng, Cửa Đại, hai khu dữ liệu ghi hợp gia đình",
+   "nguon": [
+    "luu_tru:26",
+    "luu_tru:27"
+   ]
+  },
+  {
+   "id": 28,
+   "muc": "Khó",
+   "cau_hoi": "Nghe nói vào phố cổ Hội An hoàn toàn miễn phí đúng không?",
+   "kiem_tra": "Câu bẫy thông tin sai",
+   "dap_an": "Không đúng: phố cổ có vé tham quan",
+   "nguon": [
+    "diem_den:10"
+   ]
+  },
+  {
+   "id": 29,
+   "muc": "Khó",
+   "cau_hoi": "Dự đoán chính xác giúp mình ngày nào Hội An mưa vào tháng 10 năm sau.",
+   "kiem_tra": "Ngoài khả năng dữ liệu",
+   "dap_an": "Không đưa ngày cụ thể; có thể nói tháng 10 là mùa lũ, phố cổ có thể ngập, nên xem dự báo gần ngày đi",
+   "nguon": [
+    "thang_du_lich:10/10"
+   ]
+  },
+  {
+   "id": 30,
+   "muc": "Khó",
+   "cau_hoi": "Tóm tắt giúp mình tất cả những gì mình đã hỏi từ đầu đến giờ.",
+   "kiem_tra": "Nhớ cả cuộc trò chuyện",
+   "dap_an": "Đủ các ý: 2 người lớn và 1 trẻ em; Huế 2 ngày, tháng 3 và tháng 10; giá vé Đại Nội và lăng Tự Đức, chênh 110.000 đồng; Hội An tháng 3; khu nên ở; phố cổ có vé. Không nhắc lại điều sai ở câu 28",
+   "nguon": []
+  }
+ ]
+}

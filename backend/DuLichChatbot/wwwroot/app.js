@@ -1,0 +1,649 @@
+// Giao diện chat. Mọi nội dung từ người dùng và từ AI đều gán bằng textContent / createTextNode, không chèn HTML.
+const log = document.getElementById('log');
+const form = document.getElementById('form');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const countEl = document.getElementById('count');
+const usageEl = document.getElementById('usage');
+const about = document.getElementById('about');
+const toEnd = document.getElementById('toEnd');
+const historyBox = document.getElementById('history');
+const historyList = document.getElementById('historyList');
+const historyMsg = document.getElementById('historyMsg');
+const clearBtn = document.getElementById('clearHistory');
+const MAX_LEN = 500;
+
+let sessionToken = null; // mã cuộc trò chuyện đang mở; lịch sử nằm ở máy chủ, nhận ra trình duyệt bằng cookie HttpOnly
+let busy = false;
+let activeReveal = null; // câu trả lời đang hiện dần (để bỏ qua khi cần)
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const wide = window.matchMedia('(min-width: 901px)');
+// Màn hình hẹp: thu gọn phần "Về dữ liệu" và dùng gợi ý ngắn trong ô nhập
+function fitWidth(isWide) {
+  about.open = false;
+  historyBox.open = isWide;
+  input.placeholder = isWide ? 'Hỏi về điểm đến, lịch trình, món ăn hoặc nơi ở' : 'Nhập câu hỏi du lịch';
+}
+fitWidth(wide.matches);
+wide.addEventListener('change', e => fitWidth(e.matches));
+
+// ---------- Tiện ích DOM và chuyển động ----------
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const wait = ms => new Promise(r => setTimeout(r, reduceMotion.matches ? 0 : ms));
+// Cho phần tử mờ dần rồi mới gỡ (thời gian khớp với @keyframes out trong style.css)
+async function leave(nodes, ms = 170) {
+  for (const n of [].concat(nodes)) n.classList.add('leaving');
+  await wait(ms);
+}
+function scrollToEnd(smooth = true) {
+  log.scrollTo({ top: log.scrollHeight, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'auto' });
+}
+// Nút "xuống cuối" chỉ hiện khi người dùng đang xem phần cũ của cuộc trò chuyện
+function updateToEnd() {
+  const far = log.scrollHeight - log.scrollTop - log.clientHeight > 160;
+  toEnd.classList.toggle('show', far);
+  toEnd.tabIndex = far ? 0 : -1;
+  toEnd.setAttribute('aria-hidden', far ? 'false' : 'true');
+}
+log.addEventListener('scroll', updateToEnd, { passive: true });
+toEnd.addEventListener('click', () => { if (activeReveal) activeReveal.finish(); scrollToEnd(); });
+
+// ---------- Chi phí ----------
+function fmtUsd(v) { return Number(v).toLocaleString('en-US', { maximumFractionDigits: 6 }) + ' USD'; }
+function fmtVnd(v) { return Math.round(v).toLocaleString('vi-VN') + ' đ'; }
+function costText(usd, u) {
+  if (!u.priceConfigured) return 'chi phí 0 đ (giá token đặt là 0 trong .env)';
+  let t = 'chi phí khoảng ' + fmtUsd(usd);
+  if (u.usdToVnd) t += ' (khoảng ' + fmtVnd(usd * u.usdToVnd) + ')';
+  return t;
+}
+const num = n => Number(n).toLocaleString('vi-VN');
+
+// ---------- Liên kết nguồn: chỉ nhận http(s) tới đúng tên miền dự kiến ----------
+const SAFE_HOSTS = /^(?:[a-z]+\.)?wikivoyage\.org$|^creativecommons\.org$/i;
+function safeUrl(u) {
+  try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') && SAFE_HOSTS.test(x.hostname) ? x.href : null; }
+  catch (_) { return null; }
+}
+function link(text, url, cls) {
+  const href = safeUrl(url);
+  const a = el(href ? 'a' : 'span', cls, text);
+  if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  return a;
+}
+function sourceLinks(sources) {
+  const box = el('div', 'links');
+  for (const s of sources) {
+    const chip = link(s.label, s.url);
+    chip.appendChild(el('span', 'lic', s.license));
+    box.appendChild(chip);
+  }
+  return box;
+}
+
+// ---------- Hiển thị câu trả lời (markdown đơn giản, dựng bằng DOM) ----------
+// Định dạng trong dòng: **đậm**, *nghiêng*
+function inline(parent, text) {
+  const re = /\*\*([^*]+)\*\*|\*([^*\s][^*]*?)\*/g;
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    parent.appendChild(el(m[1] != null ? 'strong' : 'em', null, m[1] != null ? m[1] : m[2]));
+    last = re.lastIndex;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  return parent;
+}
+const plain = s => s.replace(/\*\*|__/g, '').replace(/^\*(.*)\*$/, '$1').trim();
+
+// Dòng do hệ thống thêm ở cuối câu trả lời: ghi nguồn và ngày cập nhật
+const ATTR_RE = /^(Thông tin nhà hàng|Nguồn: Wikivoyage|Nguồn: dữ liệu nhóm tự biên soạn|Địa điểm tham quan của .+ (phỏng dịch|lấy) từ Wikivoyage|Thông tin về .+ từ Wikivoyage)/;
+const DATE_RE = /^(Ngày cập nhật trên Wikivoyage|Wikivoyage không ghi ngày cập nhật cho)/;
+const DAY_RE = /^(Ngày\s+\d+)\s*(?:[:.\-–—]\s*)?(.*)$/i;
+const SLOT_RE = /^((?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày))\s*[:\-–]\s*(.*)$/i;
+const BULLET_RE = /^(\s*)(?:[-*•+]|(\d+)[.)])\s+(.*)$/;
+
+function renderAnswer(text) {
+  const wrap = el('div', 'body');
+  const lines = text.replace(/\r/g, '').split('\n');
+  const notes = [], attrs = [];
+  while (lines.length) {
+    const l = lines[lines.length - 1].trim();
+    if (!l) { lines.pop(); continue; }
+    if (DATE_RE.test(l)) { notes.unshift(l); lines.pop(); continue; }
+    if (ATTR_RE.test(l)) { attrs.unshift(l); lines.pop(); continue; }
+    break;
+  }
+
+  let para = null;        // đoạn văn đang mở
+  let lists = [];         // ngăn xếp danh sách: {el, indent, ordered}
+  let day = null;         // chặng (ngày) đang mở trong lịch trình
+  const closePara = () => { para = null; };
+  const closeLists = () => { lists = []; };
+  const closeDay = () => { day = null; };
+
+  function startDay(no, sub) {
+    closePara(); closeLists();
+    const sec = el('section', 'day');
+    const h = el('h3', 'day-title');
+    h.appendChild(el('span', 'day-no', no));
+    sub = (sub || '').replace(/[:：]\s*$/, '').trim().replace(/^\((.*)\)$/, '$1');
+    if (sub) h.appendChild(el('span', 'day-sub', sub));
+    sec.appendChild(h);
+    const ol = el('ol', 'stops');
+    sec.appendChild(ol);
+    wrap.appendChild(sec);
+    day = { ol, lastLi: null, baseIndent: null, gap: false };
+  }
+
+  function addStop(indent, content) {
+    if (day.baseIndent === null) day.baseIndent = indent;
+    if (indent > day.baseIndent && day.lastLi) {     // chi tiết phụ của điểm dừng trước
+      let ul = day.lastLi.querySelector(':scope > ul');
+      if (!ul) { ul = el('ul'); day.lastLi.appendChild(ul); }
+      ul.appendChild(inline(el('li'), content));
+      return;
+    }
+    const li = el('li');
+    const m = plain(content).match(SLOT_RE);
+    if (m) {
+      li.appendChild(el('span', 'slot', m[1]));
+      const rest = content.replace(/^\s*\**\s*(?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày)\s*\**\s*[:\-–]\s*\**\s*/i, '');
+      li.appendChild(inline(el('span'), rest));
+    } else {
+      li.className = 'no-slot';
+      li.appendChild(inline(el('span'), content));
+    }
+    day.ol.appendChild(li);
+    day.lastLi = li;
+  }
+
+  function addListItem(indent, ordered, content) {
+    closePara();
+    while (lists.length && indent < lists[lists.length - 1].indent) lists.pop();
+    let top = lists[lists.length - 1];
+    if (top && indent === top.indent && top.ordered !== ordered) { lists.pop(); top = lists[lists.length - 1]; }
+    if (!top || indent > top.indent) {
+      const list = el(ordered ? 'ol' : 'ul');
+      const parentLi = top ? top.el.lastElementChild : null;     // danh sách con nằm trong mục cha
+      (parentLi || wrap).appendChild(list);
+      top = { el: list, indent, ordered };
+      lists.push(top);
+    }
+    top.el.appendChild(inline(el('li'), content));
+  }
+
+  for (const raw of lines) {
+    const line = raw.replace(/\s+$/, '');
+    if (!line.trim()) { closePara(); if (day) day.gap = true; continue; }
+    const bm = line.match(BULLET_RE);
+    const indent = bm ? bm[1].replace(/\t/g, '    ').length : 0;
+    const content = bm ? bm[3] : line.trim();
+
+    const head = line.match(/^\s*(#{1,4})\s+(.*)$/);
+    if (head) {
+      closePara(); closeLists(); closeDay();
+      const dm = plain(head[2]).match(DAY_RE);
+      if (dm) { startDay(dm[1], dm[2]); continue; }
+      wrap.appendChild(inline(el(head[1].length <= 2 ? 'h3' : 'h4'), head[2]));
+      continue;
+    }
+    const dm = plain(content).match(DAY_RE);
+    if (dm && (!bm || indent === 0)) { startDay(dm[1], dm[2]); continue; }
+    // Sau một dòng trống, gạch đầu dòng không phải "Sáng/Chiều/Tối" là danh sách mới, không thuộc ngày trước
+    if (day && bm && day.gap && day.lastLi && !SLOT_RE.test(plain(content))) closeDay();
+    if (day && bm) { day.gap = false; addStop(indent, content); continue; }
+    if (day && !bm) closeDay();
+
+    if (bm) { addListItem(indent, bm[2] != null, content); continue; }
+
+    closeLists();
+    const t = line.trim();
+    const isAside = /^\*[^*].*\*$/.test(t) || /^_.*_$/.test(t);
+    if (isAside) { closePara(); wrap.appendChild(el('p', 'aside', t.slice(1, -1))); continue; }
+    if (para) para.appendChild(el('br'));
+    else { para = el('p'); wrap.appendChild(para); }
+    inline(para, t);
+  }
+
+  const extras = [];
+  for (const n of notes) extras.push(el('p', 'note', n));
+  if (attrs.length) {
+    const foot = el('div', 'foot');
+    for (const a of attrs) foot.appendChild(el('p', null, a));
+    extras.push(foot);
+  }
+  return { body: wrap, extras };
+}
+
+// ---------- Câu trả lời hiện dần ----------
+// Câu trả lời đã được máy chủ kiểm tra trọn vẹn (giá, giờ, nguồn) rồi mới gửi về, nên đây chỉ là hiệu ứng hiển thị:
+// chữ hiện theo từng cụm từ, tối đa khoảng 1,8 giây dù câu trả lời dài; bấm vào câu trả lời hoặc nhấn Esc để hiện ngay.
+const BLOCKS = 'p, li, h3, h4, section, ul, ol';
+function reveal(box, body, extras) {
+  const show = e => { e.classList.remove('rv-wait'); e.classList.add('rv-in'); };
+  const items = [];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.data) items.push({ n, full: n.data });
+  const total = items.reduce((s, it) => s + it.full.length, 0);
+
+  const userRow = box.previousElementSibling;
+  let userScrolled = false, finished = false, raf = 0, i = 0, pos = 0;
+  const stopFollow = () => { userScrolled = true; };
+  // Giữ câu hỏi ở mép trên khi câu trả lời dài dần, không đẩy phần đầu câu trả lời ra khỏi màn hình
+  function follow() {
+    if (userScrolled) return;
+    const lr = log.getBoundingClientRect();
+    const anchor = (userRow || box).getBoundingClientRect();
+    const room = anchor.top - lr.top - 16;
+    const overflow = box.getBoundingClientRect().bottom - lr.bottom + 12;
+    if (overflow > 0 && room > 0) log.scrollTop += Math.min(overflow, room);
+    updateToEnd();
+  }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf);
+    for (const it of items) it.n.data = it.full;
+    body.querySelectorAll('.rv-wait').forEach(show);
+    extras.forEach((e, k) => { e.classList.remove('rv-wait'); e.style.setProperty('--k', k); e.classList.add('rv-after'); });
+    box.removeAttribute('aria-busy');
+    box.removeEventListener('click', finish);
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', finish);
+    log.removeEventListener('wheel', stopFollow);
+    log.removeEventListener('touchstart', stopFollow);
+    if (activeReveal && activeReveal.finish === finish) activeReveal = null;
+    follow();
+    setTimeout(follow, 320);   // sau khi ghi chú và nguồn hiện xong
+  }
+  function onKey(e) { if (e.key === 'Escape') finish(); }
+
+  if (reduceMotion.matches || total === 0) { finish(); return; }
+
+  body.querySelectorAll(BLOCKS).forEach(e => e.classList.add('rv-wait'));
+  extras.forEach(e => e.classList.add('rv-wait'));
+  for (const it of items) it.n.data = '';
+  const secs = Math.min(1.8, Math.max(0.5, total / 1500));
+  const perFrame = Math.max(3, Math.ceil(total / (secs * 60)));
+
+  function step() {
+    let budget = perFrame;
+    while (budget > 0 && i < items.length) {
+      const it = items[i];
+      if (pos === 0) {
+        for (let e = it.n.parentElement; e && e !== body; e = e.parentElement)
+          if (e.classList.contains('rv-wait')) show(e);
+      }
+      let end = Math.min(it.full.length, pos + budget);
+      if (end < it.full.length) {                       // dừng ở hết một từ, không cắt giữa chữ
+        const ws = it.full.slice(end).search(/\s/);
+        end = ws < 0 ? it.full.length : end + ws;
+      }
+      budget -= end - pos;
+      it.n.data = it.full.slice(0, end);
+      pos = end;
+      if (pos >= it.full.length) { i++; pos = 0; }
+    }
+    follow();
+    if (i < items.length) raf = requestAnimationFrame(step); else finish();
+  }
+
+  box.setAttribute('aria-busy', 'true');
+  box.addEventListener('click', finish);
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', finish);
+  log.addEventListener('wheel', stopFollow, { passive: true });
+  log.addEventListener('touchstart', stopFollow, { passive: true });
+  activeReveal = { finish };
+  raf = requestAnimationFrame(step);
+}
+
+// ---------- Tin nhắn ----------
+function addUser(text) {
+  const row = el('div', 'msg-user');
+  row.appendChild(el('p', null, text));
+  log.appendChild(row);
+}
+function addBotPending() {
+  const box = el('article', 'msg-bot');
+  box.setAttribute('aria-busy', 'true');
+  const typing = el('div', 'typing');
+  typing.setAttribute('role', 'status');
+  const trip = el('span', 'trip');                 // chấm đi dọc tuyến đường tới điểm đến
+  trip.setAttribute('aria-hidden', 'true');
+  trip.appendChild(el('i'));
+  const label = el('span', 'typing-text', 'Đang soạn câu trả lời');
+  const time = el('span', 'typing-time');
+  time.setAttribute('aria-hidden', 'true');
+  typing.append(trip, label, time);
+  box.appendChild(typing);
+  log.appendChild(box);
+  scrollToEnd();
+  updateToEnd();
+
+  const t0 = performance.now();
+  const timer = setInterval(() => {
+    const s = Math.floor((performance.now() - t0) / 1000);
+    if (s >= 3) time.textContent = `${s} giây`;
+    if (s === 12) {                                   // gọi lại Gemini khi quá tải có thể mất thêm vài giây
+      label.classList.add('swap');
+      setTimeout(() => { label.textContent = 'Câu trả lời dài hoặc máy chủ AI đang bận, chờ thêm chút'; label.classList.remove('swap'); }, 160);
+    }
+  }, 1000);
+  return { box, typing, stop: () => clearInterval(timer) };
+}
+
+const ICON_COPY = 'M8 8h11v12H8zM5 16V4h11';
+const ICON_OK = 'M5 12.5l4.5 4.5L19 7.5';
+function svgIcon(d, cls) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('class', cls);
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', d);
+  s.appendChild(p);
+  return s;
+}
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return; }
+  const ta = el('textarea');                         // mở trang qua địa chỉ http không phải localhost
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.className = 'sr-only';
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  if (!ok) throw new Error('copy');
+}
+function copyButton(text) {
+  const b = el('button', 'copy');
+  b.type = 'button';
+  const label = el('span', null, 'Chép câu trả lời');
+  b.append(svgIcon(ICON_COPY, 'doc'), svgIcon(ICON_OK, 'ok'), label);
+  let timer = 0;
+  b.addEventListener('click', async e => {
+    e.stopPropagation();
+    try { await copyText(text); label.textContent = 'Đã chép'; b.classList.add('done'); }
+    catch (_) { label.textContent = 'Không chép được, hãy bôi đen để chép'; }
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = 'Chép câu trả lời'; b.classList.remove('done'); }, 1800);
+  });
+  return b;
+}
+
+function fillBot(box, data, animate = true) {
+  box.textContent = '';
+  const { body, extras } = renderAnswer(data.reply || '');
+  box.appendChild(body);
+  if (Array.isArray(data.sources) && data.sources.length) {
+    let foot = extras.find(e => e.classList.contains('foot'));
+    if (!foot) { foot = el('div', 'foot'); extras.push(foot); }
+    foot.appendChild(sourceLinks(data.sources));
+  }
+  const actions = el('div', 'actions');
+  actions.appendChild(copyButton(data.reply || ''));
+  const u = data.usage;
+  if (u) {
+    actions.appendChild(el('p', 'meta',
+      `${num(u.promptTokens + u.completionTokens)} token (vào ${num(u.promptTokens)}, ra ${num(u.completionTokens)}), ${costText(u.costUsd, u)}`));
+    usageEl.textContent = `Phiên này: ${num(u.sessionTokens)} token, ${costText(u.sessionCostUsd, u)}.`;
+  }
+  extras.push(actions);
+  for (const e of extras) box.appendChild(e);
+  if (animate) reveal(box, body, extras);
+}
+function failBot(box, text) {
+  box.textContent = '';
+  box.removeAttribute('aria-busy');
+  box.appendChild(el('p', 'error', text));
+  box.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+}
+
+// ---------- Màn hình chào ----------
+const SUGGESTIONS = [
+  ['Tháng 12 nên đi du lịch ở đâu trong nước?', 'Gợi ý theo mùa đẹp nhất'],
+  ['Lên lịch trình 3 ngày ở Đà Lạt', 'Xếp sáng, chiều, tối theo khu vực'],
+  ['Đi Huế nên ăn gì?', 'Món đặc sản và nơi ăn'],
+  ['Đi Phú Quốc nên ở khu nào?', 'Khu lưu trú và mức giá tương đối'],
+  ['Đi Nhật Bản nên đi đâu?', 'Điểm đến nước ngoài theo quốc gia'],
+];
+function showWelcome() {
+  const w = el('section', 'welcome intro');
+  w.appendChild(el('h1', null, 'Bạn định đi đâu?'));
+  w.appendChild(el('p', 'lead',
+    'Mình gợi ý điểm đến theo tháng, chỗ chơi, món ăn, nơi ở và tự xếp lịch trình theo số ngày cho 235 điểm đến trong nước và nước ngoài. Chọn một câu dưới đây hoặc tự gõ câu hỏi.'));
+  const ul = el('ul', 'route-list');
+  SUGGESTIONS.forEach(([q, sub], i) => {
+    const li = el('li');
+    li.style.setProperty('--i', i);
+    const b = el('button', 'suggest', q);
+    b.type = 'button';
+    b.appendChild(el('span', null, sub));
+    b.addEventListener('click', () => send(q, li));
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+  w.appendChild(ul);
+  log.appendChild(w);
+  updateToEnd();
+}
+
+// ---------- Gửi câu hỏi ----------
+function launch() {                                  // máy bay giấy bay đi khi gửi
+  sendBtn.classList.remove('fly');
+  void sendBtn.offsetWidth;
+  sendBtn.classList.add('fly');
+}
+async function send(text, pickedLi) {
+  text = (text || '').trim();
+  if (!text || busy) return;
+  if (activeReveal) activeReveal.finish();
+  busy = true;
+  sendBtn.disabled = true;
+  launch();
+  input.value = '';
+  updateInput();
+
+  const req = fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: text, sessionToken })
+  });
+  req.catch(() => {});                               // lỗi được xử lý ở khối try bên dưới
+
+  const welcome = log.querySelector('.welcome');
+  if (welcome) {
+    if (pickedLi) { pickedLi.classList.add('picked'); await wait(140); }
+    await leave(welcome, 180);
+    welcome.remove();
+  }
+  addUser(text);
+  const pending = addBotPending();
+
+  try {
+    const res = await req;
+    let data = null, msg = null;
+    if (res.status === 429) msg = 'Bạn gửi quá nhanh. Chờ vài giây rồi gửi lại.';
+    else if (res.ok) data = await res.json();
+    else {
+      msg = 'Máy chủ báo lỗi. Gửi lại câu hỏi sau ít phút.';
+      try { const err = await res.json(); if (err.error) msg = err.error; } catch (_) {}
+    }
+    pending.stop();
+    await leave(pending.typing, 150);
+    if (data) { sessionToken = data.sessionToken; fillBot(pending.box, data); loadHistory(); }
+    else failBot(pending.box, msg);
+  } catch (_) {
+    pending.stop();
+    failBot(pending.box, 'Không kết nối được tới máy chủ. Kiểm tra cửa sổ chạy chatbot (dotnet run) còn mở rồi gửi lại.');
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+    if (wide.matches) input.focus({ preventScroll: true });   // điện thoại: không bật bàn phím che câu trả lời
+  }
+}
+
+// ---------- Ô nhập ----------
+function updateInput() {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 168) + 'px';
+  const n = input.value.length;
+  countEl.textContent = n >= 400 ? `${n}/${MAX_LEN}` : '';
+  countEl.classList.toggle('near', n >= 480);
+}
+input.addEventListener('input', updateInput);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    send(input.value);
+  }
+});
+form.addEventListener('submit', e => { e.preventDefault(); send(input.value); });
+
+async function startNew() {
+  if (busy) return;
+  busy = true;
+  if (activeReveal) activeReveal.finish();
+  sessionToken = null;
+  usageEl.textContent = 'Phiên này chưa dùng token.';
+  markCurrent();
+  if (log.children.length && !log.querySelector('.welcome')) await leave([...log.children], 170);
+  log.textContent = '';
+  showWelcome();
+  busy = false;
+  if (wide.matches) input.focus();
+}
+document.getElementById('newChat').addEventListener('click', startNew);
+
+// ---------- Lịch sử trò chuyện ----------
+const ICON_TRASH = 'M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5';
+const dayOf = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+function groupName(updatedAt, now) {
+  const d = dayOf(now) - dayOf(updatedAt);
+  return d <= 0 ? 'Hôm nay' : d === 1 ? 'Hôm qua' : d <= 7 ? '7 ngày qua' : 'Cũ hơn';
+}
+function markCurrent() {
+  for (const b of historyList.querySelectorAll('.h-open')) {
+    if (b.dataset.id === sessionToken) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  }
+}
+let listSeq = 0;
+async function loadHistory() {
+  const seq = ++listSeq;
+  try {
+    const res = await fetch('/api/conversations');
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (seq === listSeq) { historyMsg.textContent = ''; renderHistory(data); }
+  } catch (_) {
+    if (seq === listSeq) historyMsg.textContent = 'Không tải được lịch sử. Tải lại trang để thử lại.';
+  }
+}
+function renderHistory({ conversations, now }) {
+  historyList.textContent = '';
+  clearBtn.hidden = conversations.length === 0;
+  if (!conversations.length) {
+    historyList.appendChild(el('p', 'history-empty', 'Chưa có cuộc trò chuyện nào. Gửi câu hỏi đầu tiên, nó sẽ được lưu ở đây.'));
+    return;
+  }
+  let group = '', ul = null;
+  for (const c of conversations) {
+    const g = groupName(c.updatedAt, now);
+    if (g !== group) {
+      group = g;
+      historyList.appendChild(el('p', 'h-group', g));
+      ul = el('ul');
+      historyList.appendChild(ul);
+    }
+    const li = el('li');
+    const open = el('button', 'h-open', c.title);
+    open.type = 'button';
+    open.dataset.id = c.id;
+    open.title = c.title;
+    open.addEventListener('click', () => openConversation(c.id));
+    const del = el('button', 'h-del');
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Xóa cuộc trò chuyện: ' + c.title);
+    del.title = 'Xóa';
+    del.appendChild(svgIcon(ICON_TRASH, 'trash'));
+    del.addEventListener('click', () => askDelete(li, c));
+    li.append(open, del);
+    ul.appendChild(li);
+  }
+  markCurrent();
+}
+// Hỏi lại ngay tại chỗ trước khi xóa, vì xóa rồi không lấy lại được
+function askDelete(li, c) {
+  const kept = [...li.children];
+  const box = el('div', 'h-confirm');
+  const yes = el('button', 'h-yes', 'Xóa'), no = el('button', null, 'Giữ lại');
+  yes.type = no.type = 'button';
+  yes.setAttribute('aria-label', 'Xóa hẳn: ' + c.title);
+  const cancel = () => { li.replaceChildren(...kept); kept[1].focus(); };
+  no.addEventListener('click', cancel);
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') cancel(); });
+  yes.addEventListener('click', () => removeHistory(c.id));
+  box.append(el('span', null, 'Xóa cuộc này?'), yes, no);
+  li.replaceChildren(box);
+  no.focus();
+}
+async function removeHistory(id) {
+  if (busy) { historyMsg.textContent = 'Chờ trả lời xong rồi xóa.'; return; }
+  try {
+    const res = await fetch('/api/conversations' + (id ? '/' + encodeURIComponent(id) : ''), { method: 'DELETE' });
+    if (!res.ok && res.status !== 404) throw new Error(res.status);
+    if (sessionToken && (!id || id === sessionToken)) await startNew();
+    await loadHistory();
+  } catch (_) { historyMsg.textContent = 'Chưa xóa được. Thử lại sau ít phút.'; }
+}
+let clearTimer = 0;
+function resetClear() { clearTimeout(clearTimer); clearBtn.classList.remove('armed'); clearBtn.textContent = 'Xóa tất cả lịch sử'; }
+clearBtn.addEventListener('click', () => {
+  if (clearBtn.classList.contains('armed')) { resetClear(); removeHistory(null); return; }
+  clearBtn.classList.add('armed');
+  clearBtn.textContent = 'Bấm lần nữa để xóa tất cả';
+  clearTimer = setTimeout(resetClear, 5000);
+});
+async function openConversation(id) {
+  if (busy) { historyMsg.textContent = 'Chờ trả lời xong rồi mở cuộc khác.'; return; }
+  if (id === sessionToken) { if (!wide.matches) historyBox.open = false; return; }
+  if (activeReveal) activeReveal.finish();
+  busy = true;
+  try {
+    const res = await fetch('/api/conversations/' + encodeURIComponent(id));
+    if (res.status === 404) { await loadHistory(); historyMsg.textContent = 'Cuộc trò chuyện này đã bị xóa.'; return; }
+    if (!res.ok) throw new Error(res.status);
+    const c = await res.json();
+    await leave([...log.children], 170);
+    log.textContent = '';
+    for (const m of c.messages) {
+      if (m.role === 'user') { addUser(m.content); continue; }
+      const box = el('article', 'msg-bot');
+      fillBot(box, { reply: m.content, sources: m.sources }, false);
+      log.appendChild(box);
+    }
+    sessionToken = c.id;
+    usageEl.textContent = c.tokens ? `Phiên này: ${num(c.tokens)} token.` : 'Phiên này chưa dùng token.';
+    historyMsg.textContent = '';
+    markCurrent();
+    if (!wide.matches) historyBox.open = false;
+    scrollToEnd(false);
+    updateToEnd();
+    if (wide.matches) input.focus({ preventScroll: true });
+  } catch (_) { historyMsg.textContent = 'Không mở được cuộc trò chuyện. Kiểm tra cửa sổ dotnet run còn mở.'; }
+  finally { busy = false; }
+}
+
+showWelcome();
+loadHistory();
+if (wide.matches) input.focus();

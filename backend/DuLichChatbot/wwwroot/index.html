@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Trợ lý du lịch và lịch trình</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" aria-label="Thông tin về trợ lý">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path class="mark-route" d="M9 31 C 9 20, 31 22, 31 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 4.6"/>
+          <circle class="mark-start" cx="9" cy="31" r="4.2"/>
+          <circle class="mark-end" cx="31" cy="9" r="4.2" fill="none" stroke-width="2.6"/>
+        </svg>
+        <div>
+          <p class="brand-name">Trợ lý du lịch</p>
+          <p class="brand-sub">Điểm đến, món ăn, nơi ở và lịch trình theo ngày</p>
+        </div>
+      </div>
+
+      <button id="newChat" class="new-chat" type="button">Cuộc trò chuyện mới</button>
+
+      <details id="history" class="history">
+        <summary>Lịch sử trò chuyện</summary>
+        <nav id="historyList" class="history-list" aria-label="Các cuộc trò chuyện đã lưu"></nav>
+        <button id="clearHistory" class="clear-history" type="button" hidden>Xóa tất cả lịch sử</button>
+        <p id="historyMsg" class="history-msg" role="status"></p>
+      </details>
+
+      <details id="about" class="about">
+        <summary>Về dữ liệu</summary>
+        <div class="about-body">
+          <p>235 điểm đến ở 44 quốc gia và vùng lãnh thổ, trong đó 75 điểm trong nước, đủ 63 tỉnh thành cũ.</p>
+          <p>Giá, giờ mở cửa, số điện thoại lấy từ Wikivoyage, mỗi mục kèm ngày cập nhật. Thông tin có thể đã thay đổi, hãy kiểm tra trang chính thức trước khi đi.</p>
+          <p>Thủ tục thị thực, nhập cảnh: trợ lý chỉ nhắc bạn tra cứu cơ quan chính thức.</p>
+          <p>Lịch sử trò chuyện lưu trên máy chủ của đồ án, chỉ trình duyệt này xem được. Bạn xóa được từng cuộc hoặc tất cả.</p>
+          <p id="usage" class="usage">Phiên này chưa dùng token.</p>
+          <p class="credit">
+            Dữ liệu do nhóm đồ án biên soạn, phỏng dịch và trích từ
+            <a href="https://en.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage tiếng Anh</a>,
+            <a href="https://vi.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage tiếng Việt</a>
+            (các cộng tác viên Wikivoyage), giấy phép
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> và
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.vi" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.
+            Phông chữ Be Vietnam Pro, giấy phép SIL Open Font License.
+          </p>
+        </div>
+      </details>
+
+      <p class="project">Đồ án học tập: chatbot AI kết hợp cơ sở dữ liệu</p>
+    </aside>
+
+    <main class="conv">
+      <section id="log" class="log" aria-live="polite" aria-label="Cuộc trò chuyện"></section>
+      <div class="composer-wrap">
+        <button id="toEnd" class="to-end" type="button" aria-label="Xuống tin nhắn mới nhất" aria-hidden="true" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
+        <form id="form" class="composer" autocomplete="off">
+          <label for="input" class="sr-only">Câu hỏi của bạn</label>
+          <textarea id="input" rows="1" maxlength="500" placeholder="Hỏi về điểm đến, lịch trình, món ăn hoặc nơi ở"></textarea>
+          <span id="count" class="count" aria-live="polite"></span>
+          <button id="send" type="submit" aria-label="Gửi câu hỏi">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg>
+            <span>Gửi</span>
+          </button>
+        </form>
+        <p class="hint">Enter để gửi, Shift + Enter để xuống dòng</p>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

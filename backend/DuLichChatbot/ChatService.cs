@@ -1,0 +1,300 @@
+using System.Collections.Concurrent;
+
+namespace DuLichChatbot;
+
+/// <summary>
+/// Điều phối một lượt chat: kiểm tra đầu vào → truy xuất dữ liệu du lịch (SQL + RAG) → gọi LLM
+/// → kiểm tra giá, giờ, điện thoại trong câu trả lời (AnswerGuard, FactCheck) → tính token, chi phí → ghi nhật ký.
+/// </summary>
+public sealed class ChatService
+{
+    /// <summary>LLM thêm chuỗi này khi thiếu dữ liệu; hệ thống ẩn nó và đánh dấu chưa trả lời được (UC10).</summary>
+    public const string NoInfoMarker = "[[CHUA_CO_THONG_TIN]]";
+
+    private const string FallbackReply =
+        "Xin lỗi, mình đang gặp sự cố kết nối nên chưa trả lời được. Bạn thử lại sau ít phút nhé.";
+    private const string NoInfoReply =
+        "Mình chưa có thông tin về nội dung này trong dữ liệu. Bạn có thể hỏi về các điểm đến mình đang có, hoặc tham khảo trang du lịch chính thức nhé.";
+    private const string GuardReply =
+        "Mình chưa có số liệu chắc chắn về giá, giờ mở cửa hoặc điện thoại nên không đưa ra con số cụ thể. Các thông tin này thay đổi thường xuyên, " +
+        "bạn nên kiểm tra trên trang chính thức của điểm tham quan hoặc ứng dụng đặt phòng, đặt vé.";
+
+    private const string StrippedNote = "(Mình đã lược bỏ một vài con số không khớp với dữ liệu.)";
+    private const string PlainPrompt = "Bạn là trợ lý tư vấn du lịch. Trả lời bằng tiếng Việt, ngắn gọn, đúng trọng tâm.";
+
+    /// <summary>Cách trả lời. Full: hệ thống đầy đủ. Hai cách còn lại chỉ dùng để so sánh trong báo cáo (--run-tests ... --mode):
+    /// Plain: mô hình gốc, không dữ liệu, không kiểm tra; Rag: chỉ 4 đoạn tài liệu tìm bằng BM25, không kiểm tra.</summary>
+    public enum AnswerMode { Full, Rag, Plain }
+    public AnswerMode Mode { get; set; } = AnswerMode.Full;
+
+    private readonly ITravelRepository _repo;
+    private readonly ILlmClient _llm;
+    private readonly AppSettings _settings;
+    private readonly Func<DateTime> _now;
+    private readonly ILogger<ChatService> _log;
+    private readonly ChatHistory? _history;
+    private readonly ConcurrentDictionary<string, SessionState> _sessions = new();
+
+    private sealed class SessionState
+    {
+        public long DbId;
+        public string DbStartedAt = "";
+        public string? ClientId;       // null: không lưu lịch sử (chạy bộ test)
+        public bool Deleted;
+        public readonly List<LlmMessage> History = new();
+        public DateTime LastUsedUtc = DateTime.UtcNow;
+        public readonly SemaphoreSlim Gate = new(1, 1);
+        public int Tokens;
+        public decimal CostUsd;
+    }
+
+    public ChatService(ITravelRepository repo, ILlmClient llm, AppSettings settings, Func<DateTime> now,
+        ILogger<ChatService> log, ChatHistory? history = null)
+    {
+        _history = history;
+        _repo = repo;
+        _llm = llm;
+        _settings = settings;
+        _now = now;
+        _log = log;
+    }
+
+    public async Task<ChatResponse> HandleAsync(string? message, string? sessionToken, CancellationToken ct, string? clientId = null)
+    {
+        var text = Sanitize(message);
+
+        string token;
+        SessionState state;
+        if (sessionToken is not null && _sessions.TryGetValue(sessionToken, out var existing) && existing.ClientId == clientId)
+        {
+            token = sessionToken;
+            state = existing;
+        }
+        else if (sessionToken is not null && clientId is not null && SafeLoad(sessionToken, clientId) is { } saved)
+        {
+            // Mở lại cuộc trò chuyện cũ (sau khi khởi động lại máy chủ): nạp các tin nhắn gần nhất để hiểu câu nối tiếp
+            token = sessionToken;
+            var restored = NewState(clientId);
+            restored.Tokens = saved.Tokens;
+            restored.CostUsd = saved.CostUsd;
+            restored.History.AddRange(saved.Messages.TakeLast(_settings.MaxHistoryMessages / 2 * 2).Select(m => new LlmMessage(m.Role, m.Content)));
+            state = _sessions.GetOrAdd(token, restored);
+        }
+        else
+        {
+            token = Guid.NewGuid().ToString("N");
+            state = NewState(clientId);
+            _sessions[token] = state;
+            CleanupExpiredSessions();
+        }
+
+        await state.Gate.WaitAsync(ct);
+        try
+        {
+            state.LastUsedUtc = DateTime.UtcNow;
+            var now = _now();
+
+            // Câu hỏi trước của khách (mới nhất trước) giúp hiểu câu nối tiếp như "Còn xe máy thì sao?"
+            var previousUser = state.History.Where(m => m.Role == "user").Select(m => m.Content).Reverse().Take(6).ToList();
+            var snapshot = _repo.GetSnapshot();
+            var context = TravelRetriever.Build(snapshot, text, previousUser, now, out var usedIds);
+            var messages = new List<LlmMessage>(state.History.Count + 2)
+            {
+                new("system", Mode == AnswerMode.Plain ? PlainPrompt : LoadPrompt() + "\n\n# DỮ LIỆU DU LỊCH\n" + (Mode == AnswerMode.Rag ? TravelRetriever.Bm25Only(snapshot, text) : context))
+            };
+            messages.AddRange(state.History);
+            messages.Add(new("user", text));
+
+            string reply;
+            bool answered;
+            IReadOnlyList<SourceLink> sources = [];
+            var llmOk = true;
+            var guardRetry = false;
+            int promptTokens = 0, completionTokens = 0;
+            try
+            {
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                var first = await _llm.CompleteAsync(messages, ct);
+                promptTokens += first.PromptTokens;
+                completionTokens += first.CompletionTokens;
+                var raw = first.Text;
+
+                // Kiểm tra số liệu: giá, giờ, điện thoại phải có trong dữ liệu đã truy xuất và đúng địa điểm
+                var items = FactCheck.Items(snapshot, context, usedIds);
+                List<string> Problems(string t) => Mode != AnswerMode.Full ? [] :
+                    FactCheck.Find(t.Replace(NoInfoMarker, ""), context, items).Select(p => p.Message).Distinct().ToList();
+                var problems = Problems(raw);
+                if (problems.Count > 0)
+                {
+                    guardRetry = true;
+                    _log.LogWarning("Kiểm tra số liệu: câu trả lời có {Problems} không có trong dữ liệu, yêu cầu viết lại",
+                        string.Join(", ", problems));
+                    var retry = new List<LlmMessage>(messages)
+                    {
+                        new("assistant", raw),
+                        new("user", "[Kiểm tra tự động của hệ thống] Câu trả lời vừa rồi có thông tin không khớp DỮ LIỆU DU LỊCH: " +
+                                    string.Join(", ", problems) + ". Hãy viết lại câu trả lời cho câu hỏi trước đó của khách, chỉ dùng " +
+                                    "DỮ LIỆU DU LỊCH; không nêu giá tiền, giờ mở cửa, số điện thoại nếu dữ liệu không có.")
+                    };
+                    var second = await _llm.CompleteAsync(retry, ct);
+                    promptTokens += second.PromptTokens;
+                    completionTokens += second.CompletionTokens;
+                    raw = second.Text;
+                    var stillWrong = Problems(raw);
+                    if (stillWrong.Count > 0)
+                    {
+                        var kept = FactCheck.Strip(raw.Replace(NoInfoMarker, ""), context, items);
+                        _log.LogWarning("Kiểm tra số liệu: lần viết lại vẫn sai ({Problems}), {Action}",
+                            string.Join(", ", stillWrong), kept is null ? "chặn câu trả lời" : "bỏ riêng phần sai");
+                        raw = kept is null ? GuardReply + " " + NoInfoMarker : kept + "\n\n" + StrippedNote;
+                    }
+                }
+
+                timer.Stop();
+                (reply, answered) = ParseReply(raw);
+                if (Mode == AnswerMode.Full)
+                {
+                    reply = FactCheck.VietnameseCountries(FactCheck.FixAddresses(reply, snapshot, items));
+                    if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, text, previousUser, now) is { Destinations.Count: 0, CountriesFound.Count: 0 })
+                        answered = false;
+                }
+                // Ghi nguồn Wikivoyage do code thêm (chỉ khi câu trả lời thật sự nói về điểm đến đó)
+                (reply, sources) = Mode != AnswerMode.Full ? (reply, []) : answered ? SourceAttribution.ApplyWithLinks(reply, snapshot, context, usedIds)
+                                            : SourceAttribution.ApplyWithLinks(reply, snapshot with { DiemDens = [], DiaDiems = [] }, context);
+                if (Mode == AnswerMode.Full && answered && TravelRetriever.Detect(snapshot, text, previousUser, now) is var hoi
+                    && (hoi.Destinations.Count > 0 || hoi.CountriesFound.Count > 0 || hoi.Months.Count > 0 || hoi.Tags.Count > 0)
+                    && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
+                    reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
+                _log.LogInformation("Phiên {Db}: LLM mất {Ms} ms, token vào={In}, ra={Out}, viết lại={Retry}, answered={Answered}",
+                    state.DbId, timer.ElapsedMilliseconds, promptTokens, completionTokens, guardRetry, answered);
+            }
+            catch (LlmException ex)
+            {
+                _log.LogError(ex, "Gọi LLM thất bại (status {Status})", ex.StatusCode);
+                reply = FallbackReply;
+                answered = false;
+                llmOk = false;
+            }
+
+            var cost = promptTokens * _settings.PriceInputPer1M / 1_000_000m +
+                       completionTokens * _settings.PriceOutputPer1M / 1_000_000m;
+            state.Tokens += promptTokens + completionTokens;
+            state.CostUsd += cost;
+
+            if (llmOk)
+            {
+                state.History.Add(new("user", text));
+                state.History.Add(new("assistant", reply));
+                var excess = state.History.Count - _settings.MaxHistoryMessages;
+                if (excess > 0) state.History.RemoveRange(0, excess + (excess % 2));
+            }
+
+            // Khách xóa cuộc trò chuyện trong lúc đang chờ trả lời: không ghi lại nội dung nữa
+            if (!state.Deleted)
+            {
+                SafeLog(state.DbId, "user", text, answered, now);
+                SafeLog(state.DbId, "assistant", reply, true, now);
+                if (llmOk && clientId is not null) SafeSaveTurn(token, clientId, state, text, reply, sources, now);
+            }
+            if (promptTokens + completionTokens > 0)
+                SafeLogUsage(state.DbId, now, promptTokens, completionTokens, cost, guardRetry);
+
+            var usage = new UsageInfo(promptTokens, completionTokens, decimal.Round(cost, 6),
+                state.Tokens, decimal.Round(state.CostUsd, 6),
+                _settings.PriceInputPer1M > 0 || _settings.PriceOutputPer1M > 0, _settings.UsdToVnd);
+            return new ChatResponse(reply, token, answered, usage, sources.Count > 0 ? sources : null);
+        }
+        finally
+        {
+            state.Gate.Release();
+        }
+    }
+
+    private string Sanitize(string? message)
+    {
+        if (string.IsNullOrWhiteSpace(message)) throw new ChatInputException("Bạn chưa nhập câu hỏi.");
+        var cleaned = new string(message.Where(c => !char.IsControl(c) || c == '\n' || c == '\t').ToArray()).Trim();
+        if (cleaned.Length == 0) throw new ChatInputException("Bạn chưa nhập câu hỏi.");
+        if (cleaned.Length > _settings.MaxMessageLength)
+            throw new ChatInputException($"Tin nhắn quá dài (tối đa {_settings.MaxMessageLength} ký tự).");
+        return cleaned;
+    }
+
+    private static (string Reply, bool Answered) ParseReply(string raw)
+    {
+        if (!raw.Contains(NoInfoMarker, StringComparison.Ordinal)) return (raw.Trim(), true);
+        var cleaned = raw.Replace(NoInfoMarker, "", StringComparison.Ordinal).Trim();
+        return (cleaned.Length == 0 ? NoInfoReply : cleaned, false);
+    }
+
+    private string LoadPrompt()
+    {
+        if (!File.Exists(_settings.PromptPath))
+            throw new InvalidOperationException($"Không tìm thấy system prompt: {_settings.PromptPath}");
+        return File.ReadAllText(_settings.PromptPath).Trim();
+    }
+
+    private SessionState NewState(string? clientId)
+    {
+        var started = _now();
+        return new SessionState { DbId = SafeCreateSession(started), DbStartedAt = ChatHistory.Stamp(started), ClientId = clientId };
+    }
+
+    private ConversationDetail? SafeLoad(string id, string clientId)
+    {
+        try { return _history?.Get(id, clientId); }
+        catch (Exception ex) { _log.LogError(ex, "Không đọc được lịch sử trò chuyện"); return null; }
+    }
+
+    private void SafeSaveTurn(string id, string clientId, SessionState state, string question, string answer, IReadOnlyList<SourceLink> sources, DateTime now)
+    {
+        try { _history?.SaveTurn(id, clientId, question, answer, sources, state.Tokens, state.CostUsd, state.DbId, state.DbStartedAt, now); }
+        catch (Exception ex) { _log.LogError(ex, "Không lưu được lịch sử trò chuyện (chatbot vẫn trả lời)"); }
+    }
+
+    /// <summary>Xóa một cuộc trò chuyện (id null: tất cả) của trình duyệt này, gồm cả nội dung trong nhật ký. Trả về số cuộc đã xóa.</summary>
+    public int DeleteConversations(string? id, string clientId)
+    {
+        if (_history is null) return 0;
+        foreach (var kv in _sessions.Where(k => k.Value.ClientId == clientId && (id is null || k.Key == id)).ToList())
+        {
+            kv.Value.Deleted = true;
+            _sessions.TryRemove(kv.Key, out _);
+        }
+        var (ids, logs) = _history.Delete(id, clientId);
+        foreach (var (sessionId, startedAt) in logs)
+            _repo.DeleteLoggedMessages(sessionId, DateTime.Parse(startedAt, System.Globalization.CultureInfo.InvariantCulture));
+        return ids.Count;
+    }
+
+    private long SafeCreateSession(DateTime started)
+    {
+        try { return _repo.CreateSession(started); }
+        catch (Exception ex)
+        {
+            _log.LogError(ex, "Không tạo được phiên trong CSDL (chatbot vẫn trả lời, chỉ không ghi nhật ký)");
+            return 0;
+        }
+    }
+
+    private void SafeLog(long sessionId, string role, string content, bool isAnswered, DateTime now)
+    {
+        if (sessionId == 0) return;
+        try { _repo.LogMessage(sessionId, role, content, isAnswered, now); }
+        catch (Exception ex) { _log.LogError(ex, "Không ghi được tin nhắn vào nhật ký"); }
+    }
+
+    private void SafeLogUsage(long sessionId, DateTime now, int promptTokens, int completionTokens, decimal cost, bool guardRetry)
+    {
+        try { _repo.LogUsage(sessionId, now, _settings.Model, promptTokens, completionTokens, cost, guardRetry); }
+        catch (Exception ex) { _log.LogError(ex, "Không ghi được thống kê token"); }
+    }
+
+    private void CleanupExpiredSessions()
+    {
+        if (_sessions.Count <= 500) return;
+        var cutoff = DateTime.UtcNow - TimeSpan.FromHours(2);
+        foreach (var kv in _sessions.Where(k => k.Value.LastUsedUtc < cutoff).ToList())
+            _sessions.TryRemove(kv.Key, out _);
+    }
+}

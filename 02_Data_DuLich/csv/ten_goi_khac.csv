@@ -1,0 +1,974 @@
+﻿ten_goi_khac_id,diem_den_id,cach_goi
+1,1,Hà Nội
+2,1,hn
+3,1,Phố cổ Hà Nội
+4,1,Chùa Hương
+5,1,Chùa Một Cột
+6,1,Bát Tràng
+7,1,Cổ Loa
+8,1,Ba Vì
+9,1,Suối Ngà
+10,1,Đồi Bù
+11,2,Hạ Long
+12,2,Vịnh Hạ Long
+13,2,Quảng Ninh
+14,2,Bãi Cháy
+15,3,Ninh Bình
+16,3,Tràng An
+17,3,Tam Cốc
+18,3,Hoa Lư
+19,3,Tam Chúc
+20,3,Chùa Tam Chúc
+21,4,Sa Pa
+22,4,Sapa
+23,4,Fansipan
+24,4,Lào Cai
+25,5,Hà Giang
+26,5,Đồng Văn
+27,5,Mã Pì Lèng
+28,5,Lũng Cú
+29,5,Mèo Vạc
+30,6,Mộc Châu
+31,6,Sơn La
+32,7,Phong Nha Kẻ Bàng
+33,7,Phong Nha
+34,7,Kẻ Bàng
+35,7,Quảng Bình
+36,7,Sơn Đoòng
+37,7,Đồng Hới
+38,7,Hang Én
+39,7,Hang Sơn Đoòng
+40,8,Huế
+41,8,Cố đô Huế
+42,8,Đại Nội
+43,9,Đà Nẵng
+44,9,dn
+45,9,Bà Nà
+46,9,Cầu Vàng
+47,9,Sơn Trà
+48,9,Mỹ Khê
+49,9,Đèo Hải Vân
+50,9,Tiên Sa
+51,9,Cầu Tình Yêu
+52,10,Hội An
+53,10,Phố cổ Hội An
+54,10,Quảng Nam
+55,11,Quy Nhơn
+56,11,Bình Định
+57,11,Kỳ Co
+58,11,Eo Gió
+59,12,Nha Trang
+60,12,Khánh Hòa
+61,12,Hòn Mun
+62,12,VinWonders Nha Trang
+63,12,Hòn Tằm
+64,12,Bình Hưng
+65,12,Đảo Bình Hưng
+66,13,Đà Lạt
+67,13,Dalat
+68,13,Lâm Đồng
+69,13,Thành phố ngàn hoa
+70,13,ZooDoo
+71,13,Đường hầm đất sét
+72,14,Mũi Né Phan Thiết
+73,14,Mũi Né
+74,14,Phan Thiết
+75,14,Bình Thuận
+76,14,NovaWorld Phan Thiết
+77,15,Vũng Tàu
+78,15,Bà Rịa Vũng Tàu
+79,15,Hồ Tràm
+80,15,Bà Rịa
+81,16,TP Hồ Chí Minh
+82,16,Hồ Chí Minh
+83,16,Sài Gòn
+84,16,Saigon
+85,16,hcm
+86,16,TPHCM
+87,16,TP HCM
+88,16,Bến Nhà Rồng
+89,16,Nhà hát Thành phố
+90,17,Cần Thơ
+91,17,Miền Tây
+92,17,Cái Răng
+93,17,Tây Đô
+94,18,Phú Quốc
+95,18,Đảo Ngọc
+96,18,Kiên Giang
+97,18,Hòn Thơm
+98,18,Sunset Town
+99,18,Thị trấn Hoàng Hôn
+100,19,Côn Đảo
+101,19,Côn Sơn
+102,20,Buôn Ma Thuột
+103,20,Ban Mê
+104,20,Đắk Lắk
+105,20,Đăk Lăk
+106,20,Yok Đôn
+107,20,Làng cà phê Trung Nguyên
+108,21,bangkok
+109,21,bang coc
+110,21,thai lan
+111,21,thailand
+112,22,chiang mai
+113,22,chieng mai
+114,23,siem reap (angkor)
+115,23,siem reap
+116,23,angkor
+117,23,angkor wat
+118,23,campuchia
+119,23,cambodia
+120,24,singapore
+121,24,sing
+122,24,sin
+123,24,dao quoc su tu
+124,25,kuala lumpur
+125,25,kl
+126,25,malaysia
+127,26,bali
+128,26,indonesia
+129,26,ubud
+130,26,denpasar
+131,27,seoul
+132,27,han quoc
+133,27,korea
+134,27,xo un
+135,28,tokyo
+136,28,to ky o
+137,28,nhat ban
+138,28,japan
+139,29,kyoto
+140,29,ky o to
+141,29,co do nhat ban
+142,30,đài bắc
+143,30,dai bac
+144,30,taipei
+145,30,dai loan
+146,30,taiwan
+147,31,Lý Sơn
+148,31,Đảo Lý Sơn
+149,32,Hải Phòng
+150,32,Đất Cảng
+151,32,Đồ Sơn
+152,33,Bến Tre
+153,33,Xứ dừa
+154,33,Cồn Phụng
+155,33,Cồn Quy
+156,34,Mỹ Tho
+157,34,Tiền Giang
+158,35,Vĩnh Long
+159,35,Cù lao An Bình
+160,36,Hà Tiên
+161,36,Mũi Nai
+162,37,Kon Tum
+163,37,Kontum
+164,38,Vườn quốc gia Cát Tiên
+165,38,Cát Tiên
+166,38,Nam Cát Tiên
+167,39,luang prabang
+168,39,luang pha bang
+169,39,luong pha bang
+170,39,louangphabang
+171,40,phnom penh
+172,40,phnompenh
+173,40,nam vang
+174,40,pnom penh
+175,41,busan
+176,41,pusan
+177,42,paris
+178,42,pa ri
+179,42,pari
+180,43,krabi
+181,43,ao nang
+182,43,railay
+183,44,ko lanta
+184,44,koh lanta
+185,44,dao lanta
+186,44,lanta
+187,45,ma cao
+188,45,macau
+189,45,macao
+190,46,vang vieng
+191,46,vang viang
+192,47,penang
+193,47,pinang
+194,47,george town
+195,47,georgetown
+196,48,cánh đồng chum (phonsavan)
+197,48,canh dong chum
+198,48,phonsavan
+199,48,xieng khouang
+200,48,xiangkhoang
+201,48,plain of jars
+202,49,nong khiaw
+203,49,nong khieu
+204,49,nong kiau
+205,50,Tây Ninh
+206,50,Núi Bà Đen
+207,50,Tòa Thánh Cao Đài
+208,51,Cà Mau
+209,51,Mũi Cà Mau
+210,51,Đất Mũi
+211,51,U Minh
+212,52,Sóc Trăng
+213,52,Chùa Đất Sét
+214,53,pattaya
+215,53,pa tay a
+216,54,kanchanaburi
+217,54,cau song kwai
+218,54,song kwai
+219,55,battambang
+220,55,bat tam bang
+221,55,battambong
+222,56,langkawi
+223,56,lang ka wi
+224,57,cao nguyên cameron
+225,57,cameron
+226,57,cameron highlands
+227,57,cao nguyen cameron
+228,57,tanah rata
+229,58,yogyakarta
+230,58,jogja
+231,58,jogjakarta
+232,58,borobudur
+233,58,prambanan
+234,59,gyeongju
+235,59,kyongju
+236,59,khanh chau
+237,59,bulguksa
+238,60,Cao Bằng
+239,60,Bản Giốc
+240,60,Thác Bản Giốc
+241,60,Pác Bó
+242,61,Châu Đốc
+243,61,Núi Sam
+244,61,Miếu Bà Chúa Xứ
+245,61,Trà Sư
+246,61,Rừng tràm Trà Sư
+247,61,An Giang
+248,62,Mai Châu
+249,62,Bản Lác
+250,62,Thung Khe
+251,62,Hòa Bình
+252,63,Pù Luông
+253,64,Tam Đảo
+254,64,Vĩnh Phúc
+255,64,Vĩnh Yên
+256,64,Tây Thiên
+257,65,Điện Biên Phủ
+258,65,Điện Biên
+259,65,Đồi A1
+260,65,Mường Thanh
+261,66,Phan Rang Ninh Thuận cũ
+262,66,Phan Rang
+263,66,Ninh Thuận
+264,66,Vĩnh Hy
+265,66,Tháp Chàm
+266,67,Đảo Cô Tô
+267,67,Cô Tô
+268,67,Huyện đảo Cô Tô
+269,68,Sầm Sơn
+270,69,hồng kông
+271,69,hong kong
+272,69,hongkong
+273,69,huong cang
+274,70,phuket
+275,70,phu ket
+276,70,patong
+277,71,osaka
+278,71,o sa ka
+279,72,đảo jeju
+280,72,jeju
+281,72,dao jeju
+282,72,che ju
+283,73,bắc kinh
+284,73,bac kinh
+285,73,beijing
+286,74,thượng hải
+287,74,thuong hai
+288,74,shanghai
+289,75,sydney
+290,75,xit ni
+291,75,sit ni
+292,76,ayutthaya
+293,76,ayuthaya
+294,76,a du thay a
+295,77,chiang rai
+296,77,chieng rai
+297,77,wat rong khun
+298,78,malacca
+299,78,melaka
+300,78,ma lac ca
+301,79,nara
+302,80,hua hin
+303,81,ko samui
+304,81,koh samui
+305,81,samui
+306,82,ko pha ngan
+307,82,koh phangan
+308,82,pha ngan
+309,82,full moon party
+310,83,ko tao
+311,83,koh tao
+312,84,pai
+313,85,khao lak
+314,85,similan
+315,86,hat yai
+316,87,ko lipe
+317,87,koh lipe
+318,88,mae hong son
+319,89,nong khai
+320,90,kampot
+321,91,kep (campuchia)
+322,91,kep campuchia
+323,91,bien kep
+324,91,di kep
+325,91,dao tho
+326,92,sihanoukville
+327,92,kompong som
+328,92,koh rong
+329,93,kratie
+330,94,viêng chăn (vientiane)
+331,94,vientiane
+332,94,vieng chan
+333,95,pakse
+334,95,bolaven
+335,96,yangon
+336,96,rangoon
+337,96,nguong quang
+338,97,bagan
+339,97,pagan
+340,98,mandalay
+341,99,hồ inle
+342,99,inle
+343,99,ho inle
+344,99,nyaungshwe
+345,100,ngapali
+346,101,ipoh
+347,102,kota kinabalu
+348,102,sabah
+349,102,kinabalu
+350,103,kuching
+351,103,sarawak
+352,104,vườn quốc gia taman negara
+353,104,taman negara
+354,104,kuala tahan
+355,105,đảo tioman
+356,105,tioman
+357,105,dao tioman
+358,106,jakarta
+359,106,gia cac ta
+360,107,bandung
+361,108,lombok
+362,108,rinjani
+363,109,medan
+364,110,vườn quốc gia komodo
+365,110,komodo
+366,110,rong komodo
+367,110,labuan bajo
+368,110,padar
+369,111,malang
+370,111,bromo
+371,111,nui lua bromo
+372,112,manila
+373,112,ma ni la
+374,113,cebu
+375,113,mactan
+376,113,oslob
+377,114,boracay
+378,115,puerto princesa
+379,115,palawan
+380,116,baguio
+381,117,vigan
+382,118,davao
+383,119,bandar seri begawan
+384,119,brunei
+385,120,quảng châu
+386,120,quang chau
+387,120,guangzhou
+388,121,thâm quyến
+389,121,tham quyen
+390,121,shenzhen
+391,122,quế lâm
+392,122,que lam
+393,122,guilin
+394,122,song ly
+395,123,dương sóc
+396,123,duong soc
+397,123,yangshuo
+398,124,côn minh
+399,124,con minh
+400,124,kunming
+401,125,lệ giang
+402,125,le giang
+403,125,lijiang
+404,125,nui tuyet ngoc long
+405,126,đại lý (vân nam)
+406,126,dali
+407,126,dai ly van nam
+408,126,ho nhi hai
+409,127,thành đô
+410,127,thanh do
+411,127,chengdu
+412,128,tây an
+413,128,tay an
+414,128,xian
+415,128,binh ma dung
+416,129,hàng châu
+417,129,hang chau
+418,129,hangzhou
+419,129,tay ho hang chau
+420,130,tô châu
+421,130,to chau
+422,130,suzhou
+423,131,hạ môn
+424,131,ha mon
+425,131,xiamen
+426,131,co lang tu
+427,132,trùng khánh (chongqing)
+428,132,chongqing
+429,132,trung khanh
+430,132,trung khanh trung quoc
+431,133,cáp nhĩ tân
+432,133,cap nhi tan
+433,133,harbin
+434,134,thanh đảo
+435,134,thanh dao
+436,134,qingdao
+437,135,tam á (hải nam)
+438,135,sanya
+439,135,tam a hai nam
+440,135,vinh a long
+441,136,đài nam (tainan)
+442,136,tainan
+443,136,dai nam dai loan
+444,137,cao hùng
+445,137,cao hung
+446,137,kaohsiung
+447,138,hoa liên
+448,138,hoa lien
+449,138,hualien
+450,139,hẻm núi thái lỗ các (taroko)
+451,139,thai lo cac
+452,139,taroko
+453,140,incheon
+454,140,nhan xuyen
+455,141,jeonju
+456,141,toan chau
+457,142,suwon
+458,143,hiroshima
+459,143,miyajima
+460,144,sapporo
+461,144,hokkaido
+462,145,fukuoka
+463,145,hakata
+464,146,nagoya
+465,147,hakone
+466,148,nikko
+467,149,kanazawa
+468,150,okinawa (naha)
+469,150,okinawa
+470,150,naha
+471,151,yokohama
+472,152,kobe
+473,153,takayama
+474,153,shirakawa go
+475,154,kamakura
+476,155,new delhi
+477,155,delhi
+478,155,niu de li
+479,156,agra
+480,156,taj mahal
+481,157,jaipur
+482,157,thanh pho hong
+483,158,mumbai
+484,158,bombay
+485,159,varanasi
+486,159,song hang
+487,160,kathmandu
+488,160,nepal
+489,161,pokhara
+490,161,annapurna
+491,162,colombo
+492,162,sri lanka
+493,163,kandy
+494,164,dubai
+495,164,uae
+496,164,burj khalifa
+497,165,abu dhabi
+498,166,istanbul
+499,166,thanh pho istanbul
+500,167,luân đôn (london)
+501,167,london
+502,167,luan don
+503,168,rô-ma (rome)
+504,168,rome
+505,168,roma
+506,168,vatican
+507,169,venice
+508,169,venezia
+509,170,florence
+510,170,firenze
+511,171,barcelona
+512,172,madrid
+513,172,ma drit
+514,173,amsterdam
+515,174,berlin
+516,174,beclin
+517,175,praha (prague)
+518,175,prague
+519,175,praha
+520,176,viên (áo)
+521,176,vienna
+522,176,wien
+523,176,thu do ao
+524,177,budapest
+525,178,zurich
+526,178,duy rich
+527,179,lucerne
+528,179,luzern
+529,180,munich
+530,180,munchen
+531,181,athens
+532,181,acropolis
+533,182,lisbon
+534,182,lisboa
+535,183,mát-xcơ-va (moscow)
+536,183,moscow
+537,183,moskva
+538,183,mat xco va
+539,184,xanh pê-téc-bua (saint petersburg)
+540,184,saint petersburg
+541,184,st petersburg
+542,184,xanh pe tec bua
+543,184,pe tec bua
+544,185,reykjavík
+545,185,reykjavik
+546,185,iceland
+547,185,bang dao
+548,186,edinburgh
+549,186,scotland
+550,187,san francisco
+551,187,cau cong vang
+552,188,los angeles
+553,188,hollywood
+554,189,las vegas
+555,190,"washington, d.c."
+556,190,washington
+557,190,washington dc
+558,191,toronto
+559,192,vancouver
+560,193,thành phố mexico
+561,193,mexico city
+562,193,thanh pho mexico
+563,194,rio de janeiro
+564,194,rio
+565,195,melbourne
+566,196,auckland
+567,197,queenstown
+568,197,milford sound
+569,198,cairo
+570,198,cai ro
+571,198,kim tu thap
+572,199,marrakech
+573,199,marrakesh
+574,199,maroc
+575,200,cape town
+576,200,mui hao vong
+577,201,Đảo Cát Bà
+578,201,Cát Bà
+579,201,Lan Hạ
+580,201,Vịnh Lan Hạ
+581,201,Cái Bèo
+582,202,Lăng Cô
+583,202,Vịnh Lăng Cô
+584,202,Đầm Lập An
+585,202,Lập An
+586,203,Phú Yên Tuy Hòa
+587,203,Phú Yên
+588,203,Tuy Hòa
+589,203,Gành Đá Đĩa
+590,203,Gành Đá Dĩa
+591,203,Ghềnh Đá Đĩa
+592,203,Mũi Điện
+593,203,Đầm Ô Loan
+594,204,Rạch Giá
+595,205,Quần đảo Nam Du
+596,205,Nam Du
+597,205,Đảo Nam Du
+598,205,Củ Tron
+599,206,Măng Đen
+600,206,Kon Plông
+601,207,Phú Thọ
+602,207,Việt Trì
+603,207,Đền Hùng
+604,207,Khu di tích Đền Hùng
+605,207,Giỗ Tổ
+606,207,Giỗ Tổ Hùng Vương
+607,207,Đất Tổ
+608,207,Long Cốc
+609,207,Đồi chè Long Cốc
+610,207,Vườn quốc gia Xuân Sơn
+611,208,Thái Nguyên
+612,208,Hồ Núi Cốc
+613,208,Núi Cốc
+614,208,Chè Tân Cương
+615,208,Đồi chè Tân Cương
+616,208,ATK Định Hóa
+617,208,Định Hóa
+618,208,Bảo tàng Văn hóa các dân tộc Việt Nam
+619,209,Bắc Kạn hồ Ba Bể
+620,209,Bắc Kạn
+621,209,Bắc Cạn
+622,209,Hồ Ba Bể
+623,209,Ba Bể
+624,209,Vườn quốc gia Ba Bể
+625,209,Động Puông
+626,209,Động Nàng Tiên
+627,209,Pác Ngòi
+628,209,ATK Chợ Đồn
+629,209,Chợ Rã
+630,210,Tuyên Quang
+631,210,Tân Trào
+632,210,Cây đa Tân Trào
+633,210,Đình Tân Trào
+634,210,Lán Nà Nưa
+635,210,Na Hang
+636,210,Hồ Na Hang
+637,210,Lâm Bình
+638,210,Suối khoáng Mỹ Lâm
+639,210,Lễ hội Thành Tuyên
+640,211,Lạng Sơn
+641,211,Xứ Lạng
+642,211,Động Tam Thanh
+643,211,Nàng Tô Thị
+644,211,Núi Mẫu Sơn
+645,211,Mẫu Sơn
+646,211,Bắc Sơn
+647,211,Thung lũng Bắc Sơn
+648,211,Ải Chi Lăng
+649,211,Chi Lăng
+650,211,Cửa khẩu Hữu Nghị
+651,211,Đồng Đăng
+652,211,Chợ Kỳ Lừa
+653,211,Kỳ Lừa
+654,212,Bắc Giang
+655,212,Tây Yên Tử
+656,212,Lục Ngạn
+657,212,Vải thiều Lục Ngạn
+658,212,Chùa Bổ Đà
+659,212,Yên Thế
+660,212,Khởi nghĩa Yên Thế
+661,212,Khe Rỗ
+662,213,Bắc Ninh
+663,213,Kinh Bắc
+664,213,Đền Đô Từ Sơn
+665,213,Lý Bát Đế
+666,213,Chùa Phật Tích
+667,213,Phật Tích
+668,213,Chùa Dâu Thuận Thành
+669,213,Luy Lâu
+670,213,Tranh Đông Hồ
+671,213,Làng tranh Đông Hồ
+672,213,Quan họ
+673,213,Hội Lim
+674,213,Gốm Phù Lãng
+675,213,Phù Lãng
+676,214,Hải Dương
+677,214,Xứ Đông
+678,214,Côn Sơn Kiếp Bạc
+679,214,Chùa Côn Sơn
+680,214,Kiếp Bạc
+681,214,Đền Kiếp Bạc
+682,214,Chí Linh
+683,214,Văn miếu Mao Điền
+684,214,Mao Điền
+685,214,Đền thờ Chu Văn An
+686,214,Đền Cao An Phụ
+687,214,Động Kính Chủ
+688,214,Gốm Chu Đậu
+689,214,Vải thiều Thanh Hà
+690,215,Hưng Yên
+691,215,Phố Hiến
+692,215,Khu di tích Phố Hiến
+693,215,Chùa Chuông
+694,215,Đền Mẫu Hưng Yên
+695,215,Đền Đa Hòa
+696,215,Đền Dạ Trạch
+697,215,Chử Đồng Tử
+698,215,Làng hoa Xuân Quan
+699,215,Xuân Quan
+700,215,Nhãn lồng
+701,215,Ecopark
+702,216,Thái Bình
+703,216,Chùa Keo
+704,216,Chùa Keo Thái Bình
+705,216,Đền Trần Thái Bình
+706,216,Lăng mộ vua Trần
+707,216,Cồn Đen
+708,216,Biển Cồn Đen
+709,217,Nam Định
+710,217,Thành Nam
+711,217,Đền Trần
+712,217,Đền Trần Nam Định
+713,217,Chùa Phổ Minh
+714,217,Tháp Phổ Minh
+715,217,Khai ấn đền Trần
+716,217,Phủ Dầy
+717,217,Phủ Giầy
+718,217,Phủ Tiên Hương
+719,217,Nhà thờ Phú Nhai
+720,217,Phú Nhai
+721,217,Vườn quốc gia Xuân Thủy
+722,217,Cột cờ Nam Định
+723,217,Chùa Keo Hành Thiện
+724,217,Keo Hành Thiện
+725,218,Hà Nam
+726,218,Phủ Lý
+727,218,Chùa Long Đọi Sơn
+728,218,Long Đọi Sơn
+729,218,Đọi Sơn
+730,218,Đền Trần Thương
+731,218,Trần Thương
+732,218,Nhà thờ Sở Kiện
+733,218,Sở Kiện
+734,218,Nhà thờ Kẻ Sở
+735,218,Làng Vũ Đại
+736,218,Vũ Đại
+737,218,Làng Đại Hoàng
+738,219,Yên Bái Mù Cang Chải
+739,219,Yên Bái
+740,219,Mù Cang Chải
+741,219,Mù Căng Chải
+742,219,Ruộng bậc thang Mù Cang Chải
+743,219,Đồi Mâm Xôi
+744,219,La Pán Tẩn
+745,219,Khau Phạ
+746,219,Khâu Phạ
+747,219,Đèo Khau Phạ
+748,219,Tú Lệ
+749,219,Thung lũng Tú Lệ
+750,219,Lìm Mông
+751,219,Hồ Thác Bà
+752,219,Thác Bà
+753,219,Lục Yên
+754,219,Chợ đá quý Lục Yên
+755,219,Tà Chì Nhù
+756,219,Trạm Tấu
+757,219,Nghĩa Lộ
+758,219,Mường Lò
+759,219,Đền Đông Cuông
+760,220,Lai Châu
+761,220,Pu Sam Cáp
+762,220,Động Pu Sam Cáp
+763,220,Sin Suối Hồ
+764,220,Bản Sin Suối Hồ
+765,220,Dào San
+766,220,Cao nguyên Dào San
+767,220,Sì Thâu Chải
+768,220,Cầu kính Rồng Mây
+769,220,Rồng Mây
+770,220,Pu Ta Leng
+771,220,Putaleng
+772,221,Thanh Hóa
+773,221,Xứ Thanh
+774,221,Thành nhà Hồ
+775,221,Thành Tây Đô
+776,221,Lam Kinh
+777,221,Khu di tích Lam Kinh
+778,221,Đền Bà Triệu
+779,221,Cầu Hàm Rồng
+780,221,Hải Tiến
+781,221,Biển Hải Tiến
+782,221,Bến En
+783,221,Vườn quốc gia Bến En
+784,221,Suối cá thần
+785,221,Cẩm Lương
+786,222,Nghệ An
+787,222,Xứ Nghệ
+788,222,Kim Liên
+789,222,Khu di tích Kim Liên
+790,222,Quê Bác
+791,222,Quê Bác Hồ
+792,222,Làng Sen Nam Đàn
+793,222,Hoàng Trù
+794,222,Nam Đàn
+795,222,Cửa Lò
+796,222,Biển Cửa Lò
+797,222,Pù Mát
+798,222,Vườn quốc gia Pù Mát
+799,222,Thanh Chương
+800,222,Đồi chè Thanh Chương
+801,222,Đền Cuông
+802,222,Truông Bồn
+803,222,TP Vinh
+804,222,Thành phố Vinh
+805,222,Con Cuông
+806,223,Hà Tĩnh
+807,223,Tiên Điền
+808,223,Khu lưu niệm Nguyễn Du
+809,223,Ngã ba Đồng Lộc
+810,223,Đồng Lộc
+811,223,Chùa Hương Tích
+812,223,Hương Tích
+813,223,Thiên Cầm
+814,223,Biển Thiên Cầm
+815,223,Hồ Kẻ Gỗ
+816,223,Đèo Ngang
+817,223,Biển Xuân Thành
+818,224,Quảng Trị
+819,224,Đông Hà
+820,224,Thành cổ Quảng Trị
+821,224,Hiền Lương
+822,224,Cầu Hiền Lương
+823,224,Bến Hải
+824,224,Sông Bến Hải
+825,224,Vĩ tuyến 17
+826,224,Vịnh Mốc
+827,224,Địa đạo Vịnh Mốc
+828,224,Khe Sanh
+829,224,Sân bay Tà Cơn
+830,224,Lao Bảo
+831,224,La Vang
+832,224,Thánh địa La Vang
+833,224,Cửa Tùng
+834,224,Biển Cửa Tùng
+835,224,Cửa Việt
+836,224,Biển Cửa Việt
+837,224,Nghĩa trang Trường Sơn
+838,224,Thạch Hãn
+839,224,Sông Thạch Hãn
+840,225,Quảng Ngãi
+841,225,Sơn Mỹ
+842,225,Mỹ Lai
+843,225,Chứng tích Sơn Mỹ
+844,225,Mỹ Khê Quảng Ngãi
+845,225,Biển Mỹ Khê Quảng Ngãi
+846,225,Sa Huỳnh
+847,225,Biển Sa Huỳnh
+848,225,Núi Thiên Ấn
+849,225,Sông Trà Khúc
+850,225,Trà Khúc
+851,225,Dung Quất
+852,225,Cảng Sa Kỳ
+853,226,Gia Lai Pleiku
+854,226,Gia Lai
+855,226,Pleiku
+856,226,Plei Ku
+857,226,Plây Ku
+858,226,Biển Hồ Pleiku
+859,226,Biển Hồ Gia Lai
+860,226,Hồ T Nưng
+861,226,Núi lửa Chư Đăng Ya
+862,226,Chư Đăng Ya
+863,226,Thủy điện Ialy
+864,226,Ialy
+865,226,Đồi chè Bàu Cạn
+866,226,Bàu Cạn
+867,226,Quảng trường Đại Đoàn Kết
+868,227,Đắk Nông Gia Nghĩa
+869,227,Đắk Nông
+870,227,Đăk Nông
+871,227,Đắc Nông
+872,227,Gia Nghĩa
+873,227,Thác Đray Sáp
+874,227,Đray Sáp
+875,227,Dray Sáp
+876,227,Thác Gia Long
+877,227,Hồ Tà Đùng
+878,227,Tà Đùng
+879,227,Chư Blúk
+880,227,Hang động núi lửa Chư Blúk
+881,227,Công viên địa chất Đắk Nông
+882,227,Krông Nô
+883,228,Bình Phước
+884,228,Đồng Xoài
+885,228,Núi Bà Rá
+886,228,Hồ Thác Mơ
+887,228,Thác Mơ
+888,228,Bù Gia Mập
+889,228,Vườn quốc gia Bù Gia Mập
+890,228,Sóc Bom Bo
+891,228,Bom Bo
+892,228,Phước Long
+893,228,Hạt điều Bình Phước
+894,229,Đồng Nai Biên Hòa
+895,229,Đồng Nai
+896,229,Biên Hòa
+897,229,Văn miếu Trấn Biên
+898,229,Trấn Biên
+899,229,Bửu Long
+900,229,Khu du lịch Bửu Long
+901,229,Hồ Trị An
+902,229,Thác Giang Điền
+903,229,Giang Điền
+904,229,Núi Chứa Chan
+905,229,Chùa Gia Lào
+906,229,Đá Ba Chồng
+907,229,Chiến khu Đ
+908,229,Cù lao Phố
+909,229,Hàng Gòn
+910,230,Bình Dương Thủ Dầu Một
+911,230,Bình Dương
+912,230,Thủ Dầu Một
+913,230,Khu du lịch Đại Nam
+914,230,Đại Nam Văn Hiến
+915,230,Lạc cảnh Đại Nam
+916,230,Chùa Hội Khánh
+917,230,Hội Khánh
+918,230,Sơn mài Tương Bình Hiệp
+919,230,Tương Bình Hiệp
+920,230,Lái Thiêu
+921,230,Vườn trái cây Lái Thiêu
+922,230,Địa đạo Tam Giác Sắt
+923,230,Tam Giác Sắt
+924,230,Bến Cát
+925,231,Long An
+926,231,Tân An
+927,231,Làng nổi Tân Lập
+928,231,Rừng tràm Tân Lập
+929,231,Vàm Nhựt Tảo
+930,231,Nhựt Tảo
+931,231,Đồng Sen Ngát Hương
+932,231,Ngã tư Đức Hòa
+933,232,Đồng Tháp
+934,232,Cao Lãnh
+935,232,Sa Đéc
+936,232,Làng hoa Sa Đéc
+937,232,Nhà cổ Huỳnh Thủy Lê
+938,232,Huỳnh Thủy Lê
+939,232,Tràm Chim
+940,232,Vườn quốc gia Tràm Chim
+941,232,Gáo Giồng
+942,232,Gò Tháp
+943,232,Nguyễn Sinh Sắc
+944,232,Mộ cụ Phó bảng
+945,232,Đồng Tháp Mười
+946,232,Đất sen hồng
+947,233,Trà Vinh
+948,233,Ao Bà Om
+949,233,Chùa Âng
+950,233,Chùa Hang Trà Vinh
+951,233,Kompong Chrây
+952,233,Biển Ba Động
+953,233,Đền thờ Bác Hồ Long Đức
+954,234,Hậu Giang
+955,234,Vị Thanh
+956,234,Ngã Bảy
+957,234,Phụng Hiệp
+958,234,Chợ nổi Ngã Bảy
+959,234,Chợ nổi Phụng Hiệp
+960,234,Lung Ngọc Hoàng
+961,234,Khóm Cầu Đúc
+962,234,Đền thờ Bác Hồ Lương Tâm
+963,235,Bạc Liêu
+964,235,Công tử Bạc Liêu
+965,235,Nhà Công tử Bạc Liêu
+966,235,Điện gió Bạc Liêu
+967,235,Cánh đồng điện gió
+968,235,Cao Văn Lầu
+969,235,Dạ cổ hoài lang
+970,235,Vườn chim Bạc Liêu
+971,235,Nhà thờ Tắc Sậy
+972,235,Tắc Sậy
+973,235,Cha Diệp
