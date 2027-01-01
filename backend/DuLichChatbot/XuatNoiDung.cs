@@ -26,7 +26,7 @@ public static partial class XuatNoiDung
     public const string LuuYCuoi = "Nội dung do AI soạn từ dữ liệu có sẵn. Hãy kiểm tra lại giá, giờ mở cửa trước khi đi.";
 
     // ---------- Đọc câu trả lời (markdown đơn giản), cùng quy tắc với renderAnswer trong app.js ----------
-    [GeneratedRegex(@"^(Thông tin nhà hàng|Nguồn: Wikivoyage|Nguồn: dữ liệu nhóm tự biên soạn|Địa điểm tham quan của .+ (phỏng dịch|lấy) từ Wikivoyage|Thông tin về .+ từ Wikivoyage)")]
+    [GeneratedRegex(@"^(Thông tin nhà hàng|Nguồn: Wikivoyage|Nguồn: dữ liệu nhóm tự biên soạn|Nguồn: địa chỉ, bản đồ|Nguồn: danh bạ|Địa điểm tham quan của .+ (phỏng dịch|lấy) từ Wikivoyage|Thông tin về .+ từ Wikivoyage)")]
     private static partial Regex DongNguon();
     [GeneratedRegex(@"^(Ngày cập nhật trên Wikivoyage|Wikivoyage không ghi ngày cập nhật cho)")]
     private static partial Regex DongNgayCapNhat();

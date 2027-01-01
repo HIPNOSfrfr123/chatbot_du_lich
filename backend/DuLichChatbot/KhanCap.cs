@@ -410,10 +410,10 @@ public static class KhanCap
     public static (string Text, List<SourceLink> Links) GhiNguon(string reply, TravelSnapshot s, TinhHuong t)
     {
         var nhac = DaDua(s, t).Where(h => NhacTen(reply, h)).ToList();
-        var links = nhac.Take(6).Select(h => new SourceLink((h.NguonId == 9 ? "" : "Bản đồ: ") + h.Ten,
-            h.NguonId == 7 ? string.Create(CultureInfo.InvariantCulture, $"https://www.openstreetmap.org/?mlat={h.ViDo}&mlon={h.KinhDo}#map=17/{h.ViDo}/{h.KinhDo}") : h.NguonUrl,
-            h.NguonId switch { 7 => "Wikidata CC0, bản đồ ODbL", 8 => "ODbL 1.0", _ => "tham khảo" },
-            h.NguonId == 9 ? h.NguonUrl : "https://www.openstreetmap.org/copyright")).ToList();
+        var links = nhac.Take(6).Select(h => new SourceLink((h.ViDo is null ? "" : "Bản đồ: ") + h.Ten,
+            h.NguonId != 8 && h.ViDo is not null ? string.Create(CultureInfo.InvariantCulture, $"https://www.openstreetmap.org/?mlat={h.ViDo}&mlon={h.KinhDo}#map=17/{h.ViDo}/{h.KinhDo}") : h.NguonUrl,
+            h.NguonId switch { 7 => "Wikidata CC0, bản đồ ODbL", 8 => "ODbL 1.0", _ => "danh bạ, bản đồ ODbL" },
+            "https://www.openstreetmap.org/copyright")).ToList();
         var so = s.SoKhanCaps.FirstOrDefault(x => x.QuocGia == (t.QuocGia ?? "Việt Nam"));
         if (so is not null && SoNgan.Matches($"{so.CapCuu} {so.CanhSat}").Any(m => Regex.IsMatch(reply, $@"(?<!\d){m.Value}(?!\d)")))
             links.Add(new SourceLink($"Số khẩn cấp: {so.QuocGia}", so.NguonUrl, so.NguonUrl.Contains("gov.uk") ? "GOV.UK, OGL 3.0" : "báo chí", so.NguonUrl.Contains("gov.uk") ? "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" : so.NguonUrl));

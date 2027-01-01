@@ -86,7 +86,7 @@ function costText(usd, u) {
 const num = n => Number(n).toLocaleString('vi-VN');
 
 // ---------- Liên kết nguồn: chỉ nhận http(s) tới đúng tên miền dự kiến ----------
-const SAFE_HOSTS = /^(?:[a-z]+\.)?wikivoyage\.org$|^creativecommons\.org$/i;
+const SAFE_HOSTS = /^(?:[a-z]+\.)?wikivoyage\.org$|^creativecommons\.org$|^www\.openstreetmap\.org$|^www\.gov\.uk$|^www\.nationalarchives\.gov\.uk$/i;
 function safeUrl(u) {
   try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') && SAFE_HOSTS.test(x.hostname) ? x.href : null; }
   catch (_) { return null; }
@@ -123,7 +123,7 @@ function inline(parent, text) {
 const plain = s => s.replace(/\*\*|__/g, '').replace(/^\*(.*)\*$/, '$1').trim();
 
 // Dòng do hệ thống thêm ở cuối câu trả lời: ghi nguồn và ngày cập nhật
-const ATTR_RE = /^(Thông tin nhà hàng|Nguồn: Wikivoyage|Nguồn: dữ liệu nhóm tự biên soạn|Địa điểm tham quan của .+ (phỏng dịch|lấy) từ Wikivoyage|Thông tin về .+ từ Wikivoyage)/;
+const ATTR_RE = /^(Thông tin nhà hàng|Nguồn: Wikivoyage|Nguồn: dữ liệu nhóm tự biên soạn|Nguồn: địa chỉ, bản đồ|Nguồn: danh bạ|Địa điểm tham quan của .+ (phỏng dịch|lấy) từ Wikivoyage|Thông tin về .+ từ Wikivoyage)/;
 const DATE_RE = /^(Ngày cập nhật trên Wikivoyage|Wikivoyage không ghi ngày cập nhật cho)/;
 const DAY_RE = /^(Ngày\s+\d+)\s*(?:[:.\-–—]\s*)?(.*)$/i;
 const SLOT_RE = /^((?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày))\s*[:\-–]\s*(.*)$/i;
