@@ -108,8 +108,8 @@ public static partial class TimQuan
             .Any(x => x.Dau > cuoi ? x.Dau - cuoi > 2 : dau - x.Cuoi > 4 || !TruocKhu.IsMatch(" " + string.Join(' ', c.Tu[(x.Cuoi + 1)..dau]) + " ") && (dau - x.Cuoi > 1 || LichTrinhRx.IsMatch(c.Norm)));
 
     // ---------- Địa điểm tham quan quanh khu vực ----------
-    /// <summary>Vị trí một địa điểm tham quan. Dung: tọa độ của chính nơi đó, không phải của quận, huyện. Quan: quận, huyện ghi ở cột khu vực.</summary>
-    private sealed record ViTriDiaDiem(double Lat, double Lon, bool Dung, string? Quan);
+    /// <summary>Vị trí một địa điểm tham quan. Dung: tọa độ của chính nơi đó, không phải của quận, huyện. Quan: quận, huyện ghi ở cột khu vực. Noi: nơi cho tọa độ này.</summary>
+    private sealed record ViTriDiaDiem(double Lat, double Lon, bool Dung, string? Quan, Noi? Noi = null);
     private static readonly ConditionalWeakTable<IReadOnlyList<DiaDiem>, ConcurrentDictionary<int, ViTriDiaDiem?>> KhoToaDo = new();
 
     /// <summary>
@@ -120,14 +120,40 @@ public static partial class TimQuan
     {
         if (!s.ToaDo.TryGetValue(x.DiemDenId, out var o)) return null;
         var m = LayChiMuc(s);
-        Noi? Tim(string ten, bool khu, double xa) => m.Khu.TryGetValue(Gon(ten), out var ds)
-            ? ds.Select(k => k.Noi).Where(n => khu == n.Loai is "quan_huyen_cu" or "phuong_xa" or "phuong_xa_cu" && Km(n.Lat, n.Lon, o.Lat, o.Lon) < xa).OrderBy(n => n.Loai == "quan_huyen_cu" ? 0 : 1).ThenBy(n => Km(n.Lat, n.Lon, o.Lat, o.Lon)).FirstOrDefault() : null;
-        var vung = KhuCua(x).Split([", ", " - ", " – "], StringSplitOptions.TrimEntries).Select(t => Tim(Regex.Replace(t, @"^(?:quận|huyện|thị xã|phường|xã|thị trấn|TP\.?|thành phố)\s+(?!\d)", "", RegexOptions.IgnoreCase), true, 120)).FirstOrDefault(n => n is not null);
-        var ten = Regex.Replace(x.Ten, @"\s*\([^()]*\)", "");
-        // Nơi cùng tên phải ở gần quận, huyện đã ghi: có chùa Linh Ứng ở cả Sơn Trà và Ngũ Hành Sơn
-        var dung = ten.Split([" và ", ", "], StringSplitOptions.TrimEntries).Prepend(ten).Select(t => Tim(t, false, x.NgoaiThanh ? 120 : 15)).FirstOrDefault(n => n is not null && (vung is null || Km(n.Lat, n.Lon, vung.Lat, vung.Lon) < 10));
-        return (dung ?? vung) is { } n ? new(n.Lat, n.Lon, dung is not null, vung?.Huyen ?? vung?.Ten) : Gon(x.KhuVuc).StartsWith("trung tam") ? new(o.Lat, o.Lon, false, null) : null;
+        Noi? Tim(string ten, bool khu, (double Lat, double Lon) tam, double xa) => m.Khu.TryGetValue(Gon(ten), out var ds)
+            ? ds.Select(k => k.Noi).Where(n => khu == n.Loai is "quan_huyen_cu" or "phuong_xa" or "phuong_xa_cu" && Km(n.Lat, n.Lon, tam.Lat, tam.Lon) < xa).OrderBy(n => n.Loai == "quan_huyen_cu" ? 0 : 1).ThenBy(n => Km(n.Lat, n.Lon, tam.Lat, tam.Lon)).FirstOrDefault() : null;
+        var vung = KhuCua(x).Split([", ", " - ", " – "], StringSplitOptions.TrimEntries).Select(t => Tim(Regex.Replace(t, @"^(?:quận|huyện|thị xã|phường|xã|thị trấn|TP\.?|thành phố)\s+(?!\d)", "", RegexOptions.IgnoreCase), true, o, 120)).FirstOrDefault(n => n is not null);
+        // Nơi cùng tên phải ở gần quận, huyện đã ghi, lấy nơi gần nhất: có chùa Linh Ứng ở cả Sơn Trà và Ngũ Hành Sơn. Huyện miền núi rộng, điểm có thể cách trung tâm huyện vài chục km
+        var (tam, xa) = vung is null ? (o, x.NgoaiThanh ? 150 : 35) : ((vung.Lat, vung.Lon), x.NgoaiThanh ? 45 : 20);
+        var dung = TenDiem(x).Select(t => Tim(t, false, tam, xa)).FirstOrDefault(n => n is not null) ?? (Tim(TenDiem(x).First(), true, tam, xa) is { Loai: not "quan_huyen_cu" } xaCungTen ? xaCungTen : null);
+        return (dung ?? vung ?? Tim(TenDiem(x).First(), true, tam, xa)) is { } n ? new(n.Lat, n.Lon, dung is not null, vung?.Huyen ?? vung?.Ten, n) : Gon(x.KhuVuc).StartsWith("trung tam") ? new(o.Lat, o.Lon, false, null) : null;
     });
+
+    private static readonly ConditionalWeakTable<IReadOnlyList<DiaDiem>, List<(DiaDiem X, string Ten, string Goi)>> KhoTenDiem = new();
+
+    private static List<(DiaDiem X, string Ten, string Goi)> TenCacDiem(TravelSnapshot s) =>
+        KhoTenDiem.GetValue(s.DiaDiems, d => d.SelectMany(x => TenDiem(x).Select(t => (X: x, Ten: Gon(t), Goi: t))).Where(t => t.Ten.Contains(' ')).OrderByDescending(t => t.Ten.Length).ToList());
+
+    /// <summary>Nơi này là một điểm tham quan trong dữ liệu du lịch.</summary>
+    private static bool LaDiemThamQuan(TravelSnapshot s, Noi n) =>
+        n.Loai == "dia_danh" && Gon(n.Ten) is var ten && TenCacDiem(s).Any(t => t.Ten == ten && ToaDo(s, t.X) is { Dung: true } v && Km(v.Lat, v.Lon, n.Lat, n.Lon) < 3);
+
+    /// <summary>
+    /// Điểm tham quan khách nêu đủ tên: "quanh đền Gióng", "gần đảo Ti Tốp". Chưa có tọa độ riêng (Dung = false) thì Noi là quận, huyện của điểm đó;
+    /// không rõ quận, huyện thì là cả điểm đến.
+    /// </summary>
+    private static (Noi Noi, bool Dung, string Ten, string Goi)? DiemTrongCau(TravelSnapshot s, Cau c, IReadOnlyList<DiemDen> diemDens)
+    {
+        var ds = TenCacDiem(s);
+        var (_, ten, goi) = ds.FirstOrDefault(t => TextUtil.HasPhrase(c.Norm, t.Ten));
+        if (ten is null) return null;
+        var (x, v) = ds.Where(t => t.Ten == ten).Select(t => (t.X, V: ToaDo(s, t.X))).OrderBy(t => diemDens.Any(d => d.Id == t.X.DiemDenId) ? 0 : 1).ThenBy(t => t.V?.Dung == true ? 0 : 1).First();
+        var noi = v?.Noi ?? (v is not null || !x.NgoaiThanh ? s.DiemDens.FirstOrDefault(d => d.Id == x.DiemDenId) is { } d ? CaVung(s, LayChiMuc(s), d) : null : null);
+        return noi is null ? null : (noi, v?.Dung == true, ten, goi);
+    }
+
+    /// <summary>"Đền Gióng (đền Sóc)" → "Đền Gióng", "đền Sóc".</summary>
+    private static IEnumerable<string> TenDiem(DiaDiem x) => Regex.Replace(x.Ten, @"\s*\([^()]*\)", "") is var ten ? new[] { ten }.Concat(Regex.Matches(x.Ten, @"\(([^()]*)\)").Select(m => m.Groups[1].Value)).Concat(Regex.Split(ten, @" và |, | – ")).Where(t => t.Length > 3).Distinct() : [];
 
     /// <summary>"Hà Đông (cách khoảng 10 km)" → "Hà Đông".</summary>
     private static string KhuCua(DiaDiem x) => Regex.Replace(x.KhuVuc, @"\s*\([^()]*\)", "").Trim();
@@ -153,7 +179,7 @@ public static partial class TimQuan
     public static List<DiaDiem> DiaDiemKhu(TravelSnapshot s, KhuHoi k) => DiaDiemQuanh(s, k) is var quanh ? [.. quanh.Where(x => x.Trong).Take(10).Select(x => x.X), .. quanh.Where(x => !x.Trong && x.Km < 30).Take(SoNoiGan).Select(x => x.X)] : [];
 
     /// <summary>Lịch trình quanh một khu vực: nơi ngay khu vực đó trước, rồi tới nơi gần nhất; ít nơi thì lịch nhẹ chứ không kéo sang chỗ xa.</summary>
-    public static List<string> LichQuanh(TravelSnapshot s, KhuHoi k, int soNgay, double gioMoiNgay)
+    public static List<string> LichQuanh(TravelSnapshot s, KhuHoi k, int soNgay, double gioMoiNgay, Func<IReadOnlyList<(string Buoi, DiaDiem X)>, string>? buaAn = null)
     {
         var quanh = DiaDiemQuanh(s, k).Where(x => x.X.Gio <= 12 && (x.Trong || x.Km < 30 && x.X.Gio <= 5 && x.X.Buoi != "ca_ngay")).ToList();
         if (quanh.Where(x => x.Trong && x.X.Buoi != "toi").Sum(x => x.X.Gio) < 5 * soNgay) gioMoiNgay = Math.Min(gioMoiNgay, 5.5);
@@ -164,14 +190,18 @@ public static partial class TimQuan
             var gio = x.Buoi == "ca_ngay" ? Math.Max(x.Gio, gioMoiNgay) : x.Gio;   // nơi đi cả ngày thì ngày đó không xếp thêm
             if (x.Buoi == "toi" ? toi + gio > 3 * soNgay || !trong && km > 5 : ngay + gio > gioMoiNgay * soNgay) continue;
             if (x.Buoi == "toi") toi += gio; else ngay += gio;
-            chon.Add(x with { UuTien = trong ? 1 : 2, NgoaiThanh = false });
+            // Nơi ngay khu vực đi trước vào buổi sáng, nơi xa hơn đi sau, đỡ phải quay đi quay lại
+            chon.Add(x with { UuTien = trong ? 1 : 2, NgoaiThanh = false, Buoi = trong && x.Buoi is not ("toi" or "ca_ngay" or "chieu") ? "sang" : x.Buoi });
         }
-        return ItineraryBuilder.Build(chon, soNgay, gioMoiNgay);
+        // Phần trong ngoặc của mỗi ngày (loại ngày, khu vực) ở đây đã rõ từ câu hỏi
+        return ItineraryBuilder.Build(chon, soNgay, gioMoiNgay, buaAn).Select(l => NgoacNgay.Replace(l, "$1: ")).ToList();
     }
 
     /// <summary>Quán để điền vào bữa ăn khi khách xin lịch trình quanh một khu vực mà không nhắc tới quán.</summary>
     public static YeuCau? QuanChoLich(string text, KhuHoi? k) => k is null || !LichTrinhRx.IsMatch(TextUtil.Normalize(text)) ? null
         : new("quan_an", null, "quán ăn") { Nois = [k.Noi], KemMoHinh = true, LichTrinh = true };
+
+    private static readonly Regex NgoacNgay = new(@"^(- Ngày \d+) \((?:[^()]|\([^()]*\))*\): ", Rx);
 
     private static readonly Regex HoiChoNgu = new(@" (?:khach san|homestay|resort|nha nghi|hostel|cho ngu|cho nghi|cho o|luu tru|phong nghi|nghi dem|qua dem|ngu lai|hotels?) ", Rx);
     private static readonly Regex HoiMuaSam = new(@" (?:mua sam|sieu thi|trung tam thuong mai|mua qua|mua gi|shopping|di cho) ", Rx);

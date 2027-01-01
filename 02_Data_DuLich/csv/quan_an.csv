@@ -352,7 +352,7 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 351,Việt Ca The Iceman,quan_an,,gần đường Trần Hưng Đạo,0,Trần Hưng Đạo,đặc khu Phú Quốc,An Giang,Dương Tơ,Phú Quốc,10.19974,103.96753
 352,Vựa gà Quí,quan_an,,,0,,đặc khu Phú Quốc,An Giang,Dương Tơ,Phú Quốc,10.21814,103.99287
 353,Winston's Burgers & Beer,quan_an,burger,121 Trần Hưng Đạo,1,Trần Hưng Đạo,đặc khu Phú Quốc,An Giang,Dương Tơ,Phú Quốc,10.20050,103.96793
-354,Zapravka bar & restaurant,bar,"hải sản, nướng, món gà, món Nga, bánh ngọt",5XQC+98 Cua Lap,0,5XQC+98 Cua Lap,đặc khu Phú Quốc,An Giang,Dương Tơ,Phú Quốc,10.18847,103.97083
+354,Zapravka bar & restaurant,bar,"hải sản, nướng, món gà, món Nga, bánh ngọt",Cửa Lấp,0,,đặc khu Phú Quốc,An Giang,Dương Tơ,Phú Quốc,10.18847,103.97083
 355,ỐC NỐC TRẦN HƯNG ĐẠO,quan_an,,136 Trần Hưng Đạo,1,Trần Hưng Đạo,đặc khu Phú Quốc,An Giang,Dương Tơ,Phú Quốc,10.18820,103.96934
 356,Acerola Family Restaurant,quan_an,,gần đường 91 Trần Hưng Đạo,0,91 Trần Hưng Đạo,đặc khu Phú Quốc,An Giang,Dương Đông,Phú Quốc,10.20644,103.96655
 357,Amanda,ca_phe,,6 Bạch Đằng,1,Bạch Đằng,đặc khu Phú Quốc,An Giang,Dương Đông,Phú Quốc,10.21776,103.95859
@@ -2461,7 +2461,7 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 2460,Ba Suu,quan_an,,gần quốc lộ 1,0,Quốc lộ 1,xã Hưng Lộc,Huế,Lộc Sơn,Phú Lộc,16.33077,107.74965
 2461,Phu Gia,quan_an,,gần quốc lộ 1,0,Quốc lộ 1,xã Chân Mây - Lăng Cô,Huế,Lộc Tiến,Phú Lộc,16.26977,108.01920
 2462,Km 17 checkpoint,quan_an,,,0,,xã Phú Lộc,Huế,Lộc Trì,Phú Lộc,16.19405,107.85328
-2463,Cơm gà Linh Chi,quan_an,,"8243+PFJ, Chân Mây",0,"8243+PFJ, Chân Mây",xã Chân Mây - Lăng Cô,Huế,Lộc Vĩnh,Phú Lộc,16.30688,108.00377
+2463,Cơm gà Linh Chi,quan_an,,Chân Mây,0,,xã Chân Mây - Lăng Cô,Huế,Lộc Vĩnh,Phú Lộc,16.30688,108.00377
 2464,Lyly Com&Pho,do_an_nhanh,"hải sản, món gà",gần quốc lộ 1,0,Quốc lộ 1,xã Lộc An,Huế,Lộc Điền,Phú Lộc,16.29242,107.81312
 2465,Train Food & Beer,quan_an,,gần quốc lộ 1,0,Quốc lộ 1,xã Lộc An,Huế,Lộc Điền,Phú Lộc,16.31325,107.78340
 2466,Quán ăn Hải Trường,quan_an,hải sản,61 Lý Thánh Tông,1,Lý Thánh Tông,xã Phú Lộc,Huế,Phú Lộc,Phú Lộc,16.28598,107.84539
@@ -7644,10 +7644,10 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 7643,Shama book bakery,banh,,34 Phạm Văn Đồng,1,Phạm Văn Đồng,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Hải,Nha Trang,12.28050,109.20252
 7644,Tous Les Temps Coffee,ca_phe,,130 Củ Chi,1,Củ Chi,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Hải,Nha Trang,12.27959,109.19785
 7645,ĐẮK Coffee & Tea,ca_phe,,16 Đ. Phạm Ngọc Thạch,1,Phạm Ngọc Thạch,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Hải,Nha Trang,12.28096,109.20038
-7646,Hang Heo coffee,ca_phe,,"86J5+V4G, Phạm Văn Đồng",0,"86J5+V4G, Phạm Văn Đồng",phường Bắc Nha Trang,Khánh Hòa,Vĩnh Lương,Nha Trang,12.33003,109.20959
+7646,Hang Heo coffee,ca_phe,,Phạm Văn Đồng,0,Phạm Văn Đồng,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Lương,Nha Trang,12.33003,109.20959
 7647,Làng Chài Hải Sản,quan_an,,Phạm Văn Đồng,0,Phạm Văn Đồng,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Lương,Nha Trang,12.33525,109.20192
 7648,Nhung,quan_an,,07 Thu Bồn,1,Thu Bồn,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Lương,Nha Trang,12.33740,109.19811
-7649,Nước Dừa - Trà Tắc,ca_phe,,"866J+8HR, Phạm Văn Đồng",0,"866J+8HR, Phạm Văn Đồng",phường Bắc Nha Trang,Khánh Hòa,Vĩnh Lương,Nha Trang,12.31026,109.23214
+7649,Nước Dừa - Trà Tắc,ca_phe,,Phạm Văn Đồng,0,Phạm Văn Đồng,phường Bắc Nha Trang,Khánh Hòa,Vĩnh Lương,Nha Trang,12.31026,109.23214
 7650,77 Hoàng Diêu,do_an_nhanh,,gần đường Hoàng Diệu,0,Hoàng Diệu,phường Nha Trang,Khánh Hòa,Vĩnh Nguyên,Nha Trang,12.21914,109.19771
 7651,AM THUC VIET 1,quan_an,kebab,K2.33 Festival Square,1,Festival Square,phường Nha Trang,Khánh Hòa,Vĩnh Nguyên,Nha Trang,12.21412,109.24012
 7652,Alan coffee 14a trần phú,ca_phe,,gần hẻm 12 Trần Phú,0,Hẻm 12 Trần Phú,phường Nha Trang,Khánh Hòa,Vĩnh Nguyên,Nha Trang,12.21998,109.20360
@@ -8607,7 +8607,7 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 8606,Sea La Vie Inspiring Phu Quy,quan_an,hải sản,gần đường Lê Hồng Phong,0,Lê Hồng Phong,đặc khu Phú Quý,Lâm Đồng,Long Hải,Phú Quí,10.55338,108.94403
 8607,Kebab Torki,do_an_nhanh,,gần đường Võ Văn Kiệt,0,Võ Văn Kiệt,đặc khu Phú Quý,Lâm Đồng,Ngũ Phụng,Phú Quí,10.52576,108.93016
 8608,BBQ Bai Can,quan_an,,gần đường Nguyễn Thông,0,Nguyễn Thông,đặc khu Phú Quý,Lâm Đồng,Tam Thanh,Phú Quí,10.52876,108.95714
-8609,Cafe Dốc Đá,ca_phe,"trà sữa, sinh tố, nước ép",GW5W+JW6 P. Đi Bộ Roman,1,P. Đi Bộ Roman,đặc khu Phú Quý,Lâm Đồng,Tam Thanh,Phú Quí,10.50914,108.94733
+8609,Cafe Dốc Đá,ca_phe,"trà sữa, sinh tố, nước ép",Phố đi bộ Roman,0,Phố đi bộ Roman,đặc khu Phú Quý,Lâm Đồng,Tam Thanh,Phú Quí,10.50914,108.94733
 8610,Biển đông,quan_an,,Đồi dương-Bình thanhj,0,Đồi dương-Bình thanhj,xã Liên Hương,Lâm Đồng,Bình Thạnh,Tuy Phong,11.18548,108.69075
 8611,Cát vàng,quan_an,,Đồi dương-bình thanhj,0,Đồi dương-bình thanhj,xã Liên Hương,Lâm Đồng,Bình Thạnh,Tuy Phong,11.18393,108.69489
 8612,Thuỳ Dương,quan_an,,thôn 1 Đồi Dương-Bình Thạnh,1,Đồi Dương-Bình Thạnh,xã Liên Hương,Lâm Đồng,Bình Thạnh,Tuy Phong,11.18414,108.69428
@@ -9891,7 +9891,7 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 9890,Trạm Coffee,ca_phe,,gần đường Hùng Vương,0,Hùng Vương,phường Vân Phú,Phú Thọ,Vân Phú,Việt Trì,21.35942,105.35147
 9891,Cafe-Karaoke-Breakfast,quan_an,,gần quốc lộ 2C,0,Quốc lộ 2C,xã Thái Hòa,Phú Thọ,Thái Hòa,Lập Thạch,21.45307,105.52405
 9892,Cafe V2,ca_phe,,gần đường Trưng Trắc,0,Trưng Trắc,phường Phúc Yên,Phú Thọ,Hai Bà Trưng,Phúc Yên,21.23774,105.70560
-9893,TẬP THỂ NGHỆ THUẬT LƯỜI BIẾNG,ca_phe,,6PM6+XQX Đường Nguyễn Lương Bằng,1,Nguyễn Lương Bằng,phường Phúc Yên,Phú Thọ,Phúc Thắng,Phúc Yên,21.23512,105.71217
+9893,TẬP THỂ NGHỆ THUẬT LƯỜI BIẾNG,ca_phe,,Đường Nguyễn Lương Bằng,0,Nguyễn Lương Bằng,phường Phúc Yên,Phú Thọ,Phúc Thắng,Phúc Yên,21.23512,105.71217
 9894,King Cổng Trời,ca_phe,,gần quốc lộ 2B,0,Quốc lộ 2B,xã Tam Đảo,Phú Thọ,Tam Đảo,Tam Đảo,21.45556,105.64051
 9895,Nhà Hàng Phố núi,quan_an,,Khu1,0,Khu1,xã Tam Đảo,Phú Thọ,Tam Đảo,Tam Đảo,21.45782,105.64567
 9896,Nhà hàng Tuấn Hương Tam Đảo,quan_an,,,0,,xã Tam Đảo,Phú Thọ,Tam Đảo,Tam Đảo,21.45466,105.64553
@@ -10113,7 +10113,7 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 10112,DIAMOND PALACE HẠ LONG,quan_an,,gần phố Bạch Thái Bưởi,0,Bạch Thái Bưởi,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95751,107.01846
 10113,Dau Co Viet,quan_an,,gần đường Hạ Long,0,Hạ Long,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95643,107.05495
 10114,Dung Anh bakery,banh,,gần đường Hạ Long,0,Hạ Long,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95941,107.02177
-10115,Ga Hải Sản,quan_an,,X334+FF Đường Hạ Long,1,Hạ Long,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95360,107.05625
+10115,Ga Hải Sản,quan_an,,Đường Hạ Long,0,Hạ Long,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95360,107.05625
 10116,Highlands Coffee,ca_phe,,gần đường Hạ Long,0,Hạ Long,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95660,107.04946
 10117,Hạ Long 1,quan_an,,gần đường Lý Quốc Sư,0,Lý Quốc Sư,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95213,107.04261
 10118,ICON Burger & Pasta,quan_an,"burger, pizza, món Ý",1A Anh Đào,1,Anh Đào,phường Bãi Cháy,Quảng Ninh,Bãi Cháy,Hạ Long,20.95835,107.05089
@@ -19443,7 +19443,7 @@ quan_an_id,ten,loai,mon,dia_chi,co_so_nha,duong,phuong_xa,tinh,phuong_xa_cu,quan
 19442,Võng cậu chủ nhỏ,ca_phe,,gần đường tỉnh 865,0,tỉnh 865,xã Tân Phước 2,Đồng Tháp,Tân Hòa Tây,Tân Phước,10.47487,106.17624
 19443,Cháo ga ác NGỌC ẨN,bar,,gần đường tỉnh 846,0,tỉnh 846,xã Ba Sao,Đồng Tháp,Ba Sao,Cao Lãnh (Huyện),10.52593,105.72032
 19444,Cafe Thuận Mãi,ca_phe,,"QL30, số nhà 90",0,"QL30, số nhà 90",xã Bình Hàng Trung,Đồng Tháp,Bình Hàng Tây,Cao Lãnh (Huyện),10.35761,105.76581
-19445,Bò lụi Minh Khôi,banh,,"9Q2J+WG5, ấp 1",0,"9Q2J+WG5, ấp 1",xã Mỹ Hiệp,Đồng Tháp,Mỹ Long,Cao Lãnh (Huyện),10.35226,105.78138
+19445,Bò lụi Minh Khôi,banh,,ấp 1,0,,xã Mỹ Hiệp,Đồng Tháp,Mỹ Long,Cao Lãnh (Huyện),10.35226,105.78138
 19446,Cafe Lê Yến,ca_phe,,QL30,0,QL30,xã Mỹ Hiệp,Đồng Tháp,Mỹ Long,Cao Lãnh (Huyện),10.35104,105.78308
 19447,Cà Phê Cây xăng,bar,,QL30,0,QL30,xã Mỹ Hiệp,Đồng Tháp,Mỹ Long,Cao Lãnh (Huyện),10.35106,105.78257
 19448,Cà phê giải khát Góc Phố,ca_phe,,"9Q2J+Xjx, Ql30",0,"9Q2J+Xjx, Ql30",xã Mỹ Hiệp,Đồng Tháp,Mỹ Long,Cao Lãnh (Huyện),10.35247,105.78158

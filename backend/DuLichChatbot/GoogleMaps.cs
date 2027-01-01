@@ -16,7 +16,7 @@ public static class GoogleMaps
 
     public static string Tim(string noi) => "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(noi);
 
-    private static string BoNgoac(string s) => Regex.Replace(s, @"\s*\([^()]*\)", "").Trim();
+    public static string BoNgoac(string s) => Regex.Replace(s, @"\s*\([^()]*\)", "").Trim();
 
     public static SourceLink Nut(string ten, string noi) => new(ten, Tim(noi), GiayPhep, "") { BanDo = noi };
 
@@ -26,7 +26,7 @@ public static class GoogleMaps
     /// </summary>
     public static SourceLink NutQuan(QuanAn q)
     {
-        var toaDo = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{q.Lat:0.#####},{q.Lon:0.#####}");
+        var toaDo = ToaDo(q.Lat, q.Lon);
         var noi = q.CoSoNha && q.DiaChi is not null ? $"{q.Ten}, {q.DiaChi}, {q.PhuongXa}, {q.Tinh}" : toaDo;
         return new(q.Ten, Tim(noi), GiayPhep, "") { BanDo = noi, Ghim = Tim(toaDo) };
     }
@@ -38,8 +38,11 @@ public static class GoogleMaps
         var noi = s.DiemDens.FirstOrDefault(d => d.Id == h.DiemDenId);
         var phan = new List<string> { ten };
         if (h.DiaChi is { } dc && !dc.StartsWith("gần ")) phan.Add(BoNgoac(dc));
-        return Nut(h.Ten, Ghep(phan, noi, h.QuocGia));
+        var nut = Nut(BoNgoac(h.Ten), Ghep(phan, noi, h.QuocGia));
+        return h is { ViDo: { } lat, KinhDo: { } lon } ? nut with { Ghim = Tim(ToaDo(lat, lon)) } : nut;
     }
+
+    private static string ToaDo(double lat, double lon) => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{lat:0.#####},{lon:0.#####}");
 
     // Không lặp tên nơi khi tên hoặc địa chỉ đã có sẵn
     private static string Ghep(List<string> phan, DiemDen? d, string quocGia)

@@ -396,6 +396,8 @@ public static class SelfTest
             Check(KhanCap.NuocGoiTat(c) == n, "tên nước gọi tắt: " + c, KhanCap.NuocGoiTat(c));
         Check(KhanCap.Doc(s, "gọi cấp cứu giúp tôi", [], now) is { NguyHiem: true }, "cần cấp cứu vẫn là nguy hiểm");
         Ctx(["muốn đi nhật"], ["gợi ý ngay 3 đến 4 điểm đến", "Tokyo"], [Giup]);
+        Check(FactCheck.BoGhiChuNoiBo("**Ngày 1 (dành trọn ngày; khu vực Mỹ Đức (cách khoảng 60 km)):**\n- **Lac Canh**: 11 Hàng Cá | This excellent restaurant is popular with locals.\n| Nơi | This is the one |\n- **Bún chả**: 1 Hàng Mành | bún chả")
+              == "**Ngày 1 (Mỹ Đức (cách khoảng 60 km)):**\n- **Lac Canh**: 11 Hàng Cá\n| Nơi | This is the one |\n- **Bún chả**: 1 Hàng Mành | bún chả", "bỏ loại ngày và mô tả tiếng Anh chép từ dữ liệu", FactCheck.BoGhiChuNoiBo("- **Lac Canh**: 11 Hàng Cá | This excellent restaurant is popular with locals."));
         Check(FactCheck.BoGhiChuNoiBo("Ghé **Thảo Cầm Viên** [giải trí; khu vực Quận 1; khoảng 2 giờ; hợp buổi sáng] - vườn thú.") == "Ghé **Thảo Cầm Viên** - vườn thú.", "bỏ ghi chú nội bộ trong ngoặc vuông");
         Check(SourceAttribution.BoDongNguon("Đến Bệnh viện A.\n\nNguồn: địa chỉ, bản đồ © các cộng tác viên OpenStreetMap (ODbL); lấy ngày 02/01/2027.") == "Đến Bệnh viện A.", "bỏ dòng nguồn mô hình chép lại");
         Check(FactCheck.SaysNoData("Dữ liệu của mình hiện chưa ghi nhận thông tin về Tashkent."), "nhận ra câu chưa ghi nhận thông tin");
@@ -508,8 +510,11 @@ public static class SelfTest
             ("quán ăn gần sân bay Tân Sơn Nhất", "quán ăn @ Sân bay Tân Sơn Nhất, TP. Hồ Chí Minh"), ("quán ăn ở Tân Lập", "quán ăn chọn"), ("quán ăn gần phố đi bộ", "quán ăn chọn"),
             ("quán ăn gần trường tiểu học Kim Đồng", "quán ăn lạ: trường tiểu học Kim Đồng"), ("vincom hà đông có quán nào", "quán ăn @ Hà Đông, Hà Nội lạ: vincom hà đông"),
             ("quán mở 24h ở Cầu Giấy", "quán ăn @ Cầu Giấy, Hà Nội"), ("quán ăn gần đây", "quán ăn gần đây"), ("quanh chỗ mình có quán cà phê nào không", "quán cà phê gần đây"),
+            // Quanh điểm tham quan: có tọa độ riêng, chỉ biết quận huyện, tên có lẫn tên nơi khác, nhiều nơi cùng tên
+            ("quanh lăng tự đức có quán ăn nào", "quán ăn @ Lăng Tự Đức, Huế"), ("quanh lăng chủ tịch hồ chí minh có quán ăn nào", "quán ăn @ Lăng Chủ tịch Hồ Chí Minh, Hà Nội"), ("gần đền Gióng có quán ăn nào", "quán ăn @ Sóc Sơn, Hà Nội lạ: Đền Gióng"),
+            ("quán ăn gần đền Mẫu Âu Cơ", "quán ăn @ Hạ Hòa, Phú Thọ lạ: Đền Mẫu Âu Cơ"), ("gần chùa Linh Ứng có quán ăn nào", "quán ăn chọn"), ("quán ăn gần thác Bản Giốc", "quán ăn @ Thác Bản Giốc, Trùng Khánh, Cao Bằng"),
             // Cả điểm đến hoặc kèm việc khác: mô hình trả lời
-            ("quán ăn ở Đà Lạt", "kèm quán ăn @ Đà Lạt, Lâm Đồng"), ("lịch trình 1 ngày ở Hà Đông có quán ăn", "kèm quán ăn @ Hà Đông, Hà Nội"), ("Hà Đông có món gì ngon", "kèm quán ăn @ Hà Đông, Hà Nội"), ("quán lẩu ở Đà Nẵng", "kèm quán lẩu @ Đà Nẵng"),
+            ("quán ăn ở Đà Lạt", "quán ăn @ Đà Lạt, Lâm Đồng"), ("quán ăn ngon ở Đà Lạt", "kèm quán ăn @ Đà Lạt, Lâm Đồng"), ("quán cà phê nào đẹp ở Đà Lạt", "kèm quán cà phê @ Đà Lạt, Lâm Đồng"), ("lịch trình 1 ngày ở Hà Đông có quán ăn", "kèm quán ăn @ Hà Đông, Hà Nội"), ("Hà Đông có món gì ngon", "kèm quán ăn @ Hà Đông, Hà Nội"), ("quán lẩu ở Đà Nẵng", "quán lẩu @ Đà Nẵng"),
             // Không hỏi quán
             ("đi Huế nên ăn gì", "-"), ("gần Hà Đông có gì chơi", "-"), ("điểm tham quan nào ở Hà Đông", "-"), ("khách sạn ở Cầu Giấy", "-"), ("đại sứ quán Hàn Quốc ở Hà Nội", "-"), ("nhà hàng ở Tokyo", "-"), ("quán ăn ngon ở Lào", "-"),
             ("bún chả là món của tỉnh nào", "-"), ("Lên lịch trình 3 ngày ở Đà Lạt", "-"), ("tháng 12 đi đâu", "-"), ("cà phê trứng là gì", "-"),
@@ -518,7 +523,7 @@ public static class SelfTest
             ("loanh quanh hà đông có quán ăn nào ||| còn Cầu Giấy?", "quán ăn @ Cầu Giấy, Hà Nội"), ("quán lẩu hà đông ||| còn quán nào nữa không", "thêm quán lẩu @ Hà Đông, Hà Nội"),
             ("quán ăn ở Đà Lạt ||| quán khác", "thêm quán ăn @ Đà Lạt, Lâm Đồng"), ("quán ăn ở Tân Lập ||| Thái Nguyên", "quán ăn @ phường Tân Lập, Thái Nguyên"), ("Hồ Gươm có gì hay ||| gần đó có quán ăn nào", "quán ăn @ Hồ Gươm, Hà Nội"),
             ("loanh quanh hà đông có quán ăn nào ||| đi Huế mấy ngày", "-"), ("loanh quanh hà đông có quán ăn nào ||| cảm ơn nhé", "-"), ("loanh quanh hà đông có quán ăn nào ||| quán bún chả mở cửa mấy giờ", "-"),
-            ("quán ăn ở Sa Pa ||| còn Hà Giang?", "kèm quán ăn @ Hà Giang, Tuyên Quang"), ("lãnh sự quán Nhật Bản ở Sài Gòn", "-"),
+            ("quán ăn ở Sa Pa ||| còn Hà Giang?", "quán ăn @ Hà Giang, Tuyên Quang"), ("lãnh sự quán Nhật Bản ở Sài Gòn", "-"),
             ("quán ăn Hà Đông Hà Nội", "quán ăn @ Hà Đông, Hà Nội"), ("quán ăn ở Hải An, Hải Phòng", "quán ăn @ Hải An, Hải Phòng"), ("quán ăn ở Cần Giờ TP HCM", "quán ăn @ Cần Giờ, TP. Hồ Chí Minh"),
         })
         {
@@ -576,7 +581,7 @@ public static class SelfTest
         {
             ("Hà Đông có gì chơi", "Hà Đông / Hà Nội"), ("khách sạn ở Hà Đông", "Hà Đông / Hà Nội"), ("bệnh viện ở Hà Đông", "Hà Đông / Hà Nội"), ("homestay ở quận 1 Sài Gòn", "Quận 1 / TP. Hồ Chí Minh"),
             ("phường Mộ Lao có gì hay", "phường Mộ Lao / Hà Nội"), ("Hải Châu có gì chơi", "Hải Châu / Đà Nẵng"), ("gần Cầu Giấy có chỗ nào chơi", "Cầu Giấy / Hà Nội"), ("mình đang ở Hà Đông, gần đây có gì chơi", "Hà Đông / Hà Nội"),
-            (HaDong + " ||| lên lịch trình 1 ngày quanh đó", "Hà Đông / Hà Nội"), (HaDong + " ||| khách sạn nào gần đó", "Hà Đông / Hà Nội"), (HaDong + " ||| cảm ơn nhé", "-"), (HaDong + " ||| đi Huế mấy ngày", "-"),
+            (HaDong + " ||| lên lịch trình 1 ngày quanh đó", "Hà Đông / Hà Nội"), (HaDong + " ||| khách sạn nào gần đó", "Hà Đông / Hà Nội"), ("khách sạn gần đền Gióng", "Sóc Sơn / Hà Nội"), (HaDong + " ||| cảm ơn nhé", "-"), (HaDong + " ||| đi Huế mấy ngày", "-"),
             ("đi từ Hồ Gươm đến Hà Đông bằng gì", "-"), ("Từ Nga bay sang Việt Nam mất bao lâu", "-"), ("đảo nào đẹp ở Thái Bình Dương", "-"), ("tháng 12 đi đâu", "-"), ("Lên lịch trình 3 ngày ở Đà Lạt", "-"), ("Văn Miếu có gì", "-"),
             ("khách sạn Hà Đông Hà Nội", "Hà Đông / Hà Nội"), ("Hải An, Hải Phòng có gì chơi", "Hải An / Hải Phòng"), ("khách sạn ở Đồ Sơn Hải Phòng", "Đồ Sơn / Hải Phòng"), ("Ba Vì có gì chơi", "Ba Vì / Hà Nội"), ("Mỹ Đức có gì chơi", "Mỹ Đức / Hà Nội"),
             // Nhiều nơi cùng tên: lấy nơi có địa điểm tham quan; quá nhiều nơi thì không đoán
@@ -598,7 +603,19 @@ public static class SelfTest
 
         string Ctx(string q, params string[] truoc) => ChatService.NguCanh(s, q, truoc, truoc, now).Context;
         var lich = Ctx("lên lịch trình 1 ngày quanh đó", HaDong);
-        Check(lich.Contains("LỊCH TRÌNH GỢI Ý QUANH HÀ ĐÔNG, 1 NGÀY") && lich.Contains("Làng lụa Vạn Phúc") && lich.Contains("QUÁN ĂN QUANH Hà Đông") && !lich.Contains("LỊCH TRÌNH GỢI Ý 1 NGÀY"), "lịch trình quanh Hà Đông", lich);
+        Check(lich.Contains("LỊCH TRÌNH GỢI Ý QUANH HÀ ĐÔNG, 1 NGÀY") && lich.Contains("Làng lụa Vạn Phúc") && lich.Contains("BỮA ĂN TRONG LỊCH TRÌNH") && lich.Contains("  - Bữa ăn: trưa **") && !lich.Contains("LỊCH TRÌNH GỢI Ý 1 NGÀY"), "lịch trình quanh Hà Đông", lich);
+        // Bữa ăn của lịch trình: quán gần nơi tham quan của buổi đó, không trùng nhau, đi cả ngày ở xa thì không quay về trung tâm ăn trưa
+        var hoiBua = ChatService.NguCanh(s, "lịch trình 2 ngày ở Đà Nẵng, gợi ý quán ăn từng bữa", [], [], now);
+        var buaAn = System.Text.RegularExpressions.Regex.Matches(hoiBua.Context, @"(?m)^- Ngày \d[^\n]*\n  - Bữa ăn: [^\n]*$").Select(m => m.Value).ToList();
+        var tenBua = buaAn.SelectMany(b => System.Text.RegularExpressions.Regex.Matches(b, @"\*\*(.+?)\*\*").Select(m => m.Groups[1].Value)).ToList();
+        Check(buaAn.Count == 2 && buaAn.All(b => b.Contains("Bữa ăn: sáng **") && b.Contains("; tối **")) && tenBua.Count == tenBua.Distinct().Count() && buaAn.Single(b => b.Contains("Bà Nà Hills")) is var baNa
+              && System.Text.RegularExpressions.Regex.IsMatch(baNa, @"trưa (?:\*\*[^*]+\*\* \([^)]*xã Bà Nà\)|ăn tại chỗ)"), "bữa ăn gần nơi tham quan", string.Join("\n", buaAn));
+        Check(TimQuan.QuanTrongCau(s, hoiBua.Quan!, string.Join("\n", buaAn)).Count == tenBua.Count, "quán trong lịch trình đều có link", string.Join("; ", tenBua));
+        var haiNoi = Ctx("lịch trình 3 ngày Hà Nội Hạ Long có gợi ý quán ăn");
+        Check(!Ctx("Lên lịch trình 3 ngày ở Đà Lạt").Contains("Bữa ăn:") && System.Text.RegularExpressions.Regex.Matches(haiNoi, "  - Bữa ăn: ").Count == 3 && haiNoi.Contains("Ngày 3 ở Hạ Long"), "bữa ăn chỉ thêm khi khách nhắc tới quán; lịch nhiều nơi", haiNoi);
+        Check(Ctx("lịch trình 1 ngày ở Mỹ Đức").Contains("- Ngày 1: Cả ngày: Chùa Hương"), "lịch quanh một huyện không lặp tên khu vực", Ctx("lịch trình 1 ngày ở Mỹ Đức"));
+        // Hỏi riêng một món: bỏ quán tham khảo không bán món đó; giá mất con số thì không đưa
+        Check(Ctx("quán hải sản ở Nha Trang giá bao nhiêu") is var haiSan && haiSan.Contains("QUÁN HẢI SẢN QUANH Nha Trang") && !haiSan.Contains("Lac Canh") && !haiSan.Contains("giá: US;") && !haiSan.Contains("giá: From"), "hỏi hải sản thì chỉ đưa quán hải sản", haiSan);
         Check(System.Text.RegularExpressions.Regex.Match(lich, @"(?m)^- Ngày 1.*$").Value is var n1 && n1.Contains("Làng lụa Vạn Phúc") && !n1.Contains("Núi") && !n1.Contains("Ba Vì") && !n1.Contains("Chùa Hương"), "lịch quanh Hà Đông không kéo đi xa", n1);
         Check(Ctx("Hà Đông có gì chơi") is var choi && choi.Contains("ngay khu vực này: Làng lụa Vạn Phúc") && choi.Contains("Văn Miếu - Quốc Tử Giám (9 km)"), "chỗ chơi ở Hà Đông và gần đó", choi);
         Check(Ctx("khách sạn ở Hà Đông").Contains("chưa có tên khách sạn, nhà nghỉ nào ở Hà Đông") && Ctx("khách sạn ở quận 1").Contains("Chỗ ngủ trong dữ liệu nằm ở khu vực này:"), "khách sạn theo quận");
@@ -608,6 +625,10 @@ public static class SelfTest
         var caPhe = Ctx("quán cà phê ở Đà Lạt");
         Check(!caPhe.Contains("Khách mới chỉ nói muốn đi") && caPhe.Contains("Nhóm quán bar, cà phê") && !caPhe.Contains("Nhóm nhà hàng, quán ăn"), "hỏi quán cà phê không bị đọc thành hỏi chung về Đà Lạt", caPhe);
         var vien = ChatService.NguCanh(s, "bệnh viện ở Hà Đông", [], [], now);
+        var vien2 = GoogleMaps.BoNgoac(KhanCap.BenhVien(s, vien.SuCo!)[1].Ten);
+        var (chuVien, nutVien) = KhanCap.GhiNguon($"Bạn đến **Bệnh viện Đa khoa Hà Đông:** 2 Bế Văn Đàn. {vien2} cũng gần.", s, vien.SuCo!);
+        Check(chuVien.StartsWith($"Bạn đến **Bệnh viện Đa khoa Hà Đông**: 2 Bế Văn Đàn. **{vien2}** cũng gần.") && nutVien.Count(n => (n.Label == "Bệnh viện Đa khoa Hà Đông" || n.Label == vien2) && n.Ghim is not null) == 2 && vien.Context.Contains("không hỏi thêm triệu chứng"),
+            "tên bệnh viện in đậm, có link ghim vị trí", chuVien + " | " + string.Join("; ", nutVien.Select(n => n.Label + "=" + n.Ghim)));
         Check(vien.SuCo is { Khu: not null } sc && KhanCap.BenhVien(s, sc)[0].Ten == "Bệnh viện Đa khoa Hà Đông" && vien.Context.Contains("Nơi: Hà Đông, Hà Nội"), "bệnh viện gần Hà Đông nhất", vien.Context);
         Check(ChatService.NguCanh(s, "con mình sốt cao, đang ở Cầu Giấy", [], [], now).SuCo is { } sot && KhanCap.BenhVien(s, sot)[0].Ten == "Bệnh viện Nhi Trung ương", "trẻ sốt thì bệnh viện nhi lên đầu");
         Check(Ctx("Việt Nam có mấy thành phố trực thuộc trung ương") is var tp && tp.Contains("9 thành phố trực thuộc trung ương: ") && tp.Contains("Quảng Ninh, Bắc Ninh"), "số thành phố trực thuộc trung ương", tp);
@@ -620,7 +641,7 @@ public static class SelfTest
         var goi = new FakeLlm();
         var qua = QuaDichVu(s, goi, now, HaDong);
         Check(goi.Last.Count == 0 && qua.Answered && qua.Reply == dau && qua.Sources!.Count == nguon.Count, "hỏi quán quanh khu vực không tốn lượt gọi mô hình", qua.Reply);
-        var mat = QuaDichVu(s, new FakeLlm { Before = () => throw new LlmException("hết lượt", 429) }, now, "quán ăn ở Đà Lạt");
+        var mat = QuaDichVu(s, new FakeLlm { Before = () => throw new LlmException("hết lượt", 429) }, now, "quán ăn ngon ở Đà Lạt");
         Check(mat is { Answered: true, Loi: false } && mat.Reply.StartsWith(TimQuan.KhiMoHinhBan) && Ten(mat.Reply).Count == TimQuan.MoiLan, "mất mô hình vẫn có danh sách quán", mat.Reply);
 
         // Xuất file: tên quán là link

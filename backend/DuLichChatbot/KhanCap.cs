@@ -363,7 +363,7 @@ public static class KhanCap
             if (!t.ChiHoi) sb.AppendLine(t.Loai == Loai.YTe ? "- Dưới câu trả lời có sẵn nút \"Bệnh viện gần chỗ bạn\" mở Google Maps theo vị trí của khách: nhắc trong một câu." : "- Dưới câu trả lời có sẵn nút mở Google Maps tìm " + (t.NuocNgoai ? "đồn cảnh sát" : "công an") + " gần chỗ khách: nhắc trong một câu.");
             sb.AppendLine("- Chỉ nêu số hợp với việc khách gặp, không liệt kê cả danh sách số" + (t.Loai == Loai.YTe ? "." : " (mất đồ thì không nhắc cứu hỏa, cứu nạn)."));
             if (t.TuHai) sb.AppendLine("- Khách nói tới việc không muốn sống hoặc tự làm hại mình: trước hết nói mình lo cho bạn, hỏi bạn có đang an toàn không; khuyên gọi số cấp cứu, nhắn ngay người thân và đừng ở một mình. Không giảng giải, không nhắc cách thức.");
-            if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. " + (t.NguyHiem ? "" : "Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. ") + "Kết bằng tối đa một câu hỏi về triệu chứng; không hứa gọi điện hay liên hệ giúp khách.");
+            if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. " + (t.NguyHiem ? "" : "Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. ") + (noi is null ? "Kết bằng tối đa một câu hỏi về triệu chứng; không" : "Đã biết khách ở đâu nên không hỏi thêm triệu chứng; không") + " hứa gọi điện hay liên hệ giúp khách.");
             if (t.NuocNgoai && ds.Any(h => h.TenBanDia is not null)) sb.AppendLine("- Kèm tên bản địa của nơi đó để khách đưa cho lái xe.");
             sb.AppendLine("- Chỉ dùng tên, địa chỉ, số ở trên. Thiếu địa chỉ thì nói xem bản đồ ở cuối. Không nhắc địa điểm tham quan, món ăn, giá vé. Giọng bình tĩnh, quan tâm, không dùng biểu tượng cảm xúc.");
         }
@@ -425,11 +425,23 @@ public static class KhanCap
             || h.Loai == "benh_vien" && ten.StartsWith("benh vien ") && ten.Length > 15 && TextUtil.HasPhrase(norm, ten["benh vien ".Length..]);
     }
 
+    /// <summary>In đậm tên nơi ở chỗ nhắc đầu tiên để giao diện gắn link Google Maps vào tên, kể cả khi mô hình in đậm luôn dấu hai chấm.</summary>
+    private static string InDamTen(string reply, string ten)
+    {
+        var t = Regex.Escape(ten);
+        if (reply.Contains($"**{ten}**")) return reply;
+        var dam = new Regex($@"\*\*{t}(\s*[:,])\*\*", RegexOptions.IgnoreCase);
+        if (dam.IsMatch(reply)) return dam.Replace(reply, $"**{ten}**$1", 1);
+        // Không đụng vào tên nằm trong một cụm in đậm dài hơn
+        return new Regex($@"(?<=^(?:[^*\n]|\*\*[^*\n]*\*\*)*)(?<![\p{{L}}\d*]){t}(?![\p{{L}}\d*])", RegexOptions.IgnoreCase | RegexOptions.Multiline).Replace(reply, $"**{ten}**", 1);
+    }
+
     /// <summary>Liên kết bản đồ cho những nơi được nhắc tên và một dòng ghi nguồn.</summary>
     public static (string Text, List<SourceLink> Links) GhiNguon(string reply, TravelSnapshot s, TinhHuong t)
     {
         var nhac = DaDua(s, t).Where(h => NhacTen(reply, h)).ToList();
-        var links = nhac.Take(6).Select(h => GoogleMaps.NutHoTro(h, s)).ToList();
+        foreach (var h in nhac.OrderByDescending(h => h.Ten.Length)) reply = InDamTen(reply, GoogleMaps.BoNgoac(h.Ten));
+        var links = nhac.Take(6).Select(h => GoogleMaps.NutHoTro(h, s) is var nut && reply.Contains($"**{h.Ten}**") ? nut with { Label = h.Ten } : nut).ToList();
         if (t.Khu is { } k) links.Add(t.ChiCongAn || t.Loai is Loai.AnNinh or Loai.GiayTo ? GoogleMaps.Nut($"Công an gần {k.Noi.TenGoi}", $"công an phường gần {k.Noi.TenDayDu}") : GoogleMaps.Nut($"Bệnh viện gần {k.Noi.TenGoi}", $"bệnh viện gần {k.Noi.TenDayDu}"));
         if (t.ChiHoTro && !t.ChiHoi) links.Add(GoogleMaps.QuanhDay(t.Loai == Loai.YTe ? "benh_vien" : "cong_an", t.NuocNgoai));
         else if (t.ChiCongAn) links.Add(GoogleMaps.QuanhDay("cong_an", t.NuocNgoai));

@@ -234,7 +234,11 @@ public static class FactCheck
 
     // Mô hình đôi khi chép cả phần ghi chú trong ngữ cảnh: "Thảo Cầm Viên [giải trí; khu vực Quận 1; khoảng 2 giờ; hợp buổi sáng]"
     private static readonly Regex GhiChuNoiBo = new(@"[ \t]*\[[^\[\]\n]*(?:khu vực |khoảng [\d.,]+ giờ|ưu tiên \d|hợp buổi|buổi nào cũng được)[^\[\]\n]*\](?!\()", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    public static string BoGhiChuNoiBo(string reply) => GhiChuNoiBo.Replace(reply, "");
+    // "Ngày 1 (dành trọn ngày; khu vực Mỹ Đức (cách khoảng 60 km))": chỉ giữ tên khu vực
+    private static readonly Regex NgoacNgay = new(@"(?<=Ngày \d+[^\n(]{0,40})\((?:trong thành phố|(?:đi )?xa trung tâm|dành trọn ngày|trong và ngoài trung tâm); khu vực ((?:[^()\n]|\([^()\n]*\))*)\)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    // "- **Tên quán**: địa chỉ | This excellent restaurant serves...": mô tả tiếng Anh chép từ dữ liệu. Dòng bảng (mở đầu bằng |) thì để nguyên
+    private static readonly Regex DuoiTiengAnh = new(@"(?m)(?<=^[^|\n]+)[ \t]*\|[ \t]*(?=[^|\n]*\b(?:the|is|are|and|with|of|this|for)\b)[\x20-\x7B’‘“”–—…é]{25,}$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    public static string BoGhiChuNoiBo(string reply) => DuoiTiengAnh.Replace(NgoacNgay.Replace(GhiChuNoiBo.Replace(reply, ""), "($1)"), "");
 
     private static readonly Regex Bold = new(@"\*\*([^*\n]+?)\*\*", RegexOptions.Compiled);
     private static readonly Regex FirstSentence = new(@"^[^.!?\n]*[.!?]?", RegexOptions.Compiled);

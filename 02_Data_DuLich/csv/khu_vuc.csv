@@ -13085,3 +13085,603 @@ khu_vuc_id,ten,loai,cap,thuoc,tinh,vi_do,kinh_do,so_quan
 13086,Bệnh viện Sài Gòn,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.25841,109.16952,20
 13087,Đại học Yersin,dia_danh,,thành phố Đà Lạt,Lâm Đồng,11.96491,108.43589,88
 13088,Biển nhân tạo,dia_danh,,quận Ninh Kiều,Cần Thơ,10.04337,105.79581,114
+13089,Chùa Hương,dia_danh,,huyện Mỹ Đức,Hà Nội,20.61780,105.74630,0
+13090,Chùa Hương Mỹ Đức,dia_danh,,huyện Mỹ Đức,Hà Nội,20.61780,105.74630,0
+13091,Thành Cổ Loa,dia_danh,,huyện Đông Anh,Hà Nội,21.11400,105.87400,2
+13092,Vườn quốc gia Ba Vì,dia_danh,,huyện Ba Vì,Hà Nội,21.08000,105.37000,0
+13093,VQG Ba Vì,dia_danh,,huyện Ba Vì,Hà Nội,21.08000,105.37000,0
+13094,Núi Đồi Bù,dia_danh,,huyện Chương Mỹ,Hà Nội,20.79700,105.55500,0
+13095,Bãi đá sông Hồng,dia_danh,,quận Tây Hồ,Hà Nội,21.07900,105.83600,10
+13096,Grand World Hà Nội,dia_danh,,huyện Văn Giang,Hưng Yên,20.95200,105.97500,25
+13097,Ocean City,dia_danh,,huyện Văn Giang,Hưng Yên,20.95200,105.97500,25
+13098,Grand World,dia_danh,,huyện Văn Giang,Hưng Yên,20.95200,105.97500,25
+13099,Hang Sửng Sốt,dia_danh,,thành phố Hạ Long,Quảng Ninh,20.84400,107.09126,1
+13100,Cáp treo và vòng quay Bãi Cháy,dia_danh,,thành phố Hạ Long,Quảng Ninh,20.95600,107.06000,18
+13101,Vòng quay Bãi Cháy,dia_danh,,thành phố Hạ Long,Quảng Ninh,20.95600,107.06000,18
+13102,Quần thể danh thắng Tràng An,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.25300,105.91800,9
+13103,Khu du lịch Tràng An,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.25300,105.91800,9
+13104,Danh thắng Tràng An,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.25300,105.91800,9
+13105,Bến thuyền Tràng An,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.25300,105.91800,9
+13106,Vườn quốc gia Cúc Phương,dia_danh,,huyện Nho Quan,Ninh Bình,20.25000,105.71400,1
+13107,VQG Cúc Phương,dia_danh,,huyện Nho Quan,Ninh Bình,20.25000,105.71400,1
+13108,Đỉnh Fansipan,dia_danh,,thị xã Sa Pa,Lào Cai,22.30300,103.77500,1
+13109,Núi Fansipan,dia_danh,,thị xã Sa Pa,Lào Cai,22.30300,103.77500,1
+13110,Thung lũng Mường Hoa,dia_danh,,thị xã Sa Pa,Lào Cai,22.31100,103.90700,2
+13111,Đèo Ô Quy Hồ,dia_danh,,thị xã Sa Pa,Lào Cai,22.37200,103.75700,0
+13112,Núi Hàm Rồng,dia_danh,,thị xã Sa Pa,Lào Cai,22.33258,103.86243,11
+13113,Đèo Mã Pì Lèng và sông Nho Quế,dia_danh,,huyện Mèo Vạc,Tuyên Quang,23.24200,105.39800,0
+13114,Đèo Mã Pì Lèng,dia_danh,,huyện Mèo Vạc,Tuyên Quang,23.24200,105.39800,0
+13115,Sông Nho Quế,dia_danh,,huyện Mèo Vạc,Tuyên Quang,23.24200,105.39800,0
+13116,Mã Pì Lèng,dia_danh,,huyện Mèo Vạc,Tuyên Quang,23.24200,105.39800,0
+13117,Dinh thự họ Vương,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.25625,105.26209,3
+13118,Dinh họ Vương,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.25625,105.26209,3
+13119,Dinh nhà Vương,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.25625,105.26209,3
+13120,Cổng trời Quản Bạ và núi đôi,dia_danh,,huyện Quản Bạ,Tuyên Quang,23.04900,104.99300,2
+13121,Cổng trời Quản Bạ,dia_danh,,huyện Quản Bạ,Tuyên Quang,23.04900,104.99300,2
+13122,Núi đôi Quản Bạ,dia_danh,,huyện Quản Bạ,Tuyên Quang,23.04900,104.99300,2
+13123,Dốc Thẩm Mã,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.16892,105.19415,1
+13124,Thẩm Mã,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.16892,105.19415,1
+13125,Đồi chè trái tim,dia_danh,,thị xã Mộc Châu,Sơn La,20.89087,104.68654,1
+13126,Thác Dải Yếm,dia_danh,,thị xã Mộc Châu,Sơn La,20.81803,104.59159,0
+13127,Rừng thông bản Áng,dia_danh,,thị xã Mộc Châu,Sơn La,20.82913,104.62891,0
+13128,Cầu kính Bạch Long,dia_danh,,thị xã Mộc Châu,Sơn La,20.84900,104.57000,0
+13129,Cầu kính Mộc Châu,dia_danh,,thị xã Mộc Châu,Sơn La,20.84900,104.57000,0
+13130,Động Phong Nha,dia_danh,,huyện Bố Trạch,Quảng Trị,17.58137,106.28308,2
+13131,Động Thiên Đường,dia_danh,,huyện Bố Trạch,Quảng Trị,17.51920,106.22304,1
+13132,Sông Chày - Hang Tối,dia_danh,,huyện Bố Trạch,Quảng Trị,17.57400,106.25400,2
+13133,Hang Tối,dia_danh,,huyện Bố Trạch,Quảng Trị,17.57400,106.25400,2
+13134,Suối nước Moọc,dia_danh,,huyện Bố Trạch,Quảng Trị,17.55500,106.23600,1
+13135,Suối Moọc,dia_danh,,huyện Bố Trạch,Quảng Trị,17.55500,106.23600,1
+13136,Suối nước Mọc,dia_danh,,huyện Bố Trạch,Quảng Trị,17.55500,106.23600,1
+13137,Hang Sơn Đoòng,dia_danh,,huyện Bố Trạch,Quảng Trị,17.45694,106.28750,0
+13138,Hang Én,dia_danh,,huyện Bố Trạch,Quảng Trị,17.43500,106.30000,0
+13139,Lăng Tự Đức,dia_danh,,quận Thuận Hóa,Huế,16.43318,107.56459,9
+13140,Lăng Minh Mạng,dia_danh,,quận Phú Xuân,Huế,16.38779,107.56783,1
+13141,Bán đảo Sơn Trà và chùa Linh Ứng,dia_danh,,quận Sơn Trà,Đà Nẵng,16.10000,108.27600,1
+13142,Bán đảo Sơn Trà,dia_danh,,quận Sơn Trà,Đà Nẵng,16.10000,108.27600,1
+13143,Chùa Linh Ứng,dia_danh,,quận Sơn Trà,Đà Nẵng,16.10000,108.27600,1
+13144,Bảo tàng Điêu khắc Chăm,dia_danh,,quận Hải Châu,Đà Nẵng,16.06000,108.22300,465
+13145,Bảo tàng Chăm,dia_danh,,quận Hải Châu,Đà Nẵng,16.06000,108.22300,465
+13146,Bảo tàng Chăm Đà Nẵng,dia_danh,,quận Hải Châu,Đà Nẵng,16.06000,108.22300,465
+13147,Bãi biển Tiên Sa,dia_danh,,quận Sơn Trà,Đà Nẵng,16.12436,108.22027,0
+13148,Biển Tiên Sa,dia_danh,,quận Sơn Trà,Đà Nẵng,16.12436,108.22027,0
+13149,Rừng dừa Bảy Mẫu,dia_danh,,thành phố Hội An,Đà Nẵng,15.88600,108.36800,34
+13150,Rừng dừa Bảy Mẫu Cẩm Thanh,dia_danh,,thành phố Hội An,Đà Nẵng,15.88600,108.36800,34
+13151,Làng gốm Thanh Hà,dia_danh,,thành phố Hội An,Đà Nẵng,15.87700,108.29900,6
+13152,Làng gốm Thanh Hà Hội An,dia_danh,,thành phố Hội An,Đà Nẵng,15.87700,108.29900,6
+13153,Thánh địa Mỹ Sơn,dia_danh,,huyện Duy Xuyên,Đà Nẵng,15.76600,108.12300,2
+13154,Cù Lao Chàm,dia_danh,,thành phố Hội An,Đà Nẵng,15.95086,108.51207,7
+13155,Kỳ Co,dia_danh,,thành phố Quy Nhơn,Gia Lai,13.85012,109.29233,1
+13156,Ghềnh Ráng Tiên Sa,dia_danh,,thành phố Quy Nhơn,Gia Lai,13.74300,109.21500,25
+13157,Bảo tàng Quang Trung,dia_danh,,huyện Tây Sơn,Gia Lai,13.92392,108.92089,0
+13158,Viện Hải dương học,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.20810,109.21435,17
+13159,Biển Trần Phú,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.23880,109.19670,332
+13160,Bãi biển Nha Trang,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.23880,109.19670,332
+13161,Biển Nha Trang,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.23880,109.19670,332
+13162,Bãi biển Trần Phú,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.23880,109.19670,332
+13163,Hòn Tằm,dia_danh,,thành phố Nha Trang,Khánh Hòa,12.17479,109.24315,0
+13164,Đảo Bình Hưng,dia_danh,,thành phố Cam Ranh,Khánh Hòa,11.77910,109.21702,0
+13165,Đồi chè Cầu Đất,dia_danh,,thành phố Đà Lạt,Lâm Đồng,11.87775,108.56034,1
+13166,Đỉnh Langbiang,dia_danh,,huyện Lạc Dương,Lâm Đồng,12.04700,108.44100,0
+13167,Langbiang,dia_danh,,huyện Lạc Dương,Lâm Đồng,12.04700,108.44100,0
+13168,Núi Langbiang,dia_danh,,huyện Lạc Dương,Lâm Đồng,12.04700,108.44100,0
+13169,Lang Biang,dia_danh,,huyện Lạc Dương,Lâm Đồng,12.04700,108.44100,0
+13170,Đường hầm điêu khắc đất sét,dia_danh,,thành phố Đà Lạt,Lâm Đồng,11.88300,108.41100,3
+13171,Đường hầm đất sét,dia_danh,,thành phố Đà Lạt,Lâm Đồng,11.88300,108.41100,3
+13172,Đồi cát bay,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.95000,108.29600,12
+13173,Đồi cát trắng Bàu Trắng,dia_danh,,huyện Bắc Bình,Lâm Đồng,11.06600,108.42900,0
+13174,Bàu Trắng,dia_danh,,huyện Bắc Bình,Lâm Đồng,11.06600,108.42900,0
+13175,Đồi cát trắng,dia_danh,,huyện Bắc Bình,Lâm Đồng,11.06600,108.42900,0
+13176,Suối Tiên,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.95800,108.26200,19
+13177,Suối Tiên Mũi Né,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.95800,108.26200,19
+13178,Làng chài Mũi Né,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.94100,108.27900,19
+13179,Tháp Chàm Pô Sah Inư,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.93600,108.14600,3
+13180,Tháp Po Sah Inư,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.93600,108.14600,3
+13181,Tháp Poshanư,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.93600,108.14600,3
+13182,Tháp Chàm Poshanư,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.93600,108.14600,3
+13183,Hải đăng Kê Gà,dia_danh,,huyện Hàm Thuận Nam,Lâm Đồng,10.69528,107.99155,2
+13184,NovaWorld Phan Thiết,dia_danh,,thành phố Phan Thiết,Lâm Đồng,10.82100,108.02900,0
+13185,Ngọn hải đăng Vũng Tàu,dia_danh,,thành phố Vũng Tàu,TP. Hồ Chí Minh,10.33400,107.07800,141
+13186,Hải đăng Vũng Tàu,dia_danh,,thành phố Vũng Tàu,TP. Hồ Chí Minh,10.33400,107.07800,141
+13187,Mũi Nghinh Phong,dia_danh,,thành phố Vũng Tàu,TP. Hồ Chí Minh,10.32047,107.08372,12
+13188,Hồ Mây,dia_danh,,thành phố Vũng Tàu,TP. Hồ Chí Minh,10.35900,107.06700,72
+13189,Hồ Tràm,dia_danh,,huyện Xuyên Mộc,TP. Hồ Chí Minh,10.47200,107.38000,3
+13190,Địa đạo Củ Chi,dia_danh,,huyện Củ Chi,TP. Hồ Chí Minh,11.06304,106.52912,2
+13191,Nhà cổ Bình Thủy,dia_danh,,quận Bình Thủy,Cần Thơ,10.06700,105.74963,5
+13192,Thiền viện Trúc Lâm Phương Nam,dia_danh,,huyện Phong Điền,Cần Thơ,9.98968,105.70372,1
+13193,Cáp treo Hòn Thơm,dia_danh,,huyện Phú Quốc,An Giang,10.02800,104.00800,13
+13194,Ga cáp treo An Thới,dia_danh,,huyện Phú Quốc,An Giang,10.02800,104.00800,13
+13195,Nhà tù Phú Quốc,dia_danh,,huyện Phú Quốc,An Giang,10.04400,104.01900,2
+13196,Vườn quốc gia Phú Quốc,dia_danh,,huyện Phú Quốc,An Giang,10.32800,104.02500,0
+13197,VQG Phú Quốc,dia_danh,,huyện Phú Quốc,An Giang,10.32800,104.02500,0
+13198,Thị trấn Hoàng Hôn,dia_danh,,huyện Phú Quốc,An Giang,10.02900,104.00800,13
+13199,Sunset Town,dia_danh,,huyện Phú Quốc,An Giang,10.02900,104.00800,13
+13200,Di tích Nhà tù Côn Đảo,dia_danh,,huyện Côn Đảo,TP. Hồ Chí Minh,8.68600,106.60900,38
+13201,Bãi Đầm Trầu,dia_danh,,huyện Côn Đảo,TP. Hồ Chí Minh,8.73432,106.62352,1
+13202,Miếu Bà Phi Yến,dia_danh,,huyện Côn Đảo,TP. Hồ Chí Minh,8.67800,106.59200,6
+13203,An Sơn Miếu,dia_danh,,huyện Côn Đảo,TP. Hồ Chí Minh,8.67800,106.59200,6
+13204,Hòn Bảy Cạnh,dia_danh,,huyện Côn Đảo,TP. Hồ Chí Minh,8.66908,106.68514,0
+13205,Thác Dray Nur,dia_danh,,huyện Krông A Na,Đắk Lắk,12.54053,107.89040,1
+13206,Bản Đôn,dia_danh,,huyện Buôn Đôn,Đắk Lắk,12.86376,107.82537,0
+13207,Vườn quốc gia Yok Đôn,dia_danh,,huyện Buôn Đôn,Đắk Lắk,12.86900,107.80100,0
+13208,Yok Đôn,dia_danh,,huyện Buôn Đôn,Đắk Lắk,12.86900,107.80100,0
+13209,VQG Yok Đôn,dia_danh,,huyện Buôn Đôn,Đắk Lắk,12.86900,107.80100,0
+13210,Làng cà phê Trung Nguyên,dia_danh,,thành phố Buôn Ma Thuột,Đắk Lắk,12.70162,108.05985,23
+13211,Cổng Tò Vò,dia_danh,,huyện Lý Sơn,Quảng Ngãi,15.38919,109.09907,1
+13212,Đỉnh Thới Lới,dia_danh,,huyện Lý Sơn,Quảng Ngãi,15.38300,109.13000,0
+13213,Thới Lới,dia_danh,,huyện Lý Sơn,Quảng Ngãi,15.38300,109.13000,0
+13214,Hồ Thới Lới,dia_danh,,huyện Lý Sơn,Quảng Ngãi,15.38300,109.13000,0
+13215,Chùa Hang,dia_danh,,huyện Lý Sơn,Quảng Ngãi,15.39100,109.12500,0
+13216,Núi Voi,dia_danh,,huyện An Lão,Hải Phòng,20.83971,106.56778,0
+13217,Đảo Cát Bà,dia_danh,,huyện Cát Hải,Hải Phòng,20.79519,107.00911,1
+13218,Cồn Phụng,dia_danh,,huyện Châu Thành,Vĩnh Long,10.33300,106.35600,2
+13219,Cồn Quy,dia_danh,,huyện Châu Thành,Vĩnh Long,10.33389,106.38606,2
+13220,Chợ nổi Cái Bè,dia_danh,,huyện Cái Bè,Đồng Tháp,10.33700,106.03200,4
+13221,Trại rắn Đồng Tâm,dia_danh,,huyện Châu Thành,Đồng Tháp,10.35105,106.29634,0
+13222,Cù lao An Bình,dia_danh,,huyện Long Hồ,Vĩnh Long,10.27975,105.96134,0
+13223,Miếu Thiên Hậu,dia_danh,,thành phố Vĩnh Long,Vĩnh Long,10.25300,105.97700,17
+13224,Chùa hang Thạch Động và các chùa hang,dia_danh,,thành phố Hà Tiên,An Giang,10.41200,104.47600,0
+13225,Chùa hang Thạch Động,dia_danh,,thành phố Hà Tiên,An Giang,10.41200,104.47600,0
+13226,Thạch Động,dia_danh,,thành phố Hà Tiên,An Giang,10.41200,104.47600,0
+13227,Chùa Thạch Động,dia_danh,,thành phố Hà Tiên,An Giang,10.41200,104.47600,0
+13228,Lăng họ Mạc,dia_danh,,thành phố Hà Tiên,An Giang,10.38500,104.48300,21
+13229,Lăng Mạc Cửu,dia_danh,,thành phố Hà Tiên,An Giang,10.38500,104.48300,21
+13230,Bãi biển Mũi Nai,dia_danh,,thành phố Hà Tiên,An Giang,10.36400,104.44300,0
+13231,Mũi Nai,dia_danh,,thành phố Hà Tiên,An Giang,10.36400,104.44300,0
+13232,Biển Mũi Nai,dia_danh,,thành phố Hà Tiên,An Giang,10.36400,104.44300,0
+13233,Đầm Đông Hồ và chợ ven sông,dia_danh,,thành phố Hà Tiên,An Giang,10.39700,104.49800,0
+13234,Đầm Đông Hồ,dia_danh,,thành phố Hà Tiên,An Giang,10.39700,104.49800,0
+13235,Chợ đêm Hà Tiên,dia_danh,,thành phố Hà Tiên,An Giang,10.37900,104.48500,21
+13236,Nhà thờ Gỗ,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34500,108.01300,42
+13237,Nhà thờ Gỗ Kon Tum,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34500,108.01300,42
+13238,Làng dân tộc và nhà rông,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34800,108.03400,1
+13239,Nhà rông Kon Klor,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34800,108.03400,1
+13240,Tòa Giám mục và phòng trưng bày dân tộc,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.35100,108.01100,50
+13241,Tòa Giám mục Kon Tum,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.35100,108.01100,50
+13242,Nhà thờ Tân Hương,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34600,108.00500,45
+13243,Bàu Sấu,dia_danh,,huyện Tân Phú,Đồng Nai,11.45913,107.34534,0
+13244,Tòa Thánh Cao Đài,dia_danh,,thị xã Hòa Thành,Tây Ninh,11.30000,106.13200,33
+13245,Tòa Thánh Tây Ninh,dia_danh,,thị xã Hòa Thành,Tây Ninh,11.30000,106.13200,33
+13246,Núi Bà Đen,dia_danh,,thành phố Tây Ninh,Tây Ninh,11.38238,106.17022,0
+13247,Hồ Dầu Tiếng,dia_danh,,huyện Dầu Tiếng,TP. Hồ Chí Minh,11.32400,106.34700,1
+13248,Vườn quốc gia Lò Gò – Xa Mát,dia_danh,,huyện Tân Biên,Tây Ninh,11.59300,105.99300,0
+13249,Lò Gò – Xa Mát,dia_danh,,huyện Tân Biên,Tây Ninh,11.59300,105.99300,0
+13250,VQG Lò Gò – Xa Mát,dia_danh,,huyện Tân Biên,Tây Ninh,11.59300,105.99300,0
+13251,Mũi Cà Mau,dia_danh,,huyện Ngọc Hiển,Cà Mau,8.61000,104.71700,1
+13252,Vườn quốc gia Đất Mũi,dia_danh,,huyện Ngọc Hiển,Cà Mau,8.61000,104.71700,1
+13253,VQG Đất Mũi,dia_danh,,huyện Ngọc Hiển,Cà Mau,8.61000,104.71700,1
+13254,Vườn quốc gia U Minh Hạ,dia_danh,,huyện U Minh,Cà Mau,9.26200,104.93500,0
+13255,U Minh Hạ,dia_danh,,huyện U Minh,Cà Mau,9.26200,104.93500,0
+13256,VQG U Minh Hạ,dia_danh,,huyện U Minh,Cà Mau,9.26200,104.93500,0
+13257,Chùa Dơi,dia_danh,,thành phố Sóc Trăng,Cần Thơ,9.58292,105.97671,1
+13258,Chùa Đất Sét,dia_danh,,thành phố Sóc Trăng,Cần Thơ,9.61500,105.98000,6
+13259,Chợ nổi Ngã Năm,dia_danh,,thị xã Ngã Năm,Cần Thơ,9.56640,105.59721,0
+13260,Thác Bản Giốc,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.85400,106.72300,1
+13261,Bản Giốc,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.85400,106.72300,1
+13262,Động Ngườm Ngao,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.84600,106.70600,2
+13263,Khu di tích Pác Bó,dia_danh,,huyện Hà Quảng,Cao Bằng,22.98700,106.05000,0
+13264,Pác Bó,dia_danh,,huyện Hà Quảng,Cao Bằng,22.98700,106.05000,0
+13265,Hồ Thang Hen,dia_danh,,huyện Quảng Hòa,Cao Bằng,22.75890,106.29706,0
+13266,Đèo Mã Phục,dia_danh,,huyện Quảng Hòa,Cao Bằng,22.73000,106.33700,0
+13267,Miếu Bà Chúa Xứ núi Sam,dia_danh,,thành phố Châu Đốc,An Giang,10.68200,105.08000,3
+13268,Chùa Bà Châu Đốc,dia_danh,,thành phố Châu Đốc,An Giang,10.68200,105.08000,3
+13269,Rừng tràm Trà Sư,dia_danh,,thị xã Tịnh Biên,An Giang,10.57300,105.04700,1
+13270,Bản Lác,dia_danh,,huyện Mai Châu,Phú Thọ,20.65100,105.07200,6
+13271,Đèo Thung Khe,dia_danh,,huyện Mai Châu,Phú Thọ,20.67500,105.10400,0
+13272,Hang Kia – Pà Cò,dia_danh,,huyện Mai Châu,Phú Thọ,20.73700,104.88300,0
+13273,Hang Kia,dia_danh,,huyện Mai Châu,Phú Thọ,20.73700,104.88300,0
+13274,Pà Cò,dia_danh,,huyện Mai Châu,Phú Thọ,20.73700,104.88300,0
+13275,Bản Đôn,dia_danh,,huyện Bá Thước,Thanh Hóa,20.44500,105.15200,1
+13276,Thác Hiêu,dia_danh,,huyện Bá Thước,Thanh Hóa,20.46556,105.22262,6
+13277,Thác Bạc,dia_danh,,huyện Tam Đảo,Phú Thọ,21.47609,105.60345,0
+13278,Vườn quốc gia Tam Đảo,dia_danh,,huyện Tam Đảo,Phú Thọ,21.45700,105.64500,5
+13279,VQG Tam Đảo,dia_danh,,huyện Tam Đảo,Phú Thọ,21.45700,105.64500,5
+13280,Thiền viện Trúc Lâm Tây Thiên,dia_danh,,huyện Tam Đảo,Phú Thọ,21.46619,105.58623,0
+13281,Bảo tàng Chiến thắng lịch sử Điện Biên Phủ,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.38100,103.01500,10
+13282,Bảo tàng Chiến thắng Điện Biên Phủ,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.38100,103.01500,10
+13283,Bảo tàng Điện Biên Phủ,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.38100,103.01500,10
+13284,Hầm chỉ huy De Castries,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.38500,103.01100,10
+13285,Hầm Đờ Cát,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.38500,103.01100,10
+13286,Tượng đài Chiến thắng,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.39200,103.01700,14
+13287,Tháp Po Klong Garai,dia_danh,,thành phố Phan Rang - Tháp Chàm,Khánh Hòa,11.60200,108.94600,2
+13288,Vịnh Vĩnh Hy,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.71600,109.20200,0
+13289,Đồi cát Nam Cương,dia_danh,,huyện Ninh Phước,Khánh Hòa,11.50671,108.99600,0
+13290,Làng gốm Bàu Trúc,dia_danh,,huyện Ninh Phước,Khánh Hòa,11.53100,108.92800,2
+13291,Hải đăng Cô Tô,dia_danh,,huyện Cô Tô,Quảng Ninh,20.99935,107.75740,0
+13292,Đảo Cô Tô con,dia_danh,,huyện Cô Tô,Quảng Ninh,21.04153,107.77267,0
+13293,Cô Tô con,dia_danh,,huyện Cô Tô,Quảng Ninh,21.04153,107.77267,0
+13294,Bãi biển Sầm Sơn,dia_danh,,thành phố Sầm Sơn,Thanh Hóa,19.74441,105.90798,0
+13295,Hòn Trống Mái,dia_danh,,thành phố Sầm Sơn,Thanh Hóa,19.72700,105.89200,0
+13296,Đền Độc Cước,dia_danh,,thành phố Sầm Sơn,Thanh Hóa,19.73000,105.90000,0
+13297,Quảng trường biển Sầm Sơn,dia_danh,,thành phố Sầm Sơn,Thanh Hóa,19.74400,105.90700,0
+13298,Vườn quốc gia Cát Bà,dia_danh,,huyện Cát Hải,Hải Phòng,20.80000,107.01000,0
+13299,VQG Cát Bà,dia_danh,,huyện Cát Hải,Hải Phòng,20.80000,107.01000,0
+13300,Vịnh Lan Hạ và làng chài Cái Bèo,dia_danh,,huyện Cát Hải,Hải Phòng,20.75200,107.10400,0
+13301,Vịnh Lan Hạ,dia_danh,,huyện Cát Hải,Hải Phòng,20.75200,107.10400,0
+13302,"Bãi tắm Cát Cò 1, 2, 3",dia_danh,,huyện Cát Hải,Hải Phòng,20.71500,107.05000,67
+13303,Bãi tắm Cát Cò 1,dia_danh,,huyện Cát Hải,Hải Phòng,20.71500,107.05000,67
+13304,Hang Quân Y,dia_danh,,huyện Cát Hải,Hải Phòng,20.77009,107.02074,2
+13305,Bãi biển Lăng Cô,dia_danh,,huyện Phú Lộc,Huế,16.26900,108.06200,2
+13306,Biển Lăng Cô,dia_danh,,huyện Phú Lộc,Huế,16.26900,108.06200,2
+13307,Đầm Lập An,dia_danh,,huyện Phú Lộc,Huế,16.24100,108.05700,0
+13308,Vườn quốc gia Bạch Mã,dia_danh,,huyện Phú Lộc,Huế,16.21600,107.85300,0
+13309,Núi Bạch Mã,dia_danh,,huyện Phú Lộc,Huế,16.21600,107.85300,0
+13310,Bạch Mã,dia_danh,,huyện Phú Lộc,Huế,16.21600,107.85300,0
+13311,VQG Bạch Mã,dia_danh,,huyện Phú Lộc,Huế,16.21600,107.85300,0
+13312,Suối Voi,dia_danh,,huyện Phú Lộc,Huế,16.24212,107.98933,0
+13313,Gành Đá Đĩa,dia_danh,,huyện Tuy An,Đắk Lắk,13.35400,109.29400,0
+13314,Ghềnh Đá Đĩa,dia_danh,,huyện Tuy An,Đắk Lắk,13.35400,109.29400,0
+13315,Mũi Điện và hải đăng Đại Lãnh,dia_danh,,thị xã Đông Hòa,Đắk Lắk,12.89800,109.45800,0
+13316,Mũi Điện,dia_danh,,thị xã Đông Hòa,Đắk Lắk,12.89800,109.45800,0
+13317,Hải đăng Đại Lãnh,dia_danh,,thị xã Đông Hòa,Đắk Lắk,12.89800,109.45800,0
+13318,Tháp Nhạn,dia_danh,,thành phố Tuy Hòa,Đắk Lắk,13.08231,109.30160,18
+13319,Đầm Ô Loan,dia_danh,,huyện Tuy An,Đắk Lắk,13.26900,109.25100,0
+13320,Vịnh Vũng Rô,dia_danh,,thị xã Đông Hòa,Đắk Lắk,12.87124,109.41430,0
+13321,Tháp Nghinh Phong,dia_danh,,thành phố Tuy Hòa,Đắk Lắk,13.11632,109.30726,7
+13322,Cổng Tam Quan,dia_danh,,thành phố Rạch Giá,An Giang,9.99780,105.09188,8
+13323,Bảo tàng Kiên Giang,dia_danh,,thành phố Rạch Giá,An Giang,10.00900,105.08500,19
+13324,Hải đăng Nam Du,dia_danh,,huyện Kiên Hải,An Giang,9.67887,104.35310,0
+13325,Hòn Mấu,dia_danh,,huyện Kiên Hải,An Giang,9.63622,104.40061,0
+13326,Hồ Đăk Ke,dia_danh,,huyện Kon Plông,Quảng Ngãi,14.58082,108.27663,1
+13327,Thác Pa Sỹ,dia_danh,,huyện Kon Plông,Quảng Ngãi,14.59705,108.25666,1
+13328,Tượng Đức Mẹ Măng Đen,dia_danh,,huyện Kon Plông,Quảng Ngãi,14.60100,108.29800,6
+13329,Khu di tích Đền Hùng,dia_danh,,thành phố Việt Trì,Phú Thọ,21.36900,105.32200,0
+13330,Đền Hùng,dia_danh,,thành phố Việt Trì,Phú Thọ,21.36900,105.32200,0
+13331,Vườn quốc gia Xuân Sơn,dia_danh,,huyện Tân Sơn,Phú Thọ,21.12034,104.93586,0
+13332,Xuân Sơn,dia_danh,,huyện Tân Sơn,Phú Thọ,21.12034,104.93586,0
+13333,VQG Xuân Sơn,dia_danh,,huyện Tân Sơn,Phú Thọ,21.12034,104.93586,0
+13334,Hồ Núi Cốc,dia_danh,,thành phố Phổ Yên,Thái Nguyên,21.57000,105.69800,0
+13335,Đồi chè Tân Cương,dia_danh,,thành phố Thái Nguyên,Thái Nguyên,21.54414,105.75996,0
+13336,Khu di tích ATK Định Hóa,dia_danh,,huyện Định Hóa,Thái Nguyên,21.78800,105.51000,0
+13337,ATK Định Hóa,dia_danh,,huyện Định Hóa,Thái Nguyên,21.78800,105.51000,0
+13338,Hồ Ba Bể,dia_danh,,huyện Ba Bể,Thái Nguyên,22.41855,105.61663,0
+13339,Động Puông,dia_danh,,huyện Ba Bể,Thái Nguyên,22.46248,105.65270,0
+13340,Khu di tích Tân Trào,dia_danh,,huyện Sơn Dương,Tuyên Quang,21.77500,105.47300,0
+13341,Hồ Na Hang,dia_danh,,huyện Na Hang,Tuyên Quang,22.32039,105.30282,0
+13342,Suối khoáng Mỹ Lâm,dia_danh,,thành phố Tuyên Quang,Tuyên Quang,21.76900,105.12700,0
+13343,Thành cổ nhà Mạc Tuyên Quang,dia_danh,,thành phố Tuyên Quang,Tuyên Quang,21.81900,105.21500,2
+13344,Núi Mẫu Sơn,dia_danh,,huyện Cao Lộc,Lạng Sơn,21.84367,106.97979,0
+13345,Thung lũng Bắc Sơn,dia_danh,,huyện Bắc Sơn,Lạng Sơn,21.90000,106.31900,2
+13346,Ải Chi Lăng,dia_danh,,huyện Chi Lăng,Lạng Sơn,21.60200,106.53500,0
+13347,Cửa khẩu Hữu Nghị,dia_danh,,huyện Cao Lộc,Lạng Sơn,21.97100,106.71100,0
+13348,Cửa khẩu Hữu Nghị Quan,dia_danh,,huyện Cao Lộc,Lạng Sơn,21.97100,106.71100,0
+13349,Hữu Nghị Quan,dia_danh,,huyện Cao Lộc,Lạng Sơn,21.97100,106.71100,0
+13350,Khu du lịch Tây Yên Tử,dia_danh,,huyện Sơn Động,Bắc Ninh,21.21500,106.76500,0
+13351,Tây Yên Tử,dia_danh,,huyện Sơn Động,Bắc Ninh,21.21500,106.76500,0
+13352,Chùa Vĩnh Nghiêm,dia_danh,,thành phố Bắc Giang,Bắc Ninh,21.21380,106.32429,0
+13353,Chùa Đức La,dia_danh,,thành phố Bắc Giang,Bắc Ninh,21.21380,106.32429,0
+13354,Chùa Bổ Đà,dia_danh,,thị xã Việt Yên,Bắc Ninh,21.24234,106.05245,0
+13355,Chùa Dâu,dia_danh,,thị xã Thuận Thành,Bắc Ninh,21.03600,106.04300,0
+13356,Chùa Phật Tích,dia_danh,,huyện Tiên Du,Bắc Ninh,21.09342,106.02630,0
+13357,Làng tranh Đông Hồ,dia_danh,,thị xã Thuận Thành,Bắc Ninh,21.06600,106.07700,0
+13358,Khu di tích Côn Sơn,dia_danh,,thành phố Chí Linh,Hải Phòng,21.15100,106.38200,0
+13359,Chùa Côn Sơn,dia_danh,,thành phố Chí Linh,Hải Phòng,21.15100,106.38200,0
+13360,Đền Kiếp Bạc,dia_danh,,thành phố Chí Linh,Hải Phòng,21.15100,106.32800,0
+13361,Văn miếu Mao Điền,dia_danh,,huyện Cẩm Giàng,Hải Phòng,20.94000,106.21300,0
+13362,Động Kính Chủ,dia_danh,,thị xã Kinh Môn,Hải Phòng,21.03200,106.50800,0
+13363,Khu di tích Phố Hiến,dia_danh,,thành phố Hưng Yên,Hưng Yên,20.64900,106.05700,1
+13364,Làng hoa Xuân Quan,dia_danh,,huyện Văn Giang,Hưng Yên,20.96100,105.91700,1
+13365,Chùa Keo,dia_danh,,huyện Vũ Thư,Hưng Yên,20.36100,106.29800,0
+13366,Thần Quang tự,dia_danh,,huyện Vũ Thư,Hưng Yên,20.36100,106.29800,0
+13367,Đền Trần,dia_danh,,thành phố Nam Định,Ninh Bình,20.45400,106.17000,2
+13368,Chùa Phổ Minh,dia_danh,,thành phố Nam Định,Ninh Bình,20.45400,106.17000,2
+13369,Tháp Phổ Minh,dia_danh,,thành phố Nam Định,Ninh Bình,20.45400,106.17000,2
+13370,Phủ Dầy,dia_danh,,huyện Vụ Bản,Ninh Bình,20.36100,106.07700,1
+13371,Phủ Tiên Hương,dia_danh,,huyện Vụ Bản,Ninh Bình,20.36100,106.07700,1
+13372,Phủ Vân Cát,dia_danh,,huyện Vụ Bản,Ninh Bình,20.36100,106.07700,1
+13373,Nhà thờ Phú Nhai,dia_danh,,huyện Xuân Trường,Ninh Bình,20.29945,106.36370,0
+13374,Vườn quốc gia Xuân Thủy,dia_danh,,huyện Giao Thủy,Ninh Bình,20.22800,106.58300,0
+13375,VQG Xuân Thủy,dia_danh,,huyện Giao Thủy,Ninh Bình,20.22800,106.58300,0
+13376,Cột cờ Nam Định,dia_danh,,thành phố Nam Định,Ninh Bình,20.42274,106.17326,20
+13377,Chùa Long Đọi Sơn,dia_danh,,thị xã Duy Tiên,Ninh Bình,20.58723,105.97428,0
+13378,Chùa Đọi,dia_danh,,thị xã Duy Tiên,Ninh Bình,20.58723,105.97428,0
+13379,Đền Trần Thương,dia_danh,,huyện Lý Nhân,Ninh Bình,20.57611,106.10611,0
+13380,Nhà thờ Sở Kiện,dia_danh,,huyện Thanh Liêm,Ninh Bình,20.50000,105.89700,0
+13381,Ruộng bậc thang Mù Cang Chải,dia_danh,,huyện Mù Căng Chải,Lào Cai,21.79400,104.15200,0
+13382,Đồi Mâm Xôi,dia_danh,,huyện Mù Căng Chải,Lào Cai,21.79400,104.15200,0
+13383,Đèo Khau Phạ,dia_danh,,huyện Mù Căng Chải,Lào Cai,21.75100,104.23900,0
+13384,Hồ Thác Bà,dia_danh,,huyện Yên Bình,Lào Cai,21.87900,104.93400,0
+13385,Đỉnh Tà Chì Nhù,dia_danh,,huyện Trạm Tấu,Lào Cai,21.57100,104.30700,0
+13386,Tà Chì Nhù,dia_danh,,huyện Trạm Tấu,Lào Cai,21.57100,104.30700,0
+13387,Cầu kính Rồng Mây,dia_danh,,huyện Tam Đường,Lai Châu,22.37300,103.75700,0
+13388,Thành nhà Hồ,dia_danh,,huyện Vĩnh Lộc,Thanh Hóa,20.07801,105.60445,0
+13389,Khu di tích Lam Kinh,dia_danh,,huyện Thọ Xuân,Thanh Hóa,19.92800,105.40400,0
+13390,Lam Kinh,dia_danh,,huyện Thọ Xuân,Thanh Hóa,19.92800,105.40400,0
+13391,Cầu Hàm Rồng,dia_danh,,thành phố Thanh Hóa,Thanh Hóa,19.83900,105.78600,0
+13392,Suối cá thần Cẩm Lương,dia_danh,,huyện Cẩm Thủy,Thanh Hóa,20.25200,105.39000,0
+13393,Vườn quốc gia Bến En,dia_danh,,huyện Như Thanh,Thanh Hóa,19.59600,105.51500,0
+13394,Bến En,dia_danh,,huyện Như Thanh,Thanh Hóa,19.59600,105.51500,0
+13395,VQG Bến En,dia_danh,,huyện Như Thanh,Thanh Hóa,19.59600,105.51500,0
+13396,Khu di tích Kim Liên,dia_danh,,huyện Nam Đàn,Nghệ An,18.67600,105.56300,0
+13397,Làng Sen,dia_danh,,huyện Nam Đàn,Nghệ An,18.67600,105.56300,0
+13398,Quê Bác Hồ,dia_danh,,huyện Nam Đàn,Nghệ An,18.67600,105.56300,0
+13399,Bãi biển Cửa Lò,dia_danh,,thành phố Vinh,Nghệ An,18.79600,105.72700,1
+13400,Biển Cửa Lò,dia_danh,,thành phố Vinh,Nghệ An,18.79600,105.72700,1
+13401,Vườn quốc gia Pù Mát,dia_danh,,huyện Con Cuông,Nghệ An,19.05600,104.86000,0
+13402,Pù Mát,dia_danh,,huyện Con Cuông,Nghệ An,19.05600,104.86000,0
+13403,VQG Pù Mát,dia_danh,,huyện Con Cuông,Nghệ An,19.05600,104.86000,0
+13404,Khu di tích Ngã ba Đồng Lộc,dia_danh,,huyện Can Lộc,Hà Tĩnh,18.39900,105.73800,0
+13405,Ngã ba Đồng Lộc,dia_danh,,huyện Can Lộc,Hà Tĩnh,18.39900,105.73800,0
+13406,Chùa Hương Tích,dia_danh,,huyện Can Lộc,Hà Tĩnh,18.53428,105.78908,0
+13407,Bãi biển Thiên Cầm,dia_danh,,huyện Cẩm Xuyên,Hà Tĩnh,18.27664,106.10194,0
+13408,Biển Thiên Cầm,dia_danh,,huyện Cẩm Xuyên,Hà Tĩnh,18.27664,106.10194,0
+13409,Hồ Kẻ Gỗ,dia_danh,,huyện Cẩm Xuyên,Hà Tĩnh,18.16900,105.93300,0
+13410,Đèo Ngang,dia_danh,,thị xã Kỳ Anh,Hà Tĩnh,17.95600,106.46500,0
+13411,Di tích Hiền Lương – Bến Hải,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.00450,107.05170,0
+13412,Cầu Hiền Lương,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.00450,107.05170,0
+13413,Vĩ tuyến 17,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.00450,107.05170,0
+13414,Di tích Hiền Lương,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.00450,107.05170,0
+13415,Địa đạo Vịnh Mốc,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.07500,107.11300,0
+13416,Vịnh Mốc,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.07500,107.11300,0
+13417,Thành cổ Quảng Trị,dia_danh,,thị xã Quảng Trị,Quảng Trị,16.75400,107.19000,1
+13418,Bãi biển Cửa Tùng,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.02900,107.10600,0
+13419,Biển Cửa Tùng,dia_danh,,huyện Vĩnh Linh,Quảng Trị,17.02900,107.10600,0
+13420,Sân bay Tà Cơn,dia_danh,,huyện Hướng Hóa,Quảng Trị,16.65600,106.72800,0
+13421,Khu chứng tích Sơn Mỹ,dia_danh,,thành phố Quảng Ngãi,Quảng Ngãi,15.17800,108.87400,0
+13422,Mỹ Lai,dia_danh,,thành phố Quảng Ngãi,Quảng Ngãi,15.17800,108.87400,0
+13423,Sơn Mỹ,dia_danh,,thành phố Quảng Ngãi,Quảng Ngãi,15.17800,108.87400,0
+13424,Bãi biển Mỹ Khê Quảng Ngãi,dia_danh,,thành phố Quảng Ngãi,Quảng Ngãi,15.19100,108.89500,1
+13425,Biển Mỹ Khê Quảng Ngãi,dia_danh,,thành phố Quảng Ngãi,Quảng Ngãi,15.19100,108.89500,1
+13426,Sa Huỳnh,dia_danh,,thị xã Đức Phổ,Quảng Ngãi,14.70500,109.07000,0
+13427,Di tích văn hóa Sa Huỳnh,dia_danh,,thị xã Đức Phổ,Quảng Ngãi,14.70500,109.07000,0
+13428,Biển Sa Huỳnh,dia_danh,,thị xã Đức Phổ,Quảng Ngãi,14.70500,109.07000,0
+13429,Núi Thiên Ấn,dia_danh,,thành phố Quảng Ngãi,Quảng Ngãi,15.14936,108.81820,1
+13430,Biển Hồ,dia_danh,,thành phố Pleiku,Gia Lai,14.03955,107.99951,1
+13431,Hồ T'Nưng,dia_danh,,thành phố Pleiku,Gia Lai,14.03955,107.99951,1
+13432,Núi lửa Chư Đăng Ya,dia_danh,,huyện Chư Păh,Gia Lai,14.12954,108.05440,0
+13433,Quảng trường Đại Đoàn Kết,dia_danh,,thành phố Pleiku,Gia Lai,13.98293,108.00599,40
+13434,Thủy điện Ialy,dia_danh,,huyện Chư Păh,Gia Lai,14.22400,107.83100,0
+13435,Thác Đray Sáp,dia_danh,,huyện Krông Nô,Lâm Đồng,12.53800,107.89000,1
+13436,Thác Gia Long,dia_danh,,huyện Krông Nô,Lâm Đồng,12.53800,107.89000,1
+13437,Hồ Tà Đùng,dia_danh,,huyện Đăk Glong,Lâm Đồng,11.81400,107.93800,0
+13438,Hang động núi lửa Chư Blúk,dia_danh,,huyện Krông Nô,Lâm Đồng,12.47600,107.94500,0
+13439,Núi Bà Rá,dia_danh,,thị xã Phước Long,Đồng Nai,11.81753,106.99988,0
+13440,Sóc Bom Bo,dia_danh,,huyện Bù Đăng,Đồng Nai,11.83900,107.19400,0
+13441,Bom Bo,dia_danh,,huyện Bù Đăng,Đồng Nai,11.83900,107.19400,0
+13442,Văn miếu Trấn Biên,dia_danh,,thành phố Biên Hòa,Đồng Nai,10.96321,106.80233,6
+13443,Hồ Trị An,dia_danh,,huyện Định Quán,Đồng Nai,11.18000,107.15300,0
+13444,Khu du lịch Thác Giang Điền,dia_danh,,huyện Trảng Bom,Đồng Nai,10.91683,106.98912,0
+13445,Thác Giang Điền,dia_danh,,huyện Trảng Bom,Đồng Nai,10.91683,106.98912,0
+13446,Núi Chứa Chan,dia_danh,,huyện Xuân Lộc,Đồng Nai,10.94111,107.37937,0
+13447,Chùa Gia Lào,dia_danh,,huyện Xuân Lộc,Đồng Nai,10.94111,107.37937,0
+13448,Đá Ba Chồng Định Quán,dia_danh,,huyện Định Quán,Đồng Nai,11.19100,107.34800,1
+13449,Khu du lịch Đại Nam,dia_danh,,thành phố Thủ Dầu Một,TP. Hồ Chí Minh,11.04326,106.63480,0
+13450,Làng sơn mài Tương Bình Hiệp,dia_danh,,thành phố Thủ Dầu Một,TP. Hồ Chí Minh,11.00900,106.63100,1
+13451,Địa đạo Tam Giác Sắt,dia_danh,,thành phố Bến Cát,TP. Hồ Chí Minh,11.09026,106.54033,0
+13452,Làng nổi Tân Lập,dia_danh,,huyện Mộc Hóa,Tây Ninh,10.71486,105.98746,0
+13453,Khu di tích Vàm Nhựt Tảo,dia_danh,,huyện Tân Trụ,Tây Ninh,10.56100,106.51700,0
+13454,Vàm Nhựt Tảo,dia_danh,,huyện Tân Trụ,Tây Ninh,10.56100,106.51700,0
+13455,Khu di tích Ngã tư Đức Hòa,dia_danh,,huyện Đức Hòa,Tây Ninh,10.82400,106.45700,0
+13456,Ngã tư Đức Hòa,dia_danh,,huyện Đức Hòa,Tây Ninh,10.82400,106.45700,0
+13457,Vườn quốc gia Tràm Chim,dia_danh,,huyện Tam Nông,Đồng Tháp,10.67200,105.56800,3
+13458,VQG Tràm Chim,dia_danh,,huyện Tam Nông,Đồng Tháp,10.67200,105.56800,3
+13459,Khu di tích Gò Tháp,dia_danh,,huyện Tháp Mười,Đồng Tháp,10.60398,105.82813,0
+13460,Gò Tháp,dia_danh,,huyện Tháp Mười,Đồng Tháp,10.60398,105.82813,0
+13461,Ao Bà Om,dia_danh,,huyện Châu Thành,Vĩnh Long,9.91600,106.30400,0
+13462,Chùa Âng,dia_danh,,huyện Châu Thành,Vĩnh Long,9.91600,106.30400,0
+13463,Chùa Hang,dia_danh,,huyện Châu Thành,Vĩnh Long,9.88723,106.34487,0
+13464,Kompong Chrây,dia_danh,,huyện Châu Thành,Vĩnh Long,9.88723,106.34487,0
+13465,Biển Ba Động,dia_danh,,thị xã Duyên Hải,Vĩnh Long,9.68600,106.57600,0
+13466,Bãi biển Ba Động,dia_danh,,thị xã Duyên Hải,Vĩnh Long,9.68600,106.57600,0
+13467,Đền thờ Bác Hồ Long Đức,dia_danh,,thành phố Trà Vinh,Vĩnh Long,9.98400,106.33100,0
+13468,Chợ nổi Ngã Bảy,dia_danh,,thành phố Ngã Bảy,Cần Thơ,9.81100,105.82000,2
+13469,Khu bảo tồn thiên nhiên Lung Ngọc Hoàng,dia_danh,,huyện Phụng Hiệp,Cần Thơ,9.72100,105.69200,0
+13470,Lung Ngọc Hoàng,dia_danh,,huyện Phụng Hiệp,Cần Thơ,9.72100,105.69200,0
+13471,Nhà Công tử Bạc Liêu,dia_danh,,thành phố Bạc Liêu,Cà Mau,9.28400,105.72300,4
+13472,Vườn chim Bạc Liêu,dia_danh,,thành phố Bạc Liêu,Cà Mau,9.24000,105.71600,0
+13473,Nhà thờ Tắc Sậy,dia_danh,,thị xã Giá Rai,Cà Mau,9.22180,105.39743,0
+13474,Phố Cáo,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.20100,105.17600,0
+13475,Lũng Cẩm,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.23100,105.21100,0
+13476,Làng Lô Lô Chải,dia_danh,,huyện Đồng Văn,Tuyên Quang,23.36400,105.31000,3
+13477,Ruộng bậc thang Hoàng Su Phì,dia_danh,,huyện Hoàng Su Phì,Tuyên Quang,22.74300,104.68000,2
+13478,Đỉnh Tây Côn Lĩnh,dia_danh,,huyện Vị Xuyên,Tuyên Quang,22.80200,104.80600,0
+13479,Tây Côn Lĩnh,dia_danh,,huyện Vị Xuyên,Tuyên Quang,22.80200,104.80600,0
+13480,"Đền Hạ, đền Thượng, đền Ỷ La",dia_danh,,thành phố Tuyên Quang,Tuyên Quang,21.83100,105.22400,0
+13481,Núi Mắt Thần,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.77821,106.31129,0
+13482,Núi Thủng,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.77821,106.31129,0
+13483,Làng đá Khuổi Ky,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.85400,106.70100,3
+13484,Chùa Phật Tích Trúc Lâm Bản Giốc,dia_danh,,huyện Trùng Khánh,Cao Bằng,22.85100,106.72300,1
+13485,Khu di tích rừng Trần Hưng Đạo,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.59166,106.04101,0
+13486,Đèo Khau Cốc Chà,dia_danh,,huyện Bảo Lạc,Cao Bằng,22.92600,105.78000,0
+13487,Đèo 14 tầng,dia_danh,,huyện Bảo Lạc,Cao Bằng,22.92600,105.78000,0
+13488,Đèo Mẻ Pia,dia_danh,,huyện Bảo Lạc,Cao Bằng,22.92600,105.78000,0
+13489,Làng rèn Phúc Sen,dia_danh,,huyện Quảng Hòa,Cao Bằng,22.69000,106.41400,0
+13490,Vườn quốc gia Phja Oắc – Phja Đén,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.61500,105.86400,0
+13491,Vườn quốc gia Phja Oắc,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.61500,105.86400,0
+13492,Phja Oắc – Phja Đén,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.61500,105.86400,0
+13493,VQG Phja Oắc – Phja Đén,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.61500,105.86400,0
+13494,Phja Oắc,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.61500,105.86400,0
+13495,VQG Phja Oắc,dia_danh,,huyện Nguyên Bình,Cao Bằng,22.61500,105.86400,0
+13496,Đền Bắc Lệ,dia_danh,,huyện Hữu Lũng,Lạng Sơn,21.51500,106.43100,0
+13497,Hang Phượng Hoàng,dia_danh,,huyện Võ Nhai,Thái Nguyên,21.77952,106.12001,0
+13498,Suối Mỏ Gà,dia_danh,,huyện Võ Nhai,Thái Nguyên,21.77952,106.12001,0
+13499,Đền Đuổm,dia_danh,,huyện Phú Lương,Thái Nguyên,21.75512,105.70745,0
+13500,Động Hua Mạ,dia_danh,,huyện Ba Bể,Thái Nguyên,22.35200,105.67700,1
+13501,Thác Đầu Đẳng,dia_danh,,huyện Ba Bể,Thái Nguyên,22.45100,105.56900,1
+13502,Bản Tả Van,dia_danh,,thị xã Sa Pa,Lào Cai,22.30400,103.89000,38
+13503,Y Tý,dia_danh,,huyện Bát Xát,Lào Cai,22.65800,103.61300,0
+13504,Chợ phiên Bắc Hà,dia_danh,,huyện Bắc Hà,Lào Cai,22.53400,104.29200,7
+13505,Chợ phiên Cán Cấu,dia_danh,,huyện Si Ma Cai,Lào Cai,22.61700,104.30100,0
+13506,Dinh Hoàng A Tưởng,dia_danh,,huyện Bắc Hà,Lào Cai,22.54100,104.29500,6
+13507,Đền Bảo Hà,dia_danh,,huyện Bảo Yên,Lào Cai,22.17112,104.35155,0
+13508,Suối Giàng,dia_danh,,huyện Văn Chấn,Lào Cai,21.61600,104.59300,0
+13509,Cánh đồng Mường Lò,dia_danh,,thị xã Nghĩa Lộ,Lào Cai,21.59600,104.51400,3
+13510,Mường Lò,dia_danh,,thị xã Nghĩa Lộ,Lào Cai,21.59600,104.51400,3
+13511,Pu Ta Leng,dia_danh,,huyện Bát Xát,Lào Cai,22.42300,103.60400,0
+13512,Bạch Mộc Lương Tử,dia_danh,,huyện Bát Xát,Lào Cai,22.50700,103.58800,0
+13513,Kỳ Quan San,dia_danh,,huyện Bát Xát,Lào Cai,22.50700,103.58800,0
+13514,Pu Si Lung,dia_danh,,huyện Mường Tè,Lai Châu,22.62600,102.78800,0
+13515,Tả Liên Sơn,dia_danh,,huyện Tam Đường,Lai Châu,22.46300,103.55600,0
+13516,Cao nguyên Sìn Hồ,dia_danh,,huyện Sìn Hồ,Lai Châu,22.36000,103.25100,1
+13517,Thác Tác Tình,dia_danh,,huyện Tam Đường,Lai Châu,22.34762,103.61346,0
+13518,Bản Hon,dia_danh,,huyện Tam Đường,Lai Châu,22.33300,103.54700,0
+13519,Sở chỉ huy chiến dịch Mường Phăng,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.45100,103.16400,0
+13520,Đèo Pha Đin,dia_danh,,huyện Tuần Giáo,Điện Biên,21.56500,103.47800,1
+13521,Hồ Pá Khoang,dia_danh,,thành phố Điện Biên Phủ,Điện Biên,21.44300,103.09100,0
+13522,Suối khoáng U Va,dia_danh,,huyện Điện Biên,Điện Biên,21.27800,102.99300,0
+13523,A Pa Chải,dia_danh,,huyện Mường Nhé,Điện Biên,22.40400,102.16500,0
+13524,Hang Dơi Mộc Châu,dia_danh,,thị xã Mộc Châu,Sơn La,20.84900,104.63900,3
+13525,Đỉnh Pha Luông,dia_danh,,thị xã Mộc Châu,Sơn La,20.67300,104.63500,0
+13526,Pha Luông,dia_danh,,thị xã Mộc Châu,Sơn La,20.67300,104.63500,0
+13527,Nhà tù Sơn La,dia_danh,,thành phố Sơn La,Sơn La,21.33108,103.90791,12
+13528,Văn bia Quế Lâm ngự chế,dia_danh,,thành phố Sơn La,Sơn La,21.34718,103.90991,1
+13529,Lòng hồ Quỳnh Nhai,dia_danh,,huyện Quỳnh Nhai,Sơn La,21.65600,103.62400,0
+13530,Hồ Đại Lải,dia_danh,,thành phố Phúc Yên,Phú Thọ,21.33100,105.71500,0
+13531,Hồ Hòa Bình,dia_danh,,huyện Cao Phong,Phú Thọ,20.74000,105.24500,0
+13532,Thung Nai,dia_danh,,huyện Cao Phong,Phú Thọ,20.74000,105.24500,0
+13533,Suối khoáng Kim Bôi,dia_danh,,huyện Kim Bôi,Phú Thọ,20.69400,105.51000,0
+13534,Chùa Thầy,dia_danh,,huyện Quốc Oai,Hà Nội,21.02300,105.64500,1
+13535,Chùa Tây Phương,dia_danh,,huyện Thạch Thất,Hà Nội,21.02600,105.58500,0
+13536,Khu di tích Bạch Đằng Giang,dia_danh,,thành phố Thủy Nguyên,Hải Phòng,20.96300,106.76600,0
+13537,Tràng Kênh,dia_danh,,thành phố Thủy Nguyên,Hải Phòng,20.96300,106.76600,0
+13538,Bạch Đằng Giang,dia_danh,,thành phố Thủy Nguyên,Hải Phòng,20.96300,106.76600,0
+13539,Tháp Tường Long,dia_danh,,quận Đồ Sơn,Hải Phòng,20.71500,106.77000,1
+13540,Chùa Dư Hàng,dia_danh,,quận Lê Chân,Hải Phòng,20.84800,106.67600,98
+13541,Đảo Bạch Long Vĩ,dia_danh,,huyện Bạch Long Vĩ,Hải Phòng,20.13500,107.73000,0
+13542,Động Thiên Cung,dia_danh,,thành phố Hạ Long,Quảng Ninh,20.91268,107.01721,0
+13543,"Đảo Quan Lạn, Minh Châu",dia_danh,,huyện Vân Đồn,Quảng Ninh,20.88700,107.49700,0
+13544,Đảo Quan Lạn,dia_danh,,huyện Vân Đồn,Quảng Ninh,20.88700,107.49700,0
+13545,Quan Lạn,dia_danh,,huyện Vân Đồn,Quảng Ninh,20.88700,107.49700,0
+13546,Đảo Cái Chiên,dia_danh,,huyện Hải Hà,Quảng Ninh,21.32400,107.76900,0
+13547,Cái Chiên,dia_danh,,huyện Hải Hà,Quảng Ninh,21.32400,107.76900,0
+13548,Khu di tích Yên Tử,dia_danh,,thành phố Uông Bí,Quảng Ninh,21.12000,106.72700,0
+13549,Chùa Yên Tử,dia_danh,,thành phố Uông Bí,Quảng Ninh,21.12000,106.72700,0
+13550,Núi Yên Tử,dia_danh,,thành phố Uông Bí,Quảng Ninh,21.12000,106.72700,0
+13551,Đền Cửa Ông,dia_danh,,thành phố Cẩm Phả,Quảng Ninh,21.02816,107.36913,0
+13552,Chùa Ba Vàng,dia_danh,,thành phố Uông Bí,Quảng Ninh,21.06912,106.76056,0
+13553,"Biển Trà Cổ, mũi Sa Vĩ",dia_danh,,thành phố Móng Cái,Quảng Ninh,21.47900,108.02500,2
+13554,Biển Trà Cổ,dia_danh,,thành phố Móng Cái,Quảng Ninh,21.47900,108.02500,2
+13555,Bãi biển Trà Cổ,dia_danh,,thành phố Móng Cái,Quảng Ninh,21.47900,108.02500,2
+13556,Chùa Bút Tháp,dia_danh,,thị xã Thuận Thành,Bắc Ninh,21.06141,106.02151,0
+13557,Chùa Tiêu,dia_danh,,thành phố Từ Sơn,Bắc Ninh,21.13754,105.98257,0
+13558,Lăng Kinh Dương Vương,dia_danh,,thị xã Thuận Thành,Bắc Ninh,21.07248,106.04876,0
+13559,Làng Diềm,dia_danh,,thành phố Bắc Ninh,Bắc Ninh,21.21600,106.05100,0
+13560,Viêm Xá,dia_danh,,thành phố Bắc Ninh,Bắc Ninh,21.21600,106.05100,0
+13561,Làng cổ Thổ Hà,dia_danh,,thị xã Việt Yên,Bắc Ninh,21.20300,106.04300,0
+13562,Thổ Hà,dia_danh,,thị xã Việt Yên,Bắc Ninh,21.20300,106.04300,0
+13563,Hồ Cấm Sơn,dia_danh,,huyện Lục Ngạn,Bắc Ninh,21.53200,106.55900,0
+13564,Chùa Chuông,dia_danh,,thành phố Hưng Yên,Hưng Yên,20.65636,106.05083,1
+13565,Văn miếu Xích Đằng,dia_danh,,thành phố Hưng Yên,Hưng Yên,20.66200,106.04900,1
+13566,Làng Nôm,dia_danh,,huyện Văn Lâm,Hưng Yên,20.99400,106.08400,8
+13567,Đền Đồng Bằng,dia_danh,,huyện Quỳnh Phụ,Hưng Yên,20.65200,106.38400,0
+13568,Đền Tiên La,dia_danh,,huyện Hưng Hà,Hưng Yên,20.60700,106.21100,1
+13569,Biển Đồng Châu,dia_danh,,huyện Tiền Hải,Hưng Yên,20.39300,106.57800,1
+13570,Bãi biển Đồng Châu,dia_danh,,huyện Tiền Hải,Hưng Yên,20.39300,106.57800,1
+13571,Vườn chim Thung Nham,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.21700,105.89300,1
+13572,Động Am Tiên,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.28200,105.91100,9
+13573,Tuyệt Tịnh Cốc,dia_danh,,thành phố Hoa Lư,Ninh Bình,20.28200,105.91100,9
+13574,Suối khoáng Kênh Gà,dia_danh,,huyện Gia Viễn,Ninh Bình,20.32900,105.83000,0
+13575,Nhà thờ đá Phát Diệm,dia_danh,,huyện Kim Sơn,Ninh Bình,20.09300,106.07900,2
+13576,Nhà thờ Phát Diệm,dia_danh,,huyện Kim Sơn,Ninh Bình,20.09300,106.07900,2
+13577,Biển Quất Lâm,dia_danh,,huyện Giao Thủy,Ninh Bình,20.20300,106.37100,0
+13578,Bãi biển Quất Lâm,dia_danh,,huyện Giao Thủy,Ninh Bình,20.20300,106.37100,0
+13579,Biển Thịnh Long,dia_danh,,huyện Hải Hậu,Ninh Bình,20.04200,106.22200,1
+13580,Bãi biển Thịnh Long,dia_danh,,huyện Hải Hậu,Ninh Bình,20.04200,106.22200,1
+13581,Biển Hải Hòa,dia_danh,,thị xã Nghi Sơn,Thanh Hóa,19.45248,105.80778,0
+13582,Bãi biển Hải Hòa,dia_danh,,thị xã Nghi Sơn,Thanh Hóa,19.45248,105.80778,0
+13583,Thác Mây Thanh Hóa,dia_danh,,huyện Thạch Thành,Thanh Hóa,20.36500,105.44800,0
+13584,Khu bảo tồn Pù Hoạt,dia_danh,,huyện Quế Phong,Nghệ An,19.74200,104.83800,0
+13585,Pù Hoạt,dia_danh,,huyện Quế Phong,Nghệ An,19.74200,104.83800,0
+13586,Thác Sao Va,dia_danh,,huyện Quế Phong,Nghệ An,19.65774,104.94627,0
+13587,Đền Cờn,dia_danh,,thị xã Hoàng Mai,Nghệ An,19.23078,105.73691,0
+13588,Đền ông Hoàng Mười,dia_danh,,huyện Hưng Nguyên,Nghệ An,18.63806,105.69765,0
+13589,Vườn quốc gia Vũ Quang,dia_danh,,huyện Vũ Quang,Hà Tĩnh,18.38300,105.50500,2
+13590,VQG Vũ Quang,dia_danh,,huyện Vũ Quang,Hà Tĩnh,18.38300,105.50500,2
+13591,Hoành Sơn Quan,dia_danh,,thị xã Kỳ Anh,Hà Tĩnh,17.95635,106.46969,0
+13592,Cồn cát Quang Phú,dia_danh,,thành phố Đồng Hới,Quảng Trị,17.51500,106.60600,0
+13593,Vũng Chùa – Đảo Yến,dia_danh,,huyện Quảng Trạch,Quảng Trị,17.93000,106.50700,0
+13594,Vũng Chùa,dia_danh,,huyện Quảng Trạch,Quảng Trị,17.93000,106.50700,0
+13595,Đảo Yến,dia_danh,,huyện Quảng Trạch,Quảng Trị,17.93000,106.50700,0
+13596,Đền Thánh Mẫu Liễu Hạnh,dia_danh,,huyện Quảng Trạch,Quảng Trị,17.95000,106.46500,0
+13597,Đảo Cồn Cỏ,dia_danh,,huyện Cồn Cỏ,Quảng Trị,17.15839,107.33983,0
+13598,Chùa Từ Đàm,dia_danh,,quận Thuận Hóa,Huế,16.45100,107.58100,84
+13599,Đồi Vọng Cảnh,dia_danh,,quận Thuận Hóa,Huế,16.42800,107.56400,7
+13600,Cầu ngói Thanh Toàn,dia_danh,,thị xã Hương Thủy,Huế,16.46679,107.64270,2
+13601,Làng cổ Phước Tích,dia_danh,,thị xã Phong Điền,Huế,16.63824,107.30994,1
+13602,Phước Tích,dia_danh,,thị xã Phong Điền,Huế,16.63824,107.30994,1
+13603,Phá Tam Giang,dia_danh,,huyện Quảng Điền,Huế,16.59000,107.56000,0
+13604,Đỉnh Bàn Cờ,dia_danh,,quận Sơn Trà,Đà Nẵng,16.11893,108.27200,0
+13605,Làng rau Trà Quế,dia_danh,,thành phố Hội An,Đà Nẵng,15.90400,108.33200,65
+13606,Trà Quế,dia_danh,,thành phố Hội An,Đà Nẵng,15.90400,108.33200,65
+13607,Hồ Phú Ninh,dia_danh,,huyện Phú Ninh,Đà Nẵng,15.46600,108.46000,0
+13608,Biển và làng bích họa Tam Thanh,dia_danh,,thành phố Tam Kỳ,Đà Nẵng,15.61300,108.53200,0
+13609,Làng bích họa Tam Thanh,dia_danh,,thành phố Tam Kỳ,Đà Nẵng,15.61300,108.53200,0
+13610,Rừng ngập mặn Bàu Cá Cái,dia_danh,,huyện Bình Sơn,Quảng Ngãi,15.36800,108.82700,0
+13611,Di tích Đăk Tô – Tân Cảnh,dia_danh,,huyện Đắk Tô,Quảng Ngãi,14.66100,107.84000,1
+13612,Di tích Đăk Tô,dia_danh,,huyện Đắk Tô,Quảng Ngãi,14.66100,107.84000,1
+13613,Cầu treo Kon Klor,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34800,108.03400,1
+13614,Cầu Kon Klor,dia_danh,,thành phố Kon Tum,Quảng Ngãi,14.34800,108.03400,1
+13615,Vườn quốc gia Chư Mom Ray,dia_danh,,huyện Sa Thầy,Quảng Ngãi,14.45800,107.73900,0
+13616,Chư Mom Ray,dia_danh,,huyện Sa Thầy,Quảng Ngãi,14.45800,107.73900,0
+13617,VQG Chư Mom Ray,dia_danh,,huyện Sa Thầy,Quảng Ngãi,14.45800,107.73900,0
+13618,Ngã ba Đông Dương,dia_danh,,huyện Ngọc Hồi,Quảng Ngãi,14.68610,107.55663,0
+13619,Cột mốc ba biên giới Bờ Y,dia_danh,,huyện Ngọc Hồi,Quảng Ngãi,14.68610,107.55663,0
+13620,Cù Lao Xanh,dia_danh,,thành phố Quy Nhơn,Gia Lai,13.62011,109.35048,0
+13621,Trung Lương,dia_danh,,huyện Phù Cát,Gia Lai,13.94900,109.24100,2
+13622,Tháp Bánh Ít,dia_danh,,huyện Tuy Phước,Gia Lai,13.86823,109.13560,0
+13623,Khu du lịch Hầm Hô,dia_danh,,huyện Tây Sơn,Gia Lai,13.88128,108.87582,0
+13624,Hầm Hô,dia_danh,,huyện Tây Sơn,Gia Lai,13.88128,108.87582,0
+13625,Thác K50,dia_danh,,huyện KBang,Gia Lai,14.51900,108.60600,0
+13626,Thác Phú Cường,dia_danh,,huyện Chư Sê,Gia Lai,13.66165,108.13638,0
+13627,Vườn quốc gia Kon Ka Kinh,dia_danh,,huyện KBang,Gia Lai,14.32600,108.35900,0
+13628,Kon Ka Kinh,dia_danh,,huyện KBang,Gia Lai,14.32600,108.35900,0
+13629,VQG Kon Ka Kinh,dia_danh,,huyện KBang,Gia Lai,14.32600,108.35900,0
+13630,Chùa Minh Thành,dia_danh,,thành phố Pleiku,Gia Lai,13.96500,108.00600,40
+13631,Đảo Bình Ba,dia_danh,,thành phố Cam Ranh,Khánh Hòa,11.83998,109.23651,1
+13632,Bình Ba,dia_danh,,thành phố Cam Ranh,Khánh Hòa,11.83998,109.23651,1
+13633,Bãi Dài Cam Ranh,dia_danh,,huyện Cam Lâm,Khánh Hòa,12.05000,109.22300,0
+13634,Vườn quốc gia Núi Chúa,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.72800,109.12600,0
+13635,Núi Chúa,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.72800,109.12600,0
+13636,VQG Núi Chúa,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.72800,109.12600,0
+13637,Hang Rái,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.67799,109.18292,0
+13638,Biển Ninh Chữ,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.58500,109.03500,3
+13639,Bãi biển Ninh Chữ,dia_danh,,huyện Ninh Hải,Khánh Hòa,11.58500,109.03500,3
+13640,Thác Pongour,dia_danh,,huyện Đức Trọng,Lâm Đồng,11.68929,108.26549,0
+13641,Thác Dambri,dia_danh,,thành phố Bảo Lộc,Lâm Đồng,11.64219,107.74284,3
+13642,"Chùa Cổ Thạch, bãi đá bảy màu",dia_danh,,huyện Tuy Phong,Lâm Đồng,11.17400,108.71100,0
+13643,Chùa Cổ Thạch,dia_danh,,huyện Tuy Phong,Lâm Đồng,11.17400,108.71100,0
+13644,Bãi đá bảy màu,dia_danh,,huyện Tuy Phong,Lâm Đồng,11.17400,108.71100,0
+13645,Đảo Phú Quý,dia_danh,,huyện Phú Quý,Lâm Đồng,10.52587,108.94516,1
+13646,Thác Dray Knao,dia_danh,,huyện M'Đrắk,Đắk Lắk,12.77905,108.70519,0
+13647,Nhà đày Buôn Ma Thuột,dia_danh,,thành phố Buôn Ma Thuột,Đắk Lắk,12.67700,108.04700,65
+13648,Bãi Xép,dia_danh,,huyện Tuy An,Đắk Lắk,13.19064,109.30201,0
+13649,Đầm Cù Mông,dia_danh,,thị xã Sông Cầu,Đắk Lắk,13.57900,109.24300,0
+13650,Hòn Yến,dia_danh,,huyện Tuy An,Đắk Lắk,13.22575,109.30808,0
+13651,Đảo Ó – Đồng Trường,dia_danh,,huyện Vĩnh Cửu,Đồng Nai,11.10700,107.10200,1
+13652,Cù lao Phố,dia_danh,,thành phố Biên Hòa,Đồng Nai,10.93162,106.83777,1
+13653,Thác Đứng,dia_danh,,huyện Bù Đăng,Đồng Nai,11.77700,107.21500,0
+13654,Rừng ngập mặn Cần Giờ,dia_danh,,huyện Cần Giờ,TP. Hồ Chí Minh,10.40500,106.89000,1
+13655,Rừng Sác,dia_danh,,huyện Cần Giờ,TP. Hồ Chí Minh,10.40500,106.89000,1
+13656,Đảo Khỉ Cần Giờ,dia_danh,,huyện Cần Giờ,TP. Hồ Chí Minh,10.40500,106.89000,1
+13657,Chùa Bà Thiên Hậu Bình Dương,dia_danh,,thành phố Thủ Dầu Một,TP. Hồ Chí Minh,10.98100,106.65200,17
+13658,Chùa Bà Bình Dương,dia_danh,,thành phố Thủ Dầu Một,TP. Hồ Chí Minh,10.98100,106.65200,17
+13659,Tháp Bình Thạnh,dia_danh,,thị xã Trảng Bàng,Tây Ninh,11.01864,106.21919,0
+13660,Cửa khẩu Mộc Bài,dia_danh,,huyện Bến Cầu,Tây Ninh,11.07700,106.17500,3
+13661,Nhà Trăm Cột,dia_danh,,huyện Cần Đước,Tây Ninh,10.48266,106.69142,0
+13662,Chùa Ông Cần Thơ,dia_danh,,quận Ninh Kiều,Cần Thơ,10.03400,105.78900,272
+13663,Cồn Sơn,dia_danh,,quận Bình Thủy,Cần Thơ,10.08453,105.75048,1
+13664,Làng du lịch Mỹ Khánh,dia_danh,,huyện Phong Điền,Cần Thơ,9.99300,105.70500,2
+13665,Vườn cò Bằng Lăng,dia_danh,,quận Thốt Nốt,Cần Thơ,10.28100,105.50500,0
+13666,Lò gạch Mang Thít,dia_danh,,huyện Mang Thít,Vĩnh Long,10.22700,106.06900,0
+13667,Khu lưu niệm Nguyễn Đình Chiểu,dia_danh,,huyện Ba Tri,Vĩnh Long,10.03700,106.58200,2
+13668,Cồn Chim,dia_danh,,huyện Châu Thành,Vĩnh Long,9.91648,106.42837,0
+13669,Khu di tích Xẻo Quít,dia_danh,,huyện Cao Lãnh,Đồng Tháp,10.39800,105.80500,0
+13670,Xẻo Quít,dia_danh,,huyện Cao Lãnh,Đồng Tháp,10.39800,105.80500,0
+13671,Vườn quýt hồng Lai Vung,dia_danh,,huyện Lai Vung,Đồng Tháp,10.27800,105.60800,0
+13672,Cù lao Thới Sơn,dia_danh,,thành phố Mỹ Tho,Đồng Tháp,10.33242,106.32997,0
+13673,Núi Cấm,dia_danh,,thị xã Tịnh Biên,An Giang,10.49500,105.01800,0
+13674,Chùa Tà Pạ,dia_danh,,huyện Tri Tôn,An Giang,10.41580,104.99270,2
+13675,Hồ Latina,dia_danh,,huyện Tri Tôn,An Giang,10.42403,104.99994,8
+13676,Khu di tích Óc Eo,dia_danh,,huyện Thoại Sơn,An Giang,10.25600,105.15300,1
+13677,Hòn Phụ Tử,dia_danh,,huyện Kiên Lương,An Giang,10.13533,104.63888,0
+13678,Hòn Sơn,dia_danh,,huyện Kiên Hải,An Giang,9.80669,104.63627,4
+13679,Vườn quốc gia U Minh Thượng,dia_danh,,huyện U Minh Thượng,An Giang,9.64600,105.10500,0
+13680,VQG U Minh Thượng,dia_danh,,huyện U Minh Thượng,An Giang,9.64600,105.10500,0
+13681,Đầm Thị Tường,dia_danh,,huyện Phú Tân,Cà Mau,9.00233,104.93112,0
+13682,Hòn Đá Bạc,dia_danh,,huyện Trần Văn Thời,Cà Mau,9.17800,104.80200,0
+13683,Hòn Khoai,dia_danh,,huyện Ngọc Hiển,Cà Mau,8.43730,104.83196,0
+13684,Quảng trường Hùng Vương,dia_danh,,thành phố Bạc Liêu,Cà Mau,9.29400,105.72600,4
+13685,Quan Âm Phật Đài,dia_danh,,thành phố Bạc Liêu,Cà Mau,9.20700,105.73600,0
+13686,Phật Bà Nam Hải,dia_danh,,thành phố Bạc Liêu,Cà Mau,9.20700,105.73600,0
+13687,Làng chài Cái Bèo,dia_danh,,huyện Cát Hải,Hải Phòng,20.73200,107.05800,68
+13688,Bến Cái Bèo,dia_danh,,huyện Cát Hải,Hải Phòng,20.73200,107.05800,68

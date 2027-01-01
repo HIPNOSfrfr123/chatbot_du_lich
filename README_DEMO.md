@@ -16,11 +16,14 @@ Chatbot gợi ý điểm đến theo tháng và sở thích, giới thiệu đ�
 
 ## Tìm quán ăn quanh khu vực (từ v2.8.0)
 
-- Hỏi `loanh quanh Hà Đông có quán ăn nào`, `quán cà phê gần Hồ Gươm`, `lẩu quận 10`, `quán ăn đường Tô Hiệu Hà Đông`: chatbot liệt kê tên và địa chỉ 8 quán, nhắn `quán khác` để xem tiếp. Nhận ra 13.086 tên khu vực: quận, huyện, phường, xã cũ và mới, khu đô thị, đường, chợ, hồ, trường, bệnh viện, trung tâm thương mại.
+- Hỏi `loanh quanh Hà Đông có quán ăn nào`, `quán cà phê gần Hồ Gươm`, `lẩu quận 10`, `quán ăn đường Tô Hiệu Hà Đông`: chatbot liệt kê tên và địa chỉ 8 quán, nhắn `quán khác` để xem tiếp. Nhận ra 13.686 tên khu vực: quận, huyện, phường, xã cũ và mới, khu đô thị, đường, chợ, hồ, trường, bệnh viện, trung tâm thương mại, điểm tham quan.
 - Bấm tên quán thì mở Google Maps theo tên và địa chỉ; quán chưa có số nhà thì mở theo tọa độ. Nút "Ghim vị trí" luôn mở đúng tọa độ.
-- Câu chỉ hỏi quán không gọi Gemini nên không tốn lượt. Hỏi cả một điểm đến (`quán ăn ở Đà Lạt`) hoặc kèm lịch trình thì Gemini trả lời, danh sách quán được đưa thêm vào dữ liệu.
+- Hỏi cả thành phố (`quán ăn ở Đà Lạt`, `lẩu Đà Nẵng`) thì danh sách ưu tiên món đặc trưng và quán gần trung tâm. Hỏi quanh điểm tham quan (`gần Lăng Tự Đức có quán nào`) mà ở đó vắng quán thì chatbot tìm rộng dần, tối đa 12 km, và ghi khoảng cách. 508 trên 657 điểm tham quan trong nước có vị trí riêng, các điểm còn lại tìm theo quận, huyện và chatbot nói rõ điều đó.
+- Câu chỉ hỏi quán không gọi Gemini nên không tốn lượt. Hỏi thêm quán ngon, giá, món hoặc lịch trình thì Gemini trả lời, danh sách quán được đưa vào dữ liệu.
+- Xin lịch trình có quán ăn (`lịch trình 2 ngày Đà Nẵng, gợi ý quán từng bữa`) thì chatbot chọn sẵn quán cho từng bữa, gần nơi tham quan của buổi đó.
 - Dữ liệu từ OpenStreetMap ngày 01/12/2026, không phải từ Google: chỉ có tên và địa chỉ, không có đánh giá, giá, giờ mở cửa. Nơi nhiều nhất là TP. Hồ Chí Minh (5.100 quán), Hà Nội (3.300), Đà Nẵng (2.600); tỉnh ít nhất là Lai Châu (14).
-- Code: `TimQuan.cs`, `GoogleMaps.cs`. Dữ liệu: `csv/quan_an.csv`, `csv/khu_vuc.csv`, sửa thẳng trong hai file này rồi chạy `build_db.py`.
+- Các câu khác cũng hỏi theo khu vực được: `Hà Đông có gì chơi`, `khách sạn ở Cầu Giấy`, `bệnh viện ở Hà Đông`, `lên lịch trình 1 ngày quanh đó`. Chatbot nêu địa điểm ngay khu vực đó trước, rồi tới nơi gần nhất kèm số km, và có nút tìm trên Google Maps.
+- Code: `TimQuan.cs`, `TimQuan.KhuVuc.cs`, `TimQuan.BuaAn.cs`, `GoogleMaps.cs`. Dữ liệu: `csv/quan_an.csv`, `csv/khu_vuc.csv`, sửa thẳng trong hai file này rồi chạy `build_db.py`.
 
 ## Đưa lên web (Render, miễn phí)
 

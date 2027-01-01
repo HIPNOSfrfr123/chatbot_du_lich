@@ -59,7 +59,7 @@ public static partial class TimQuan
 
     // Cụm từ hỏi chỗ ăn uống. Chu: phần chữ chắc chắn không phải tên nơi, để "quan an ha dong" không bị đọc thành "An Hà"
     private const string KhongPhaiQuan = @"(?<! (?:tham|canh|su|tong|khach|lien|chu|truc))";
-    private static readonly Regex HoiQuan = new(KhongPhaiQuan + @" (?:quan (?:an|nao|ngon|re|xa|via|binh dan|gia|o day|gan|khuya|dem|24h|mo (?:cua|khuya|dem|som|toi|24h))|nha hang|hang (?:an|quan)|tiem an|cho (?:nao )?(?:de )?an|cho nao (?:an|ngon)|diem an|noi (?:nao )?(?:de )?an|an (?:uong )?(?:o )?(?:dau|cho nao|quan nao|gi|mon gi)|gi (?:de )?an|gi ngon|an (?:trua|toi|sang|dem|khuya|uong|vat|ngon|chieu)|do an|mon (?:an|gi|ngon)|am thuc|restaurants?|food|eat) ", Rx);
+    private static readonly Regex HoiQuan = new(KhongPhaiQuan + @" (?:quan (?:an|nao|ngon|re|xa|via|binh dan|gia|o day|gan|khuya|dem|24h|mo (?:cua|khuya|dem|som|toi|24h))|nha hang|hang (?:an|quan)|tiem an|cho (?:nao )?(?:de )?an|cho nao (?:an|ngon)|diem an|noi (?:nao )?(?:de )?an|an (?:uong )?(?:o )?(?:dau|cho nao|quan nao|gi|mon gi)|gi (?:de )?an|gi ngon|an (?:trua|toi|sang|dem|khuya|uong|vat|ngon|chieu)|do an|mon (?:an|gi|ngon)|am thuc|(?:tung|moi|cac|ca|du|3|ba) bua|bua (?:an|sang|trua|toi)|restaurants?|food|eat) ", Rx);
     private static readonly Regex Chu = new(@"(?<= )(?:quan (?:an|nao|ngon|com|pho|lau|cafe|ca phe|nhau|nuoc)|nha hang|hang (?:an|quan)|tiem an|cho an|diem an|noi an|mon an|do an|an (?:uong|gi|trua|toi|sang|dem|khuya|vat|o dau)|ca phe|cafe|ca fe|com trua|com toi)(?= )", Rx);
     private static readonly Regex HoiCaPhe = new(@" (?:ca phe|cafe|cafes|caphe|coffee|ca fe|cf|quan nuoc|do uong|uong nuoc) ", Rx);
     private static readonly Regex HoiBar = new(@" (?:quan bar|bar|pub|beer club|cocktail|uong ruou) ", Rx);
@@ -191,7 +191,7 @@ public static partial class TimQuan
     private static readonly ConditionalWeakTable<IReadOnlyList<QuanAn>, ChiMuc> Kho = new();
     private static ChiMuc LayChiMuc(TravelSnapshot s) => Kho.GetValue(s.QuanAns, _ => new ChiMuc(s));
 
-    private static readonly Regex TiecCuoi = new(@" (?:tiec cuoi|hoi nghi|su kien|wedding|convention|sieu thi|tap hoa|dai ly) ", Rx);
+    private static readonly Regex TiecCuoi = new(@" (?:tiec cuoi|hoi nghi|su kien|wedding|convention|palace|sieu thi|tap hoa|dai ly|vat lieu|thuc pham|cty|dich vu) ", Rx);
     private static readonly Regex TenViet = new(@" (?:quan|com|pho|bun|banh|nha hang|oc|hai san|lau|nuong|ngon|tra|xoi|chao|ca phe|bia|am thuc|duong|tiem|chay|tran|nguyen) ", Rx);
 
     /// <summary>Loại món có tên dài nhất nằm trong một tên: "Bún chả cá Hờn" là bún chả cá, không phải bún chả.</summary>
@@ -318,6 +318,10 @@ public static partial class TimQuan
         public bool HoiMon { get; init; }
         /// <summary>Hỏi lịch trình: quán dùng để điền vào các bữa ăn.</summary>
         public bool LichTrinh { get; init; }
+        /// <summary>Khách xin ghi rõ từng bữa: có cả bữa sáng.</summary>
+        public bool TungBua { get; init; }
+        /// <summary>Hỏi cả điểm đến ("quán ăn ở Đà Lạt"): nêu trước quán bán món đặc trưng ở đó.</summary>
+        public bool CaVung { get; init; }
     }
 
     private sealed record LoaiQuan(string Loai, string? Mon, string LoiTim, bool Chung);
@@ -378,10 +382,15 @@ public static partial class TimQuan
         YeuCau Tao(LoaiQuan q, KetQuaNoi n, bool kem) => new(q.Loai, q.Mon, q.LoiTim)
         {
             Nois = n.Nois, LuaChon = n.LuaChon, CungTen = n.CungTen, NoiLa = n.NoiLa, KemMoHinh = kem, HoiNgon = HoiNgonRx.IsMatch(c.Norm), HoiGia = HoiGiaRx.IsMatch(c.Norm), HoiGio = HoiGioRx.IsMatch(c.Norm),
-            HoiMon = HoiMon.IsMatch(c.Norm) && !HoiCho.IsMatch(c.Norm), LichTrinh = LichTrinhRx.IsMatch(c.Norm),
+            HoiMon = HoiMon.IsMatch(c.Norm) && !HoiCho.IsMatch(c.Norm), LichTrinh = LichTrinhRx.IsMatch(c.Norm), TungBua = TungBuaRx.IsMatch(c.Norm),
         };
-        // Cả điểm đến ("quán cà phê ở Đà Lạt"): mô hình trả lời bằng dữ liệu riêng của điểm đến, danh sách quán chỉ bổ sung tên và địa chỉ
-        YeuCau? CaDiemDen(LoaiQuan q, KetQuaNoi n) => n.Vung.Count > 0 && (HoiCho.IsMatch(c.Norm) || q.Mon is not null && AnMon.IsMatch(c.Norm)) ? Tao(q, n with { Nois = n.Vung }, true) : null;
+        // Cả điểm đến: câu chỉ xin danh sách ("quán cà phê ở Đà Lạt") thì liệt kê luôn; có ý khác (ngon, giá, view đẹp, lịch trình) thì mô hình trả lời, danh sách quán đưa kèm
+        YeuCau? CaDiemDen(LoaiQuan q, KetQuaNoi n)
+        {
+            if (n.Vung.Count == 0 || !HoiCho.IsMatch(c.Norm) && !LichTrinhRx.IsMatch(c.Norm) && !(q.Mon is not null && AnMon.IsMatch(c.Norm))) return null;
+            var y = Tao(q, n with { Nois = n.Vung }, true) with { CaVung = true };
+            return khac || y.HoiMon || y.HoiNgon || y.HoiGia || y.HoiGio || y.LichTrinh || !ChiXinDanhSach(s, c, text, q) ? y : LietKeDuoc(s.S, y);
+        }
 
         if (quan is not null)
         {
@@ -403,10 +412,10 @@ public static partial class TimQuan
         }
         // "Còn Hà Giang?" sau câu hỏi quán: hỏi quán ở cả điểm đến đó
         if (goc is { QuanhDay: false } && quan is null && tim is { DiemDen: true, Vung.Count: > 0 } && ChiNeuTen(s, c, text))
-            return goc with { Nois = tim.Vung, LuaChon = [], CungTen = [], NoiLa = null, Khac = false, KemMoHinh = true, LichTrinh = false };
+            return goc with { Nois = tim.Vung, LuaChon = [], CungTen = [], NoiLa = null, Khac = false, KemMoHinh = true, LichTrinh = false, CaVung = true } is var noiKhac && goc.KemMoHinh ? noiKhac : LietKeDuoc(s.S, noiKhac);
         if (goc is { QuanhDay: false } && !tim.DiemDen)
         {
-            if (tim.Co) return khac || HoiViecKhac.IsMatch(c.Norm) ? null : goc with { Nois = tim.Nois, LuaChon = tim.LuaChon, CungTen = tim.CungTen, NoiLa = tim.NoiLa, Khac = false, KemMoHinh = false };
+            if (tim.Co) return khac || HoiViecKhac.IsMatch(c.Norm) ? null : goc with { Nois = tim.Nois, LuaChon = tim.LuaChon, CungTen = tim.CungTen, NoiLa = tim.NoiLa, Khac = false, KemMoHinh = false, CaVung = false };
             // "Cơm niêu Như Ngọc mở cửa mấy giờ": hỏi riêng một quán, không phải xin danh sách
             if (quan is not null && !HoiMotQuan.IsMatch(c.Norm))
             {
@@ -424,6 +433,27 @@ public static partial class TimQuan
                 if (n.DiemDen) return CaDiemDen(quan, n);
             }
         return HoiQuanhDay();
+    }
+
+    /// <summary>Đủ quán để liệt kê thì không cần mô hình.</summary>
+    private static YeuCau LietKeDuoc(TravelSnapshot s, YeuCau y)
+    {
+        var mon = Mons.FirstOrDefault(m => m.Ten == y.TenMon);
+        return y with { KemMoHinh = y.Nois.Count != 1 || Quans(s, y.Nois[0], y.Loai, mon, _ => false, MoiLan, chiTrong: true).Ds.Count < (mon is null ? 5 : 3) };
+    }
+
+    private static readonly Regex TungBuaRx = new(@" (?:(?:tung|moi|cac|ca|du|3|ba) bua|bua (?:nao|sang)|an sang) ", Rx);
+    private static readonly HashSet<string> TuXin = Tap("co nao nhung cac mot so vai may o tai gan quanh khu vuc cho minh toi em tui to voi giup nhe nhi a ah oi chi goi y tim kiem gioi thieu list danh sach liet ke di den toi sap dang muon can hoi biet la thi the vay khong ko k mai hom nay trua toi sang dem bua dia chi ten quan hang tiem nha noi an uong dau va them loai mon kieu xin gium ho ban khach du lich ngay se ve ben trong duoc nua");
+
+    /// <summary>Câu chỉ xin danh sách quán ở một điểm đến: bỏ tên nơi, tên món và từ hỏi thì không còn gì khác.</summary>
+    private static bool ChiXinDanhSach(BoNho s, Cau c, string text, LoaiQuan q)
+    {
+        var con = c.Norm;
+        foreach (var t in s.DiemDen(text).Ds.SelectMany(d => s.S.TenGois.Where(t => t.DiemDenId == d.Id).Select(t => Gon(t.CachGoi)).Append(Gon(d.Ten)))
+                     .Concat(Mons.FirstOrDefault(m => m.Ten == q.Mon)?.Hoi.Select(Gon) ?? []).Concat(["ca phe", "nha hang"]).OrderByDescending(t => t.Length))
+            con = con.Replace(" " + t + " ", " ");
+        con = HoiBar.Replace(HoiCaPhe.Replace(con, " "), " ");
+        return con.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(TuXin.Contains);
     }
 
     private static readonly HashSet<string> TuNoiTiep = Tap("con the thi sao vay o tai neu a nhe nhi ha nao va quan an cho noi khu thi the di a u ban");
@@ -513,13 +543,20 @@ public static partial class TimQuan
             if (!(quanh || Gon(la).Split(' ')[0] is var dau && (dau == "duong" || LoaiNoi.Contains(dau))) || !Gon(la).Split(' ').TakeWhile(t => !biet.Contains(t)).Any(t => !GioiTu.Contains(t) && !TuDem.Contains(t))) la = null;
         }
         if (la is not null) khops.RemoveAll(k => k.Ds.Max(n => n.SoQuan) < 30 && TextUtil.HasPhrase(TextUtil.Normalize(la), k.Cum));
+        // "Đền Mẫu Âu Cơ", "Khu đất ngập nước Láng Sen": đủ tên một điểm tham quan thì không phải "Đền Mẫu" ở Lào Cai, phường Láng ở Hà Nội
+        if ((la is not null || khops.Count > 0) && DiemTrongCau(s, c, diemDens) is { } diem && khops.All(k => k.Cum != diem.Ten && (" " + diem.Ten + " ").Contains(" " + k.Cum + " ")))
+        {
+            var dau = c.ViTriTen(diem.Goi).FirstOrDefault(-1);
+            for (var i = dau; i >= 0 && i <= dau + diem.Ten.Count(' '.Equals) && i < dung.Length; i++) dung[i] = true;
+            if (dau >= 0) return new([diem.Noi], [], diem.Dung ? null : diem.Goi, false, [], dung);
+        }
         if (khops.Count == 0) return Khong(diemDens.Count > 0, la, Vung());
 
         // Nơi nhỏ nhất (đường, chợ, khu) là nơi được hỏi; quận, tỉnh, điểm đến đi kèm để chọn đúng nơi khi trùng tên
         var chinh = khops.OrderBy(k => k.Bac).First();
         var rong = khops.Where(k => k != chinh).ToList();
-        // "phố Huế", "chợ Đà Lạt": chữ "Huế", "Đà Lạt" là một phần của tên nơi, không phải điểm đến đi kèm
-        var toaDo = diemDens.Where(d => s.ToaDo.ContainsKey(d.Id) && !khops.Any(k => (" " + k.Cum + " ").Contains(" " + Gon(d.Ten) + " "))).Select(d => s.ToaDo[d.Id]).ToList();
+        // "phố Huế", "chợ Đà Lạt", "Lăng Chủ tịch Hồ Chí Minh": tên điểm đến là một phần của tên nơi, không phải điểm đến đi kèm
+        var toaDo = diemDens.Where(d => s.ToaDo.ContainsKey(d.Id) && !khops.Any(k => s.TenGois.Where(t => t.DiemDenId == d.Id).Select(t => Gon(t.CachGoi)).Append(Gon(d.Ten)).Any(t => (" " + k.Cum + " ").Contains(" " + t + " ")))).Select(d => s.ToaDo[d.Id]).ToList();
         var tinhs = s.TinhThanhs.Where(t => !(" " + chinh.Cum + " ").Contains(TextUtil.Normalize(t.Ten.Replace("TP. ", ""))) && (c.CoTen(t.Ten.Replace("TP. ", "")) || t.GomTinhCu.Any(c.CoTen))).Select(t => t.Ten).ToHashSet();
         var tinhDiemDen = s.TinhThanhs.Where(t => diemDens.Any(d => t.DiemDenIds.Contains(d.Id))).Select(t => t.Ten).ToHashSet();
         List<Noi> Loc(Khop k0)
@@ -556,7 +593,7 @@ public static partial class TimQuan
                 if (bo.Noi(t) is { Nois.Count: > 0 } n) { gan = (n.Nois[0].Lat, n.Nois[0].Lon); break; }
                 if (bo.DiemDen(t).Ds.FirstOrDefault(d => s.ToaDo.ContainsKey(d.Id)) is { } d) { gan = s.ToaDo[d.Id]; break; }
             }
-        var (chon, luaChon) = Chon(hop, gan);
+        var (chon, luaChon) = Chon(hop, gan, n => LaDiemThamQuan(s, n));
         if (chon is null) return new([], luaChon, null, false, [], dung);
         // Hai nơi ngang nhau: "Hà Đông hay Thanh Xuân"
         var hai = rong.Where(k => k.Bac == chinh.Bac).Select(k => Chon(k.Ds, (chon.Lat, chon.Lon)).Chon).OfType<Noi>().FirstOrDefault(x => x != chon && Km(x.Lat, x.Lon, chon.Lat, chon.Lon) is > 0.3 and < 60);
@@ -621,7 +658,7 @@ public static partial class TimQuan
     private static readonly HashSet<string> ThanhPhoLon = ["Hà Nội", "TP. Hồ Chí Minh", "Đà Nẵng"];
 
     /// <summary>Chọn một nơi khi trùng tên: gần nơi đang nói tới, hoặc nổi trội hẳn; còn lại thì để khách chọn. LuaChon khi đã chọn được: các nơi cùng tên khác.</summary>
-    private static (Noi? Chon, List<Noi> LuaChon) Chon(List<Noi> ds, (double Lat, double Lon)? gan)
+    private static (Noi? Chon, List<Noi> LuaChon) Chon(List<Noi> ds, (double Lat, double Lon)? gan, Func<Noi, bool>? laDiem = null)
     {
         if (gan is { } g)
             foreach (var km in new[] { 15, 45 })
@@ -630,6 +667,9 @@ public static partial class TimQuan
         var rieng = new List<Noi>();
         foreach (var n in ds.OrderByDescending(TrongSo))
             if (rieng.All(r => Km(r.Lat, r.Lon, n.Lat, n.Lon) > (r.LaDuong && n.LaDuong ? 5 : 8) && r.RoNoi != n.RoNoi)) rieng.Add(n);
+        // "Chùa Linh Ứng": nơi nhiều quán nhất là chùa ở Đống Đa, nhưng khách du lịch thường hỏi chùa ở Đà Nẵng
+        if (gan is null && laDiem is not null && rieng.Count > 1 && !laDiem(rieng[0]) && rieng.FirstOrDefault(laDiem) is { } diem)
+            return (null, rieng.OrderBy(n => n == diem ? 0 : Km(n.Lat, n.Lon, diem.Lat, diem.Lon) < 30 ? 1 : 2).Take(5).ToList());
         if (rieng.Count == 1 || TrongSo(rieng[0]) >= 4 * TrongSo(rieng[1])) return (rieng[0], rieng.Skip(1).OrderBy(n => ThanhPhoLon.Contains(n.Tinh) ? 0 : 1).Take(3).ToList());
         return (null, rieng.Take(5).ToList());
     }
@@ -682,9 +722,11 @@ public static partial class TimQuan
         var ten = new HashSet<string>();
         var ds = trong.OrderBy(Xep).Where(q => !daNeu(q) && ten.Add(Gon(q.Ten))).Take(can).ToList();
         if (chiTrong || ds.Count >= Math.Min(can, 4) || trong.Count >= can) return (ds, trong.Count, false);
-        var xa = n.Loai is "quan_huyen_cu" or "diem_den" ? 8.0 : 3.0;
         var co = trong.ToHashSet();
-        var them = s.QuanAns.Where(q => Cach(q) <= xa && !co.Contains(q) && DungLoai(m, q, loai, mon)).OrderBy(Xep).Where(q => !daNeu(q) && ten.Add(Gon(q.Ten))).Take(can - ds.Count).ToList();
+        var ngoai = s.QuanAns.Where(q => Cach(q) <= 12 && !co.Contains(q) && DungLoai(m, q, loai, mon)).ToList();
+        // Nơi vắng quán (lăng, thác, chùa trên núi): mở rộng dần cho tới khi có vài quán
+        var xa = n.Loai is "quan_huyen_cu" or "diem_den" ? 8.0 : new[] { 3.0, 6.0, 12.0 }.FirstOrDefault(r => ds.Count + ngoai.Count(q => Cach(q) <= r) >= 3, 12);
+        var them = ngoai.Where(q => Cach(q) <= xa).OrderBy(Xep).Where(q => !daNeu(q) && ten.Add(Gon(q.Ten))).Take(can - ds.Count).ToList();
         return ([.. ds, .. them], trong.Count, them.Count > 0);
     }
 
@@ -710,22 +752,28 @@ public static partial class TimQuan
     private static readonly Regex MonTay = new("pizza|burger|gà rán|kebab|bít tết|món (?:Ý|Pháp|Mexico|Nga|Ấn)", Rx);
 
     private static readonly ConditionalWeakTable<YeuCau, List<(Noi Noi, List<QuanAn> Ds)>> KhoKem = new();
-    private static List<(Noi Noi, List<QuanAn> Ds)> CacQuanKem(TravelSnapshot s, YeuCau y) => KhoKem.GetValue(y, _ => y.Nois.Take(2).Select(n => (n, QuanKem(s, y, n))).ToList());
+    private static List<(Noi Noi, List<QuanAn> Ds)> CacQuanKem(TravelSnapshot s, YeuCau y) => KhoKem.GetValue(y, _ => KhoBuaAn.TryGetValue(y, out var bua) && y.Nois.Count > 0 ? [(y.Nois[0], bua)] : y.Nois.Take(2).Select(n => (n, QuanKem(s, y, n))).ToList());
 
     /// <summary>Phần dữ liệu đưa thêm cho mô hình khi khách hỏi cả điểm đến hoặc hỏi kèm việc khác.</summary>
     public static string NguCanh(TravelSnapshot s, YeuCau y)
     {
+        if (KhoBuaAn.TryGetValue(y, out _)) return CachXepBuaAn;
         var m = LayChiMuc(s);
         var phan = new List<string>();
-        foreach (var (n, ds) in CacQuanKem(s, y))
+        foreach (var (n, kem) in CacQuanKem(s, y))
+        {
+            // Quán đã có ở mục CƠ SỞ THAM KHẢO thì không đưa lại, để câu trả lời không nêu một quán hai lần
+            var daCo = DiemDenGan(s, n) is { } d ? s.CoSos.Where(x => x.DiemDenId == d.DiemDen.Id && x.Loai is "an_uong" or "do_uong").Select(x => Gon(x.Ten)).ToHashSet() : [];
+            var ds = kem.Where(q => !daCo.Contains(Gon(q.Ten))).ToList();
             if (ds.Count > 0)
                 phan.Add($"## {y.LoiTim.ToUpper(CultureInfo.GetCultureInfo("vi-VN"))} QUANH {n.TenDayDu} (tên: địa chỉ | món quán bán)\n" +
                          string.Join("\n", ds.Select(q => $"- {q.Ten}: {DiaChi(q, n.Tinh)} | {(m.MonCua(q) is { Length: > 0 } mon ? mon : y.Loai == "quan_an" ? "chưa rõ món" : y.LoiTim)}")));
+        }
         if (phan.Count == 0) return "";
         var cach = y.LichTrinh
             ? "Xếp quán ở danh sách này vào các bữa trưa, tối của lịch trình, mỗi bữa một quán khác nhau, viết \"ăn trưa ở **Tên quán** (địa chỉ)\". Khách xin quán cho từng bữa thì bữa nào cũng phải có tên quán."
             : y.HoiMon ? "Khách hỏi món chứ không hỏi quán: kể trước 3 đến 5 món ở mục Ẩm thực, rồi mới nêu 3 đến 5 quán ở đây, chọn quán có món đó trước, mỗi quán một dòng \"- **Tên quán**: địa chỉ\"."
-            : $"Khách hỏi quán thì nêu trước quán hợp ở mục CƠ SỞ THAM KHẢO (nếu có; chỉ lấy mục đúng là {y.LoiTim}, bỏ chợ, khách sạn, sân golf), rồi thêm 4 đến 6 quán ở đây, mỗi quán một dòng \"- **Tên quán**: địa chỉ\".";
+            : $"Khách hỏi quán thì nêu trước tối đa 4 quán hợp ở mục CƠ SỞ THAM KHẢO (nếu có; chỉ lấy mục đúng là {y.LoiTim}, bỏ chợ, khách sạn, sân golf; viết bằng tiếng Việt, không chép câu tiếng Anh), rồi luôn thêm 4 quán ở đây, mỗi quán một dòng \"- **Tên quán**: địa chỉ\". Cả câu trả lời không quá 8 quán.";
         return string.Join("\n\n", phan) + "\n" + cach + " Chép đúng tên và địa chỉ, bỏ phần sau dấu |. Chỉ nói quán bán món nào khi món đó ghi sau dấu |; quán \"chưa rõ món\" thì chỉ nêu tên và địa chỉ." +
                " Danh sách này không có giá, giờ mở cửa, đánh giá: không nói quán ngon, rẻ hay nổi tiếng. Ứng dụng tự gắn link Google Maps vào tên quán.";
     }
@@ -760,18 +808,22 @@ public static partial class TimQuan
         }
 
         var mon = Mons.FirstOrDefault(m => m.Ten == y.TenMon);
+        // Đã nêu: đúng quán đó, hoặc quán cùng tên mà mô hình lấy từ nguồn khác ("Cafe Tung'" và "Cafe Tùng")
         var daCo = y.Khac ? DaLietKe(s, daTraLoi).Select(x => x.Q.Id).ToHashSet() : [];
-        bool DaNeu(QuanAn q) => daCo.Contains(q.Id);
+        var tenCu = y.Khac ? daTraLoi.SelectMany(t => ChuDam.Matches(t)).Select(x => Gon(x.Groups["ten"].Value)).ToHashSet() : [];
+        bool DaNeu(QuanAn q) => daCo.Contains(q.Id) || tenCu.Contains(Gon(q.Ten));
         var sb = new StringBuilder();
         if (y.NoiLa is not null && !y.Khac)
         {
             sb.Append($"Mình chưa có vị trí của {y.NoiLa} trong dữ liệu nên liệt kê theo khu vực rộng hơn.");
             nguon.Add(GoogleMaps.Nut($"{HoaDau(y.LoiTim)} quanh {y.NoiLa}", $"{y.LoiTim} gần {y.NoiLa}, {y.Nois[0].TenDayDu}"));
         }
-        var dem = 0;
+        var (dem, conNua) = (0, false);
         foreach (var n in y.Nois.Take(2))
         {
             var (ds, tong, lanCan) = Quans(s, n, y.Loai, mon, DaNeu, y.Nois.Count > 1 ? 5 : MoiLan);
+            var dacTrung = y.CaVung && !y.Khac && mon is null && y.Loai == "quan_an" && tong > ds.Count;
+            if (dacTrung) ds = QuanKem(s, y, n).Take(ds.Count).ToList();
             if (sb.Length > 0) sb.Append("\n\n");
             var (o, noi) = (n.LaDuong ? "trên" : n.Loai is "khu" or "dia_danh" ? "quanh" : "ở", n.TenDayDu);
             if (ds.Count == 0)
@@ -779,9 +831,9 @@ public static partial class TimQuan
             else
             {
                 sb.Append(y.Khac ? $"Thêm {ds.Count} {y.LoiTim} {o} {noi}{(lanCan ? " và lân cận" : "")}:"
-                    : tong == 0 ? $"{HoaDau(o)} {noi} mình chưa có {y.LoiTim} nào, đây là {ds.Count} quán ở gần đó:"
-                    : lanCan ? $"{HoaDau(y.LoiTim)} {o} {noi} và lân cận:"
-                    : tong > ds.Count ? $"{HoaDau(o)} {noi} mình có {tong} {y.LoiTim}, đây là {ds.Count} quán{(n.Loai is "khu" or "dia_danh" ? " gần nhất" : n.LaDuong ? "" : " gần trung tâm")}:"
+                    : tong == 0 ? $"{HoaDau(o)} {noi} mình chưa có {y.LoiTim} nào, đây là {ds.Count} quán ở gần đó{CachXa(n, ds)}:"
+                    : lanCan ? $"{HoaDau(y.LoiTim)} {o} {noi} và lân cận{CachXa(n, ds)}:"
+                    : tong > ds.Count ? $"{HoaDau(o)} {noi} mình có {tong.ToString("N0", CultureInfo.GetCultureInfo("vi-VN"))} {y.LoiTim}, đây là {ds.Count} quán{(dacTrung ? ", ưu tiên món đặc trưng và gần trung tâm" : n.Loai is "khu" or "dia_danh" ? " gần nhất" : n.LaDuong ? "" : " gần trung tâm")}:"
                     : $"{HoaDau(y.LoiTim)} {o} {noi}:");
                 var i = 0;
                 foreach (var q in ds)
@@ -790,6 +842,7 @@ public static partial class TimQuan
                     nguon.Add(GoogleMaps.NutQuan(q));
                 }
                 dem += ds.Count;
+                conNua |= lanCan || tong > ds.Count;
             }
             nguon.Add(GoogleMaps.Nut($"Tìm thêm {y.LoiTim} {o} {n.TenGoi}", $"{y.LoiTim} {o} {n.TenDayDu}"));
         }
@@ -799,10 +852,18 @@ public static partial class TimQuan
         if (y.HoiNgon && !y.HoiGia && !y.HoiGio) sb.Append(" Mình chỉ có tên và địa chỉ, không có đánh giá để nói quán nào ngon hơn.");
         else if (new[] { (y.HoiGio, "giờ mở cửa"), (y.HoiGia, "giá"), (y.HoiNgon, "đánh giá") }.Where(x => x.Item1).Select(x => x.Item2).ToList() is { Count: > 0 } thieu)
             sb.Append($" Mình chỉ có tên và địa chỉ, chưa có {string.Join(", ", thieu)} của quán.");
-        sb.Append($" Quán có thể đã đổi chỗ hoặc nghỉ bán, bạn xem lại trên bản đồ trước khi đi. Muốn xem tiếp thì nhắn \"quán khác\"{(y.TenMon is null && y.Loai == "quan_an" ? " hoặc tên món như lẩu, phở, hải sản" : "")}.");
+        sb.Append(" Quán có thể đã đổi chỗ hoặc nghỉ bán, bạn xem lại trên bản đồ trước khi đi.");
+        if (conNua) sb.Append($" Muốn xem tiếp thì nhắn \"quán khác\"{(y.TenMon is null && y.Loai == "quan_an" ? " hoặc tên món như lẩu, phở, hải sản" : "")}{(y.CaVung ? ", muốn gần chỗ bạn hơn thì nhắn tên phường, đường" : "")}.");
         sb.Append("\n\n" + DongNguon);
         nguon.Add(OSM);
         return (sb.ToString(), nguon);
+    }
+
+    /// <summary>", cách khoảng 4 đến 9 km" khi quán không ở sát nơi khách hỏi (đường chim bay).</summary>
+    private static string CachXa(Noi n, List<QuanAn> ds)
+    {
+        var (gan, xa) = (Math.Round(ds.Min(q => Km(n.Lat, n.Lon, q.Lat, q.Lon))), Math.Round(ds.Max(q => Km(n.Lat, n.Lon, q.Lat, q.Lon))));
+        return xa < 3 ? "" : gan < xa && gan > 0 ? $", cách khoảng {gan} đến {xa} km" : gan < xa ? $", cách không quá {xa} km" : $", cách khoảng {xa} km";
     }
 
     public const string BamTen = "Bấm vào tên quán để mở Google Maps.";

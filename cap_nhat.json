@@ -3,8 +3,9 @@
     "phienBan": "2.8.0",
     "ngay": "2027-01-02",
     "diemMoi": [
-      "Hỏi \"loanh quanh Hà Đông có quán ăn nào\" là có danh sách tên và địa chỉ quán; hỏi được theo quận, phường, đường, chợ, trường trên cả nước.",
+      "Hỏi \"loanh quanh Hà Đông có quán ăn nào\" là có danh sách tên và địa chỉ quán; hỏi được theo quận, phường, đường, chợ, điểm tham quan hoặc cả thành phố.",
       "Bấm tên quán để mở Google Maps, bấm \"Ghim vị trí\" để xem đúng chỗ trên bản đồ.",
+      "Xin lịch trình có quán ăn thì mỗi bữa có sẵn một quán gần nơi tham quan của buổi đó.",
       "Quảng Ninh, Bắc Ninh được ghi là thành phố trực thuộc trung ương."
     ]
   },
