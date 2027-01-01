@@ -218,6 +218,9 @@ public static class SelfTest
         var (_, hnItems) = Load("Gợi ý vài hostel giá rẻ ở Hà Nội");
         var addr = FactCheck.FixAddresses("- **Sweet Family Guesthouse**\n  - Khu vực: 14 Bát Sủ\n- **Especen Hotel** (28-38 Thợ Nhuộm & 41 Ngõ Huyện)", s, hnItems);
         Check(addr.Contains("14 Bát Sứ") && addr.Contains("28-38 Thọ Xương & 41 Ngõ Huyện"), "Tên đường đoán sai được sửa theo dữ liệu", addr);
+        var (_, hueQuan) = Load("Ở Huế nên ăn gì, quán nào ngon?");
+        var ngay = FactCheck.FixUpdateDates("- **Quán Cơm Chay - Nhật Lệ** (85 Nhật Lệ; cập nhật trên Wikivoyage: 22/01/2022)\n- **Hông Thùy** (cập nhật 2024-01-31)\n- **Quán Cơm Chay - Nhật Lệ**, theo Wikivoyage, cập nhật 2022-01-22", hueQuan);
+        Check(ngay.Contains("Wikivoyage: 22/01/2023)") && ngay.Contains("cập nhật 2024-01-31") && ngay.EndsWith("cập nhật 2023-01-22"), "Ngày cập nhật ghi sai được sửa theo dữ liệu", ngay);
         Check(FactCheck.VietnameseCountries("Tokyo (Japan)") == "Tokyo (Nhật Bản)", "Tên quốc gia viết bằng tiếng Việt");
         const string goiYDung = "Dữ liệu chưa có thông tin về **Tashkent**. Bạn có muốn đổi sang **Hà Nội**, **Hong Kong** hoặc **Bangkok** (Thái Lan) không?";
         Check(FactCheck.OnlyKnownSuggestions(goiYDung, "Lịch trình 3 ngày ở Tashkent", s, 1) == goiYDung, "Gợi ý nơi có dữ liệu thì giữ nguyên", FactCheck.OnlyKnownSuggestions(goiYDung, "Lịch trình 3 ngày ở Tashkent", s, 1));

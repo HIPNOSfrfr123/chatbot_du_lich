@@ -162,7 +162,7 @@ public sealed class ChatService
                 (reply, answered) = ParseReply(raw);
                 if (Mode == AnswerMode.Full)
                 {
-                    reply = FactCheck.VietnameseCountries(FactCheck.FixAddresses(reply, snapshot, items));
+                    reply = FactCheck.VietnameseCountries(FactCheck.FixUpdateDates(FactCheck.FixAddresses(reply, snapshot, items), items));
                     if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, text, previousUser, now) is { Destinations.Count: 0, CountriesFound.Count: 0, Region: null, Near: null, Provinces.Count: 0 })
                         answered = false;
                     if (!answered && FactCheck.SaysNoData(reply)) reply = FactCheck.OnlyKnownSuggestions(reply, text, snapshot, now.Month);

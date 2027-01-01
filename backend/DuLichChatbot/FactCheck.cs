@@ -9,7 +9,7 @@ namespace DuLichChatbot;
 public static class FactCheck
 {
     /// <summary>Một mục có số liệu trong ngữ cảnh. Text: toàn bộ chữ của mục (giờ, giá, mô tả) dùng để đối chiếu.</summary>
-    public sealed record Item(string Ten, List<string> Keys, string? Gio, string? Gia, string? DiaChi, string Text, bool TrongNuoc = false);
+    public sealed record Item(string Ten, List<string> Keys, string? Gio, string? Gia, string? DiaChi, string Text, bool TrongNuoc = false, string? NgayCapNhat = null);
     /// <summary>Raw: đoạn chữ sai trong câu trả lời; Message: lời giải thích gửi lại cho mô hình.</summary>
     public sealed record Problem(int Line, string Raw, string Message);
 
@@ -27,7 +27,7 @@ public static class FactCheck
         var domestic = s.DiemDens.Where(d => d.QuocGia == "Việt Nam").Select(d => d.Id).ToHashSet();
         foreach (var x in s.CoSos)
             if (usedIds.Contains(x.DiemDenId) && TextUtil.Normalize(x.Ten).Trim().Contains(' ') && context.Contains("  - " + x.Ten + " (", StringComparison.Ordinal))
-                list.Add(new(x.Ten, [TextUtil.Normalize(x.Ten).Trim()], x.GioMoCua, x.Gia, x.DiaChi, $"{x.GioMoCua} ; {x.Gia} ; {x.MoTa}", domestic.Contains(x.DiemDenId)));
+                list.Add(new(x.Ten, [TextUtil.Normalize(x.Ten).Trim()], x.GioMoCua, x.Gia, x.DiaChi, $"{x.GioMoCua} ; {x.Gia} ; {x.MoTa}", domestic.Contains(x.DiemDenId), x.NgayCapNhat));
         foreach (var x in s.DiaDiems)
         {
             if (!usedIds.Contains(x.DiemDenId)) continue;
@@ -194,6 +194,29 @@ public static class FactCheck
             reply = string.Join("\n", lines);
         }
         return reply;
+    }
+
+    private static readonly Regex UpdatedOn = new(@"(?<=cập nhật[^\d\n]{0,25})(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4})(?!\d)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static DateTime? Date(string? t) => DateTime.TryParseExact(t, ["yyyy-M-d", "d/M/yyyy"], System.Globalization.CultureInfo.InvariantCulture, 0, out var d) ? d : null;
+
+    /// <summary>
+    /// Ngày cập nhật ghi sai (dữ liệu 2023-01-22, câu trả lời ghi 22/01/2022): sửa theo dữ liệu.
+    /// Chỉ sửa dòng nói về đúng một cơ sở và có đúng một ngày, để không gán nhầm ngày của nơi khác.
+    /// </summary>
+    public static string FixUpdateDates(string reply, IReadOnlyList<Item> items)
+    {
+        var lines = reply.Split('\n');
+        for (var i = 0; i < lines.Length; i++)
+        {
+            if (UpdatedOn.Matches(lines[i]) is not { Count: 1 } found) continue;
+            var norm = TextUtil.Normalize(lines[i]);
+            var named = items.Where(x => x.Keys.Any(k => TextUtil.HasPhrase(norm, k))).OrderByDescending(x => x.Keys[0].Length).ToList();
+            // "Chandee Massage - Sukhumvit 39" chứa luôn tên "Chandee Massage": lấy tên dài nhất, các tên khác phải nằm trong tên đó
+            if (named.Count == 0 || named.Any(x => x.NgayCapNhat is null) || named.Skip(1).Any(x => !TextUtil.HasPhrase($" {named[0].Keys[0]} ", x.Keys[0]))) continue;
+            if (Date(named[0].NgayCapNhat) is not { } right || Date(found[0].Value) is not { } said || said == right) continue;
+            lines[i] = UpdatedOn.Replace(lines[i], found[0].Value.Contains('/') ? $"{right:dd}/{right:MM}/{right:yyyy}" : named[0].NgayCapNhat!);
+        }
+        return string.Join("\n", lines);
     }
 
     private static readonly Dictionary<string, string> Countries = new()
