@@ -88,17 +88,20 @@ public static partial class TimQuan
     /// <summary>Sửa lịch trình mô hình viết: mỗi buổi một dòng, bữa ăn lấy đúng quán đã xếp và đặt đúng thứ tự trong ngày. y null khi lịch không kèm quán.</summary>
     public static string SapLich(YeuCau? y, string reply)
     {
-        var bua = y is not null && KhoBuaLich.TryGetValue(y, out var l) ? l : [];
+        (string Bua, string Cau)[][] bua = y is not null && KhoBuaLich.TryGetValue(y, out var l) ? [.. l] : [];
         var dong = reply.Split('\n').Select(x => GioCut.Replace(x, " ")).ToList();
-        var dau = Enumerable.Range(0, dong.Count).Where(i => DauNgay.IsMatch(dong[i])).ToList();
+        // Chỉ nhận "Ngày 1", "Ngày 2"... tăng dần: mục "Bữa sáng" ở cuối có thể ghi lại "Ngày 1: ăn sáng ở..."
+        var dau = new List<int>();
+        for (var i = 0; i < dong.Count; i++) if (DauNgay.Match(dong[i]) is { Success: true } m && (dau.Count == 0 || m.Groups["so"].Value == (dau.Count + 1).ToString())) dau.Add(i);
+        var tenQuan = bua.Length > 0 && KhoBuaAn.TryGetValue(y!, out var chon) ? chon.Select(q => q.Ten).ToList() : [];
         if (dau.Count == 0)
         {
             // Lịch một ngày không ghi "Ngày 1"
-            if (bua.Count != 1 || dong.FindIndex(DongBuoi.IsMatch) is not (>= 0 and var i)) return string.Join("\n", dong);
-            return string.Join("\n", dong.Take(i).Concat(SapNgay(dong.Skip(i).ToList(), bua[0], 0)));
+            if (bua.Length != 1 || dong.FindIndex(DongBuoi.IsMatch) is not (>= 0 and var i)) return string.Join("\n", dong);
+            return string.Join("\n", dong.Take(i).Concat(SapNgay(dong.Skip(i).ToList(), bua[0], 0, tenQuan)));
         }
         // Số ngày viết ra khác số ngày đã xếp: không biết bữa nào của ngày nào nên chỉ tách dòng
-        var khop = bua.Count == dau.Count && dau.Select((d, i) => int.Parse(DauNgay.Match(dong[d]).Groups["so"].Value) == i + 1).All(x => x);
+        var khop = bua.Length == dau.Count && dau.Select((d, i) => int.Parse(DauNgay.Match(dong[d]).Groups["so"].Value) == i + 1).All(x => x);
         var ra = dong.Take(dau[0]).ToList();
         for (var k = 0; k < dau.Count; k++)
         {
@@ -113,14 +116,16 @@ public static partial class TimQuan
                     + dauDong[(m.Index + m.Length)..(i + 1 < cat.Count ? cat[i + 1].Index : dauDong.Length)].Trim().TrimEnd(';', ',')));
             }
             ra.Add(ngay[0]);
-            ra.AddRange(SapNgay(ngay.Skip(1).ToList(), khop ? bua[k] : [], thut));
+            ra.AddRange(SapNgay(ngay.Skip(1).ToList(), khop ? bua[k] : [], thut, tenQuan));
         }
-        return string.Join("\n", ra);
+        return bua.Length > 0 ? Regex.Replace(string.Join("\n", ra), @"\n{3,}", "\n\n") : string.Join("\n", ra);
     }
 
-    private static List<string> SapNgay(List<string> dong, (string Bua, string Cau)[] bua, int thutChung)
+    private static List<string> SapNgay(List<string> dong, (string Bua, string Cau)[] bua, int thutChung, List<string> tenQuan)
     {
         string NoiDung(string x) => DongBuoi.Match(x) is { Success: true } m ? x[m.Length..] : x;
+        // "Tối: **Tên quán** (địa chỉ)" hoặc "Tối: tìm thêm quán bằng nút..." cũng là bữa ăn
+        bool LaQuan(string x) => x.TrimStart('*', ' ') is var t && (t.StartsWith("tìm thêm quán", StringComparison.OrdinalIgnoreCase) || tenQuan.Any(q => t.StartsWith(q, StringComparison.OrdinalIgnoreCase)));
         // Dòng chỉ nói bữa ăn được thay bằng quán đã xếp; dòng "ăn tối ở A và dạo phố" thì giữ nguyên
         var (giu, boCon) = (new List<string>(), -1);
         foreach (var x in dong)
@@ -131,7 +136,7 @@ public static partial class TimQuan
             if (bua.Length > 0 && DongTenBua.IsMatch(x)) continue;
             if (bua.Length > 0 && DongBuoi.Match(x) is { Success: true } m)
             {
-                var ten = (DongBuaAn.Match(NoiDung(x)) is { Success: true } a ? a.Groups["bua"].Success ? a.Groups["bua"].Value : m.Groups["buoi"].Value : Regex.IsMatch(m.Value, "(?:bữa|ăn) ", RxI) ? m.Groups["buoi"].Value : "").ToLowerInvariant();
+                var ten = (DongBuaAn.Match(NoiDung(x)) is { Success: true } a ? a.Groups["bua"].Success ? a.Groups["bua"].Value : m.Groups["buoi"].Value : Regex.IsMatch(m.Value, "(?:bữa|ăn) ", RxI) || LaQuan(NoiDung(x)) ? m.Groups["buoi"].Value : "").ToLowerInvariant();
                 if (bua.Any(b => b.Bua == ten)) { boCon = thut; continue; }
             }
             giu.Add(x);

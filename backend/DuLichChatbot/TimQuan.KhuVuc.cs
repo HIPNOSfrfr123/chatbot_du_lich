@@ -222,6 +222,12 @@ public static partial class TimQuan
     {
         var norm = TextUtil.Normalize(text);
         var nut = quan?.Nois.Take(2).Select(n => GoogleMaps.Nut($"Tìm thêm {quan.LoiTim} {O(n)}", $"{quan.LoiTim} {O(n)[..O(n).IndexOf(' ')]} {n.TenDayDu}")).ToList() ?? [];
+        // Lịch trình có bữa ăn mà câu hỏi không gắn quán với nơi nào: "lịch trình 1 ngày ở Mỹ Đức, ăn gì"
+        if (quan is { LichTrinh: true } && nut.Count == 0)
+        {
+            if (tra.Khu is { } kk) nut.Add(GoogleMaps.Nut($"Tìm thêm {quan.LoiTim} {O(kk.Noi)}", $"{quan.LoiTim} {O(kk.Noi)[..O(kk.Noi).IndexOf(' ')]} {kk.Noi.TenDayDu}"));
+            else if (TravelRetriever.DetectDestinations(s, tra.Text, [.. tra.Truoc]) is { Count: 1 } ds) nut.Add(GoogleMaps.Nut($"Tìm thêm {quan.LoiTim} ở {TenGon(ds[0])}", $"{quan.LoiTim} ở {TenGon(ds[0])}, {ds[0].QuocGia}"));
+        }
         if (tra.Khu is { } k && (quan is null || HoiChoNgu.IsMatch(norm) || HoiMuaSam.IsMatch(norm))) nut.Add(NutKhu(k, text));
         // "Nhà hàng ở Tokyo": dữ liệu quán chỉ có trong nước
         else if (quan is null && CoDuLieu(s) && HoiCho.IsMatch(norm) && new Cau(text) is { Tu.Length: > 0 and <= 30 } c && DocQuan(c, new bool[c.Tu.Length]) is { } q && TravelRetriever.DetectDestinations(s, text, []) is [var d])
