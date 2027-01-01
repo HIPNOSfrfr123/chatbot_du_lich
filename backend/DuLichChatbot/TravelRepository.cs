@@ -184,9 +184,33 @@ public sealed class SqliteTravelRepository : ITravelRepository
                 "khoang_cach_km, ngay_kiem_tra, nguon_id, nguon_url FROM co_so_ho_tro ORDER BY ho_tro_id",
                 r => new HoTro(r.GetInt32(0), r.GetString(1), r.IsDBNull(2) ? null : r.GetInt32(2), r.GetString(3), Str(r, 4), r.GetString(5), Str(r, 6), Str(r, 7), Str(r, 8), Str(r, 9),
                     Num(r, 10), Num(r, 11), Num(r, 12), r.GetString(13), r.GetInt32(14), r.GetString(15))),
+            QuanAns = tables.Contains("quan_an") && tables.Contains("khu_vuc") ? LoadQuan(conn) : [],
+            KhuVucs = _khuVucs,
             ToaDo = Optional("toa_do_diem_den", "SELECT diem_den_id, vi_do, kinh_do FROM toa_do_diem_den",
                 r => (Id: r.GetInt32(0), Lat: r.GetDouble(1), Lon: r.GetDouble(2))).ToDictionary(x => x.Id, x => (x.Lat, x.Lon)),
         };
+    }
+
+    private string _dauQuan = "";
+    private List<QuanAn> _quanAns = [];
+    private List<KhuVuc> _khuVucs = [];
+
+    /// <summary>Gần 20.000 quán và 13.000 khu vực: chỉ đọc lại khi bảng thay đổi, không đọc lại mỗi 30 giây.</summary>
+    private List<QuanAn> LoadQuan(SqliteConnection conn)
+    {
+        var dau = Query(conn, "SELECT (SELECT COUNT(*) || '|' || TOTAL(vi_do + kinh_do) || '|' || TOTAL(LENGTH(ten) + LENGTH(COALESCE(dia_chi, ''))) FROM quan_an) || '|' || " +
+            "(SELECT COUNT(*) || '|' || TOTAL(vi_do + kinh_do) || '|' || TOTAL(LENGTH(ten) + so_quan) FROM khu_vuc)", r => r.GetString(0))[0];
+        if (dau == _dauQuan) return _quanAns;
+        // Tên phường, quận, tỉnh, loại lặp lại nhiều: dùng chung một chuỗi cho đỡ tốn bộ nhớ
+        var kho = new Dictionary<string, string>();
+        string? Chung(string? t) => t is null ? null : kho.TryGetValue(t, out var c) ? c : kho[t] = t;
+        _khuVucs = Query(conn, "SELECT khu_vuc_id, ten, loai, cap, thuoc, tinh, vi_do, kinh_do, so_quan FROM khu_vuc ORDER BY khu_vuc_id",
+            r => new KhuVuc(r.GetInt32(0), r.GetString(1), Chung(r.GetString(2))!, Chung(Str(r, 3)), Chung(Str(r, 4)), Chung(r.GetString(5))!, r.GetDouble(6), r.GetDouble(7), r.GetInt32(8)));
+        _quanAns = Query(conn, "SELECT quan_an_id, ten, loai, mon, dia_chi, co_so_nha, duong, phuong_xa, tinh, phuong_xa_cu, quan_huyen_cu, vi_do, kinh_do FROM quan_an ORDER BY quan_an_id",
+            r => new QuanAn(r.GetInt32(0), r.GetString(1), Chung(r.GetString(2))!, Chung(Str(r, 3)), Str(r, 4), r.GetInt32(5) == 1, Chung(Str(r, 6)), Chung(r.GetString(7))!, Chung(r.GetString(8))!,
+                Chung(Str(r, 9)), Chung(r.GetString(10))!, r.GetDouble(11), r.GetDouble(12)));
+        _dauQuan = dau;
+        return _quanAns;
     }
 
     private static List<T> Query<T>(SqliteConnection conn, string sql, Func<SqliteDataReader, T> map)

@@ -8,7 +8,11 @@ namespace DuLichChatbot;
 
 public enum LoaiKhoi { Doan, TieuDe, Ngay, Buoi, ChiTiet, Muc, GhiChu, Nguon }
 /// <summary>Một khối nội dung. Nhan: "Sáng" của buổi, số thứ tự của mục, phần sau "Ngày 1"; Cap: cấp thụt của danh sách.</summary>
-public sealed record Khoi(LoaiKhoi Loai, string Chu, string? Nhan = null, int Cap = 0);
+public sealed record Khoi(LoaiKhoi Loai, string Chu, string? Nhan = null, int Cap = 0)
+{
+    /// <summary>Quán ăn được nhắc trong khối này, kèm đường dẫn Google Maps để gắn vào tên (chữ in đậm).</summary>
+    public IReadOnlyList<SourceLink> Quan { get; init; } = [];
+}
 /// <summary>Một câu hỏi và câu trả lời.</summary>
 public sealed record LuotXuat(string? Hoi, IReadOnlyList<Khoi> TraLoi, IReadOnlyList<SourceLink> Nguon);
 public sealed record BanXuat(string TieuDe, string PhuDe, bool HienCauHoi, IReadOnlyList<LuotXuat> Luot);
@@ -166,7 +170,7 @@ public static partial class XuatNoiDung
         foreach (var m in tin)
         {
             if (m.Role == "user") { if (hoi is not null) luot.Add(new(hoi, [], [])); hoi = Sach(m.Content); continue; }
-            luot.Add(new(hoi, Doc(Sach(m.Content)), (m.Sources ?? []).Where(x => LaLinkNguon(x?.Url)).ToList()));
+            luot.Add(new(hoi, GanQuan(Doc(Sach(m.Content)), m.Sources ?? []), (m.Sources ?? []).Where(x => LaLinkNguon(x?.Url)).ToList()));
             hoi = null;
         }
         if (hoi is not null) luot.Add(new(hoi, [], []));
@@ -183,10 +187,25 @@ public static partial class XuatNoiDung
         };
     }
 
+    /// <summary>Tên quán in đậm có link Google Maps, như khi xem trên web.</summary>
+    private static List<Khoi> GanQuan(List<Khoi> khoi, IReadOnlyList<SourceLink> nguon)
+    {
+        var con = nguon.Where(n => LaLinkBanDo(n?.Url) && LaLinkBanDo(n?.Ghim)).ToList();
+        return khoi.Select(k =>
+        {
+            var quan = new List<SourceLink>();
+            foreach (var ten in Kieu(k.Chu).Where(x => x.Dam).Select(x => x.Chu.Trim()))
+                if (con.Find(n => n.Label == ten) is { } q) { quan.Add(q); con.Remove(q); }
+            return quan.Count == 0 ? k : k with { Quan = quan };
+        }).ToList();
+    }
+
     // Ký tự điều khiển làm hỏng file Word
     private static string Sach(string s) => new(s.Where(c => c is '\n' or '\t' || !char.IsControl(c) && c is not ('\uFFFE' or '\uFFFF') && c != '\u200b').ToArray());
     private static bool LaLinkNguon(string? u) => Uri.TryCreate(u, UriKind.Absolute, out var x) && x.Scheme == "https"
         && (x.Host == "wikivoyage.org" || x.Host.EndsWith(".wikivoyage.org", StringComparison.Ordinal));
+
+    private static bool LaLinkBanDo(string? u) => u is { Length: < 1000 } && u.StartsWith("https://www.google.com/maps/search/?api=1&query=", StringComparison.Ordinal) && Uri.TryCreate(u, UriKind.Absolute, out _);
 
     /// <summary>"lich-trinh-da-lat-3-ngay.pdf"</summary>
     public static string TenFile(BanXuat b, string dang)
@@ -215,7 +234,8 @@ public static partial class XuatNoiDung
             var truoc = (LoaiKhoi?)null;
             foreach (var k in l.TraLoi)
             {
-                var chu = string.Concat(Kieu(k.Chu).Select(x => x.Chu));
+                var chu = string.Concat(Kieu(k.Chu).Select(x => x.Chu)).Replace(TimQuan.BamTen + " ", "");   // file chữ không bấm được, đã có sẵn link ở từng quán
+                if (k.Quan.Count > 0) chu += " (" + string.Join(", ", k.Quan.Select(q => q.Ghim)) + ")";
                 if (k.Loai is LoaiKhoi.Ngay or LoaiKhoi.TieuDe or LoaiKhoi.Doan or LoaiKhoi.GhiChu || truoc != k.Loai && k.Loai is LoaiKhoi.Muc or LoaiKhoi.Nguon && truoc != LoaiKhoi.Nguon) sb.Append('\n');
                 sb.Append(k.Loai switch
                 {
@@ -240,18 +260,18 @@ public static partial class XuatNoiDung
 
     private static string Run(string chu, string them = "") =>
         string.Join("<w:r><w:br/></w:r>", chu.Split('\n').Select(d => $"<w:r>{(them.Length > 0 ? $"<w:rPr>{them}</w:rPr>" : "")}<w:t xml:space=\"preserve\">{X(d)}</w:t></w:r>"));
-    private static string Runs(string chu) => string.Concat(Kieu(chu).Select(k => Run(k.Chu, (k.Dam ? "<w:b/>" : "") + (k.Nghieng ? "<w:i/>" : ""))));
     private static string P(string kieu, string runs, string them = "") => $"<w:p><w:pPr><w:pStyle w:val=\"{kieu}\"/>{them}</w:pPr>{runs}</w:p>";
 
     private static byte[] Docx(BanXuat b)
     {
         var body = new StringBuilder(P("Title", Run(b.TieuDe)) + P("Subtitle", Run(b.PhuDe + " · Travelowkey")));
         var links = new List<string> { TrangWeb };
-        string Link(string url, string chu)
+        string Link(string url, string chu, string them = "")
         {
             if (!links.Contains(url)) links.Add(url);
-            return $"<w:hyperlink r:id=\"l{links.IndexOf(url)}\">{Run(chu, "<w:color w:val=\"0C7568\"/><w:u w:val=\"single\"/>")}</w:hyperlink>";
+            return $"<w:hyperlink r:id=\"l{links.IndexOf(url)}\">{Run(chu, them + "<w:color w:val=\"0C7568\"/><w:u w:val=\"single\"/>")}</w:hyperlink>";
         }
+        string Runs(Khoi k) => string.Concat(Kieu(k.Chu).Select(x => x.Dam && k.Quan.FirstOrDefault(q => q.Label == x.Chu.Trim()) is { } q ? Link(q.Url, x.Chu, "<w:b/>") : Run(x.Chu, (x.Dam ? "<w:b/>" : "") + (x.Nghieng ? "<w:i/>" : ""))));
         var soDanhSach = 1;   // 1: gạch đầu dòng; mỗi danh sách đánh số một mã riêng để đếm lại từ đầu
         foreach (var l in b.Luot)
         {
@@ -265,10 +285,10 @@ public static partial class XuatNoiDung
                     while (i < l.TraLoi.Count && l.TraLoi[i].Loai is LoaiKhoi.Buoi or LoaiKhoi.ChiTiet)
                     {
                         var d = l.TraLoi[i++];
-                        var o = new StringBuilder(d.Loai == LoaiKhoi.Buoi ? P("TrongBang", Runs(d.Chu)) : P("ChiTiet", Runs(d.Chu)));
+                        var o = new StringBuilder(d.Loai == LoaiKhoi.Buoi ? P("TrongBang", Runs(d)) : P("ChiTiet", Runs(d)));
                         while (i < l.TraLoi.Count && (l.TraLoi[i].Loai == LoaiKhoi.ChiTiet || l.TraLoi[i] is { Loai: LoaiKhoi.Buoi, Nhan: "" }))
                         {
-                            o.Append(P(l.TraLoi[i].Loai == LoaiKhoi.ChiTiet ? "ChiTiet" : "TrongBang", Runs(l.TraLoi[i].Chu)));
+                            o.Append(P(l.TraLoi[i].Loai == LoaiKhoi.ChiTiet ? "ChiTiet" : "TrongBang", Runs(l.TraLoi[i])));
                             i++;
                         }
                         body.Append("<w:tr><w:trPr><w:cantSplit/></w:trPr>" + (d.Nhan is { Length: > 0 }
@@ -284,10 +304,10 @@ public static partial class XuatNoiDung
                 {
                     LoaiKhoi.Ngay => P("Heading1", Run(k.Chu) + (k.Nhan is null ? "" : Run("   " + k.Nhan, "<w:b w:val=\"0\"/><w:color w:val=\"5D6F76\"/><w:sz w:val=\"21\"/>"))),
                     LoaiKhoi.TieuDe => P("Heading2", Run(Tron(k.Chu))),
-                    LoaiKhoi.Muc => P("ListParagraph", Runs(k.Chu), $"<w:numPr><w:ilvl w:val=\"{k.Cap}\"/><w:numId w:val=\"{(k.Nhan is null ? 1 : moiSo ? ++soDanhSach : soDanhSach)}\"/></w:numPr>"),
+                    LoaiKhoi.Muc => P("ListParagraph", Runs(k), $"<w:numPr><w:ilvl w:val=\"{k.Cap}\"/><w:numId w:val=\"{(k.Nhan is null ? 1 : moiSo ? ++soDanhSach : soDanhSach)}\"/></w:numPr>"),
                     LoaiKhoi.GhiChu => P("GhiChu", Run(k.Chu)),
                     LoaiKhoi.Nguon => P("Nguon", Run(k.Chu)),
-                    _ => P("Normal", Runs(k.Chu))
+                    _ => P("Normal", Runs(k))
                 });
             }
             foreach (var n in l.Nguon) body.Append(P("Nguon", Link(n.Url, n.Label) + Run(" (" + n.License + ")")));

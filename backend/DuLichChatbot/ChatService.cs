@@ -114,9 +114,28 @@ public sealed class ChatService
 
             // Câu hỏi trước của khách (mới nhất trước) giúp hiểu câu nối tiếp như "Còn xe máy thì sao?"
             var previousUser = state.History.Where(m => m.Role == "user").Select(m => m.Content).Reverse().Take(6).ToList();
+            var daTraLoi = state.History.Where(m => m.Role == "assistant").Select(m => m.Content).ToList();
             var snapshot = _repo.GetSnapshot();
-            var context = TravelRetriever.Build(snapshot, text, previousUser, now, out var usedIds);
             var suCo = Mode == AnswerMode.Full ? KhanCap.Doc(snapshot, text, previousUser, now) : null;
+            var quan = Mode == AnswerMode.Full && suCo is null ? TimQuan.Doc(snapshot, text, TimQuan.CauTruoc(state.History, 6)) : null;
+
+            // "Loanh quanh Hà Đông có quán ăn nào": danh sách tên, địa chỉ lấy thẳng từ dữ liệu, không gọi mô hình
+            var veQuan = Mode == AnswerMode.Full && suCo is null ? TimQuan.VeQuan(snapshot, text, daTraLoi) : null;
+            if (veQuan is not null || quan is { KemMoHinh: false })
+            {
+                var (danhSach, nut) = veQuan ?? TimQuan.TraLoi(snapshot, quan!, daTraLoi);
+                GhiNho(state, text, danhSach);
+                if (!state.Deleted)
+                {
+                    SafeLog(state.DbId, "user", cauDay, true, now);
+                    SafeLog(state.DbId, "assistant", danhSach, true, now);
+                    if (clientId is not null) SafeSaveTurn(token, clientId, state, cauDay, danhSach, nut, now);
+                }
+                return new ChatResponse(danhSach, token, true, null, nut, xinFile is not null ? YeuCauXuat.KemTraLoi(xinFile, danhSach) : null);
+            }
+
+            var context = TravelRetriever.Build(snapshot, quan is null ? text : TimQuan.CauTraCuu(snapshot, text, quan), previousUser, now, out var usedIds);
+            if (quan is not null && TimQuan.NguCanh(snapshot, quan) is { Length: > 0 } quanAn) context = quanAn + "\n\n" + context;
             var messages = new List<LlmMessage>(state.History.Count + 2)
             {
                 new("system", Mode == AnswerMode.Plain ? PlainPrompt : LoadPrompt() + "\n\n# DỮ LIỆU DU LỊCH\n" + (Mode == AnswerMode.Rag ? TravelRetriever.Bm25Only(snapshot, text) : context))
@@ -200,7 +219,12 @@ public sealed class ChatService
                             || hoi.Region is not null || hoi.Near is not null)
                         && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
                         reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
-                    if (Mode == AnswerMode.Full && answered) sources = GoogleMaps.NutsTheoLuot(text, reply, state.History.LastOrDefault(m => m.Role == "assistant")?.Content, snapshot, usedIds).Concat(sources).ToList();
+                    if (Mode == AnswerMode.Full && answered)
+                    {
+                        var nutQuan = quan is not null ? TimQuan.NutTrongCau(snapshot, quan, reply) : TimQuan.NutNhacLai(snapshot, text, reply, daTraLoi);
+                        if (quan is not null && nutQuan.Count > 0) (reply, sources) = (reply + (SourceAttribution.BoDongNguon(reply) != reply ? "\n" : "\n\n") + TimQuan.DongNguon, [.. sources, TimQuan.OSM]);
+                        sources = nutQuan.Concat(GoogleMaps.NutsTheoLuot(text, reply, daTraLoi.LastOrDefault(), snapshot, usedIds).Where(n => nutQuan.All(q => q.Label != n.Label))).Concat(sources).ToList();
+                    }
                     if (suCo is not null)
                     {
                         // Trả lời chuyện du lịch nhưng có nhắc nơi khám: thêm bản đồ của nơi đó
@@ -224,6 +248,13 @@ public sealed class ChatService
                     (reply, sources) = KhanCap.GhiNguon(KhanCap.TraLoiSan(snapshot, suCo), snapshot, suCo);
                     answered = llmOk = true;
                 }
+                else if (quan is { Nois.Count: > 0 })
+                {
+                    // Hết lượt gọi vẫn đưa được danh sách quán có sẵn trong dữ liệu
+                    (reply, var nutSan) = TimQuan.TraLoi(snapshot, quan, daTraLoi);
+                    (reply, sources) = (TimQuan.KhiMoHinhBan + reply, nutSan);
+                    answered = llmOk = true;
+                }
             }
 
             var cost = promptTokens * _settings.PriceInputPer1M / 1_000_000m +
@@ -231,13 +262,7 @@ public sealed class ChatService
             state.Tokens += promptTokens + completionTokens;
             state.CostUsd += cost;
 
-            if (llmOk)
-            {
-                state.History.Add(new("user", text));
-                state.History.Add(new("assistant", reply));
-                var excess = state.History.Count - _settings.MaxHistoryMessages;
-                if (excess > 0) state.History.RemoveRange(0, excess + (excess % 2));
-            }
+            if (llmOk) GhiNho(state, text, reply);
 
             // Khách xóa cuộc trò chuyện trong lúc đang chờ trả lời: không ghi lại nội dung nữa
             if (!state.Deleted)
@@ -259,6 +284,14 @@ public sealed class ChatService
         {
             state.Gate.Release();
         }
+    }
+
+    private void GhiNho(SessionState state, string hoi, string traLoi)
+    {
+        state.History.Add(new("user", hoi));
+        state.History.Add(new("assistant", traLoi));
+        var excess = state.History.Count - _settings.MaxHistoryMessages;
+        if (excess > 0) state.History.RemoveRange(0, excess + (excess % 2));
     }
 
     // Bỏ các lượt chỉ yêu cầu xuất file (câu hỏi và câu trả lời đi liền nhau)

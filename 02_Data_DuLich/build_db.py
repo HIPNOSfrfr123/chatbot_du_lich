@@ -9,7 +9,7 @@ from loc_dien_thoai import loc as loc_dien_thoai
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "du_lich.db")
 TABLES = ["nguon_du_lieu", "diem_den", "dia_diem", "mon_an", "luu_tru", "thang_du_lich", "ten_goi_khac", "tai_lieu",
-          "co_so_tham_khao", "tinh_thanh", "tinh_thanh_diem_den", "toa_do_diem_den", "vung_khi_hau", "so_khan_cap", "co_so_ho_tro", "chat_sessions", "chat_messages"]
+          "co_so_tham_khao", "tinh_thanh", "tinh_thanh_diem_den", "toa_do_diem_den", "vung_khi_hau", "so_khan_cap", "co_so_ho_tro", "quan_an", "khu_vuc", "chat_sessions", "chat_messages"]
 
 
 def load(con, table):
@@ -78,6 +78,15 @@ def main():
     bad = q("SELECT ten FROM co_so_ho_tro WHERE nguon_url NOT LIKE 'https://%' OR (loai IN ('dai_su_quan','lanh_su_quan','van_phong') AND nuoc_dai_dien IS NULL)"
             " OR (loai IN ('benh_vien','cong_an') AND (vi_do IS NULL OR dien_thoai IS NOT NULL))")
     need(not bad, f"Cơ sở hỗ trợ thiếu nguồn, tọa độ hoặc có điện thoại chưa đối chiếu: {bad[:3]}")
+    bad = q("SELECT ten, dia_chi FROM quan_an WHERE vi_do NOT BETWEEN 8 AND 23.5 OR kinh_do NOT BETWEEN 102 AND 117.5 OR tinh NOT IN (SELECT ten FROM tinh_thanh) "
+            "OR (co_so_nha = 1 AND (dia_chi IS NULL OR dia_chi LIKE 'gần %')) OR length(ten) < 3")
+    need(not bad, f"Quán ăn sai tọa độ, tỉnh hoặc địa chỉ: {bad[:3]}")
+    bad = [r[0] for r in q("SELECT ten || ' ' || COALESCE(dia_chi, '') FROM quan_an") if re.search(r"\d{8,}|https?:|www\.|[′″\u00d0]", r[0])]
+    need(not bad, f"Quán ăn còn số điện thoại, trang web, tọa độ hoặc chữ Đ gõ sai trong tên, địa chỉ: {bad[:3]}")
+    bad = q("SELECT ten FROM khu_vuc WHERE tinh NOT IN (SELECT ten FROM tinh_thanh) OR vi_do NOT BETWEEN 8 AND 23.5 OR kinh_do NOT BETWEEN 102 AND 117.5")
+    need(not bad, f"Khu vực sai tỉnh hoặc tọa độ: {bad[:3]}")
+    bad = q("SELECT DISTINCT quan_huyen_cu, tinh FROM quan_an a WHERE NOT EXISTS (SELECT 1 FROM khu_vuc k WHERE k.loai = 'quan_huyen_cu' AND k.ten = a.quan_huyen_cu)")
+    need(not bad, f"Quận, huyện của quán chưa có trong khu_vuc: {bad[:3]}")
     # Dữ liệu từ nguồn giấy phép mở (CC BY-SA) phải có đường dẫn trang nguồn để ghi công tác giả
     bad = q("SELECT d.ten FROM diem_den d JOIN nguon_du_lieu n ON n.nguon_id = d.nguon_id WHERE n.loai = 'giay_phep_mo' AND (d.nguon_url IS NULL OR d.nguon_url = '')")
     need(not bad, f"Điểm đến từ nguồn giấy phép mở thiếu nguon_url: {bad}")

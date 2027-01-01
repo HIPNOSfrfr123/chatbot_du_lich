@@ -1,6 +1,6 @@
 # Nguồn dữ liệu và giấy phép
 
-CSDL `02_Data_DuLich/du_lich.db` có chín nguồn, ghi trong bảng `nguon_du_lieu` và cột `nguon_id` của từng dòng (từ tháng 12/2026 bảng `dia_diem` cũng có `nguon_id`, `nguon_url` riêng cho từng địa điểm).
+CSDL `02_Data_DuLich/du_lich.db` có mười nguồn, ghi trong bảng `nguon_du_lieu` và cột `nguon_id` của từng dòng (từ tháng 12/2026 bảng `dia_diem` cũng có `nguon_id`, `nguon_url` riêng cho từng địa điểm).
 
 ## 1. Nhóm đồ án tự biên soạn (nguon_id = 1)
 
@@ -98,9 +98,31 @@ Tọa độ trong bảng `toa_do_diem_den` là số gần đúng do nhóm điề
 - Chọn dữ liệu: mỗi điểm đến lấy các bệnh viện, trung tâm y tế gần nhất theo tọa độ (`khoang_cach_km`), ưu tiên bệnh viện đa khoa. Số điện thoại chưa đối chiếu được thì **để trống**. Địa chỉ ghi "gần đường ..." là tên đường tra ngược từ tọa độ bằng Nominatim (OpenStreetMap), chỉ để định vị. Trụ sở công an trong nước chỉ có ở một số điểm đến vì nhiều nơi đổi sau sáp nhập 2025; nơi chưa có thì chatbot hướng dẫn gọi 113.
 - Ghi công trong sản phẩm: `KhanCap.cs` thêm dòng "© các cộng tác viên OpenStreetMap (ODbL)" và đường dẫn bản đồ khi câu trả lời nhắc tên nơi trợ giúp.
 
+## 8, 10. Quán ăn và tên khu vực trong nước (bảng `quan_an`, `khu_vuc`), bản xuất ngày 01/12/2026
+
+- **OpenStreetMap, ODbL 1.0** (`nguon_id = 8`): tên, loại, địa chỉ, tọa độ của 19.537 quán ở Việt Nam (9.000 quán ăn, 7.500 quán cà phê, còn lại là đồ ăn nhanh, quán bar, tiệm bánh, số làm tròn) và 13.088 tên khu vực. Nguồn: bản xuất "Points of Interest", "Roads", "Populated Places" của Việt Nam do HOT (Humanitarian OpenStreetMap Team) đăng trên Humanitarian Data Exchange (https://data.humdata.org), dữ liệu ngày 01/12/2026; loại món, chợ, hồ, ga, sân bay, công viên lấy thêm qua Overpass API ngày 02/01/2027. © các cộng tác viên OpenStreetMap, https://www.openstreetmap.org/copyright.
+- Hai bảng là cơ sở dữ liệu phái sinh, **cả hai phát hành theo ODbL 1.0** (https://opendatacommons.org/licenses/odbl/1-0/); bản đầy đủ là `02_Data_DuLich/csv/quan_an.csv`, `02_Data_DuLich/csv/khu_vuc.csv`.
+- **vietnamadminunits, MIT** (`nguon_id = 10`), https://github.com/tranngocminhhieu/vietnamadminunits: tên và ranh giới đơn vị hành chính trước và sau 01/07/2025 (tác giả gói ghi ranh giới gốc từ gis.vn), dùng để biết mỗi quán thuộc phường, quận nào. Thông báo giấy phép ở cuối mục này.
+- Thay đổi so với bản gốc: bỏ tên chung chung ("Phở", "Cafe"), tên có số điện thoại, quán ghi đã đóng cửa, quán ghi trùng; sửa dấu của tên đường theo bản đồ; xếp lại loại theo tên quán; ghép phường, tỉnh hiện nay vào địa chỉ. Tọa độ một số địa danh quen thuộc (Mỹ Đình, Landmark 81, Phố đi bộ Nguyễn Huệ...) điền tay, gần đúng, chỉ dùng để tìm quán quanh đó.
+- Địa chỉ: 6.326 quán có số nhà trên OpenStreetMap. 10.190 quán ghi "gần đường ..." là con đường gần nhất trong 60 m tính theo tọa độ, không phải địa chỉ của quán. 1.505 quán chỉ biết phường, xã; còn lại chỉ có tên đường.
+- Không có giá, giờ mở cửa, đánh giá, số điện thoại. Quán có thể đã đóng cửa hoặc chuyển chỗ, nhiều quán nhỏ chưa có trên OpenStreetMap; câu trả lời luôn nhắc xem lại trên bản đồ trước khi đi.
+- Ghi công trong sản phẩm: `TimQuan.cs` thêm dòng "© các cộng tác viên OpenStreetMap (ODbL)" và đường dẫn bản quyền vào câu trả lời có liệt kê quán.
+
+Thông báo giấy phép của vietnamadminunits:
+
+> MIT License
+>
+> Copyright (c) 2025 Tran Ngoc Minh Hieu
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 ## Google Maps
 
-Nút Google Maps trong câu trả lời chỉ là đường dẫn công khai (Maps URLs, https://developers.google.com/maps/documentation/urls/get-started) chứa tên nơi cần tìm. Chatbot không gọi API, không lấy và không lưu dữ liệu của Google (giờ mở cửa, đánh giá, ảnh). Google Maps Platform (Places API...) không được dùng vì điều khoản cấm phân phối ứng dụng tại Việt Nam (https://cloud.google.com/maps-platform/terms/maps-prohibited-territories, xem ngày 02/01/2027).
+Link Google Maps trong câu trả lời chỉ là đường dẫn công khai (Maps URLs, https://developers.google.com/maps/documentation/urls/get-started) chứa tên, địa chỉ hoặc tọa độ của nơi cần tìm. Chatbot không gọi API, không lấy và không lưu dữ liệu của Google (giờ mở cửa, đánh giá, ảnh). Google Maps Platform (Places API...) không được dùng vì điều khoản cấm phân phối ứng dụng tại Việt Nam (https://cloud.google.com/maps-platform/terms/maps-prohibited-territories, xem ngày 02/01/2027).
 
 ## Phần mã nguồn
 

@@ -34,6 +34,7 @@ public static class SelfTest
         ContextTests(s, now);
         KhanCapTests(s, now);
         GoogleMapsTests(s, now);
+        TimQuanTests(s, now);
         ClientTests(s, now);
         Console.WriteLine($"Self-test: {_pass} đạt, {_fail} lỗi.");
         return _fail == 0 ? 0 : 1;
@@ -447,7 +448,7 @@ public static class SelfTest
             File.WriteAllText(prompt, "Trợ lý du lịch.");
             var chat = new ChatService(new FakeRepo(s), llm, new AppSettings("x", "http://localhost", "gia-lap", 0.4, 100, 10, "max_tokens", true, null, "", prompt, 500, 10, null, false, 0, 0, null), () => now,
                 Microsoft.Extensions.Logging.Abstractions.NullLogger<ChatService>.Instance, new ChatHistory(Path.Combine(dir, "ls.db")));
-            return chat.HandleAsync(kieu == "chet" ? "ở sài gòn t ốm sắp chết" : "Đà Lạt có gì chơi", null, CancellationToken.None, "a").GetAwaiter().GetResult();
+            return chat.HandleAsync(kieu == "chet" ? "ở sài gòn t ốm sắp chết" : kieu == "choi" ? "Đà Lạt có gì chơi" : kieu, null, CancellationToken.None, "a").GetAwaiter().GetResult();
         }
         finally
         {
@@ -480,6 +481,103 @@ public static class SelfTest
         // Lưu vào lịch sử rồi đọc lại vẫn là nút bản đồ; nguồn thường không có trường banDo
         var json = System.Text.Json.JsonSerializer.Serialize(dl[0], new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
         Check(json.Contains("\"banDo\"") && System.Text.Json.JsonSerializer.Deserialize<SourceLink>(json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) == dl[0], "nút bản đồ lưu được vào lịch sử", json);
+    }
+
+    // ---------- Quán ăn quanh một khu vực ----------
+    private static void TimQuanTests(TravelSnapshot s, DateTime now)
+    {
+        // Dữ liệu
+        var tinh = s.TinhThanhs.Select(t => t.Ten).ToHashSet();
+        Check(s.QuanAns.Count > 15000 && s.KhuVucs.Count > 10000, "đủ dữ liệu quán ăn và khu vực", $"{s.QuanAns.Count}, {s.KhuVucs.Count}");
+        Check(s.QuanAns.All(q => tinh.Contains(q.Tinh)) && s.KhuVucs.All(k => tinh.Contains(k.Tinh)), "quán và khu vực thuộc 34 tỉnh, thành", string.Join(", ", s.QuanAns.Select(q => q.Tinh).Concat(s.KhuVucs.Select(k => k.Tinh)).Where(t => !tinh.Contains(t)).Distinct().Take(3)));
+        Check(s.QuanAns.All(q => q.Lat is > 6 and < 23.5 && q.Lon is > 102 and < 117.5 && q.Loai is "quan_an" or "ca_phe" or "do_an_nhanh" or "bar" or "banh" && !q.Ten.Contains('*') && !(q.Ten + q.DiaChi).Contains('\u00d0') && q.Ten.Trim() == q.Ten && (!q.CoSoNha || q.DiaChi is not null && q.DiaChi.Any(char.IsDigit) && !q.DiaChi.StartsWith("gần "))),
+            "từng quán có tọa độ, loại, tên hợp lệ", s.QuanAns.FirstOrDefault(q => q.Ten.Contains('*') || q.Ten.Trim() != q.Ten)?.Ten);
+        Check(s.TinhThanhs.All(t => s.QuanAns.Any(q => q.Tinh == t.Ten)), "tỉnh nào cũng có quán", s.TinhThanhs.FirstOrDefault(t => s.QuanAns.All(q => q.Tinh != t.Ten))?.Ten);
+
+        // Mỗi dòng: các lượt hỏi cách nhau bằng " ||| ", xét lượt cuối. "kèm": mô hình trả lời, danh sách quán chỉ đưa thêm.
+        static string Tom(TimQuan.YeuCau? y) => y is null ? "-" : (y.KemMoHinh ? "kèm " : "") + (y.Khac ? "thêm " : "") + y.LoiTim + (y.QuanhDay ? " gần đây" : "")
+            + (y.Nois.Count > 0 ? " @ " + string.Join(" + ", y.Nois.Select(n => n.TenDayDu)) : "") + (y.LuaChon.Count > 0 ? " chọn" : "") + (y.NoiLa is null ? "" : " lạ: " + y.NoiLa);
+        foreach (var (hoi, mong) in new[]
+        {
+            ("loanh quanh hà đông có quán ăn nào", "quán ăn @ Hà Đông, Hà Nội"), ("loanh quanh ha dong co quan an nao", "quán ăn @ Hà Đông, Hà Nội"), ("quan an quanh ha dong", "quán ăn @ Hà Đông, Hà Nội"),
+            ("Gần Hà Đông ăn gì ngon?", "quán ăn @ Hà Đông, Hà Nội"), ("quán cà phê ở Cầu Giấy", "quán cà phê @ Cầu Giấy, Hà Nội"), ("quan ca phe o cau giay", "quán cà phê @ Cầu Giấy, Hà Nội"),
+            ("quán ăn ở phường Mộ Lao", "quán ăn @ phường Mộ Lao, Hà Đông, Hà Nội"), ("quán ăn đường Tô Hiệu Hà Đông", "quán ăn @ đường Tô Hiệu, Hà Đông, Hà Nội"), ("lẩu quận 10", "quán lẩu @ Quận 10, TP. Hồ Chí Minh"),
+            ("quán ăn q1", "quán ăn @ Quận 1, TP. Hồ Chí Minh"), ("nhà hàng gần Hồ Tây", "quán ăn @ Hồ Tây, Hà Nội"), ("ăn gì quanh chợ Bến Thành", "quán ăn @ Chợ Bến Thành, TP. Hồ Chí Minh"),
+            ("bia hơi Tạ Hiện", "quán nhậu @ Tạ Hiện, Hà Nội"), ("quán ăn gần bệnh viện Bạch Mai", "quán ăn @ Bệnh viện Bạch Mai, Hà Nội"), ("bún bò Huế ở Hà Đông", "quán bún bò @ Hà Đông, Hà Nội"),
+            ("quán ăn Hàn Quốc ở Cầu Giấy", "nhà hàng Hàn Quốc @ Cầu Giấy, Hà Nội"), ("quán ăn đường Nguyễn Huệ Quận 1", "quán ăn @ đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh"), ("nem nướng quận 10", "quán nem nướng @ Quận 10, TP. Hồ Chí Minh"),
+            ("quán ăn gần sân bay Tân Sơn Nhất", "quán ăn @ Sân bay Tân Sơn Nhất, TP. Hồ Chí Minh"), ("quán ăn ở Tân Lập", "quán ăn chọn"), ("quán ăn gần phố đi bộ", "quán ăn chọn"),
+            ("quán ăn gần trường tiểu học Kim Đồng", "quán ăn lạ: trường tiểu học Kim Đồng"), ("vincom hà đông có quán nào", "quán ăn @ Hà Đông, Hà Nội lạ: vincom hà đông"),
+            ("quán mở 24h ở Cầu Giấy", "quán ăn @ Cầu Giấy, Hà Nội"), ("quán ăn gần đây", "quán ăn gần đây"), ("quanh chỗ mình có quán cà phê nào không", "quán cà phê gần đây"),
+            // Cả điểm đến hoặc kèm việc khác: mô hình trả lời
+            ("quán ăn ở Đà Lạt", "kèm quán ăn @ Đà Lạt, Lâm Đồng"), ("lịch trình 1 ngày ở Hà Đông có quán ăn", "kèm quán ăn @ Hà Đông, Hà Nội"), ("Hà Đông có món gì ngon", "kèm quán ăn @ Hà Đông, Hà Nội"), ("quán lẩu ở Đà Nẵng", "kèm quán lẩu @ Đà Nẵng"),
+            // Không hỏi quán
+            ("đi Huế nên ăn gì", "-"), ("gần Hà Đông có gì chơi", "-"), ("điểm tham quan nào ở Hà Đông", "-"), ("khách sạn ở Cầu Giấy", "-"), ("đại sứ quán Hàn Quốc ở Hà Nội", "-"), ("nhà hàng ở Tokyo", "-"), ("quán ăn ngon ở Lào", "-"),
+            ("bún chả là món của tỉnh nào", "-"), ("Lên lịch trình 3 ngày ở Đà Lạt", "-"), ("tháng 12 đi đâu", "-"), ("cà phê trứng là gì", "-"),
+            // Nối tiếp
+            ("loanh quanh hà đông có quán ăn nào ||| quán khác", "thêm quán ăn @ Hà Đông, Hà Nội"), ("loanh quanh hà đông có quán ăn nào ||| còn cà phê thì sao", "quán cà phê @ Hà Đông, Hà Nội"),
+            ("loanh quanh hà đông có quán ăn nào ||| còn Cầu Giấy?", "quán ăn @ Cầu Giấy, Hà Nội"), ("quán lẩu hà đông ||| còn quán nào nữa không", "thêm quán lẩu @ Hà Đông, Hà Nội"),
+            ("quán ăn ở Đà Lạt ||| quán khác", "thêm quán ăn @ Đà Lạt, Lâm Đồng"), ("quán ăn ở Tân Lập ||| Thái Nguyên", "quán ăn @ phường Tân Lập, Thái Nguyên"), ("Hồ Gươm có gì hay ||| gần đó có quán ăn nào", "quán ăn @ Hồ Gươm, Hà Nội"),
+            ("loanh quanh hà đông có quán ăn nào ||| đi Huế mấy ngày", "-"), ("loanh quanh hà đông có quán ăn nào ||| cảm ơn nhé", "-"), ("loanh quanh hà đông có quán ăn nào ||| quán bún chả mở cửa mấy giờ", "-"),
+        })
+        {
+            var luot = hoi.Split(" ||| ");
+            var co = Tom(TimQuan.Doc(s, luot[^1], luot[..^1].Reverse().ToList()));
+            Check(co == mong, $"Hỏi quán: \"{hoi}\" → {mong}", "thực tế: " + co);
+        }
+
+        // Câu trả lời: chỉ tên và địa chỉ, mỗi quán một link; "quán khác" không lặp lại
+        const string HaDong = "loanh quanh hà đông có quán ăn nào";
+        var (dau, nguon) = TimQuan.TraLoi(s, TimQuan.Doc(s, HaDong, [])!, []);
+        List<string> Ten(string t) => System.Text.RegularExpressions.Regex.Matches(t, @"(?m)^\d+\. \*\*(.+?)\*\*: (.+)$").Select(m => m.Groups[1].Value + "|" + m.Groups[2].Value).ToList();
+        Check(Ten(dau).Count == TimQuan.MoiLan && Ten(dau).All(t => t.Contains("phường ") || t.Contains("xã ")), "liệt kê đủ tên và địa chỉ", dau);
+        Check(Ten(dau).Select(t => t.Split('|')[0]).SequenceEqual(nguon.Where(n => n.Ghim is not null).Select(n => n.Label)), "mỗi quán có một link, đúng thứ tự", string.Join(", ", nguon.Select(n => n.Label)));
+        Check(nguon.Where(n => n.Ghim is not null).All(n => System.Text.RegularExpressions.Regex.IsMatch(Uri.UnescapeDataString(n.Ghim!), @"^https://www\.google\.com/maps/search/\?api=1&query=\d+\.\d+,\d+\.\d+$")), "link ghim là tọa độ");
+        Check(dau.EndsWith(TimQuan.DongNguon) && nguon[^1] == TimQuan.OSM, "ghi công OpenStreetMap", dau);
+        var (sau, _) = TimQuan.TraLoi(s, TimQuan.Doc(s, "quán khác", [HaDong])!, [dau]);
+        Check(Ten(sau).Count >= 4 && !Ten(sau).Intersect(Ten(dau)).Any(), "\"quán khác\" không nêu lại quán cũ", sau);
+        var coSo = s.QuanAns.First(q => q.CoSoNha && q.QuanHuyenCu == "Hà Đông");
+        var khong = s.QuanAns.First(q => !q.CoSoNha && q.DiaChi is not null);
+        Check(GoogleMaps.NutQuan(coSo).BanDo is { } bd && bd.StartsWith(coSo.Ten + ", " + coSo.DiaChi) && bd.EndsWith(coSo.Tinh), "quán có số nhà mở bằng tên và địa chỉ", GoogleMaps.NutQuan(coSo).BanDo);
+        Check(GoogleMaps.NutQuan(khong).Url == GoogleMaps.NutQuan(khong).Ghim, "quán không có số nhà mở thẳng tọa độ", GoogleMaps.NutQuan(khong).Url);
+        Check(s.QuanAns.Where(q => q.QuanHuyenCu == "Hà Đông").All(q => TimQuan.Km(q.Lat, q.Lon, 20.97, 105.77) < 12), "quán ở Hà Đông nằm trong Hà Đông");
+        Check(TimQuan.TraLoi(s, TimQuan.Doc(s, "quán ăn ngon gần hồ gươm", [])!, []).TraLoi.Contains("không có đánh giá"), "hỏi quán ngon thì nói rõ không có đánh giá");
+        Check(TimQuan.TraLoi(s, TimQuan.Doc(s, "quán ăn rẻ mở khuya ở hà đông", [])!, []).TraLoi.Contains("chưa có giờ mở cửa, giá của quán") && !dau.Contains("chưa có"), "hỏi giờ, giá thì nói rõ chưa có");
+        Check(TimQuan.TraLoi(s, TimQuan.Doc(s, "quán ăn gần đây", [])!, []) is { Nguon: [{ BanDo: "quán ăn gần đây" }] } gd && gd.TraLoi.Contains("không biết bạn đang đứng ở đâu"), "hỏi gần chỗ đang đứng thì mở Google Maps");
+        Check(TimQuan.TraLoi(s, TimQuan.Doc(s, "quán ăn gần trường tiểu học Kim Đồng", [])!, []) is { Nguon: [{ BanDo: "quán ăn gần trường tiểu học Kim Đồng" }] } la && !la.TraLoi.Contains("1. "), "nơi chưa có dữ liệu thì không bịa quán");
+
+        // Hỏi riêng một quán vừa liệt kê; nút của quán mô hình nhắc tên
+        var quan2 = Ten(dau)[1].Split('|')[0];
+        Check(TimQuan.VeQuan(s, "quán số 2 mở cửa mấy giờ", [dau]) is { } v2 && v2.TraLoi.StartsWith($"**{quan2}**") && v2.Nguon[0].Label == quan2, "hỏi quán số 2");
+        Check(TimQuan.VeQuan(s, Ten(dau)[3].Split('|')[0] + " giá bao nhiêu", [dau]) is { } v4 && v4.TraLoi.StartsWith($"**{Ten(dau)[3].Split('|')[0]}**"), "hỏi quán theo tên");
+        Check(TimQuan.VeQuan(s, "đi Huế mất bao nhiêu tiền", [dau]) is null && TimQuan.VeQuan(s, "quán số 2 mở cửa mấy giờ", []) is null, "không phải hỏi quán vừa liệt kê");
+        var lichSu = new List<LlmMessage> { new("user", HaDong), new("assistant", dau), new("user", "quán số 2 mở cửa mấy giờ"), new("assistant", TimQuan.VeQuan(s, "quán số 2 mở cửa mấy giờ", [dau])!.Value.TraLoi) };
+        Check(TimQuan.CauTruoc(lichSu, 6).SequenceEqual([HaDong]), "câu hỏi riêng một quán không làm mất khu vực đang nói");
+        var daLat = TimQuan.Doc(s, "quán ăn ở Đà Lạt", [])!;
+        var nguCanh = TimQuan.NguCanh(s, daLat);
+        var mau = System.Text.RegularExpressions.Regex.Match(nguCanh, @"(?m)^- (.+?): (.+)$");
+        Check(nguCanh.Contains("QUÁN ĂN QUANH Đà Lạt") && TimQuan.NutTrongCau(s, daLat, $"Bạn ghé **{mau.Groups[1].Value}** nhé.").Single().Label == mau.Groups[1].Value, "mô hình nhắc quán trong danh sách thì có link", nguCanh);
+        Check(TimQuan.VeQuan(s, mau.Groups[1].Value + " ở đâu", [$"Có vài quán:\n- **{mau.Groups[1].Value}**: {mau.Groups[2].Value}"]) is not null, "hỏi lại quán do mô hình liệt kê");
+
+        // CSDL cũ chưa có hai bảng mới vẫn chạy
+        var cu = s with { QuanAns = [], KhuVucs = [] };
+        Check(TimQuan.Doc(cu, HaDong, []) is null && TimQuan.VeQuan(cu, "quán số 2 ở đâu", [dau]) is null, "CSDL cũ không có dữ liệu quán");
+
+        // Qua dịch vụ: hỏi khu vực thì không gọi mô hình; mất mô hình vẫn đưa được danh sách quán
+        var goi = new FakeLlm();
+        var qua = QuaDichVu(s, goi, now, HaDong);
+        Check(goi.Last.Count == 0 && qua.Answered && qua.Reply == dau && qua.Sources!.Count == nguon.Count, "hỏi quán quanh khu vực không tốn lượt gọi mô hình", qua.Reply);
+        var mat = QuaDichVu(s, new FakeLlm { Before = () => throw new LlmException("hết lượt", 429) }, now, "quán ăn ở Đà Lạt");
+        Check(mat is { Answered: true, Loi: false } && mat.Reply.StartsWith(TimQuan.KhiMoHinhBan) && Ten(mat.Reply).Count == TimQuan.MoiLan, "mất mô hình vẫn có danh sách quán", mat.Reply);
+
+        // Xuất file: tên quán là link
+        var tin = new List<HistoryMessage> { new("user", HaDong, null), new("assistant", dau, [.. nguon, new("Giả", "https://www.google.com/maps/search/?api=1&query=1,2", "", "") { BanDo = "x", Ghim = "javascript:alert(1)" }]) };
+        var ban = XuatNoiDung.Tao(new("docx", "tra-loi", null, tin), s, now);
+        Check(ban.Luot[0].TraLoi.Count(k => k.Quan.Count == 1) == TimQuan.MoiLan, "mỗi dòng quán trong file có một link");
+        using (var zip = new System.IO.Compression.ZipArchive(new MemoryStream(XuatNoiDung.Xuat(ban, "docx").File)))
+        using (var doc = new StreamReader(zip.GetEntry("word/document.xml")!.Open()))
+            Check(doc.ReadToEnd().Split("<w:hyperlink").Length - 1 == TimQuan.MoiLan + 1, "Word: tên quán bấm được");
+        var txt = XuatNoiDung.Txt(ban);
+        Check(txt.Contains(nguon[0].Ghim!) && !txt.Contains(TimQuan.BamTen) && !txt.Contains("javascript"), "file chữ ghi link ghim vị trí", txt);
     }
 
     // ---------- Xuất ra file ----------

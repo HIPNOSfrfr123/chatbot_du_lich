@@ -270,6 +270,12 @@ app.MapPost("/api/xuat", async (XuatRequest req, HttpContext ctx, ITravelReposit
     finally { luotXuat.Release(); }
 }).RequireRateLimiting("xuat").WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(XuatNoiDung.SoByteToiDa));
 
+// Chỉ mục quán ăn dựng mất vài giây trên máy chủ miễn phí: làm sẵn sau khi web đã mở
+app.Lifetime.ApplicationStarted.Register(() => Task.Run(async () =>
+{
+    await Task.Delay(2000);
+    try { TimQuan.LamNong(app.Services.GetRequiredService<ITravelRepository>().GetSnapshot()); } catch (Exception ex) { app.Logger.LogWarning(ex, "Chưa dựng được chỉ mục quán ăn"); }
+}));
 if (GoiChiaSe.Bat) app.Lifetime.ApplicationStarted.Register(() => GoiChiaSe.DaChay(app.Urls.First()));
 await app.RunAsync();
 return 0;
@@ -278,5 +284,5 @@ return 0;
 /// <summary>Phiên bản mã. In ra khi khởi động để biết đang chạy đúng bản mới nhất.</summary>
 static class AppInfo
 {
-    public const string Version = "v2.7.0 (2027-01-02): nút Google Maps, số khẩn cấp, bệnh viện, đại sứ quán, công an; 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
+    public const string Version = "v2.8.0 (2027-01-02): tìm quán ăn quanh khu vực, nút Google Maps, số khẩn cấp, bệnh viện, đại sứ quán, công an; 235 điểm đến, 1.500 địa điểm, 959 món ăn, 19.537 quán ăn, cà phê trong nước, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
 }

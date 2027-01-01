@@ -1,6 +1,6 @@
 # Chatbot tư vấn du lịch và lịch trình (Đồ án 1)
 
-Chatbot gợi ý điểm đến theo tháng và sở thích, giới thiệu địa điểm, món ăn, khu vực lưu trú và tự xếp lịch trình theo số ngày cho 235 điểm đến (75 trong nước, 160 nước ngoài; 44 quốc gia và vùng lãnh thổ kể cả Việt Nam): 85 điểm đến nhóm tự biên soạn phần tổng quan, 29 điểm đến phỏng dịch từ Wikivoyage (CC BY-SA 4.0), 121 điểm đến có tổng quan, khí hậu, tháng nên đi, món ăn, khu vực lưu trú do nhóm biên soạn chi tiết và địa điểm tham quan phỏng dịch từ Wikivoyage listings bản xuất ngày 01/12/2026 (CC BY-SA 4.0; 3 điểm đến dùng bản 2016, CC BY-SA 3.0). Tháng 12/2026 bổ sung trong nước 6 điểm đến và 58 địa điểm (đối chiếu danh sách 100 địa điểm của Traveloka, chỉ dùng tên; nội dung lấy từ Wikivoyage tiếng Việt, tiếng Anh bản tháng 12/2026 hoặc nhóm tự viết), rồi 29 điểm đến với 140 địa điểm cho các tỉnh cũ chưa có dữ liệu (Nghệ An có khu di tích Kim Liên, quê Chủ tịch Hồ Chí Minh; Hà Tĩnh, Quảng Trị, Thanh Hóa, Bắc Ninh, Hải Dương, Gia Lai, Đồng Tháp, Bạc Liêu...; 120 địa điểm trích từ Wikivoyage tiếng Việt bản sửa tháng 9 đến 11/2026). Nay cả 63 tỉnh, thành cũ (trước sáp nhập ngày 1/7/2025) đều có ít nhất 3 địa điểm; hỏi bằng tên tỉnh cũ hay tỉnh mới đều nhận ra, phần mô tả ghi tỉnh cũ nay thuộc tỉnh nào. Xem `02_Data_DuLich/KIEM_TRA_BO_SUNG.md`. Ngoài ra có 12.529 cơ sở tham khảo (nhà hàng, quán bar, khách sạn, cửa hàng lặn, tour, spa, chợ...) kèm địa chỉ, giá, giờ mở cửa, số điện thoại lấy nguyên từ Wikivoyage bản 12/2026: chatbot luôn ghi ngày cập nhật của từng mục (mục không ghi ngày thì nói rõ Wikivoyage không ghi ngày) và nhắc kiểm tra lại. Cuối câu trả lời có dòng ghi nguồn và đường dẫn bài Wikivoyage khi câu trả lời dùng dữ liệu đó. Xem `DATA_LICENSE.md`. Dữ liệu lấy từ CSDL `02_Data_DuLich/du_lich.db` (đã dựng sẵn); mô hình Gemini chỉ diễn đạt lại dữ liệu.
+Chatbot gợi ý điểm đến theo tháng và sở thích, giới thiệu địa điểm, món ăn, khu vực lưu trú và tự xếp lịch trình theo số ngày cho 235 điểm đến (75 trong nước, 160 nước ngoài; 44 quốc gia và vùng lãnh thổ kể cả Việt Nam): 85 điểm đến nhóm tự biên soạn phần tổng quan, 29 điểm đến phỏng dịch từ Wikivoyage (CC BY-SA 4.0), 121 điểm đến có tổng quan, khí hậu, tháng nên đi, món ăn, khu vực lưu trú do nhóm biên soạn chi tiết và địa điểm tham quan phỏng dịch từ Wikivoyage listings bản xuất ngày 01/12/2026 (CC BY-SA 4.0; 3 điểm đến dùng bản 2016, CC BY-SA 3.0). Tháng 12/2026 bổ sung trong nước 6 điểm đến và 58 địa điểm (đối chiếu danh sách 100 địa điểm của Traveloka, chỉ dùng tên; nội dung lấy từ Wikivoyage tiếng Việt, tiếng Anh bản tháng 12/2026 hoặc nhóm tự viết), rồi 29 điểm đến với 140 địa điểm cho các tỉnh cũ chưa có dữ liệu (Nghệ An có khu di tích Kim Liên, quê Chủ tịch Hồ Chí Minh; Hà Tĩnh, Quảng Trị, Thanh Hóa, Bắc Ninh, Hải Dương, Gia Lai, Đồng Tháp, Bạc Liêu...; 120 địa điểm trích từ Wikivoyage tiếng Việt bản sửa tháng 9 đến 11/2026). Nay cả 63 tỉnh, thành cũ (trước sáp nhập ngày 1/7/2025) đều có ít nhất 3 địa điểm; hỏi bằng tên tỉnh cũ hay tỉnh mới đều nhận ra, phần mô tả ghi tỉnh cũ nay thuộc tỉnh nào. Xem `02_Data_DuLich/KIEM_TRA_BO_SUNG.md`. Ngoài ra có 12.529 cơ sở tham khảo (nhà hàng, quán bar, khách sạn, cửa hàng lặn, tour, spa, chợ...) kèm địa chỉ, giá, giờ mở cửa, số điện thoại lấy nguyên từ Wikivoyage bản 12/2026, và 19.537 quán ăn, cà phê trong nước chỉ có tên và địa chỉ, lấy từ OpenStreetMap. Với cơ sở tham khảo, chatbot luôn ghi ngày cập nhật của từng mục (mục không ghi ngày thì nói rõ Wikivoyage không ghi ngày) và nhắc kiểm tra lại. Cuối câu trả lời có dòng ghi nguồn và đường dẫn bài Wikivoyage khi câu trả lời dùng dữ liệu đó. Xem `DATA_LICENSE.md`. Dữ liệu lấy từ CSDL `02_Data_DuLich/du_lich.db` (đã dựng sẵn); mô hình Gemini chỉ diễn đạt lại dữ liệu.
 
 ## Có gì mới ở v2.0.1 (01/01/2027)
 
@@ -13,6 +13,14 @@ Chatbot gợi ý điểm đến theo tháng và sở thích, giới thiệu đ�
 - Xem dữ liệu chatbot tìm được cho một câu mà không tốn lượt gọi AI: `dotnet run -- --xem-ngu-canh "Tháng 3 Tây Nguyên có gì đẹp?"`. Nhiều câu liên tiếp được hiểu là một cuộc trò chuyện.
 
 **Nâng cấp từ v1.10.0:** giải nén vào thư mục mới, chép `.env` và thư mục `data` từ bản cũ sang `backend\DuLichChatbot`, rồi sửa dòng `PROMPT_PATH` trong `.env` thành `../../prompts/system_prompt_v4.md`. Giữ lại thư mục v1.10.0: kết quả thí nghiệm v0 đến v6 trong `tests/thuc_nghiem/log.csv` gắn với dữ liệu và code của bản đó, chạy tiếp bằng bản mới sẽ làm lẫn số liệu.
+
+## Tìm quán ăn quanh khu vực (từ v2.8.0)
+
+- Hỏi `loanh quanh Hà Đông có quán ăn nào`, `quán cà phê gần Hồ Gươm`, `lẩu quận 10`, `quán ăn đường Tô Hiệu Hà Đông`: chatbot liệt kê tên và địa chỉ 8 quán, nhắn `quán khác` để xem tiếp. Nhận ra 13.088 tên khu vực: quận, huyện, phường, xã cũ và mới, khu đô thị, đường, chợ, hồ, trường, bệnh viện, trung tâm thương mại.
+- Bấm tên quán thì mở Google Maps theo tên và địa chỉ; quán chưa có số nhà thì mở theo tọa độ. Nút "Ghim vị trí" luôn mở đúng tọa độ.
+- Câu chỉ hỏi quán không gọi Gemini nên không tốn lượt. Hỏi cả một điểm đến (`quán ăn ở Đà Lạt`) hoặc kèm lịch trình thì Gemini trả lời, danh sách quán được đưa thêm vào dữ liệu.
+- Dữ liệu từ OpenStreetMap ngày 01/12/2026, không phải từ Google: chỉ có tên và địa chỉ, không có đánh giá, giá, giờ mở cửa. Nơi nhiều nhất là TP. Hồ Chí Minh (5.100 quán), Hà Nội (3.300), Đà Nẵng (2.600); tỉnh ít nhất là Lai Châu (14).
+- Code: `TimQuan.cs`, `GoogleMaps.cs`. Dữ liệu: `csv/quan_an.csv`, `csv/khu_vuc.csv`, sửa thẳng trong hai file này rồi chạy `build_db.py`.
 
 ## Đưa lên web (Render, miễn phí)
 
@@ -30,7 +38,7 @@ Chatbot gợi ý điểm đến theo tháng và sở thích, giới thiệu đ�
 - `dong_goi.py`: đóng gói bản chạy trên Windows để gửi người khác (`python dong_goi.py`, ra `dist/Travelowkey-win-x64.zip`). Người nhận không cần cài .NET, tự nhập API key Gemini của mình ở lần chạy đầu.
 - Phát hành bản Windows mới: (1) sửa số bản ở `AppInfo.Version` trong `Program.cs` và ở `?v=` sau tên file css, js trong `index.html`, `tai-ve.html` (`--self-test` báo nếu quên); (2) thêm mục ở đầu `cap_nhat.json`; (3) chạy `python dong_goi.py`; (4) trên GitHub chọn Releases > Draft a new release, đặt tag `v2.6.0` (theo số bản), đính kèm `Travelowkey-win-x64.zip` và `phien-ban.json` trong `dist/`, giữ nguyên hai tên file, rồi bấm Publish. Trang tải `/tai-ve` và dòng gợi ý trong các bản Windows cũ tự nhận bản mới sau tối đa 30 phút, không cần dựng lại web.
 - `backend/DuLichChatbot/`: backend C# và giao diện web (`wwwroot`: `index.html`, `style.css`, `app.js`; phông Be Vietnam Pro lưu sẵn trong `wwwroot/fonts`, giấy phép SIL Open Font License, nên chạy được không cần mạng). Logo mới (`logo.svg`, bản rút gọn `favicon.svg`, biểu tượng cho Windows `logo.ico`): ghim bản đồ hình bong bóng trò chuyện, bên trong là núi, mặt trời và con đường. Màn hình chào có tranh vịnh biển và 6 câu gợi ý; cột trái là danh sách trò chuyện (trên điện thoại là ngăn kéo mở bằng nút ba gạch); nguồn dữ liệu, quyền riêng tư, ghi công và số token nằm trong hộp thoại "Nguồn dữ liệu và quyền riêng tư". Lịch trình hiện thành thẻ theo ngày, mỗi buổi một hàng có biểu tượng, hai nơi cùng buổi gộp vào một hàng. Nút mặt trăng, mặt trời đổi nền sáng hoặc tối và nhớ lựa chọn trên trình duyệt (`wwwroot/nen.js`); chưa bấm thì theo cài đặt máy. Câu trả lời hiện dần (tối đa khoảng 1,8 giây, bấm vào câu trả lời hoặc nhấn Esc để hiện ngay); đó chỉ là hiệu ứng, máy chủ đã kiểm tra trọn vẹn câu trả lời trước khi gửi về. Máy đặt chế độ giảm chuyển động (Windows: Settings > Accessibility > Visual effects > Animation effects) thì mọi hiệu ứng tắt, nội dung hiện ngay.
-- `prompts/system_prompt_v1.md` (bản đầu), `prompts/system_prompt_v2.md` (sửa theo lỗi của lần chạy v1.8.2), `prompts/system_prompt_v3.md` (dùng từ v1.8.5 đến v1.10.0; sửa theo kết quả so sánh v1 và v2), `prompts/system_prompt_v4.md` (đang dùng từ v2.0.0); đổi prompt bằng `PROMPT_PATH` trong `.env`, `tests/test_cases_v1.csv` (80 câu; câu 64 đến 80 thêm ở v2.0.0; câu 25 đến 44 cho dữ liệu mở rộng, 45 đến 50 cho cơ sở tham khảo và nội dung chi tiết đợt 3, 51 đến 56 cho phần bổ sung trong nước 12/2026, 57 đến 61 cho phần bổ sung tỉnh thành, 62 và 63 kiểm tra không nhận nhầm từ thường thành điểm đến).
+- `prompts/system_prompt_v1.md` (bản đầu), `prompts/system_prompt_v2.md` (sửa theo lỗi của lần chạy v1.8.2), `prompts/system_prompt_v3.md` (dùng từ v1.8.5 đến v1.10.0; sửa theo kết quả so sánh v1 và v2), `prompts/system_prompt_v4.md` (đang dùng từ v2.0.0); đổi prompt bằng `PROMPT_PATH` trong `.env`, `tests/test_cases_v1.csv` (100 câu; câu 64 đến 80 thêm ở v2.0.0, 81 đến 90 cho tình huống khẩn cấp ở v2.6.0, 91 đến 100 cho tìm quán ăn ở v2.8.0; câu 25 đến 44 cho dữ liệu mở rộng, 45 đến 50 cho cơ sở tham khảo và nội dung chi tiết đợt 3, 51 đến 56 cho phần bổ sung trong nước 12/2026, 57 đến 61 cho phần bổ sung tỉnh thành, 62 và 63 kiểm tra không nhận nhầm từ thường thành điểm đến).
 - `docs/01_De_xuat_de_tai_Du_lich.docx`: đề xuất đề tài điều chỉnh (có Use Case, User Stories, ERD).
 - `DATA_LICENSE.md`: nguồn dữ liệu, ghi công Wikivoyage và giấy phép.
 
@@ -44,7 +52,7 @@ copy .env.example .env
 notepad .env
 ```
 3. Điền `LLM_API_KEY` (key Gemini) và `LLM_MODEL` (đúng tên mô hình đang dùng), lưu lại. Có thể chép hai dòng này từ file `.env` của dự án cũ.
-4. Chạy `dotnet run`. Dòng đầu tiên phải là `DuLichChatbot v2.7.0 (2027-01-02) ...`. Mở http://localhost:5080.
+4. Chạy `dotnet run`. Dòng đầu tiên phải là `DuLichChatbot v2.8.0 (2027-01-02) ...`. Mở http://localhost:5080.
 
 ## Xuất ra file
 
@@ -76,10 +84,11 @@ notepad .env
 10. `Lịch trình 3 ngày ở London` → điểm đến đợt 3 (nước ngoài xa), mô tả địa điểm bằng tiếng Việt, cuối câu có dòng ghi nguồn Wikivoyage bản tháng 12/2026, CC BY-SA 4.0.
 11. `Đi lặn biển ở Ko Tao thì đăng ký ở cửa hàng lặn nào?` → liệt kê cửa hàng lặn kèm điện thoại, giờ và ngày cập nhật trên Wikivoyage (có thể đã thay đổi).
 12. `Ở Bangkok có spa massage nào, giá bao nhiêu?` → trích giá đúng như dữ liệu (baht), không quy đổi.
-13. `Chùa Tam Chúc mở cửa mấy giờ, vé xe điện bao nhiêu?` → hiểu là Ninh Bình; giờ, giá theo Wikivoyage tiếng Việt bản 2026, có dòng ghi nguồn CC BY-SA 4.0.
-14. `Lịch trình 2 ngày ở Cát Bà` → điểm đến mới bổ sung 12/2026.
-15. `Nghệ An có gì chơi?` → điểm đến bổ sung tỉnh thành: khu di tích Kim Liên (quê Bác Hồ), biển Cửa Lò, vườn quốc gia Pù Mát...; giờ mở cửa kèm ngày của bài Wikivoyage tiếng Việt, có dòng ghi nguồn.
-16. `Đi Thái Bình ăn gì?` → nhận ra tỉnh cũ Thái Bình (nay thuộc Hưng Yên), nêu bánh cáy, canh cá Quỳnh Côi.
+13. `Loanh quanh Hà Đông có quán ăn nào?` → tên và địa chỉ 8 quán, bấm tên quán mở Google Maps; nhắn tiếp `quán khác`.
+14. `Chùa Tam Chúc mở cửa mấy giờ, vé xe điện bao nhiêu?` → hiểu là Ninh Bình; giờ, giá theo Wikivoyage tiếng Việt bản 2026, có dòng ghi nguồn CC BY-SA 4.0.
+15. `Lịch trình 2 ngày ở Cát Bà` → điểm đến mới bổ sung 12/2026.
+16. `Nghệ An có gì chơi?` → điểm đến bổ sung tỉnh thành: khu di tích Kim Liên (quê Bác Hồ), biển Cửa Lò, vườn quốc gia Pù Mát...; giờ mở cửa kèm ngày của bài Wikivoyage tiếng Việt, có dòng ghi nguồn.
+17. `Đi Thái Bình ăn gì?` → nhận ra tỉnh cũ Thái Bình (nay thuộc Hưng Yên), nêu bánh cáy, canh cá Quỳnh Côi.
 
 Câu chữ do mô hình viết có thể khác nhau mỗi lần. Hãy chạy thử trước buổi báo cáo và chụp màn hình dự phòng phòng khi Gemini quá tải.
 
@@ -92,7 +101,7 @@ python build_db.py
 ```
 Chatbot tự đọc lại dữ liệu sau khoảng 30 giây. Phần nhóm tự viết không được ghi giá vé, giá phòng, giờ mở cửa cụ thể: `build_db.py` sẽ báo lỗi. Giá, giờ, điện thoại chỉ được có trong bảng `co_so_tham_khao` và phần ngoặc vuông của địa điểm lấy từ Wikivoyage (có ghi ngày cập nhật).
 
-Cách khác: sửa file trong `tools/` rồi chạy `python tools/generate_csv.py` và `python build_db.py` (lệnh này ghi đè thư mục `csv/`).
+Cách khác: sửa file trong `tools/` rồi chạy `python tools/generate_csv.py` và `python build_db.py` (lệnh này ghi đè thư mục `csv/`, trừ `so_khan_cap.csv`, `co_so_ho_tro.csv`, `quan_an.csv`, `khu_vuc.csv` là bốn file sửa thẳng).
 
 Thêm điểm đến từ Wikivoyage: viết lại bằng lời của nhóm vào `tools/seed_wikivoyage.py`, điền khóa `url` là trang nguồn, bỏ mọi giá tiền và giờ mở cửa. `build_db.py` báo lỗi nếu dòng từ nguồn giấy phép mở thiếu `nguon_url`.
 
@@ -111,7 +120,7 @@ Không có file gốc thì vẫn dựng lại được CSDL từ `tools/seed_dot
 ```
 dotnet run -- --self-test
 ```
-Chạy khoảng 6.000 phép kiểm tra trên CSDL thật: nhận diện điểm đến (mọi tên gọi có dấu và không dấu; câu thường như "món ngon của Việt Nam" không bị nhầm thành Cửa Việt), lịch trình của mọi điểm đến từ 1 đến 5 ngày (đánh số ngày, không trùng, không xếp tour nhiều ngày, đủ địa điểm ưu tiên 1), bộ lọc giá, giờ, điện thoại bịa, dòng ghi nguồn và đường dẫn, các quy tắc dữ liệu. Kết quả đúng: `Self-test: ... đạt, 0 lỗi.`
+Chạy khoảng 7.000 phép kiểm tra trên CSDL thật: nhận diện điểm đến (mọi tên gọi có dấu và không dấu; câu thường như "món ngon của Việt Nam" không bị nhầm thành Cửa Việt), lịch trình của mọi điểm đến từ 1 đến 5 ngày (đánh số ngày, không trùng, không xếp tour nhiều ngày, đủ địa điểm ưu tiên 1), bộ lọc giá, giờ, điện thoại bịa, dòng ghi nguồn và đường dẫn, các quy tắc dữ liệu. Kết quả đúng: `Self-test: ... đạt, 0 lỗi.`
 
 ## Thống kê chi phí (quản trị viên)
 

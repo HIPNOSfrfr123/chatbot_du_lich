@@ -37,6 +37,14 @@ public record SoKhanCap(string QuocGia, string CanhSat, string CapCuu, string Cu
 public record HoTro(int Id, string Loai, int? DiemDenId, string QuocGia, string? NuocDaiDien, string Ten, string? TenBanDia, string? DiaChi, string? DienThoai,
     string? Website, double? ViDo, double? KinhDo, double? KhoangCach, string NgayKiemTra, int NguonId, string NguonUrl);
 
+/// <summary>Quán ăn, cà phê, bar, tiệm bánh trong nước lấy từ OpenStreetMap. DiaChi bắt đầu bằng "gần" khi chỉ biết con đường gần nhất.
+/// Loai: quan_an, ca_phe, do_an_nhanh, banh, bar. PhuongXa, Tinh: đơn vị hiện nay; PhuongXaCu, QuanHuyenCu: trước 01/07/2025.</summary>
+public record QuanAn(int Id, string Ten, string Loai, string? Mon, string? DiaChi, bool CoSoNha, string? Duong, string PhuongXa, string Tinh,
+    string? PhuongXaCu, string QuanHuyenCu, double Lat, double Lon);
+
+/// <summary>Khu vực khách có thể hỏi. Loai: quan_huyen_cu, phuong_xa, phuong_xa_cu, khu, dia_danh. Thuoc: quận, huyện cũ chứa phường, xã cũ.</summary>
+public record KhuVuc(int Id, string Ten, string Loai, string? Cap, string? Thuoc, string Tinh, double Lat, double Lon, int SoQuan);
+
 public record TravelSnapshot(
     IReadOnlyList<DiemDen> DiemDens, IReadOnlyList<DiaDiem> DiaDiems, IReadOnlyList<MonAn> MonAns,
     IReadOnlyList<LuuTru> LuuTrus, IReadOnlyList<ThangDuLich> Thangs, IReadOnlyList<TenGoiKhac> TenGois,
@@ -46,6 +54,8 @@ public record TravelSnapshot(
     public IReadOnlyList<VungKhiHau> VungKhiHaus { get; init; } = [];
     public IReadOnlyList<SoKhanCap> SoKhanCaps { get; init; } = [];
     public IReadOnlyList<HoTro> HoTros { get; init; } = [];
+    public IReadOnlyList<QuanAn> QuanAns { get; init; } = [];
+    public IReadOnlyList<KhuVuc> KhuVucs { get; init; } = [];
     /// <summary>Tọa độ gần đúng của điểm đến trong nước (mã điểm đến → vĩ độ, kinh độ).</summary>
     public IReadOnlyDictionary<int, (double Lat, double Lon)> ToaDo { get; init; } = new Dictionary<int, (double, double)>();
 }
@@ -63,6 +73,10 @@ public record SourceLink(string Label, string Url, string License, string Licens
     /// <summary>Có giá trị: đây là nút Google Maps, nội dung là chữ đưa vào ô tìm kiếm (giao diện dùng để ghép đường đi trong ngày).</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? BanDo { get; init; }
+
+    /// <summary>Chỉ có ở quán ăn lấy theo tọa độ: đường dẫn ghim thẳng vào tọa độ (giao diện gắn link vào tên quán trong câu trả lời).</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Ghim { get; init; }
 }
 
 public record ChatResponse(string Reply, string SessionToken, bool Answered, UsageInfo? Usage = null,

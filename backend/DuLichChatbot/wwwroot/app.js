@@ -120,6 +120,28 @@ function mapLinks(places) {
   box.appendChild(row);
   return box;
 }
+// Quán trong danh sách: bấm tên để mở quán trên Google Maps; "Ghim vị trí" mở thẳng tọa độ, dùng khi Google Maps không có quán đó.
+// Trả về những nơi chưa gắn được vào chữ, để hiện thành nút như các nơi khác.
+function eateryLinks(body, places) {
+  const names = [...body.querySelectorAll('strong')], rows = new Map();
+  const rest = places.filter(s => {
+    const i = s.ghim ? names.findIndex(b => b.textContent.trim() === s.label) : -1;
+    if (i < 0) return true;
+    const b = names.splice(i, 1)[0], a = link('', s.url, 'eat'), row = b.closest('li, p');
+    b.replaceWith(a);
+    a.appendChild(b);
+    rows.set(row, [...(rows.get(row) || []), s]);
+    return false;
+  });
+  for (const [row, list] of rows) {
+    if (list.length > 1) continue;                     // nhiều quán trong một dòng: chỉ gắn link vào tên
+    const pin = link('Ghim vị trí', list[0].ghim, 'pin-link');
+    pin.setAttribute('aria-label', 'Ghim vị trí ' + list[0].label + ' trên Google Maps');
+    pin.prepend(svgIcon(ICON_PIN, 'ic'));
+    row.append(' ', pin);
+  }
+  return rest;
+}
 // Đường đi qua các nơi của một ngày, theo thứ tự trong lịch. Trình duyệt điện thoại chỉ nhận 3 điểm giữa nên lấy tối đa 5 nơi.
 function dayRoutes(body, places) {
   const low = t => t.normalize('NFC').toLowerCase();
@@ -553,7 +575,9 @@ function fillBot(box, data, animate = true, hoi = '') {
   const viTri = turns.length - 1 - (xuat ? xuat.lui : 0);
   const links = Array.isArray(data.sources) ? data.sources : [];
   const places = links.filter(s => s.banDo), credits = links.filter(s => !s.banDo);
-  if (places.length) { dayRoutes(body, places); extras.unshift(mapLinks(places)); }
+  dayRoutes(body, places);
+  const rest = eateryLinks(body, places);
+  if (rest.length) extras.unshift(mapLinks(rest));
   if (credits.length) {
     let foot = extras.find(e => e.classList.contains('foot'));
     if (!foot) { foot = el('div', 'foot'); extras.push(foot); }
@@ -585,7 +609,7 @@ function failBot(box, text) {
 const SUGGESTIONS = [
   ['Lên lịch trình 3 ngày ở Đà Lạt', 'Chia sẵn sáng, chiều, tối', SLOTS['cả ngày'][1]],
   ['Tháng 12 đi đâu trong nước?', 'Chọn nơi theo mùa đẹp nhất', SLOTS['trưa'][1]],
-  ['Đi Huế nên ăn gì?', 'Món đặc sản nên thử', 'M4 11h16a8 8 0 0 1-16 0zM8 20h8M9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3'],
+  ['Loanh quanh Hà Đông có quán ăn nào?', 'Tên, địa chỉ và vị trí trên bản đồ', ICON_PIN],
   ['Đi Phú Quốc nên ở khu nào?', 'So sánh các khu lưu trú', 'M3 19V6M3 16h18v3M21 16v-2.5a3 3 0 0 0-3-3h-7V16M7 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z'],
   ['Đi Nhật Bản nên đi đâu?', 'Điểm đến ở nước ngoài', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z'],
   ['Nên đi Đà Lạt hay Sa Pa?', 'So sánh để dễ quyết định', 'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0z'],
@@ -596,7 +620,7 @@ function showWelcome() {
   hero.appendChild(document.getElementById('heroArt').content.cloneNode(true));
   const text = el('div', 'hero-text');
   text.appendChild(el('h1', null, 'Bạn định đi đâu?'));
-  text.appendChild(el('p', 'lead', 'Gợi ý từ 1.500 địa điểm và 959 món ăn tại 235 điểm đến trong và ngoài nước.'));
+  text.appendChild(el('p', 'lead', 'Gợi ý từ 1.500 địa điểm, 959 món ăn ở 235 điểm đến và 19.537 quán ăn, cà phê trong nước.'));
   hero.appendChild(text);
   w.appendChild(hero);
   w.appendChild(el('h2', 'ask-title', 'Thử một câu hỏi'));

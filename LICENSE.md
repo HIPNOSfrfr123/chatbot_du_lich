@@ -14,6 +14,7 @@ Muốn xin phép, mở một Issue tại https://github.com/HIPNOSfrfr123/chatbo
 ## Phần không thuộc thông báo trên
 
 - **Dữ liệu từ Wikivoyage**, kể cả phần phỏng dịch: tác giả là các cộng tác viên Wikivoyage, giấy phép CC BY-SA 4.0. Ai cũng được dùng lại nếu ghi công và giữ cùng giấy phép.
+- **Dữ liệu từ OpenStreetMap** (quán ăn, tên khu vực, bệnh viện, công an, đại sứ quán: các bảng `quan_an`, `khu_vuc`, `co_so_ho_tro`): © các cộng tác viên OpenStreetMap, giấy phép ODbL 1.0. Ai cũng được dùng lại nếu ghi công và giữ cùng giấy phép.
 - **Phông chữ Be Vietnam Pro**: giấy phép SIL Open Font License 1.1.
 - **Thư viện và nội dung của bên khác**: theo giấy phép và quyền của tác giả tương ứng.
 

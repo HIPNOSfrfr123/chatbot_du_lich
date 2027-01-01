@@ -215,6 +215,37 @@ CREATE TABLE co_so_ho_tro (
 );
 CREATE INDEX idx_co_so_ho_tro ON co_so_ho_tro(diem_den_id, loai);
 
+-- Quán ăn, quán cà phê, quán bar, tiệm bánh trong nước, lấy từ OpenStreetMap (bản xuất của HOT ngày 01/12/2026) nên phát hành theo ODbL 1.0.
+-- Chỉ có tên, địa chỉ, tọa độ: không có giá, giờ mở cửa, đánh giá. Địa chỉ bắt đầu bằng "gần" là suy từ con đường gần nhất (trong 60 m).
+CREATE TABLE quan_an (
+    quan_an_id     INTEGER PRIMARY KEY,
+    ten            TEXT NOT NULL,
+    loai           TEXT NOT NULL CHECK (loai IN ('quan_an','ca_phe','do_an_nhanh','banh','bar')),
+    mon            TEXT,               -- loại món ghi trên OpenStreetMap, ví dụ: lẩu, nướng, chay
+    dia_chi        TEXT,
+    co_so_nha      INTEGER NOT NULL CHECK (co_so_nha IN (0, 1)),
+    duong          TEXT,
+    phuong_xa      TEXT NOT NULL,      -- đơn vị hiện nay (sau 01/07/2025)
+    tinh           TEXT NOT NULL,
+    phuong_xa_cu   TEXT,               -- đơn vị trước 01/07/2025: nhiều người vẫn gọi theo tên cũ
+    quan_huyen_cu  TEXT NOT NULL,
+    vi_do          REAL NOT NULL,
+    kinh_do        REAL NOT NULL
+);
+
+-- Tên khu vực khách có thể hỏi: quận, huyện, phường, xã cũ và mới, khu đô thị, chợ, hồ, bến xe, trường học. Tọa độ là điểm giữa khu vực.
+CREATE TABLE khu_vuc (
+    khu_vuc_id  INTEGER PRIMARY KEY,
+    ten         TEXT NOT NULL,
+    loai        TEXT NOT NULL CHECK (loai IN ('quan_huyen_cu','phuong_xa','phuong_xa_cu','khu','dia_danh')),
+    cap         TEXT,                  -- quận, huyện, thị xã, thành phố, phường, xã, thị trấn, đặc khu
+    thuoc       TEXT,                  -- quận, huyện cũ chứa phường, xã cũ, khu, địa danh
+    tinh        TEXT NOT NULL,
+    vi_do       REAL NOT NULL,
+    kinh_do     REAL NOT NULL,
+    so_quan     INTEGER NOT NULL       -- số quán trong khu vực (khu, địa danh: trong 1,5 km)
+);
+
 CREATE TABLE chat_sessions (
     session_id   INTEGER PRIMARY KEY,
     started_at   TEXT NOT NULL,

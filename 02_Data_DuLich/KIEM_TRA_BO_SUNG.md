@@ -223,5 +223,5 @@ Nguồn: file Word "Cẩm nang du lịch 34 tỉnh thành Việt Nam". AI (Claud
 
 - [ ] `tools/cam_nang_dia_diem.txt`: 242 địa điểm (tên, khu vực, số km tới trung tâm, loại hình, thời lượng, lưu ý an toàn)
 - [ ] `tools/cam_nang_mon_an.txt`: 61 món ăn
-- [ ] `tools/cam_nang_tinh_thanh.json`: 34 tỉnh, thành (tỉnh cũ gộp vào, đặc điểm, khí hậu, món nên thử) và khí hậu 7 vùng. Đồng Nai là thành phố trực thuộc trung ương từ 30/04/2026.
+- [ ] `tools/cam_nang_tinh_thanh.json`: 34 tỉnh, thành (tỉnh cũ gộp vào, đặc điểm, khí hậu, món nên thử) và khí hậu 7 vùng. Đồng Nai là thành phố trực thuộc trung ương từ 30/04/2026, Quảng Ninh từ 01/09/2026, Bắc Ninh từ 20/09/2026.
 - [ ] `tools/toa_do_diem_den.txt`: tọa độ gần đúng của 75 điểm đến, sai số vài km, chỉ dùng tìm nơi lân cận

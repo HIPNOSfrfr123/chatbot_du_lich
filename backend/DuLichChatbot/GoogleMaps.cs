@@ -18,7 +18,18 @@ public static class GoogleMaps
 
     private static string BoNgoac(string s) => Regex.Replace(s, @"\s*\([^()]*\)", "").Trim();
 
-    private static SourceLink Nut(string ten, string noi) => new(ten, Tim(noi), GiayPhep, "") { BanDo = noi };
+    public static SourceLink Nut(string ten, string noi) => new(ten, Tim(noi), GiayPhep, "") { BanDo = noi };
+
+    /// <summary>
+    /// Quán ăn có tọa độ. Có số nhà thì mở bằng tên và địa chỉ (ra đúng trang của quán trên Google Maps); không có số nhà thì tìm theo tên hay lạc sang quán khác
+    /// nên ghim thẳng tọa độ. Ghim luôn là link tọa độ, dùng khi Google Maps không có quán đó.
+    /// </summary>
+    public static SourceLink NutQuan(QuanAn q)
+    {
+        var toaDo = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{q.Lat:0.#####},{q.Lon:0.#####}");
+        var noi = q.CoSoNha && q.DiaChi is not null ? $"{q.Ten}, {q.DiaChi}, {q.PhuongXa}, {q.Tinh}" : toaDo;
+        return new(q.Ten, Tim(noi), GiayPhep, "") { BanDo = noi, Ghim = Tim(toaDo) };
+    }
 
     /// <summary>Nơi trợ giúp: tên bản địa dễ tìm hơn ở nước ngoài; địa chỉ "gần đường..." chỉ là ước chừng nên không đưa vào ô tìm.</summary>
     public static SourceLink NutHoTro(HoTro h, TravelSnapshot s)
@@ -95,7 +106,7 @@ public static class GoogleMaps
     /// <summary>Google Maps tìm từng nơi một: tên gộp hai nơi thì tìm nơi đầu.</summary>
     private static string MotNoi(string ten) => ten.Split(" và ")[0] is var dau && dau.Split(' ').Length >= 2 ? dau : ten;
 
-    private static int ViTri(string text, string ten)
+    public static int ViTri(string text, string ten)
     {
         for (var i = text.IndexOf(ten, StringComparison.OrdinalIgnoreCase); i >= 0; i = text.IndexOf(ten, i + 1, StringComparison.OrdinalIgnoreCase))
             if ((i == 0 || !char.IsLetterOrDigit(text[i - 1])) && (i + ten.Length == text.Length || !char.IsLetterOrDigit(text[i + ten.Length]))) return i;

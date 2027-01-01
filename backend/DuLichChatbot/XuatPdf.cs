@@ -86,10 +86,17 @@ public static class XuatPdf
     {
         var daBo = false;
         string T(string s) => ThayChu(s, ref daBo);
-        void Viet(Paragraph p, string s)
+        void Viet(Paragraph p, string s, IReadOnlyList<SourceLink>? quan = null)
         {
             foreach (var (chu, dam, nghieng) in XuatNoiDung.Kieu(s))
             {
+                if (dam && quan?.FirstOrDefault(q => q.Label == chu.Trim()) is { } lien && T(chu).Trim() is { Length: > 0 } ten)
+                {
+                    var link = p.AddHyperlink(new Uri(lien.Url).AbsoluteUri, HyperlinkType.Web);
+                    link.Font.Color = Chinh;
+                    link.AddFormattedText(ten, TextFormat.Bold);
+                    continue;
+                }
                 var kieu = dam ? TextFormat.Bold : nghieng ? TextFormat.Italic : TextFormat.NotBold;
                 var dong = T(chu).Split('\n');
                 for (var i = 0; i < dong.Length; i++)
@@ -197,7 +204,7 @@ public static class XuatPdf
                     }
                     var q = o.AddParagraph();
                     q.Style = k.Loai == LoaiKhoi.ChiTiet ? "ChiTiet" : "O";
-                    Viet(q, k.Chu);
+                    Viet(q, k.Chu, k.Quan);
                     continue;
                 }
                 if (bang is not null) { sec.AddParagraph().Format.SpaceAfter = 0; sec.LastParagraph!.Format.LineSpacingRule = LineSpacingRule.Exactly; sec.LastParagraph.Format.LineSpacing = 5; }
@@ -222,7 +229,7 @@ public static class XuatPdf
                         var dau = p.AddFormattedText(k.Nhan is null ? k.Cap == 0 ? "•" : "–" : k.Nhan + ".");
                         dau.Color = Chinh;
                         p.AddTab();
-                        Viet(p, k.Chu);
+                        Viet(p, k.Chu, k.Quan);
                         break;
                     case LoaiKhoi.GhiChu: p.Style = "GhiChu"; Viet(p, k.Chu); break;
                     case LoaiKhoi.Nguon:
@@ -231,7 +238,7 @@ public static class XuatPdf
                         nguonDau = false;
                         Viet(p, k.Chu);
                         break;
-                    default: Viet(p, k.Chu); break;
+                    default: Viet(p, k.Chu, k.Quan); break;
                 }
             }
             foreach (var n in l.Nguon)

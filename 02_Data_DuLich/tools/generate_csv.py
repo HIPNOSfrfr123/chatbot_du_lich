@@ -145,6 +145,11 @@ def main():
     tai_lieu = [(k + 1,) + r[1:] for k, r in enumerate(tai_lieu)]
 
     print("Ghi CSV vào", os.path.normpath(OUT))
+    # Nguồn 7 trở đi thuộc các bảng nhập thẳng vào csv/ (so_khan_cap, co_so_ho_tro, quan_an, khu_vuc): giữ nguyên dòng đang có
+    cu = os.path.join(OUT, "nguon_du_lieu.csv")
+    if os.path.exists(cu):
+        with open(cu, encoding="utf-8-sig", newline="") as fh:
+            nguon += [tuple(r.values()) for r in csv.DictReader(fh) if int(r["nguon_id"]) > 6]
     write("nguon_du_lieu.csv", ["nguon_id", "ten", "loai", "giay_phep", "ghi_chu"], nguon)
     write("diem_den.csv", ["diem_den_id", "ma", "ten", "quoc_gia", "vung", "pham_vi", "loai_hinh", "mo_ta_ngan", "khi_hau",
                            "so_ngay_tu", "so_ngay_den", "muc_chi_phi", "di_chuyen", "luu_y", "nguon_id", "nguon_url"], diem_den)
