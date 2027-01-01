@@ -163,7 +163,22 @@ public sealed class SqliteTravelRepository : ITravelRepository
             "FROM co_so_tham_khao ORDER BY diem_den_id, co_so_id",
             r => new CoSo(r.GetInt32(0), r.GetInt32(1), r.GetString(2), r.GetString(3), Str(r, 4), Str(r, 5), Str(r, 6), Str(r, 7),
                 Str(r, 8), Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), r.GetString(13), r.GetInt32(14)));
-        return new TravelSnapshot(diemDens, diaDiems, monAns, luuTrus, thangs, tenGois, taiLieus, coSos);
+        // Các bảng thêm từ bản 2.0: CSDL cũ không có thì bỏ qua, chatbot vẫn chạy
+        var tables = Query(conn, "SELECT name FROM sqlite_master WHERE type = 'table'", r => r.GetString(0)).ToHashSet();
+        List<T> Optional<T>(string table, string sql, Func<SqliteDataReader, T> map) => tables.Contains(table) ? Query(conn, sql, map) : [];
+        var tinhDiemDen = Optional("tinh_thanh_diem_den", "SELECT tinh_id, diem_den_id FROM tinh_thanh_diem_den ORDER BY rowid",
+            r => (Tinh: r.GetInt32(0), DiemDen: r.GetInt32(1))).ToLookup(x => x.Tinh, x => x.DiemDen);
+        return new TravelSnapshot(diemDens, diaDiems, monAns, luuTrus, thangs, tenGois, taiLieus, coSos)
+        {
+            TinhThanhs = Optional("tinh_thanh", "SELECT tinh_id, ten, loai, gom_tinh_cu, vung, dac_diem, khi_hau, diem_noi_bat, mon_nen_thu FROM tinh_thanh ORDER BY tinh_id",
+                r => new TinhThanh(r.GetInt32(0), r.GetString(1), r.GetString(2) == "thanh_pho",
+                    (Str(r, 3) ?? "").Split(", ", StringSplitOptions.RemoveEmptyEntries), r.GetString(4), r.GetString(5), r.GetString(6),
+                    r.GetString(7), r.GetString(8), tinhDiemDen[r.GetInt32(0)].ToList())),
+            VungKhiHaus = Optional("vung_khi_hau", "SELECT ten, khi_hau, thoi_diem FROM vung_khi_hau ORDER BY vung_id",
+                r => new VungKhiHau(r.GetString(0), r.GetString(1), r.GetString(2))),
+            ToaDo = Optional("toa_do_diem_den", "SELECT diem_den_id, vi_do, kinh_do FROM toa_do_diem_den",
+                r => (Id: r.GetInt32(0), Lat: r.GetDouble(1), Lon: r.GetDouble(2))).ToDictionary(x => x.Id, x => (x.Lat, x.Lon)),
+        };
     }
 
     private static List<T> Query<T>(SqliteConnection conn, string sql, Func<SqliteDataReader, T> map)

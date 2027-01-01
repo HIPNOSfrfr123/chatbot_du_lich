@@ -20,6 +20,12 @@ public record TenGoiKhac(string CachGoi, int DiemDenId);
 
 public record TaiLieu(int Id, int? DiemDenId, string Loai, string TieuDe, string NoiDung);
 
+/// <summary>Một trong 34 tỉnh, thành phố sau sáp nhập 01/07/2025. GomTinhCu: các tỉnh cũ gộp thêm.</summary>
+public record TinhThanh(int Id, string Ten, bool LaThanhPho, IReadOnlyList<string> GomTinhCu, string Vung, string DacDiem,
+    string KhiHau, string DiemNoiBat, string MonNenThu, IReadOnlyList<int> DiemDenIds);
+
+public record VungKhiHau(string Ten, string KhiHau, string ThoiDiem);
+
 /// <summary>Cơ sở tham khảo từ Wikivoyage listings bản 12/2026 (nhà hàng, khách sạn, bar, cửa hàng, tour, lặn, spa...).</summary>
 public record CoSo(int Id, int DiemDenId, string Loai, string Ten, string? KhuVuc, string? DiaChi, string? ChiDuong,
     string? DienThoai, string? GioMoCua, string? Gia, string? Website, string? MoTa, string? NgayCapNhat, string NguonUrl, int NguonId = 3);
@@ -27,7 +33,13 @@ public record CoSo(int Id, int DiemDenId, string Loai, string Ten, string? KhuVu
 public record TravelSnapshot(
     IReadOnlyList<DiemDen> DiemDens, IReadOnlyList<DiaDiem> DiaDiems, IReadOnlyList<MonAn> MonAns,
     IReadOnlyList<LuuTru> LuuTrus, IReadOnlyList<ThangDuLich> Thangs, IReadOnlyList<TenGoiKhac> TenGois,
-    IReadOnlyList<TaiLieu> TaiLieus, IReadOnlyList<CoSo> CoSos);
+    IReadOnlyList<TaiLieu> TaiLieus, IReadOnlyList<CoSo> CoSos)
+{
+    public IReadOnlyList<TinhThanh> TinhThanhs { get; init; } = [];
+    public IReadOnlyList<VungKhiHau> VungKhiHaus { get; init; } = [];
+    /// <summary>Tọa độ gần đúng của điểm đến trong nước (mã điểm đến → vĩ độ, kinh độ).</summary>
+    public IReadOnlyDictionary<int, (double Lat, double Lon)> ToaDo { get; init; } = new Dictionary<int, (double, double)>();
+}
 
 // ----- API -----
 public record ChatRequest(string? Message, string? SessionToken);

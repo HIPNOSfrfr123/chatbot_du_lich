@@ -1,6 +1,6 @@
 # Nguồn dữ liệu và giấy phép
 
-CSDL `02_Data_DuLich/du_lich.db` có năm nguồn, ghi trong bảng `nguon_du_lieu` và cột `nguon_id` của từng dòng (từ tháng 12/2026 bảng `dia_diem` cũng có `nguon_id`, `nguon_url` riêng cho từng địa điểm).
+CSDL `02_Data_DuLich/du_lich.db` có sáu nguồn, ghi trong bảng `nguon_du_lieu` và cột `nguon_id` của từng dòng (từ tháng 12/2026 bảng `dia_diem` cũng có `nguon_id`, `nguon_url` riêng cho từng địa điểm).
 
 ## 1. Nhóm đồ án tự biên soạn (nguon_id = 1)
 
@@ -81,6 +81,12 @@ Bổ sung tháng 12/2026: một số địa điểm (Chùa Hương, Làng gốm 
 ## 5. Wikivoyage listings, bản xuất năm 2016, giấy phép CC BY-SA 3.0 (nguon_id = 5)
 
 Ba điểm đến đợt 3 (Hua Hin, Ko Lipe, Ngapali, 12 địa điểm tham quan) mà bản 12/2026 gần như không còn mục tham quan: `build_dot3.py` tự dùng bản xuất năm 2016 (file `wikivoyage-listings-en.csv`, kho https://github.com/wikivoyage/wikivoyage.github.io). Nội dung Wikivoyage thời điểm đó dùng giấy phép **CC BY-SA 3.0** (https://creativecommons.org/licenses/by-sa/3.0/). Mô tả cũng được nhóm phỏng dịch; giá, giờ trong ngoặc vuông là thông tin năm 2016 hoặc cũ hơn. Phần phái sinh của ba điểm đến này phát hành theo CC BY-SA 3.0.
+
+## 6. Cẩm nang du lịch 34 tỉnh thành Việt Nam (nguon_id = 6)
+
+242 địa điểm, 61 món ăn, đặc điểm của 34 tỉnh, thành sau sáp nhập ngày 01/07/2025 và khí hậu 7 vùng được tổng hợp, viết lại từ file Word "Cẩm nang du lịch 34 tỉnh thành Việt Nam" do nhóm cung cấp. File không ghi nguồn cho từng mục; nhóm đồ án xác nhận nội dung ngày 01/01/2027. Nhóm không chép giá vé, giờ mở cửa. Trước khi công bố rộng hơn phạm vi đồ án, cần xác định tác giả và quyền sử dụng của file này.
+
+Tọa độ trong bảng `toa_do_diem_den` là số gần đúng do nhóm điền, chỉ dùng để tìm nơi lân cận (khoảng cách đường chim bay).
 
 ## Phần mã nguồn
 

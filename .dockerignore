@@ -1,0 +1,8 @@
+.git
+**/.env
+**/cau-hinh.txt
+**/bin
+**/obj
+**/data
+docs
+tests

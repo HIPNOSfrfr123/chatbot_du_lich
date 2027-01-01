@@ -2,7 +2,9 @@ using System.Threading.RateLimiting;
 using DuLichChatbot;
 
 // 1) Cấu hình: đọc .env (nếu có) rồi đọc biến môi trường. API key không bao giờ gửi xuống trình duyệt.
-var contentRoot = Directory.GetCurrentDirectory();
+// Bản đóng gói (GoiChiaSe) lấy mọi file cạnh file chạy và hỏi key ở lần đầu.
+var contentRoot = GoiChiaSe.Bat ? GoiChiaSe.ThuMuc : Directory.GetCurrentDirectory();
+if (GoiChiaSe.Bat && !await GoiChiaSe.ChuanBiAsync()) return GoiChiaSe.Dung(1);
 DotEnv.Load(Path.Combine(contentRoot, ".env"));
 
 // Kiểm thử module (không cần API key): dotnet run -- --self-test
@@ -15,6 +17,21 @@ if (args.Length > 0 && args[0] == "--self-test")
     return SelfTest.Run(new SqliteTravelRepository(testDb).GetSnapshot());
 }
 
+// Xem dữ liệu chatbot truy xuất cho một câu hỏi (không cần API key, không gọi mô hình). Nhiều câu: các câu nối tiếp trong cùng cuộc trò chuyện.
+// dotnet run -- --xem-ngu-canh "Lịch trình 3 ngày ở Huế" "Tháng 10 thì sao?"
+if (args.Length > 1 && args[0] == "--xem-ngu-canh")
+{
+    var snap = new SqliteTravelRepository(Path.GetFullPath(Environment.GetEnvironmentVariable("DB_PATH") ?? "../../02_Data_DuLich/du_lich.db", contentRoot)).GetSnapshot();
+    var truoc = new List<string>();
+    foreach (var cau in args.Skip(1))
+    {
+        var ctx = TravelRetriever.Build(snap, cau, truoc, DateTime.UtcNow.AddHours(7));
+        Console.WriteLine($"===== {cau} ({ctx.Length} ký tự)\n{ctx}\n");
+        truoc.Insert(0, cau);
+    }
+    return 0;
+}
+
 AppSettings settings;
 try
 {
@@ -23,24 +40,27 @@ try
 catch (Exception ex) when (ex is InvalidOperationException or FormatException)
 {
     Console.Error.WriteLine("Lỗi cấu hình: " + ex.Message);
-    return 1;
+    return GoiChiaSe.Dung(1);
 }
 
 if (!File.Exists(settings.DbPath))
 {
     Console.Error.WriteLine($"Không thấy CSDL: {settings.DbPath}. Hãy chạy 'python build_db.py' trong 02_Data_DuLich hoặc sửa DB_PATH trong .env.");
-    return 1;
+    return GoiChiaSe.Dung(1);
 }
 Console.WriteLine($"DuLichChatbot {AppInfo.Version} | prompt: {Path.GetFileName(settings.PromptPath)} | CSDL: {settings.DbPath}");
+if (Path.GetFileName(settings.PromptPath) is "system_prompt_v1.md" or "system_prompt_v2.md" or "system_prompt_v3.md")
+    Console.WriteLine("Lưu ý: .env đang trỏ tới prompt cũ. Bản này viết cho prompt v4, hãy sửa PROMPT_PATH=../../prompts/system_prompt_v4.md");
 if (!File.Exists(settings.PromptPath))
 {
     Console.Error.WriteLine($"Không thấy system prompt: {settings.PromptPath}");
-    return 1;
+    return GoiChiaSe.Dung(1);
 }
 
 // 2) Dịch vụ
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = contentRoot });
-builder.WebHost.UseUrls(Environment.GetEnvironmentVariable("ASPNETCORE_URLS") ?? "http://localhost:5080");
+builder.WebHost.UseUrls(WebCongKhai.Cong is { } cong ? $"http://0.0.0.0:{cong}" : Environment.GetEnvironmentVariable("ASPNETCORE_URLS") ?? "http://localhost:5080");
+if (GoiChiaSe.Bat) builder.Logging.SetMinimumLevel(LogLevel.Warning).AddFilter("Microsoft", LogLevel.Critical);
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 16 * 1024);
 
 builder.Services.AddSingleton(settings);
@@ -57,19 +77,8 @@ builder.Services.AddSingleton<ILlmClient>(sp => new OpenAiCompatibleClient(
 builder.Services.AddSingleton(_ => new ChatHistory(settings.HistoryDbPath));
 builder.Services.AddSingleton<ChatService>();
 
-// Giới hạn 20 yêu cầu/phút cho mỗi địa chỉ IP để tránh tốn chi phí API (tuần 8 sẽ tinh chỉnh thêm)
-builder.Services.AddRateLimiter(o =>
-{
-    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    o.AddPolicy("chat", ctx => RateLimitPartition.GetFixedWindowLimiter(
-        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions
-        {
-            PermitLimit = 20,
-            Window = TimeSpan.FromMinutes(1),
-            QueueLimit = 0
-        }));
-});
+// Giới hạn số câu hỏi để không tốn hết lượt gọi API (xem WebCongKhai.cs)
+builder.Services.AddRateLimiter(WebCongKhai.GioiHan);
 
 var app = builder.Build();
 
@@ -80,9 +89,16 @@ if (args.Length > 0 && args[0] == "--thuc-nghiem")
     var chon = Doi("--phien-ban")?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet();
     if (chon is not null && chon.Except(ThucNghiem.TatCa.Select(v => v.Ten)).FirstOrDefault() is { } la) { Console.Error.WriteLine($"Không có phiên bản '{la}'."); return 1; }
     if (!int.TryParse(Doi("--lan") ?? "3", out var soLan) || soLan is < 1 or > 5) { Console.Error.WriteLine("--lan nhận số từ 1 đến 5."); return 1; }
+    // log.csv đang có là kết quả của bản v1.10.0 (dữ liệu và bộ tìm kiếm cũ). Chạy tiếp bằng bản này sẽ trộn hai bản số liệu trong cùng một bảng.
+    if (Doi("--ra") is null)
+    {
+        Console.Error.WriteLine("Dữ liệu và bộ tìm kiếm của bản này khác v1.10.0, nên không ghi nối vào tests/thuc_nghiem/log.csv.");
+        Console.Error.WriteLine("Muốn chạy tiếp thí nghiệm của báo cáo: dùng thư mục v1.10.0 cũ. Muốn chạy thí nghiệm mới trên bản này: thêm --ra <thư mục mới>.");
+        return 1;
+    }
     var thuMuc = Path.GetFullPath("../../tests/thuc_nghiem", contentRoot);
     ILlmClient TaoLlm(int maxToken) => new OpenAiCompatibleClient(new HttpClient { Timeout = Timeout.InfiniteTimeSpan },
-        settings with { Temperature = 0, MaxTokens = maxToken }, app.Services.GetRequiredService<ILogger<OpenAiCompatibleClient>>());
+        settings with { Temperature = 0, MaxTokens = maxToken, FallbackModels = [] }, app.Services.GetRequiredService<ILogger<OpenAiCompatibleClient>>());
     var nghi = int.TryParse(Environment.GetEnvironmentVariable("TEST_DELAY_MS"), out var ms) ? ms : 4000;
     Console.WriteLine($"Mô hình: {settings.Model}, temperature 0, {soLan} lần, nghỉ {nghi} ms giữa các lần gọi (TEST_DELAY_MS).");
     return await ThucNghiem.RunAsync(app.Services.GetRequiredService<ITravelRepository>().GetSnapshot(), args.Contains("--khong-goi-mo-hinh") ? null : TaoLlm,
@@ -118,6 +134,7 @@ if (args.Length > 0 && args[0] == "--run-tests")
 }
 
 // 4) Middleware, endpoint
+WebCongKhai.DungProxy(app);
 app.UseExceptionHandler(errorApp => errorApp.Run(async ctx =>
 {
     ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
@@ -136,7 +153,7 @@ app.UseRateLimiter();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = AppInfo.Version }));
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = AppInfo.Version, web = WebCongKhai.Bat }));
 
 // Thống kê token và chi phí ước tính (toàn bộ và hôm nay): chỉ quản trị viên, gửi header X-Admin-Token đúng ADMIN_TOKEN trong .env.
 // ADMIN_TOKEN để trống (hoặc ngắn hơn 16 ký tự) thì endpoint bị tắt.
@@ -200,6 +217,7 @@ app.MapPost("/api/chat", async (ChatRequest req, HttpContext ctx, ChatService ch
     }
 }).RequireRateLimiting("chat");
 
+if (GoiChiaSe.Bat) app.Lifetime.ApplicationStarted.Register(() => GoiChiaSe.DaChay(app.Urls.First()));
 await app.RunAsync();
 return 0;
 
@@ -207,5 +225,5 @@ return 0;
 /// <summary>Phiên bản mã. In ra khi khởi động để biết đang chạy đúng bản mới nhất.</summary>
 static class AppInfo
 {
-    public const string Version = "v1.10.0 (2026-12-24): 235 điểm đến (75 trong nước, đủ 63 tỉnh thành cũ), 44 quốc gia và vùng lãnh thổ, link nguồn, ngày cập nhật từng mục, giao diện có hiệu ứng, khóa /api/usage";
+    public const string Version = "v2.1.0 (2027-01-01): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
 }

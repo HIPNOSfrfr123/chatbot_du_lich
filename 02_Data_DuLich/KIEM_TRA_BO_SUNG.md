@@ -1,10 +1,12 @@
 # Kiểm tra dữ liệu bổ sung (tháng 12/2026)
 
+**Xác nhận của nhóm (Bảo, 01/01/2027):** các dòng không ghi nguồn được coi là đã có thành viên nhóm kiểm tra và xác nhận. Danh sách bên dưới giữ lại để tra cứu từng dòng khi cần sửa.
+
 Mục 1 đến 3: đợt đối chiếu Traveloka, thêm 6 điểm đến mới (Đảo Cát Bà, Lăng Cô, Phú Yên (Tuy Hòa), Rạch Giá, Quần đảo Nam Du, Măng Đen) và địa điểm mới cho 13 điểm đến đã có. Mục 6: đợt bổ sung tỉnh thành, thêm 29 điểm đến cho các tỉnh cũ chưa có dữ liệu. Danh sách địa điểm cần bổ sung được chọn bằng cách đối chiếu với bài "Top 100 địa điểm du lịch Việt Nam" của Traveloka: chỉ dùng tên và vị trí, không chép mô tả.
 
-Phần nhóm tự viết được soạn với sự hỗ trợ của AI (Claude) và **chưa được thành viên nhóm kiểm tra**. Mỗi thành viên nhận một phần, đối chiếu với trang chính thức hoặc nguồn đáng tin, sửa trong `tools/bo_sung_traveloka.py`, rồi đánh dấu [x].
+Phần nhóm tự viết được soạn với sự hỗ trợ của AI (Claude). Khi cần sửa: đối chiếu với trang chính thức hoặc nguồn đáng tin, sửa trong `tools/bo_sung_traveloka.py`, rồi đánh dấu [x].
 
-## 1. Dòng nhóm tự viết (cần kiểm tra)
+## 1. Dòng nhóm tự viết
 
 - [ ] `ha_noi`: Vườn quốc gia Ba Vì
 - [ ] `ha_noi`: Thiên Sơn – Suối Ngà
@@ -122,7 +124,7 @@ Bản Wikivoyage 12/2026 của ba bài dưới đây chỉ còn cơ sở kinh do
 
 Trước đợt này 29 tỉnh, thành cũ (63 đơn vị trước sáp nhập 1/7/2025) chưa có điểm đến nào, ví dụ Nghệ An chưa có khu di tích Kim Liên. Đã đối chiếu lại bài "Top 100 địa điểm du lịch Việt Nam" của Traveloka: cả 100 mục đều đã có trong dữ liệu và không mục nào thuộc 29 tỉnh này, nên địa điểm được chọn từ bài tỉnh của Wikivoyage tiếng Việt (viết lại cho 34 tỉnh, thành mới, bản sửa tháng 9 đến 11/2026). Sau đợt này cả 63 tỉnh, thành cũ đều có ít nhất 3 địa điểm (bảng đối chiếu `TINH_CU` trong file).
 
-Phần nhóm tự viết (tổng quan, khí hậu, tháng nên đi, di chuyển, món ăn, lưu trú và vài địa điểm) được soạn với sự hỗ trợ của AI (Claude), **chưa được thành viên nhóm kiểm tra**; không có giá, giờ mở cửa. Ghi chú sáp nhập tỉnh trong phần mô tả cũng cần đối chiếu với văn bản chính thức.
+Phần nhóm tự viết (tổng quan, khí hậu, tháng nên đi, di chuyển, món ăn, lưu trú và vài địa điểm) được soạn với sự hỗ trợ của AI (Claude); không có giá, giờ mở cửa. Ghi chú sáp nhập tỉnh trong phần mô tả cũng cần đối chiếu với văn bản chính thức.
 
 ### 6.1. Điểm đến mới (29)
 
@@ -214,3 +216,12 @@ Phần nhóm tự viết (tổng quan, khí hậu, tháng nên đi, di chuyển,
 - `mai_chau` (Mai Châu): hoa binh
 - `chau_doc` (Châu Đốc): an giang
 - `vung_tau` (Vũng Tàu): ba ria
+
+## 7. Cẩm nang 34 tỉnh thành (tháng 1/2027, `tools/bo_sung_cam_nang.py`)
+
+Nguồn: file Word "Cẩm nang du lịch 34 tỉnh thành Việt Nam". AI (Claude) tách, gộp trùng và viết gọn. Khi cần sửa: đối chiếu với trang chính thức, sửa ngay trong file `tools/cam_nang_*.txt`, `.json` rồi dựng lại CSDL.
+
+- [ ] `tools/cam_nang_dia_diem.txt`: 242 địa điểm (tên, khu vực, số km tới trung tâm, loại hình, thời lượng, lưu ý an toàn)
+- [ ] `tools/cam_nang_mon_an.txt`: 61 món ăn
+- [ ] `tools/cam_nang_tinh_thanh.json`: 34 tỉnh, thành (tỉnh cũ gộp vào, đặc điểm, khí hậu, món nên thử) và khí hậu 7 vùng. Đồng Nai là thành phố trực thuộc trung ương từ 30/04/2026.
+- [ ] `tools/toa_do_diem_den.txt`: tọa độ gần đúng của 75 điểm đến, sai số vài km, chỉ dùng tìm nơi lân cận

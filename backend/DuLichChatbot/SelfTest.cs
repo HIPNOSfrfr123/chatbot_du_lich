@@ -28,6 +28,9 @@ public static class SelfTest
         DataTests(s);
         HistoryTests(s, now);
         ThucNghiemTests(s);
+        ParserTests(s, now);
+        ContextTests(s, now);
+        ClientTests(s, now);
         Console.WriteLine($"Self-test: {_pass} đạt, {_fail} lỗi.");
         return _fail == 0 ? 0 : 1;
     }
@@ -171,6 +174,12 @@ public static class SelfTest
         void Bad(string reply, string name) { var p = AnswerGuard.Check(reply, ctx); Check(p.Count > 0, "Chặn số liệu, phải chặn: " + name); }
         Ok("Vé tháp Nhạn 15.000 đồng.", "giá đúng, khác cách viết");
         Bad("Vé tháp Nhạn 20.000 đồng.", "giá bịa");
+        Check(AnswerGuard.Check("Giường tập thể 7,5 USD.", "(giá: Dorm USD7.50, double USD30)").Count == 0, "Giá 7,5 USD khớp USD7.50");
+        Check(AnswerGuard.Check("Khoảng 300.000đ đến 500.000đ một người.", "(giá: 300-500k dong per person)").Count == 0, "Giá 300.000đ khớp 300-500k");
+        Check(AnswerGuard.Check("Phòng 810.000 đồng.", "- KS (giá: standard 300,000; superior (4 người) 810,000 dong; điện thoại: +84 24 3824-5732): gần chợ").Count == 0, "Giá đứng sau dấu chấm phẩy vẫn được nhận");
+        Check(AnswerGuard.Check("Phòng 573.200 đồng.", "- KS (giá: 300,000 dong; điện thoại: +84 24 3824-5732): gần chợ").Count == 1, "Giá không có trong dữ liệu vẫn bị chặn");
+        Check(AnswerGuard.Check("Khoảng 300k.", "(giá: 300,000 dong)").Count == 0, "Giá 300k khớp 300,000");
+        Check(AnswerGuard.Check("Khoảng 400k.", "(giá: 300-500k dong)").Count == 1, "Giá 400k không có trong dữ liệu");
         Ok("Khóa lặn 9800 baht, gọi +66 77456374.", "giá và số điện thoại đúng");
         Bad("Gọi số +66 77 999 1234 để đặt.", "số điện thoại bịa");
         Ok("Tháp Nhạn mở cửa 6h30 đến 21h.", "giờ đúng, viết kiểu 6h30");
@@ -396,6 +405,108 @@ public static class SelfTest
         Check(SourceAttribution.TuBienSoan("Nên đi từ 4 đến 5 ngày.", s, [Id("Seoul")]) is { } a2 && a2.Contains("(Seoul)"), "Ghi nguồn khi câu trả lời không nhắc lại tên");
         Check(SourceAttribution.TuBienSoan("Bạn đi Đà Nẵng nhé.", s, [Id("Đà Nẵng"), Id("Huế")]) is { } a3 && !a3.Contains("Huế"), "Không ghi nguồn cho nơi không được nhắc");
         Check(SourceAttribution.TuBienSoan("Lý Sơn mùa thu hoạch tỏi.", s, [Id("Lý Sơn")]) is null, "Nơi phỏng dịch Wikivoyage dùng dòng ghi nguồn riêng");
+    }
+
+    // ---------- v2.0.0: đọc tháng, số ngày, ngân sách, người đi cùng, vùng miền ----------
+    private static void ParserTests(TravelSnapshot s, DateTime now)
+    {
+        void Months(string q, params int[] want) { var got = QuestionParser.Months(q, now); Check(got.Order().SequenceEqual(want.Order()), $"Tháng trong \"{q}\"", string.Join(",", got)); }
+        Months("Tháng 6 đến tháng 8 đi đâu?", 6, 7, 8);
+        Months("tháng 11-2 đi đâu", 11, 12, 1, 2);
+        Months("Ngày 15/3 đi Đà Lạt", 3);
+        Months("Tháng sau đi đâu?", 1);
+        Months("Tháng sáu đi đâu?", 6);
+        Months("Đi 2 ngày ở Huế");
+        void Days(string q, int? want) { var got = QuestionParser.Days(q); Check(got == want, $"Số ngày trong \"{q}\"", got?.ToString()); }
+        Days("Đà Lạt 3n2đ", 3);
+        Days("đi ba ngày hai đêm", 3);
+        Days("đi 1 tuần", 7);
+        Days("Ngày 15/3 đi Đà Lạt", null);
+        Days("Huế có gì chơi?", null);
+        void Budget(string q, long? want) { var got = QuestionParser.Budget(q); Check(got == want, $"Ngân sách trong \"{q}\"", got?.ToString()); }
+        Budget("Có 5 triệu đi đâu?", 5_000_000);
+        Budget("ngân sách 3tr5", 3_500_000);
+        Budget("Đi 3 ngày ở Huế", null);
+        Check(QuestionParser.Companions("đi với bố mẹ lớn tuổi").Contains("người lớn tuổi"), "Người đi cùng: bố mẹ lớn tuổi");
+        Check(QuestionParser.Companions("nhà mình có con nhỏ").Contains("gia đình có trẻ nhỏ"), "Người đi cùng: con nhỏ");
+        Check(QuestionParser.People("nhóm 4 người đi Đà Lạt") == 4, "Số người: 4");
+        Check(QuestionParser.FindRegion("Tây Nguyên nên đi đâu?")?.Ten == "Tây Nguyên", "Vùng: Tây Nguyên");
+        Check(QuestionParser.FindRegion("Huế có gì chơi?") is null, "Vùng: Huế không phải vùng");
+        foreach (var r in QuestionParser.Regions)
+        {
+            Check(s.DiemDens.Any(d => QuestionParser.InRegion(d, r)), $"Vùng {r.Ten} có điểm đến");
+            foreach (var ma in r.Ma) Check(s.DiemDens.Any(d => d.Ma == ma), $"Vùng {r.Ten}: mã {ma} có thật");
+        }
+        Check(s.TinhThanhs.Count == 34, "Đủ 34 tỉnh, thành", s.TinhThanhs.Count.ToString());
+    }
+
+    // ---------- v2.0.0: dữ liệu đưa cho mô hình ----------
+    private static void ContextTests(TravelSnapshot s, DateTime now)
+    {
+        string Ma(DiemDen? d) => d?.Ma ?? "(không có)";
+        var near = TravelRetriever.Detect(s, "Cuối tuần gần Hà Nội có chỗ nào đi 2 ngày?", [], now);
+        Check(Ma(near.Near) == "ha_noi" && near.Destinations.Count == 0, "Gần Hà Nội: tìm nơi lân cận, không phải Hà Nội");
+        var from = TravelRetriever.Detect(s, "Từ Hà Nội đi Sa Pa thế nào?", [], now);
+        Check(Ma(from.Origin) == "ha_noi" && Ma(from.Destinations.FirstOrDefault()) == "sa_pa", "Từ Hà Nội đi Sa Pa: nơi đi, nơi đến");
+        Check(Ma(TravelRetriever.Detect(s, "Nơi đó tháng 9 thì sao?", ["Thế còn Sa Pa?", "Đà Lạt có gì chơi?"], now).Destinations.FirstOrDefault()) == "sa_pa", "Câu nối tiếp hiểu theo nơi hỏi gần nhất");
+        Check(Ma(TravelRetriever.Detect(s, "Công viên Hòa Bình ở Hiroshima có gì?", [], now).Destinations.FirstOrDefault()) == "hiroshima", "Hòa Bình ở Hiroshima không thành Mai Châu");
+
+        bool Has(string q, params string[] parts) { var c = TravelRetriever.Build(s, q, [], now, out _); return parts.All(c.Contains); }
+        Check(Has("Lên lịch trình 5 ngày Đà Nẵng, Hội An, Huế", "Ngày 5", "Hội An", "Huế"), "Lịch nhiều nơi: đủ 5 ngày");
+        Check(Has("Hội An bây giờ thuộc tỉnh nào?", "SÁP NHẬP", "Đà Nẵng"), "Hội An thuộc thành phố Đà Nẵng");
+        Check(Has("Việt Nam có bao nhiêu tỉnh thành sau sáp nhập?", "34"), "Câu hỏi 34 tỉnh, thành");
+        Check(Has("Dinh Độc Lập có gì?", "ĐỊA ĐIỂM KHÁCH HỎI"), "Địa điểm gọi đúng tên được đưa lên đầu");
+        Check(Has("Tháng 10 đi Hội An được không?", "NƠI THAY THẾ"), "Tháng xấu: có nơi thay thế");
+        Check(Has("Lịch trình 3 ngày ở Tashkent", "chưa rõ"), "Nơi không có trong dữ liệu: chưa rõ");
+        foreach (var t in s.TinhThanhs)
+            Check(TravelRetriever.Detect(s, $"Tỉnh {t.Ten} có gì chơi?", [], now) is var d && (d.Destinations.Count > 0 || d.Provinces.Count > 0), $"Hỏi tỉnh {t.Ten} có dữ liệu");
+
+        Check(!Has("Ở Pattaya có bar nào?", "go-go"), "Không giới thiệu tụ điểm người lớn");
+        Check(!Has("Gợi ý vài hostel giá rẻ ở Hà Nội", "Capella"), "Hỏi giá rẻ: không đưa khách sạn hạng sang");
+        Check(Has("Đi Mỹ Tho 1 ngày", "Chùa Vĩnh Tràng (khoảng"), "Mỹ Tho 1 ngày: điểm ưu tiên 1 vào lịch trước điểm phụ cùng khu");
+        // Phép tính từ giá có trong dữ liệu
+        const string ctx = "- Tháp Nhạn: [Giá vé: 40.000 VNĐ/người]";
+        Check(FactCheck.Find("2 vé × 40.000đ = 80.000đ", ctx, []).Count == 0, "Phép nhân đúng được giữ");
+        Check(FactCheck.Find("2 vé × 40.000đ = 90.000đ", ctx, []).Count > 0, "Phép nhân sai bị bắt");
+    }
+
+    // ---------- v2.0.0: mô hình dự phòng, câu trả lời bị cắt, hết lượt ----------
+    private sealed class FakeHttp(Func<string, (int Status, string Body)> reply) : HttpMessageHandler
+    {
+        public readonly List<string> Models = [];
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(await request.Content!.ReadAsStringAsync(ct));
+            var model = doc.RootElement.GetProperty("model").GetString()!;
+            Models.Add(model);
+            var (status, body) = reply(model);
+            return new HttpResponseMessage((System.Net.HttpStatusCode)status) { Content = new StringContent(body) };
+        }
+    }
+
+    private static void ClientTests(TravelSnapshot s, DateTime now)
+    {
+        const string quota = "{\"error\":\"GenerateRequestsPerDayPerProject\"}";
+        string Ok(string finish) => "{\"choices\":[{\"message\":{\"content\":\"ok\"},\"finish_reason\":\"" + finish + "\"}]}";
+        var settings = new AppSettings("x", "http://localhost", "chinh", 0.4, 100, 10, "max_tokens", true, null, "", "", 500, 10, null, false, 0, 0, null) { FallbackModels = ["phu"] };
+        (LlmResult? R, int? Status, List<string> Models) Call(AppSettings st, Func<string, (int, string)> reply)
+        {
+            var http = new FakeHttp(reply);
+            var client = new OpenAiCompatibleClient(new HttpClient(http), st, Microsoft.Extensions.Logging.Abstractions.NullLogger<OpenAiCompatibleClient>.Instance);
+            try { return (client.CompleteAsync([new("user", "hi")], default).GetAwaiter().GetResult(), null, http.Models); }
+            catch (LlmException ex) { return (null, ex.StatusCode, http.Models); }
+        }
+        var a = Call(settings, m => m == "chinh" ? (429, quota) : (200, Ok("stop")));
+        Check(a.R?.Text == "ok" && a.Models.SequenceEqual(["chinh", "phu"]), "Hết lượt ngày: chuyển ngay sang mô hình dự phòng", string.Join(",", a.Models));
+        var b = Call(settings with { FallbackModels = [] }, _ => (429, quota));
+        Check(b.Status == 429 && b.Models.Count == 1, "Hết lượt ngày, không có dự phòng: báo lỗi 429 ngay");
+        var c = Call(settings, _ => (400, "sai"));
+        Check(c.Status == 400 && c.Models.Count == 1, "Lỗi 400 không chuyển mô hình");
+        var lan = 0;
+        var d = Call(settings with { FallbackModels = [] }, _ => lan++ == 0 ? (429, "limit per minute. Please retry in 0.4s.") : (200, Ok("stop")));
+        Check(d.R?.Text == "ok" && d.Models.Count == 2, "Hết lượt phút: chờ theo thời gian Gemini báo rồi gọi lại");
+        Check(Call(settings, m => m == "chinh" ? (429, "limit per minute. Please retry in 27.5s.") : (200, Ok("stop"))).Models.SequenceEqual(["chinh", "phu"]), "Hết lượt phút, có dự phòng: chuyển mô hình thay vì chờ 27 giây");
+        Check(Call(settings, _ => (200, Ok("length"))).R is { Truncated: true }, "Nhận ra câu trả lời bị cắt");
     }
 
     // ---------- Ràng buộc dữ liệu cơ bản ----------

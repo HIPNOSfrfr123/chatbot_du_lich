@@ -1,0 +1,247 @@
+# Địa điểm bổ sung từ "Cẩm nang du lịch 34 tỉnh thành Việt Nam" (01/01/2027).
+# mã điểm đến | tên | loại | khu vực | giờ | buổi | ưu tiên | ngoài trung tâm | mô tả | lưu ý (có thể trống)
+# loại: ls lịch sử, vh văn hóa, tn thiên nhiên, bi biển, gt giải trí, ms mua sắm, tl tâm linh, am ẩm thực, ck check-in
+# buổi: s sáng, c chiều, t tối, n cả ngày, b buổi nào cũng được. Giờ > 12: chuyến nhiều ngày, không xếp vào lịch thường.
+# Loại, khu vực, thời lượng, buổi, ưu tiên do nhóm tự đánh giá; khu vực ghi theo tên huyện cũ.
+ha_giang|Cao nguyên đá Đồng Văn|tn|Đồng Văn|2|b|2|1|Công viên địa chất toàn cầu với núi đá tai mèo trùng điệp, trải qua các vùng Quản Bạ, Yên Minh, Đồng Văn, Mèo Vạc.|Đường đèo dốc, nhiều khúc cua.
+ha_giang|Phố Cáo|vh|Đồng Văn|1|b|3|1|Làng người Mông với hàng rào đá, trên đường vào Đồng Văn.|
+ha_giang|Lũng Cẩm|vh|Đồng Văn|1|b|3|1|Làng người Mông với nhà cổ và hàng rào đá trong thung lũng Sủng Là.|
+ha_giang|Làng Lô Lô Chải|vh|Lũng Cú|1.5|b|2|1|Làng người Lô Lô dưới chân cột cờ Lũng Cú, nhiều homestay.|
+ha_giang|Du Già|tn|Yên Minh|3|b|3|1|Làng yên tĩnh giữa thung lũng, có suối và thác để tắm.|
+ha_giang|Ruộng bậc thang Hoàng Su Phì|tn|Hoàng Su Phì (phía tây Hà Giang)|7|n|2|1|Ruộng bậc thang đẹp vào mùa nước đổ và mùa lúa chín.|Ở hướng khác với cao nguyên đá, nên dành riêng ít nhất một ngày.
+ha_giang|Đỉnh Tây Côn Lĩnh|tn|Vị Xuyên – Hoàng Su Phì|24|n|3|1|Đỉnh núi cao có rừng nguyên sinh và chè cổ thụ, dành cho người leo núi.|Cung leo dài, cần có người dẫn đường địa phương.
+tuyen_quang|Đền Hạ, đền Thượng, đền Ỷ La|tl|TP Tuyên Quang|2|s|3|0|Ba ngôi đền thờ Mẫu, tuyến hành hương đông khách vào đầu năm.|
+cao_bang|Núi Mắt Thần (núi Thủng)|tn|Trà Lĩnh|2|b|2|1|Ngọn núi có lỗ thủng lớn xuyên qua phía trên, dưới chân là thung lũng cỏ.|
+cao_bang|Làng đá Khuổi Ky|vh|Trùng Khánh|1|b|2|1|Làng người Tày với nhà sàn đá, gần thác Bản Giốc.|
+cao_bang|Chùa Phật Tích Trúc Lâm Bản Giốc|tl|Trùng Khánh|1|b|2|1|Chùa trên đồi, nhìn được toàn cảnh thác Bản Giốc.|
+cao_bang|Khu di tích rừng Trần Hưng Đạo|ls|Nguyên Bình|2|b|3|1|Nơi thành lập Đội Việt Nam Tuyên truyền Giải phóng quân, tiền thân của Quân đội nhân dân Việt Nam.|
+cao_bang|Đèo Khau Cốc Chà (đèo 14 tầng, đèo Mẻ Pia)|ck|Bảo Lạc (cách TP Cao Bằng khoảng 130 km)|2|b|3|1|Con đèo uốn khúc nhiều tầng ở Bảo Lạc, có điểm leo lên đồi ngắm toàn cảnh.|Đường dốc, khúc cua gấp.
+cao_bang|Làng rèn Phúc Sen|vh|Quảng Hòa|1|b|3|1|Làng rèn truyền thống của người Nùng, làm dao và nông cụ.|
+cao_bang|Làng hương Phia Thắp|vh|Quảng Hòa|1|b|3|1|Làng làm hương thủ công của người Nùng.|
+cao_bang|Vườn quốc gia Phja Oắc – Phja Đén|tn|Nguyên Bình|5|n|3|1|Vườn quốc gia khí hậu mát, có rừng rêu.|
+lang_son|Động Nhị Thanh|vh|TP Lạng Sơn (cách trung tâm khoảng 2 km)|1|b|2|0|Hang có suối chảy và bia khắc cổ, gần động Tam Thanh.|
+lang_son|Thành nhà Mạc Lạng Sơn|ls|TP Lạng Sơn (cách trung tâm khoảng 2 km)|0.5|b|3|0|Dấu tích thành cổ trên núi, gần núi Tô Thị.|
+lang_son|Chùa Tiên Lạng Sơn|tl|TP Lạng Sơn|0.5|b|3|0|Chùa nằm trong hang đá ở trung tâm.|
+lang_son|Đền Bắc Lệ|tl|Hữu Lũng (cách TP Lạng Sơn khoảng 70 km)|1.5|b|3|1|Trung tâm thờ Mẫu Thượng Ngàn, đông khách hành hương.|
+lang_son|Chợ Đông Kinh|ms|TP Lạng Sơn|1.5|b|2|0|Chợ mua sắm hàng biên giới lớn của Lạng Sơn.|
+lang_son|Làng du lịch cộng đồng Quỳnh Sơn|vh|Bắc Sơn (cách TP Lạng Sơn khoảng 80 km)|2|b|3|1|Làng nhà sàn lợp ngói âm dương của người Tày, trong thung lũng Bắc Sơn.|
+lang_son|Hữu Liên|tn|Hữu Lũng (cách TP Lạng Sơn khoảng 70 km)|6|n|2|1|Thảo nguyên, rừng và suối giữa núi đá vôi, hợp cắm trại.|
+thai_nguyen|Hang Phượng Hoàng (suối Mỏ Gà)|tn|Võ Nhai|3|b|2|1|Hang rộng trên núi và dòng suối mát dưới chân núi.|
+thai_nguyen|Hồ Ghềnh Chè|tn|Sông Công|2|c|3|1|Hồ nhỏ yên tĩnh giữa đồi chè.|
+thai_nguyen|Đền Đuổm|tl|Phú Lương|1|b|3|1|Đền thờ danh tướng Dương Tự Minh.|
+bac_kan|Động Hua Mạ|tn|Ba Bể|1.5|b|2|1|Hang động lớn có nhiều thạch nhũ, gần hồ Ba Bể.|
+bac_kan|Thác Đầu Đẳng|tn|Hồ Ba Bể (trên sông Năng)|1.5|b|2|1|Thác đá trên sông Năng, thường đi cùng tour thuyền hồ Ba Bể.|
+bac_kan|Đảo Bà Góa|tn|Ven hồ Ba Bể|0.5|b|3|1|Đảo nhỏ giữa hồ Ba Bể, gắn với sự tích hồ.|
+sa_pa|Bản Tả Van|vh|Tả Van - Lao Chải|2|c|2|0|Bản người Giáy giữa ruộng bậc thang trong thung lũng Mường Hoa, có nhiều homestay.|
+sa_pa|Y Tý|tn|Bát Xát|24|n|2|1|Vùng cao săn mây với nhà trình tường của người Hà Nhì.|Nên ngủ lại một đêm; đường xa, nhiều đèo dốc.
+sa_pa|Lũng Pô|ls|Bát Xát (cách Sa Pa khoảng 90 km)|3|b|3|1|Nơi sông Hồng chảy vào đất Việt, có cột cờ bên sông.|
+sa_pa|Chợ phiên Bắc Hà|vh|Bắc Hà (cách Sa Pa khoảng 100 km)|3|s|2|1|Phiên chợ vùng cao nhiều sắc màu của người Mông Hoa và các dân tộc khác.|Chợ chính họp vào Chủ nhật.
+sa_pa|Chợ phiên Cán Cấu|vh|Si Ma Cai (cách Sa Pa khoảng 120 km)|3|s|3|1|Phiên chợ vùng cao nhiều sắc màu, gần Bắc Hà.|Chợ họp vào thứ Bảy.
+sa_pa|Dinh Hoàng A Tưởng|ls|Bắc Hà (cách Sa Pa khoảng 100 km)|1|b|3|1|Dinh thự cổ kiến trúc Á Âu ở trung tâm Bắc Hà.|
+sa_pa|Đền Bảo Hà|tl|Bảo Yên (cách Sa Pa khoảng 100 km)|1.5|b|3|1|Đền thờ ông Hoàng Bảy bên sông Hồng, đông khách hành hương.|
+yen_bai|Suối Giàng|tn|Văn Chấn|4|b|2|1|Rừng chè tuyết cổ thụ của người Mông trên núi cao, khí hậu mát.|
+yen_bai|Đỉnh Tà Xùa phía Trạm Tấu|tn|Trạm Tấu (cách Nghĩa Lộ khoảng 30 km)|24|n|3|1|Cung leo núi với sống núi săn mây.|Cần thể lực tốt và người dẫn đường; khác với điểm săn mây Tà Xùa ở Bắc Yên, Sơn La.
+yen_bai|Cánh đồng Mường Lò|vh|Nghĩa Lộ|2|c|2|1|Cánh đồng rộng quanh Nghĩa Lộ, vùng văn hóa của người Thái.|
+lai_chau|Pu Ta Leng|tn|Tam Đường|24|n|3|1|Đỉnh trekking khó với rừng rêu và biển mây.|Cung leo nhiều ngày, cần người dẫn đường.
+lai_chau|Bạch Mộc Lương Tử (Kỳ Quan San)|tn|Phong Thổ (giáp Lào Cai)|24|n|3|1|Đỉnh trekking khó, nổi tiếng săn mây.|Cung leo nhiều ngày, cần người dẫn đường.
+lai_chau|Pu Si Lung|tn|Mường Tè|36|n|3|1|Đỉnh núi biên giới, cung leo dài ngày.|Khu vực biên giới: cần xin phép và đi cùng người dẫn đường.
+lai_chau|Tả Liên Sơn|tn|Tam Đường|24|n|3|1|Cung leo qua rừng nguyên sinh phủ rêu.|Cần người dẫn đường.
+lai_chau|Cao nguyên Sìn Hồ|tn|Sìn Hồ (cách TP Lai Châu khoảng 60 km)|6|n|2|1|Cao nguyên khí hậu mát, có chợ phiên vùng cao.|
+lai_chau|Thác Tác Tình|tn|Tam Đường|1.5|b|3|1|Thác đẹp gắn với một chuyện tình dân gian.|
+lai_chau|Bản Hon|vh|Tam Đường|1.5|b|3|1|Bản người Lự còn giữ nghề dệt.|
+lai_chau|Cao nguyên đá Tả Phình|tn|Sìn Hồ (cách TP Lai Châu khoảng 60 km)|3|b|3|1|Vùng cao nguyên đá, cảnh hoang sơ.|
+dien_bien_phu|Sở chỉ huy chiến dịch Mường Phăng|ls|Mường Phăng (cách trung tâm khoảng 30 km)|2.5|s|2|1|Sở chỉ huy chiến dịch Điện Biên Phủ của Đại tướng Võ Nguyên Giáp, nằm trong rừng.|
+dien_bien_phu|Đèo Pha Đin|ck|Tuần Giáo, giáp Sơn La (cách TP Điện Biên Phủ khoảng 90 km)|3|b|2|1|Đèo dài nối Sơn La với Điện Biên.|Đường đèo dốc.
+dien_bien_phu|Hồ Pá Khoang (đảo Hoa)|tn|Mường Phăng (cách trung tâm khoảng 30 km)|2|c|2|1|Hồ mát giữa núi, có vườn hoa anh đào.|
+dien_bien_phu|Suối khoáng U Va|gt|Phía nam lòng chảo|2|c|3|1|Khu tắm khoáng nóng.|
+dien_bien_phu|Động Pa Thơm|tn|Giáp biên giới Lào|3|b|3|1|Hang nhiều thạch nhũ gần biên giới Lào.|
+dien_bien_phu|Thành Bản Phủ (đền Hoàng Công Chất)|ls|Phía nam lòng chảo|1|b|3|1|Di tích gắn với thủ lĩnh nghĩa quân Hoàng Công Chất.|
+dien_bien_phu|Cao nguyên đá Tả Phìn Tủa Chùa|tn|Tủa Chùa (cách TP Điện Biên Phủ khoảng 120 km)|6|n|3|1|Vùng núi đá và hang động ở Tủa Chùa.|
+dien_bien_phu|A Pa Chải|ck|Mường Nhé|24|n|3|1|Cột mốc ngã ba biên giới Việt Nam, Lào, Trung Quốc.|Khu vực biên giới: cần đăng ký với đồn biên phòng; đường rất xa, nên đi 2 ngày trở lên.
+moc_chau|Hang Dơi Mộc Châu|tn|Trung tâm Mộc Châu|1|b|3|0|Hang đá vôi gần trung tâm Mộc Châu.|
+moc_chau|Đỉnh Pha Luông|tn|Biên giới Việt – Lào|8|n|3|1|Đỉnh núi biên giới có vách đá ấn tượng.|Khu vực biên giới: cần đăng ký với đồn biên phòng và có người dẫn đường.
+moc_chau|Tà Xùa (Bắc Yên)|tn|Bắc Yên|24|n|2|1|Điểm săn mây nổi tiếng, có sống lưng khủng long.|Nên ngủ lại một đêm để săn mây buổi sáng; đường đèo dốc.
+moc_chau|Ngọc Chiến|vh|Mường La|24|n|3|1|Thung lũng có suối nóng và nhà mái gỗ pơ mu của người Thái.|Xa Mộc Châu, nên ngủ lại.
+moc_chau|Nhà tù Sơn La|ls|TP Sơn La (cách Mộc Châu khoảng 115 km)|1.5|b|2|1|Di tích nhà tù thời Pháp, nơi giam giữ các chiến sĩ cách mạng.|
+moc_chau|Văn bia Quế Lâm ngự chế|ls|TP Sơn La (cách Mộc Châu khoảng 115 km)|0.5|b|3|1|Bài thơ khắc đá của vua Lê Thái Tông.|
+moc_chau|Lòng hồ Quỳnh Nhai|tn|Quỳnh Nhai (cách Mộc Châu khoảng 170 km)|6|n|3|1|Lòng hồ rộng trên sông Đà, đi thuyền ngắm cảnh.|
+phu_tho|Đền Mẫu Âu Cơ|tl|Hạ Hòa (cách Việt Trì khoảng 70 km)|1.5|b|2|1|Đền thờ Mẹ Âu Cơ trong truyền thuyết.|
+phu_tho|Đầm Ao Châu|tn|Hạ Hòa (cách Việt Trì khoảng 70 km)|2|c|3|1|Đầm nước nhiều ngách nằm giữa các quả đồi.|
+phu_tho|Suối khoáng nóng Thanh Thủy|gt|Thanh Thủy|3|c|2|1|Khu tắm khoáng nóng nghỉ dưỡng.|
+tam_dao|Hồ Đại Lải|gt|Phúc Yên|4|b|2|1|Hồ lớn có khu nghỉ dưỡng ven hồ (Flamingo).|
+mai_chau|Hồ Hòa Bình (Thung Nai)|tn|Hồ Hòa Bình|6|n|2|1|Hồ lớn trên sông Đà với nhiều đảo nhỏ, đi thuyền ngắm cảnh.|
+mai_chau|Động Thác Bờ (đền Bờ)|tl|Hồ Hòa Bình|2|b|3|1|Hang động và ngôi đền ven hồ Hòa Bình.|
+mai_chau|Lũng Vân|tn|Tân Lạc|4|s|3|1|Thung lũng mây của người Mường.|
+mai_chau|Suối khoáng Kim Bôi|gt|Kim Bôi|3|c|3|1|Nguồn khoáng nóng, có khu nghỉ dưỡng.|
+ha_noi|Đền Quán Thánh|tl|Ba Đình|0.5|b|3|0|Đền thờ Huyền Thiên Trấn Vũ, có tượng đồng đen lớn; gần hồ Tây.|
+ha_noi|Cầu Long Biên|ck|Hoàn Kiếm|0.5|c|3|0|Cây cầu thép hơn trăm năm bắc qua sông Hồng.|
+ha_noi|Làng lụa Vạn Phúc|vh|Hà Đông (cách khoảng 10 km)|2|b|3|1|Làng lụa truyền thống, mua vải lụa và chụp ảnh.|
+ha_noi|Làng cổ Đường Lâm|vh|Sơn Tây (cách khoảng 50 km)|3|s|2|1|Làng cổ với cổng làng, tường và nhà xây bằng đá ong.|
+ha_noi|Thành cổ Sơn Tây|ls|Sơn Tây (cách khoảng 50 km)|1|c|3|1|Thành đá ong thời Nguyễn.|
+ha_noi|Đền Gióng (đền Sóc)|tl|Sóc Sơn (cách khoảng 35 km)|2|b|3|1|Đền thờ Thánh Gióng; hội Gióng là di sản văn hóa phi vật thể.|
+ha_noi|Chùa Thầy|tl|Quốc Oai (cách khoảng 20 km)|2|b|3|1|Chùa cổ dưới chân núi, gắn với thiền sư Từ Đạo Hạnh.|
+ha_noi|Chùa Tây Phương|tl|Thạch Thất (cách khoảng 35 km)|1.5|b|3|1|Chùa cổ nổi tiếng về kiến trúc và các pho tượng La Hán.|
+hai_phong|Nhà hát lớn Hải Phòng|ck|Trung tâm|0.5|b|2|0|Nhà hát kiến trúc Pháp giữa phố, trước quảng trường trung tâm.|
+hai_phong|Khu di tích Bạch Đằng Giang (Tràng Kênh)|ls|Thủy Nguyên|2|s|2|1|Núi đá vôi và cụm đền bên sông Bạch Đằng, gắn với các chiến thắng trên sông.|
+hai_phong|Tháp Tường Long|ls|Đồ Sơn|1|c|3|1|Tháp thời Lý được phục dựng, trên đồi ở Đồ Sơn.|
+hai_phong|Đền Nghè|tl|Trung tâm|0.5|b|3|0|Đền thờ nữ tướng Lê Chân.|
+hai_phong|Chùa Dư Hàng|tl|Trung tâm|0.5|b|3|0|Ngôi chùa cổ trong phố.|
+hai_phong|Suối khoáng nóng Tiên Lãng|gt|Tiên Lãng|3|c|3|1|Khu tắm khoáng, tắm bùn.|
+hai_phong|Đảo Bạch Long Vĩ|bi|Giữa vịnh Bắc Bộ|48|n|3|1|Đảo xa giữa vịnh Bắc Bộ.|Tàu không chạy hằng ngày và phụ thuộc thời tiết, cần hỏi lịch tàu trước.
+hai_duong|Đền Tranh|tl|Ninh Giang|1|b|3|1|Đền thờ Quan Lớn Tuần Tranh.|
+hai_duong|Đảo Cò Chi Lăng Nam|tn|Thanh Miện|2|c|2|1|Đảo giữa hồ, nơi hàng nghìn cò và vạc về trú.|Nên đi lúc chiều muộn khi chim về tổ.
+hai_duong|Làng gốm Chu Đậu|vh|Nam Sách|1.5|b|2|1|Làng gốm cổ đã được khôi phục, xem và mua gốm.|
+ha_long|Động Thiên Cung|tn|Vịnh Hạ Long|1|b|2|0|Hang động nhiều thạch nhũ nổi bật trên vịnh, thường nằm trong tuyến tham quan vịnh.|
+ha_long|Vịnh Bái Tử Long|tn|Vân Đồn – Cẩm Phả|6|n|3|1|Vịnh đảo đá hoang sơ, ít tàu bè hơn vịnh Hạ Long.|
+ha_long|Đảo Quan Lạn, Minh Châu|bi|Vân Đồn|24|n|2|1|Đảo có bãi cát trắng mịn, yên tĩnh.|Đi tàu từ Vân Đồn, nên ngủ lại một đêm; tàu có thể ngừng khi biển động.
+ha_long|Đảo Cái Chiên|bi|Hải Hà|24|n|3|1|Đảo yên tĩnh, còn hoang sơ.|Nên ngủ lại một đêm; phụ thuộc lịch phà và thời tiết.
+ha_long|Khu di tích Yên Tử|tl|Uông Bí (cách Hạ Long khoảng 50 km)|6|n|2|1|Đất Phật của thiền phái Trúc Lâm, chùa Đồng trên đỉnh núi; có cáp treo.|Rất đông dịp lễ hội đầu năm.
+ha_long|Đền Cửa Ông|tl|Cẩm Phả|1|b|3|1|Đền thờ Trần Quốc Tảng, nhìn ra biển.|
+ha_long|Chùa Ba Vàng|tl|Uông Bí (cách Hạ Long khoảng 50 km)|1.5|b|3|1|Ngôi chùa lớn trên núi Thành Đẳng.|
+ha_long|Bình Liêu|tn|Bình Liêu (giáp biên giới)|24|n|2|1|Vùng núi biên giới với sống lưng khủng long và đồi cỏ lau.|Nên ngủ lại một đêm; cỏ lau đẹp vào cuối thu.
+ha_long|Biển Trà Cổ, mũi Sa Vĩ|bi|Móng Cái|24|n|3|1|Bãi biển dài và điểm địa đầu Đông Bắc của đất nước.|Cách Hạ Long khá xa, nên ngủ lại.
+bac_ninh|Chùa Bút Tháp|tl|Thuận Thành (cách TP Bắc Ninh khoảng 20 km)|1|b|2|1|Chùa cổ nổi tiếng với tượng Quan Âm nghìn mắt nghìn tay bằng gỗ.|
+bac_ninh|Đền Bà Chúa Kho|tl|TP Bắc Ninh|1|s|2|0|Đền đông người đến cầu lộc đầu năm.|
+bac_ninh|Chùa Tiêu|tl|Từ Sơn (cách Hà Nội khoảng 20 km)|1|b|3|1|Chùa gắn với thiền sư Vạn Hạnh.|
+bac_ninh|Lăng Kinh Dương Vương|ls|Thuận Thành (bên sông Đuống)|1|b|3|1|Nơi thờ thủy tổ trong truyền thuyết của người Việt.|
+bac_ninh|Làng Diềm (Viêm Xá)|vh|TP Bắc Ninh|1.5|b|2|0|Cái nôi của quan họ, có đền thờ Vua Bà thủy tổ quan họ.|
+bac_giang|Làng cổ Thổ Hà|vh|Việt Yên (ven sông Cầu)|1.5|b|2|1|Làng cổ ven sông Cầu, trước làm gốm, nay làm bánh đa nem.|
+bac_giang|Hồ Cấm Sơn|tn|Lục Ngạn|4|b|3|1|Hồ rộng giữa đồi núi.|
+bac_giang|Suối Mỡ|tn|Lục Nam|4|b|2|1|Suối thác trong rừng và cụm đền thờ Mẫu.|
+bac_giang|Đồng Cao|tn|Sơn Động (phía đông tỉnh)|24|n|3|1|Thảo nguyên trên cao để cắm trại, săn mây.|Nên đi theo nhóm và ngủ lại qua đêm.
+hung_yen|Chùa Chuông|tl|TP Hưng Yên|0.5|b|2|0|Danh lam tiêu biểu của Phố Hiến.|
+hung_yen|Văn miếu Xích Đằng|ls|TP Hưng Yên|0.5|b|2|0|Văn miếu còn bia đá ghi danh người đỗ đạt.|
+hung_yen|Đền Mẫu Hưng Yên|tl|TP Hưng Yên|0.5|b|3|0|Ngôi đền cổ bên hồ Bán Nguyệt.|
+hung_yen|Làng Nôm|vh|Văn Lâm|1.5|b|2|1|Làng cổ với cổng làng, cầu đá, đình và chùa cổ.|
+thai_binh|Đền Đồng Bằng|tl|Quỳnh Phụ|1|b|3|1|Điểm hành hương lớn, thờ Vua Cha Bát Hải.|
+thai_binh|Đền Tiên La|tl|Hưng Hà (ven sông Luộc)|1|b|3|1|Điểm hành hương thờ Bát Nạn tướng quân.|
+thai_binh|Làng vườn Bách Thuận|vh|Vũ Thư (cách TP Thái Bình khoảng 15 km)|1.5|b|2|1|Làng vườn xanh mát với cây cảnh và cây ăn quả.|
+thai_binh|Biển Đồng Châu|bi|Tiền Hải|2|c|3|1|Biển phù sa với các chòi canh ngao, ngắm bình minh và hoàng hôn.|
+thai_binh|Cồn Vành|tn|Tiền Hải|3|b|3|1|Cồn biển phù sa với rừng ngập mặn.|
+ninh_binh|Khu bảo tồn Vân Long|tn|Gia Viễn|2|c|2|0|Đầm đất ngập nước đi thuyền nan, nơi sống của voọc mông trắng.|
+ninh_binh|Vườn chim Thung Nham|tn|Tam Cốc|2.5|c|3|0|Khu sinh thái có vườn chim giữa núi đá vôi.|
+ninh_binh|Động Am Tiên (Tuyệt Tịnh Cốc)|ck|Hoa Lư|1|b|3|0|Hồ nước xanh và ngôi chùa cổ giữa vách núi.|
+ninh_binh|Suối khoáng Kênh Gà|gt|Gia Viễn|2|c|3|0|Suối khoáng và làng ven sông giữa núi đá.|
+ninh_binh|Nhà thờ đá Phát Diệm|tl|Kim Sơn (cách Ninh Bình khoảng 30 km)|1.5|s|2|1|Nhà thờ đá kết hợp kiến trúc Á Đông.|Trang phục lịch sự.
+ha_nam|Kẽm Trống|tn|Thanh Liêm (giáp Ninh Bình)|1|b|3|1|Thắng cảnh sông núi bên sông Đáy, từng đi vào thơ Hồ Xuân Hương.|
+ha_nam|Đền Trúc – Ngũ Động Sơn|tl|Kim Bảng|1.5|b|2|1|Đền thờ Lý Thường Kiệt và chuỗi hang động.|
+nam_dinh|Biển Quất Lâm|bi|Giao Thủy|3|c|3|1|Bãi biển bình dân.|
+nam_dinh|Biển Thịnh Long|bi|Hải Hậu|3|c|3|1|Bãi biển bình dân, hải sản tươi.|
+thanh_hoa|Biển Hải Hòa|bi|Nghi Sơn (cách TP Thanh Hóa khoảng 45 km)|4|b|3|1|Bãi biển thoải, yên tĩnh.|
+thanh_hoa|Động Từ Thức|tn|Nga Sơn|1.5|b|3|1|Hang gắn với chuyện Từ Thức gặp tiên.|
+thanh_hoa|Thác Mây Thanh Hóa|tn|Thạch Thành (cách TP Thanh Hóa khoảng 70 km)|3|b|3|1|Thác nhiều tầng như bậc thang, tắm mát mùa hè.|
+nghe_an|Biển Quỳnh|bi|Quỳnh Lưu|3|c|3|1|Bãi biển yên bình.|
+nghe_an|Bãi Lữ|bi|Nghi Lộc|3|c|3|1|Bãi biển yên bình có khu nghỉ dưỡng.|
+nghe_an|Thác Khe Kèm|tn|Con Cuông (cách TP Vinh khoảng 120 km)|2|b|2|1|Thác nước trắng trong vườn quốc gia Pù Mát.|
+nghe_an|Khu bảo tồn Pù Hoạt|tn|Quế Phong|24|n|3|1|Khu bảo tồn rừng ở miền tây Nghệ An.|Xa, nên đi 2 ngày trở lên.
+nghe_an|Thác Sao Va|tn|Quế Phong (cách TP Vinh khoảng 180 km)|3|b|3|1|Thác nước trong vùng người Thái.|
+nghe_an|Mường Lống|tn|Kỳ Sơn|24|n|2|1|Thung lũng mát trên cao, nhiều hoa mận trắng.|Cách Vinh rất xa, nên ngủ lại.
+nghe_an|Khu di tích Truông Bồn|ls|Đô Lương|1.5|b|2|1|Di tích tưởng niệm thanh niên xung phong.|Giữ trang nghiêm ở nơi tưởng niệm.
+nghe_an|Đền Cờn|tl|Quỳnh Lưu|1|b|3|1|Ngôi đền thiêng ven cửa biển.|
+nghe_an|Đền ông Hoàng Mười|tl|Hưng Nguyên (gần TP Vinh)|1|b|2|1|Điểm hành hương nổi tiếng của tín ngưỡng thờ Mẫu.|
+ha_tinh|Đền Chợ Củi|tl|Nghi Xuân|1|b|3|1|Ngôi đền thiêng bên sông Lam.|
+ha_tinh|Vườn quốc gia Vũ Quang|tn|Vũ Quang|6|n|3|1|Vườn quốc gia nơi phát hiện sao la.|
+ha_tinh|Suối nước nóng Sơn Kim|gt|Hương Sơn (cách TP Hà Tĩnh khoảng 80 km)|3|b|3|1|Khu tắm khoáng nóng giữa rừng.|
+ha_tinh|Hoành Sơn Quan|ls|Kỳ Anh, giáp Quảng Bình (cách TP Hà Tĩnh khoảng 75 km)|1|b|3|1|Cửa ải cổ trên Đèo Ngang, đã đi vào thơ ca.|
+phong_nha|Cồn cát Quang Phú|ck|Đồng Hới|2|c|2|1|Đồi cát ven biển, trượt ván cát.|
+phong_nha|Vũng Chùa – Đảo Yến|ls|Quảng Trạch (cách Đồng Hới khoảng 60 km)|2|b|2|1|Nơi an nghỉ của Đại tướng Võ Nguyên Giáp.|Trang phục lịch sự, giữ trang nghiêm.
+phong_nha|Đền Thánh Mẫu Liễu Hạnh (Đèo Ngang)|tl|Quảng Trạch (cách Đồng Hới khoảng 60 km)|1|b|3|1|Ngôi đền dưới chân Đèo Ngang.|
+quang_tri|Thác Tà Puồng|tn|Hướng Hóa (cách Đông Hà khoảng 65 km)|4|b|3|1|Thác và hồ nước xanh giữa rừng.|Đường vào khó, chỉ đi lối mòn đã có người đi vì vùng này còn bom mìn sót lại.
+quang_tri|Đảo Cồn Cỏ|bi|Ngoài khơi Cửa Việt|24|n|3|1|Đảo tiền tiêu, biển trong.|Tàu phụ thuộc thời tiết, nên ngủ lại một đêm.
+hue|Chùa Từ Đàm|tl|Trung tâm|0.5|b|3|0|Trung tâm Phật giáo Huế.|
+hue|Đồi Vọng Cảnh|ck|Ngoại ô phía nam|0.5|c|3|0|Đồi ngắm khúc cong của sông Hương, đẹp lúc hoàng hôn.|
+hue|Cầu ngói Thanh Toàn|vh|Hương Thủy (cách trung tâm khoảng 8 km)|1|b|3|0|Cầu gỗ mái ngói cổ ở làng quê.|
+hue|Làng hương Thủy Xuân|ck|Ngoại ô phía nam|0.5|b|3|0|Làng làm hương với các bó hương nhiều màu để chụp ảnh.|
+hue|Làng cổ Phước Tích|vh|Phong Điền (cách trung tâm khoảng 40 km)|2|b|3|1|Làng cổ với nhà rường và nghề gốm.|
+hue|Phá Tam Giang|tn|Quảng Điền – Phú Vang|3|c|2|1|Đầm phá lớn, đẹp lúc hoàng hôn, có thể đi thuyền và ăn hải sản.|
+da_nang|Đỉnh Bàn Cờ|ck|Sơn Trà|1.5|s|3|0|Đỉnh núi trên bán đảo Sơn Trà, ngắm toàn cảnh thành phố.|Đường dốc, xe tay ga không nên lên.
+hoi_an|Làng rau Trà Quế|vh|Cẩm Hà|1.5|s|2|0|Làng rau truyền thống, có trải nghiệm làm nông và nấu ăn.|
+hoi_an|Hồ Phú Ninh|tn|Tam Kỳ (cách Hội An khoảng 60 km)|4|b|3|1|Hồ rộng với nhiều đảo.|
+hoi_an|Biển và làng bích họa Tam Thanh|bi|Tam Kỳ (cách Hội An khoảng 50 km)|3|c|3|1|Biển hoang sơ và ngôi làng có tranh vẽ trên tường.|
+quang_ngai|Rừng ngập mặn Bàu Cá Cái|tn|Bình Sơn|2|c|2|1|Rừng ngập mặn đẹp vào mùa thay lá, đi thuyền trong rừng.|
+quang_ngai|Thảo nguyên Bùi Hui|tn|Ba Tơ|24|n|3|1|Thảo nguyên cỏ trên cao, hợp cắm trại.|Nên đi theo nhóm và ngủ lại.
+kon_tum|Di tích Đăk Tô – Tân Cảnh|ls|Đăk Tô (cách TP Kon Tum khoảng 40 km)|1.5|b|3|1|Di tích chiến thắng Đăk Tô – Tân Cảnh.|
+kon_tum|Ngục Kon Tum|ls|Ven sông|1|b|2|0|Nơi giam giữ tù chính trị thời Pháp.|
+kon_tum|Cầu treo Kon Klor|ck|Ven sông|0.5|c|2|0|Cầu treo bắc qua sông Đăk Bla, cạnh làng và nhà rông.|
+kon_tum|Vườn quốc gia Chư Mom Ray|tn|Sa Thầy|7|n|3|1|Vườn quốc gia đa dạng sinh học.|
+kon_tum|Ngã ba Đông Dương (cột mốc ba biên giới Bờ Y)|ck|Ngọc Hồi (cách TP Kon Tum khoảng 80 km)|5|n|3|1|Cột mốc chung của Việt Nam, Lào và Campuchia.|Khu vực biên giới, mang theo giấy tờ tùy thân.
+quy_nhon|Cù Lao Xanh|bi|Nhơn Châu (đi tàu)|7|n|2|1|Đảo có ngọn hải đăng cổ, biển trong.|Tàu có thể ngừng khi biển động.
+quy_nhon|Trung Lương|bi|Phù Cát (cách Quy Nhơn khoảng 30 km)|3|c|3|1|Khu dã ngoại, cắm trại ven biển.|
+quy_nhon|Tháp Bánh Ít|ls|Tuy Phước (cách Quy Nhơn khoảng 20 km)|1|b|2|1|Cụm tháp Chăm cổ trên đồi.|
+quy_nhon|Khu du lịch Hầm Hô|tn|Tây Sơn|3|b|3|1|Khúc suối đá đẹp, đi thuyền ngắm cảnh.|
+gia_lai|Thác K50 (thác Hang Én)|tn|KBang (rừng Kon Chư Răng)|24|n|3|1|Thác lớn trong rừng sâu Kon Chư Răng.|Phải đi bộ đường rừng, cần người dẫn đường.
+gia_lai|Thác Phú Cường|tn|Chư Sê (cách Pleiku khoảng 45 km)|2|b|2|1|Thác đổ trên nền đá bazan.|
+gia_lai|Vườn quốc gia Kon Ka Kinh|tn|Mang Yang|7|n|3|1|Vườn quốc gia, vườn di sản ASEAN.|
+gia_lai|Chùa Minh Thành|tl|Trung tâm Pleiku|1|b|2|0|Ngôi chùa có kiến trúc nổi bật ở Pleiku.|
+gia_lai|Làng Gia Rai (nhà rông, cồng chiêng)|vh|Quanh Pleiku|1.5|b|2|1|Làng của người Gia Rai với nhà rông và văn hóa cồng chiêng.|
+nha_trang|Hòn Chồng|ck|Trung tâm|1|b|2|0|Bãi đá xếp chồng kỳ lạ bên biển.|
+nha_trang|Đảo Bình Ba|bi|Cam Ranh (cách khoảng 60 km)|7|n|3|1|Đảo trong vịnh Cam Ranh, nổi tiếng hải sản và biển đẹp.|Kiểm tra quy định ra đảo trước khi đi.
+nha_trang|Bãi Dài Cam Ranh|bi|Cam Lâm (cách khoảng 30 km)|3|c|3|1|Bãi cát dài với nhiều khu nghỉ dưỡng.|
+nha_trang|Biển Dốc Lết|bi|Ninh Hòa (cách khoảng 50 km)|4|b|3|1|Bãi biển nông, cát trắng.|
+nha_trang|Đảo Điệp Sơn|bi|Vạn Ninh (vịnh Vân Phong)|7|n|3|1|Con đường cát lộ ra giữa biển khi thủy triều thấp.|Xem lịch thủy triều trước khi đi.
+nha_trang|Vịnh Ninh Vân|bi|Ninh Hòa (đi thuyền)|24|n|3|1|Vịnh kín đáo, có khu nghỉ dưỡng cao cấp.|
+phan_rang|Vườn quốc gia Núi Chúa|tn|Vĩnh Hy|4|b|3|1|Rừng khô ven biển.|
+phan_rang|Hang Rái|ck|Vĩnh Hy|1.5|s|2|1|Bãi san hô cổ ven biển, đẹp lúc bình minh.|Đá trơn, chú ý sóng.
+phan_rang|Biển Ninh Chữ|bi|Ven biển|2|c|2|0|Bãi biển phẳng gần Phan Rang.|
+da_lat|Quảng trường Lâm Viên|ck|Trung tâm|0.5|b|3|0|Quảng trường bên hồ Xuân Hương ở trung tâm Đà Lạt.|
+da_lat|Thác Pongour|tn|Đức Trọng (cách khoảng 45 km)|3|b|3|1|Thác lớn nhiều bậc đá.|
+da_lat|Thác Dambri|tn|Bảo Lộc (cách khoảng 110 km)|3|b|3|1|Thác lớn hùng vĩ gần Bảo Lộc.|
+mui_ne|Chùa Cổ Thạch, bãi đá bảy màu|tl|Tuy Phong (cách Phan Thiết khoảng 90 km)|3|b|3|1|Ngôi chùa cổ trên đồi đá và bãi đá nhiều màu ven biển.|
+mui_ne|Đảo Phú Quý|bi|Ngoài khơi Phan Thiết|48|n|2|1|Đảo xa còn hoang sơ.|Đi tàu từ Phan Thiết, phụ thuộc thời tiết; nên đi 2 đến 3 ngày.
+buon_ma_thuot|Thác Dray Knao|tn|M'Đrắk (cách Buôn Ma Thuột khoảng 90 km)|3|b|3|1|Thác đẹp trong rừng.|
+buon_ma_thuot|Nhà đày Buôn Ma Thuột|ls|Trung tâm|1|b|2|0|Di tích nhà tù thời Pháp.|
+buon_ma_thuot|Buôn Akô Dhông|vh|Trung tâm|1.5|c|2|0|Buôn của người Ê Đê với nhà dài ngay trong phố, có quán cà phê.|
+phu_yen|Bãi Xép|bi|Phía bắc (Tuy An)|1.5|c|2|1|Bãi cỏ và ghềnh đá ven biển, từng là bối cảnh phim.|
+phu_yen|Đầm Cù Mông|tn|Sông Cầu|2|b|3|1|Đầm nước yên ả, nuôi hải sản.|
+phu_yen|Hòn Yến|bi|Phía bắc (Tuy An)|1.5|s|2|1|Rạn san hô lộ ra khi triều xuống.|Không giẫm lên san hô; xem lịch thủy triều trước khi đi.
+dong_nai|Đảo Ó – Đồng Trường|gt|Vĩnh Cửu (cách Biên Hòa khoảng 35 km)|4|b|3|1|Khu du lịch trên hồ Trị An, cắm trại và chèo thuyền.|
+dong_nai|Cù lao Phố|ls|Biên Hòa (cách trung tâm khoảng 3 km)|1.5|b|3|0|Thương cảng xưa trên sông Đồng Nai, còn nhiều đình chùa cổ.|
+dong_nai|Thác Mai|tn|Định Quán (cách Biên Hòa khoảng 90 km)|4|b|3|1|Thác ghềnh trong rừng, hợp dã ngoại cuối tuần.|
+binh_phuoc|Thác Đứng|tn|Bù Đăng|1.5|b|2|1|Thác với vách đá dựng giữa rừng.|
+tp_hcm|Chùa Ngọc Hoàng|tl|Quận 1|0.5|b|3|0|Ngôi chùa cổ kiểu Hoa.|
+tp_hcm|Thảo Cầm Viên Sài Gòn|gt|Quận 1|2|s|3|0|Vườn thú và vườn cây lâu đời giữa trung tâm, hợp gia đình có trẻ nhỏ.|
+tp_hcm|Khu du lịch Suối Tiên|gt|Thủ Đức|5|n|3|1|Công viên giải trí theo chủ đề văn hóa dân gian.|
+tp_hcm|Rừng ngập mặn Cần Giờ (đảo Khỉ)|tn|Cần Giờ (cách trung tâm khoảng 50 km)|6|n|3|1|Rừng ngập mặn và đảo khỉ.|Giữ chắc đồ đạc vì khỉ hay giật đồ.
+vung_tau|Biển Long Hải|bi|Long Hải (cách khoảng 15 km)|3|c|3|1|Bãi biển yên tĩnh, hải sản rẻ.|
+vung_tau|Suối khoáng nóng Bình Châu|gt|Xuyên Mộc, gần Hồ Tràm (cách Vũng Tàu khoảng 60 km)|4|b|3|1|Khu nghỉ dưỡng với suối khoáng nóng.|
+binh_duong|Chùa Bà Thiên Hậu Bình Dương|tl|Trung tâm Thủ Dầu Một|0.5|b|2|0|Ngôi chùa người Hoa có lễ rước lớn vào rằm tháng Giêng.|Rất đông dịp lễ.
+tay_ninh|Thung lũng Ma Thiên Lãnh|tn|Ngoại ô|2|b|2|0|Thung lũng suối đá dưới núi Bà Đen.|
+tay_ninh|Khu di tích Trung ương Cục miền Nam|ls|Tân Biên|2|b|3|1|Căn cứ kháng chiến trong rừng.|
+tay_ninh|Tháp Bình Thạnh|ls|Trảng Bàng|1|b|3|1|Tháp cổ còn khá nguyên vẹn.|
+tay_ninh|Cửa khẩu Mộc Bài|ms|Bến Cầu|1.5|b|3|1|Cửa khẩu sang Campuchia.|Mang giấy tờ tùy thân; muốn qua biên giới phải làm thủ tục tại cửa khẩu.
+long_an|Khu đất ngập nước Láng Sen|tn|Tân Hưng (vùng Đồng Tháp Mười)|3|s|2|1|Khu bảo tồn đất ngập nước với sen và nhiều loài chim.|
+long_an|Nhà Trăm Cột|ls|Cần Đước|1|b|2|1|Ngôi nhà cổ chạm khắc gỗ tinh xảo.|
+can_tho|Chùa Ông Cần Thơ|tl|Ninh Kiều|0.5|b|3|0|Hội quán của người Hoa gần bến Ninh Kiều.|
+can_tho|Cồn Sơn|vh|Bình Thủy|3.5|s|2|0|Cồn trên sông Hậu làm du lịch cộng đồng: làm bánh, xem cá lóc bay.|Nên liên hệ hộ dân trước khi đến.
+can_tho|Làng du lịch Mỹ Khánh|gt|Phong Điền|3|b|3|0|Làng du lịch với trò chơi và vườn cây kiểu miệt vườn.|
+can_tho|Vườn cò Bằng Lăng|tn|Thốt Nốt (cách trung tâm khoảng 45 km)|2|c|3|1|Vườn cò lớn, đẹp nhất khi đàn cò về tổ buổi chiều.|
+soc_trang|Chùa Chén Kiểu (chùa Sà Lôn)|tl|Mỹ Xuyên|1|b|2|1|Chùa Khmer ốp mảnh chén sứ.|
+soc_trang|Cù lao Dung|tn|Cù lao trên sông Hậu|4|b|3|1|Cù lao vườn cây và rừng bần ven biển.|
+vinh_long|Lò gạch Mang Thít|ck|Mang Thít|2|c|2|1|Vùng lò gạch đỏ cổ ven sông, được gọi là vương quốc lò gạch.|
+vinh_long|Văn Thánh Miếu Vĩnh Long|ls|Trung tâm|0.5|b|3|0|Nơi tôn vinh đạo học.|
+ben_tre|Làng cây giống, hoa kiểng Cái Mơn|vh|Chợ Lách|2|b|2|1|Làng cây giống và hoa kiểng, nhộn nhịp dịp gần Tết.|
+ben_tre|Sân chim Vàm Hồ|tn|Ba Tri|2|c|3|1|Rừng chà là có nhiều chim cò.|
+ben_tre|Khu lưu niệm Nguyễn Đình Chiểu|ls|Ba Tri|1|b|3|1|Mộ và đền thờ nhà thơ Nguyễn Đình Chiểu.|
+tra_vinh|Cồn Chim|vh|Châu Thành (trên sông Cổ Chiên)|3|b|2|1|Cồn làm du lịch xanh, trải nghiệm sống như người dân.|Nên đặt trước với các hộ dân.
+dong_thap|Khu di tích Xẻo Quít|ls|Cao Lãnh (cách TP Cao Lãnh khoảng 30 km)|2|b|2|1|Căn cứ kháng chiến trong rừng tràm, đi xuồng len lỏi dưới tán rừng.|
+dong_thap|Vườn quýt hồng Lai Vung|ck|Lai Vung|1.5|b|2|1|Vườn quýt hồng chín dịp Tết.|
+my_tho|Cù lao Thới Sơn|vh|Sông Tiền|3|s|2|0|Cù lao vườn trái cây, đi xuồng trong rạch.|
+my_tho|Chợ Mỹ Tho|ms|Trung tâm|1|s|3|0|Chợ đầu mối sầm uất ven sông.|
+my_tho|Biển Tân Thành|bi|Gò Công|3|c|3|1|Bãi biển cát đen, nhiều nghêu.|
+chau_doc|Núi Cấm|tl|Bảy Núi (cách Châu Đốc khoảng 35 km)|5|n|2|1|Đỉnh cao nhất vùng Bảy Núi, có tượng Phật lớn; đi cáp treo hoặc xe.|
+chau_doc|Chùa Tà Pạ|tl|Tri Tôn|1|b|3|1|Chùa Khmer trên đồi, gần hồ Tà Pạ.|
+chau_doc|Hồ Latina|ck|Bảy Núi (cách Châu Đốc khoảng 35 km)|0.5|b|3|1|Hồ nước xanh ở mỏ đá cũ.|Vách đá sâu, không xuống tắm.
+chau_doc|Cánh đồng thốt nốt Bảy Núi|ck|Tịnh Biên|1|c|2|1|Cánh đồng với hàng cây thốt nốt, biểu tượng vùng Bảy Núi.|
+chau_doc|Khu di tích Óc Eo|ls|Thoại Sơn (cách Châu Đốc khoảng 60 km)|2|b|3|1|Di tích nền văn hóa Óc Eo cổ.|
+ha_tien|Quần đảo Hải Tặc|bi|Ngoài khơi Hà Tiên|24|n|2|1|Quần đảo nước trong, còn hoang sơ.|Đi tàu từ Hà Tiên, nên ngủ lại; tàu phụ thuộc thời tiết.
+ha_tien|Hòn Phụ Tử|ck|Kiên Lương (cách Hà Tiên khoảng 30 km)|2|b|3|1|Cụm đá biểu tượng của vùng Kiên Lương, cạnh chùa Hang.|
+rach_gia|Hòn Sơn|bi|Kiên Hải (đi tàu từ Rạch Giá)|24|n|2|1|Đảo yên bình, có hàng dừa nghiêng.|Nên ngủ lại; tàu phụ thuộc thời tiết.
+rach_gia|Vườn quốc gia U Minh Thượng|tn|U Minh Thượng (cách Rạch Giá khoảng 60 km)|5|n|2|1|Rừng tràm trên đất than bùn, đi xuồng ngắm chim.|
+ca_mau|Rừng đước Năm Căn|tn|Năm Căn|3|b|2|1|Rừng ngập mặn, đi vỏ lãi theo các kênh rạch.|
+ca_mau|Đầm Thị Tường|tn|Cái Nước – Phú Tân|3|c|3|1|Đầm nước rộng, ăn hải sản ở nhà chòi trên đầm.|
+ca_mau|Hòn Đá Bạc|tn|Trần Văn Thời|3|b|2|1|Cụm đảo đá gần bờ, có cầu đi bộ ra đảo.|
+ca_mau|Hòn Khoai|tn|Ngoài khơi Ngọc Hiển|24|n|3|1|Đảo rừng có ngọn hải đăng cổ.|Hỏi quy định và lịch tàu ra đảo trước khi đi.
+bac_lieu|Quảng trường Hùng Vương (Cao Văn Lầu)|ck|TP Bạc Liêu|1|t|3|0|Quảng trường trung tâm có biểu tượng đàn kìm, tôn vinh đờn ca tài tử.|
+bac_lieu|Chùa Xiêm Cán|tl|Ven biển (cách trung tâm khoảng 12 km)|1|b|2|1|Ngôi chùa Khmer lớn.|
+bac_lieu|Quan Âm Phật Đài (Phật Bà Nam Hải)|tl|Ven biển Nhà Mát (cách trung tâm khoảng 10 km)|1|b|3|1|Khu tâm linh có tượng Quan Âm hướng biển.|
+bac_lieu|Vườn nhãn cổ Bạc Liêu|tn|Ven biển (cách trung tâm khoảng 6 km)|1|b|3|1|Vườn nhãn trăm tuổi ven biển.|

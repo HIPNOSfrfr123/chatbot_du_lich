@@ -56,3 +56,12 @@ GROUP BY d.quoc_gia ORDER BY so_co_so DESC LIMIT 10;
 SELECT n.nguon_id, n.ten AS nguon, n.giay_phep, COUNT(*) AS so_dia_diem, SUM(dd.nguon_url IS NOT NULL) AS co_duong_dan
 FROM dia_diem dd JOIN nguon_du_lieu n ON n.nguon_id = dd.nguon_id
 GROUP BY n.nguon_id ORDER BY n.nguon_id;
+
+-- Q12. 34 tỉnh, thành sau sáp nhập kèm tỉnh cũ gộp vào và các điểm đến thuộc tỉnh
+SELECT t.ten, t.gom_tinh_cu, GROUP_CONCAT(d.ten, ', ') AS diem_den
+FROM tinh_thanh t LEFT JOIN tinh_thanh_diem_den x ON x.tinh_id = t.tinh_id LEFT JOIN diem_den d ON d.diem_den_id = x.diem_den_id
+GROUP BY t.tinh_id ORDER BY t.tinh_id;
+
+-- Q13. Số địa điểm theo nguồn (nguồn 6: cẩm nang 34 tỉnh thành, chưa kiểm chứng từng điểm)
+SELECT n.nguon_id, n.ten, COUNT(*) AS so_dia_diem
+FROM dia_diem a JOIN nguon_du_lieu n ON n.nguon_id = a.nguon_id GROUP BY n.nguon_id, n.ten;

@@ -7,8 +7,20 @@
     <RootNamespace>DuLichChatbot</RootNamespace>
   </PropertyGroup>
 
+  <!-- Bản gửi người khác: dotnet publish -p:GoiChiaSe=true (xem dong_goi.py) -->
+  <PropertyGroup Condition="'$(GoiChiaSe)' == 'true'">
+    <DefineConstants>$(DefineConstants);GOI_CHIA_SE</DefineConstants>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <!-- Bản e_sqlite3 2.1.10 đi kèm có lỗ hổng GHSA-2m69-gcr7-jv3q (NU1903): dùng bản đã vá -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
   </ItemGroup>
 
   <ItemGroup>

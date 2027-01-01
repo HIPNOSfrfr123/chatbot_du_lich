@@ -8,6 +8,11 @@ PRAGMA foreign_keys = ON;
 
 DROP VIEW IF EXISTS v_thang_nen_di;
 DROP TABLE IF EXISTS llm_usage;
+DROP TABLE IF EXISTS tinh_thanh_diem_den;
+DROP TABLE IF EXISTS tinh_thanh;
+DROP TABLE IF EXISTS vung_khi_hau;
+DROP TABLE IF EXISTS toa_do_diem_den;
+DROP TABLE IF EXISTS co_so_tham_khao;
 DROP TABLE IF EXISTS chat_messages;
 DROP TABLE IF EXISTS chat_sessions;
 DROP TABLE IF EXISTS tai_lieu;
@@ -110,11 +115,45 @@ CREATE TABLE ten_goi_khac (
 CREATE TABLE tai_lieu (
     tai_lieu_id      INTEGER PRIMARY KEY,
     diem_den_id      INTEGER REFERENCES diem_den(diem_den_id),
-    loai             TEXT NOT NULL CHECK (loai IN ('tong_quan','dia_diem','kinh_nghiem','am_thuc','luu_tru')),
+    loai             TEXT NOT NULL CHECK (loai IN ('tong_quan','dia_diem','kinh_nghiem','am_thuc','luu_tru','tinh_thanh')),
     tieu_de          TEXT NOT NULL,
     noi_dung         TEXT NOT NULL,
     nguon_id         INTEGER NOT NULL REFERENCES nguon_du_lieu(nguon_id),
     nguon_url        TEXT
+);
+
+-- 34 tỉnh, thành phố sau sáp nhập 01/07/2025 (Nghị quyết 202/2025/QH15); điểm đến vẫn tổ chức theo tên quen thuộc
+CREATE TABLE tinh_thanh (
+    tinh_id          INTEGER PRIMARY KEY,
+    ten              TEXT NOT NULL UNIQUE,
+    loai             TEXT NOT NULL CHECK (loai IN ('tinh','thanh_pho')),
+    gom_tinh_cu      TEXT,                              -- các tỉnh cũ gộp thêm, cách nhau dấu phẩy; trống nếu không sáp nhập
+    vung             TEXT NOT NULL,
+    dac_diem         TEXT NOT NULL,
+    khi_hau          TEXT NOT NULL,
+    diem_noi_bat     TEXT NOT NULL,
+    mon_nen_thu      TEXT NOT NULL,
+    nguon_id         INTEGER NOT NULL REFERENCES nguon_du_lieu(nguon_id)
+);
+-- Điểm đến nào thuộc tỉnh mới nào
+CREATE TABLE tinh_thanh_diem_den (
+    tinh_id          INTEGER NOT NULL REFERENCES tinh_thanh(tinh_id),
+    diem_den_id      INTEGER NOT NULL REFERENCES diem_den(diem_den_id),
+    PRIMARY KEY (tinh_id, diem_den_id),
+    UNIQUE (diem_den_id)
+);
+-- Tọa độ gần đúng của điểm đến trong nước: tìm điểm đến lân cận (khoảng cách đường chim bay)
+CREATE TABLE toa_do_diem_den (
+    diem_den_id      INTEGER PRIMARY KEY REFERENCES diem_den(diem_den_id),
+    vi_do            REAL NOT NULL CHECK (vi_do BETWEEN 8 AND 24),
+    kinh_do          REAL NOT NULL CHECK (kinh_do BETWEEN 102 AND 110)
+);
+-- Khí hậu chung và thời điểm nên đi của 7 vùng
+CREATE TABLE vung_khi_hau (
+    vung_id          INTEGER PRIMARY KEY,
+    ten              TEXT NOT NULL UNIQUE,
+    khi_hau          TEXT NOT NULL,
+    thoi_diem        TEXT NOT NULL
 );
 
 -- Nhật ký hội thoại (dùng lại từ tuần 3)

@@ -13,15 +13,28 @@ public static class AnswerGuard
         @"(?:\$\s?\d[\d.,]*|\d[\d.,]*\s?(?:(?-i:đ)\b(?!\.)|đồng|vnđ|vnd|usd|đô|\$|k\b|nghìn|ngàn|triệu|tr\b|baht|bạt|yên|yen|won|sgd|ringgit|rm\b|tệ))",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-    private static readonly Regex PriceField = new(@"(?:giá|giá vé|price)\s*:\s*([^;\)\]\n]*)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    // Trường giá kéo tới trường kế tiếp: trong giá có thể có dấu ";" và ngoặc ("standard 300,000; superior 500,000/810,000 dong")
+    private static readonly Regex PriceField = new(@"(?:giá|giá vé|price)\s*:\s*(.*?)(?=;\s*(?:điện thoại|giờ|web|website|địa chỉ|khu|cập nhật|email)\b|\(Wikivoyage|\]|\)\s*:|\n|$)",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex Number = new(@"\d[\d.,]*", RegexOptions.Compiled);
 
     // Khóa số của một giá: bỏ dấu phân cách, ví dụ "1.500.000đ" -> "1500000", "$10" và "10 USD" -> "10"
-    private static string Key(string s) => Regex.Replace(Number.Match(s).Value, @"[.,]", "").TrimStart('0');
+    // Số lẻ thập phân bỏ số 0 cuối để "USD7.50" khớp "7,5 USD"; "300k", "300 nghìn" đổi thành "300000" để khớp "300.000đ"
+    private static string Key(string s)
+    {
+        var n = Number.Match(s).Value.TrimEnd('.', ',');
+        if (Thousand.IsMatch(s) && !Regex.IsMatch(n, @"[.,]\d{3}") && QuestionParser.ToVnd(n, "k") is > 0 and var v) return v.ToString();
+        if (Regex.IsMatch(n, @"^\d+[.,]\d{1,2}$")) n = n.TrimEnd('0');
+        return Regex.Replace(n, @"[.,]", "").TrimStart('0');
+    }
+    private static readonly Regex Thousand = new(@"^\D*\d[\d.,]*\s?(?:k|nghìn|ngàn)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    // "300-500k dong", "690K dong" trong dữ liệu: thêm khóa đã nhân nghìn
+    private static readonly Regex KRange = new(@"(?<![\d.,])(\d{1,3})(?:\s?(?:k\s?)?[-–]\s?(\d{1,3}))?\s?k\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static IEnumerable<string> KKeys(string s) => KRange.Matches(s).SelectMany(m => new[] { m.Groups[1].Value, m.Groups[2].Value }).Where(x => x.Length > 0).Select(x => x.TrimStart('0') + "000");
 
     /// <summary>Các số tiền trong một đoạn: khóa số và nguyên văn.</summary>
     public static IEnumerable<(string Key, string Raw)> Prices(string s) => Money.Matches(s).Select(m => (Key(m.Value), m.Value.Trim()));
-    public static HashSet<string> NumberKeys(string s) => Number.Matches(s).Select(m => Key(m.Value)).ToHashSet();
+    public static HashSet<string> NumberKeys(string s) => Number.Matches(s).Select(m => Key(m.Value)).Concat(KKeys(s)).ToHashSet();
 
     private static List<string> Amounts(string s) =>
         Money.Matches(s).Select(m => Regex.Replace(m.Value.ToLowerInvariant(), @"\s+", "")).Distinct().ToList();
@@ -83,6 +96,7 @@ public static class AnswerGuard
         var ctxKeys = Amounts(context).Select(Key).ToHashSet();
         foreach (Match f in PriceField.Matches(context))
             foreach (Match n in Number.Matches(f.Groups[1].Value)) ctxKeys.Add(Key(n.Value));
+        foreach (Match f in PriceField.Matches(context)) ctxKeys.UnionWith(KKeys(f.Groups[1].Value));
         var problems = Prices(reply).Where(p => !ctxKeys.Contains(p.Key)).Select(p => (p.Raw, "giá " + p.Raw)).ToList();
 
         var ctxPhones = PhoneKeys(context).ToHashSet();

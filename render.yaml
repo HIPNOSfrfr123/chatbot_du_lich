@@ -1,0 +1,12 @@
+# Render Blueprint: bản web miễn phí. LLM_API_KEY nhập trên trang Render, không ghi vào đây.
+services:
+  - type: web
+    name: tro-ly-du-lich
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: web-v2
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_API_KEY
+        sync: false

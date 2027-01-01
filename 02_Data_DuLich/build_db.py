@@ -9,7 +9,7 @@ from loc_dien_thoai import loc as loc_dien_thoai
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "du_lich.db")
 TABLES = ["nguon_du_lieu", "diem_den", "dia_diem", "mon_an", "luu_tru", "thang_du_lich", "ten_goi_khac", "tai_lieu",
-          "co_so_tham_khao", "chat_sessions", "chat_messages"]
+          "co_so_tham_khao", "tinh_thanh", "tinh_thanh_diem_den", "toa_do_diem_den", "vung_khi_hau", "chat_sessions", "chat_messages"]
 
 
 def load(con, table):
@@ -60,8 +60,8 @@ def main():
     import re
     money = re.compile(r"\d[\d.,]*\s*(đ|đồng|vnđ|usd|\$|baht|yên|won|sgd|ringgit)\b", re.I)
     # Dòng lấy từ Wikivoyage bản 2026 (nguon_id 2, 4) chỉ được có giá khi kèm nhãn ngày "(Wikivoyage ..." trong ngoặc vuông.
-    sql = {("dia_diem", "mo_ta"): "SELECT mo_ta FROM dia_diem WHERE nguon_id = 1 OR (nguon_id IN (2, 4) AND mo_ta NOT LIKE '%(Wikivoyage%')",
-           ("tai_lieu", "noi_dung"): "SELECT noi_dung FROM tai_lieu WHERE nguon_id = 1 OR (nguon_id IN (2, 4) AND noi_dung NOT LIKE '%(Wikivoyage%')"}
+    sql = {("dia_diem", "mo_ta"): "SELECT mo_ta FROM dia_diem WHERE nguon_id IN (1, 6) OR (nguon_id IN (2, 4) AND mo_ta NOT LIKE '%(Wikivoyage%')",
+           ("tai_lieu", "noi_dung"): "SELECT noi_dung FROM tai_lieu WHERE nguon_id IN (1, 6) OR (nguon_id IN (2, 4) AND noi_dung NOT LIKE '%(Wikivoyage%')"}
     for table, col in [("dia_diem", "mo_ta"), ("dia_diem", "luu_y"), ("mon_an", "mo_ta"), ("luu_tru", "mo_ta"), ("tai_lieu", "noi_dung"), ("diem_den", "luu_y")]:
         rows = q(sql.get((table, col), f"SELECT {col} FROM {table} WHERE {col} IS NOT NULL"))
         hits = [r[0] for r in rows if r[0] and money.search(r[0])]
@@ -79,12 +79,19 @@ def main():
     bad = q("SELECT x.ten FROM dia_diem x JOIN nguon_du_lieu n ON n.nguon_id = x.nguon_id WHERE n.loai = 'giay_phep_mo' AND (x.nguon_url IS NULL OR x.nguon_url = '')")
     need(not bad, f"Địa điểm từ nguồn giấy phép mở thiếu nguon_url: {bad[:3]}")
 
+    # 34 tỉnh, thành phố sau sáp nhập: đủ 34, mọi điểm đến trong nước thuộc đúng một tỉnh
+    need(q("SELECT COUNT(*) FROM tinh_thanh")[0][0] == 34, "Bảng tinh_thanh không đủ 34 tỉnh, thành")
+    bad = q("SELECT ten FROM diem_den WHERE pham_vi = 'trong_nuoc' AND diem_den_id NOT IN (SELECT diem_den_id FROM tinh_thanh_diem_den)")
+    need(not bad, f"Điểm đến trong nước chưa gắn tỉnh mới: {bad}")
+    bad = q("SELECT ten FROM diem_den WHERE pham_vi = 'trong_nuoc' AND diem_den_id NOT IN (SELECT diem_den_id FROM toa_do_diem_den)")
+    need(not bad, f"Điểm đến trong nước chưa có tọa độ: {bad}")
+
     print("== Số dòng ==")
     total = 0
     for t in TABLES:
         n = q(f"SELECT COUNT(*) FROM {t}")[0][0]; total += n
-        print(f"  {t:16s} {n:5d}")
-    print(f"  {'TỔNG':16s} {total:5d}")
+        print(f"  {t:20s} {n:5d}")
+    print(f"  {'TỔNG':20s} {total:5d}")
     pv = q("SELECT pham_vi, COUNT(*) FROM diem_den GROUP BY pham_vi")
     print("== Điểm đến ==", ", ".join(f"{'trong nước' if p == 'trong_nuoc' else 'nước ngoài'}: {n}" for p, n in pv))
     print("== Theo nguồn ==", ", ".join(f"{t}: {n}" for t, n in q("SELECT n.ten, COUNT(*) FROM diem_den d JOIN nguon_du_lieu n USING (nguon_id) GROUP BY n.nguon_id")))

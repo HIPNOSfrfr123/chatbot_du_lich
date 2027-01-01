@@ -473,10 +473,9 @@ async function send(text, pickedLi) {
   try {
     const res = await req;
     let data = null, msg = null;
-    if (res.status === 429) msg = 'Bạn gửi quá nhanh. Chờ vài giây rồi gửi lại.';
-    else if (res.ok) data = await res.json();
+    if (res.ok) data = await res.json();
     else {
-      msg = 'Máy chủ báo lỗi. Gửi lại câu hỏi sau ít phút.';
+      msg = res.status === 429 ? 'Bạn gửi quá nhanh. Chờ vài giây rồi gửi lại.' : 'Máy chủ báo lỗi. Gửi lại câu hỏi sau ít phút.';
       try { const err = await res.json(); if (err.error) msg = err.error; } catch (_) {}
     }
     pending.stop();
@@ -485,7 +484,9 @@ async function send(text, pickedLi) {
     else failBot(pending.box, msg);
   } catch (_) {
     pending.stop();
-    failBot(pending.box, 'Không kết nối được tới máy chủ. Kiểm tra cửa sổ chạy chatbot (dotnet run) còn mở rồi gửi lại.');
+    failBot(pending.box, ['localhost', '127.0.0.1'].includes(location.hostname)
+      ? 'Không kết nối được tới máy chủ. Kiểm tra cửa sổ chạy chatbot còn mở rồi gửi lại.'
+      : 'Không kết nối được tới máy chủ. Kiểm tra mạng rồi gửi lại.');
   } finally {
     busy = false;
     sendBtn.disabled = false;

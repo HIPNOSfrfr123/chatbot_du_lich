@@ -77,7 +77,34 @@ public static class FactCheck
                     found.Add(new(i, m.Raw, $"giá {m.Raw} của {names} (dữ liệu ghi: {string.Join(" / ", prices.Select(x => x.Gia).Distinct())})"));
             }
         }
+        // Phép tính rõ ràng từ giá có trong dữ liệu ("2 vé × 150.000đ = 300.000đ", "tổng 250.000đ") không phải giá bịa
+        found.RemoveAll(p => IsArithmetic(lines, p, context));
         return found.DistinctBy(p => (p.Line, p.Raw)).ToList();
+    }
+
+    private static readonly Regex SumLine = new(@"tổng|cộng|hết|chênh|×|\bx\b|\*\s?\d|=|cho \d+ (?:người|bé|vé)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    /// <summary>Số tiền là tổng, hiệu hoặc bội số (theo số có ghi trong dòng) của các giá hợp lệ đã nêu ở dòng đó và 6 dòng trước.</summary>
+    private static bool IsArithmetic(string[] lines, Problem p, string context)
+    {
+        if (!p.Message.StartsWith("giá ") || !SumLine.IsMatch(lines[p.Line])) return false;
+        static long Value(string raw)
+        {
+            var m = Regex.Match(raw.ToLowerInvariant(), @"(\d+(?:[.,]\d+)*)\s*(\p{L}*)");
+            if (!m.Success) return 0;
+            var unit = m.Groups[2].Value switch { "triệu" or "tr" => "trieu", "nghìn" or "ngàn" or "k" => "k", _ => "d" };
+            return QuestionParser.ToVnd(m.Groups[1].Value, unit);
+        }
+        var target = Value(p.Raw);
+        if (target <= 0) return false;
+        var ok = AnswerGuard.NumberKeys(context);
+        var values = lines.Take(p.Line + 1).TakeLast(7).SelectMany(AnswerGuard.Prices).Where(x => ok.Contains(x.Key)).Select(x => Value(x.Raw)).Where(v => v > 0).Distinct().Take(5).ToList();
+        if (values.Count == 0) return false;
+        var factors = Regex.Matches(lines[p.Line], @"(?<![\d.,])\d{1,2}(?![\d.,]*\d|\s?(?:k|triệu|tr|nghìn|ngàn)\b)").Select(m => long.Parse(m.Value)).Where(x => x is > 0 and <= 30).Append(1).Distinct().ToList();
+        // Tổng có hệ số: mỗi giá nhân với một số có ghi trong dòng (hoặc không dùng)
+        var sums = new HashSet<long> { 0 };
+        foreach (var v in values) foreach (var x in sums.ToList()) foreach (var f in factors) sums.Add(x + v * f);
+        return sums.Contains(target) || values.Any(a => values.Any(b => a - b == target));
     }
 
     /// <summary>

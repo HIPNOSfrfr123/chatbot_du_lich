@@ -1,0 +1,611 @@
+{
+ "nguon": "Cẩm nang du lịch 34 tỉnh thành Việt Nam (file Word, 01/01/2027)",
+ "vung": [
+  {
+   "ten": "Trung du, miền núi phía Bắc",
+   "khi_hau": "Mát, đông lạnh, vùng cao có thể băng giá; mưa hè dễ sạt lở",
+   "thoi_diem": "Tháng 9–11 (lúa chín, hoa), tháng 12–3 (mận, đào)"
+  },
+  {
+   "ten": "Đồng bằng sông Hồng, Quảng Ninh",
+   "khi_hau": "Bốn mùa rõ, hè nóng ẩm, đông lạnh",
+   "thoi_diem": "Tháng 10–4; biển tháng 5–8"
+  },
+  {
+   "ten": "Bắc Trung Bộ",
+   "khi_hau": "Hè nóng, gió Lào; mưa bão tháng 9–11",
+   "thoi_diem": "Tháng 2–8"
+  },
+  {
+   "ten": "Nam Trung Bộ",
+   "khi_hau": "Nắng nhiều, mưa tập trung tháng 9–12",
+   "thoi_diem": "Tháng 2–8"
+  },
+  {
+   "ten": "Tây Nguyên, cao nguyên Lâm Đồng",
+   "khi_hau": "Mát, hai mùa mưa – khô",
+   "thoi_diem": "Tháng 11–4"
+  },
+  {
+   "ten": "Đông Nam Bộ",
+   "khi_hau": "Nóng quanh năm, hai mùa",
+   "thoi_diem": "Tháng 12–4"
+  },
+  {
+   "ten": "Đồng bằng sông Cửu Long",
+   "khi_hau": "Nóng ẩm, mùa nước nổi tháng 9–11",
+   "thoi_diem": "Tháng 12–4, hoặc mùa nước nổi"
+  }
+ ],
+ "tinh": [
+  {
+   "id": 1,
+   "ten": "Tuyên Quang",
+   "gom": [
+    "Hà Giang"
+   ],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Núi cao biên giới, cao nguyên đá Đồng Văn, sông Lô, sông Gâm.",
+   "khi_hau": "Mát, ẩm, đông lạnh. Đẹp nhất tháng 9–12 (lúa chín, hoa tam giác mạch).",
+   "diem_noi_bat": "Cao nguyên đá Đồng Văn, đèo Mã Pì Lèng, sông Nho Quế, cột cờ Lũng Cú, phố cổ Đồng Văn, Hoàng Su Phì, hồ Na Hang, Tân Trào.",
+   "mon": "Thắng cố, cháo ấu tẩu, bánh cuốn chan canh, xôi ngũ sắc, cam sành.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "tuyen_quang",
+    "ha_giang"
+   ]
+  },
+  {
+   "id": 2,
+   "ten": "Cao Bằng",
+   "gom": [],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Vùng núi đá vôi giáp Trung Quốc, công viên địa chất toàn cầu Non Nước Cao Bằng.",
+   "khi_hau": "Mát, đông lạnh. Nên đi tháng 8–10 (thác đầy nước).",
+   "diem_noi_bat": "Thác Bản Giốc, động Ngườm Ngao, Pác Bó, suối Lê Nin, núi Mắt Thần, hồ Thang Hen, làng đá Khuổi Ky.",
+   "mon": "Bánh cuốn canh xương, phở chua, vịt quay 7 vị, hạt dẻ Trùng Khánh, bánh coóng phù.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "cao_bang"
+   ]
+  },
+  {
+   "id": 3,
+   "ten": "Lạng Sơn",
+   "gom": [],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Cửa ngõ biên giới Đông Bắc, núi đá vôi xen thung lũng.",
+   "khi_hau": "Đông lạnh, Mẫu Sơn có thể băng giá. Nên đi tháng 9–3.",
+   "diem_noi_bat": "Mẫu Sơn, động Tam Thanh, nàng Tô Thị, chợ Đông Kinh, ải Chi Lăng, thung lũng Bắc Sơn, Hữu Liên.",
+   "mon": "Vịt quay lá mắc mật, khâu nhục, phở chua, bánh áp chao, na Chi Lăng.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "lang_son"
+   ]
+  },
+  {
+   "id": 4,
+   "ten": "Thái Nguyên",
+   "gom": [
+    "Bắc Kạn"
+   ],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Xứ chè trung du, hồ trên núi, hệ thống di tích ATK.",
+   "khi_hau": "Ôn hòa hơn vùng cao. Nên đi tháng 9–4.",
+   "diem_noi_bat": "Đồi chè Tân Cương, hồ Núi Cốc, hồ Ba Bể, động Puông, thác Đầu Đẳng, ATK Định Hoá, ATK Chợ Đồn.",
+   "mon": "Trà Tân Cương, cơm lam, bánh chưng Bờ Đậu, miến dong, tôm chua Ba Bể.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "thai_nguyen",
+    "bac_kan"
+   ]
+  },
+  {
+   "id": 5,
+   "ten": "Lào Cai",
+   "gom": [
+    "Yên Bái"
+   ],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Dãy Hoàng Liên Sơn, ruộng bậc thang, chợ phiên vùng cao.",
+   "khi_hau": "Sa Pa mát lạnh quanh năm. Nên đi tháng 9–10 (lúa chín) hoặc 3–5.",
+   "diem_noi_bat": "Sa Pa, Fansipan, đèo Ô Quy Hồ, Y Tý, chợ Bắc Hà, chợ Cán Cấu, Mù Cang Chải, Tú Lệ, Suối Giàng, hồ Thác Bà.",
+   "mon": "Thắng cố, cá hồi Sa Pa, lợn cắp nách, cốm Tú Lệ, xôi nếp Tú Lệ.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "sa_pa",
+    "yen_bai"
+   ]
+  },
+  {
+   "id": 6,
+   "ten": "Lai Châu",
+   "gom": [],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Núi cao, còn hoang sơ, nhiều đỉnh leo núi.",
+   "khi_hau": "Khí hậu Tây Bắc. Đẹp nhất tháng 9–10.",
+   "diem_noi_bat": "Bản Sin Suối Hồ, đèo Ô Quy Hồ, cầu kính Rồng Mây, đỉnh Pu Ta Leng, Bạch Mộc Lương Tử, cao nguyên Sìn Hồ.",
+   "mon": "Cá bống vùi tro, lợn cắp nách, rêu đá nướng, xôi tím, thảo quả pha mật ong.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "lai_chau"
+   ]
+  },
+  {
+   "id": 7,
+   "ten": "Điện Biên",
+   "gom": [],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Lòng chảo Mường Thanh, di sản lịch sử 1954, giáp Lào và Trung Quốc.",
+   "khi_hau": "Mát, đông khô lạnh. Nên đi tháng 3 (hoa ban) hoặc 9–12.",
+   "diem_noi_bat": "Đồi A1, bảo tàng Chiến thắng, hầm Đờ Cát, Mường Phăng, đèo Pha Đin, hồ Pá Khoang, A Pa Chải.",
+   "mon": "Gạo tám Điện Biên, gà đen, cá nướng pa pỉnh tộp, nộm rau ban, chè tuyết shan Tủa Chùa.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "dien_bien_phu"
+   ]
+  },
+  {
+   "id": 8,
+   "ten": "Sơn La",
+   "gom": [],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Cao nguyên Mộc Châu, sông Đà, nhiều đồi chè và vườn mận.",
+   "khi_hau": "Mộc Châu mát quanh năm. Nên đi tháng 1–2 (mận, đào), 10–11 (dã quỳ, cải trắng).",
+   "diem_noi_bat": "Đồi chè Mộc Châu, thác Dải Yếm, rừng thông Bản Áng, Tà Xùa, Ngọc Chiến, nhà tù Sơn La, lòng hồ Quỳnh Nhai.",
+   "mon": "Bê chao, sữa Mộc Châu, thịt trâu gác bếp, nậm pịa, mận hậu.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "moc_chau"
+   ]
+  },
+  {
+   "id": 9,
+   "ten": "Phú Thọ",
+   "gom": [
+    "Vĩnh Phúc",
+    "Hòa Bình"
+   ],
+   "vung": "Trung du và miền núi phía Bắc",
+   "dac_diem": "Đất Tổ Hùng Vương, trải từ đồi trung du đến núi Tam Đảo và hồ sông Đà.",
+   "khi_hau": "Bốn mùa; Tam Đảo mát. Nên đi tháng 3 âm lịch (Giỗ Tổ) hoặc thu.",
+   "diem_noi_bat": "Đền Hùng, Xuân Sơn, đồi chè Long Cốc, Tam Đảo, Tây Thiên, hồ Đại Lải, Mai Châu, hồ Hòa Bình, suối khoáng Kim Bôi.",
+   "mon": "Thịt chua Thanh Sơn, bánh tai, cọ ỏm, su su Tam Đảo, cơm lam và cá sông Đà.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "phu_tho",
+    "tam_dao",
+    "mai_chau"
+   ]
+  },
+  {
+   "id": 10,
+   "ten": "Hà Nội",
+   "gom": [],
+   "vung": "Đồng bằng sông Hồng",
+   "dac_diem": "Thủ đô bên sông Hồng, nghìn năm văn hiến, nhiều hồ và làng nghề.",
+   "khi_hau": "Bốn mùa, đẹp nhất thu (9–11) và xuân (3–4).",
+   "diem_noi_bat": "Hồ Gươm, phố cổ, Văn Miếu, Hoàng thành Thăng Long, Lăng Bác, Hồ Tây, Bát Tràng, làng cổ Đường Lâm, Ba Vì, chùa Hương.",
+   "mon": "Phở, bún chả, chả cá Lã Vọng, bún thang, cốm Vòng, cà phê trứng.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "ha_noi"
+   ]
+  },
+  {
+   "id": 11,
+   "ten": "Hải Phòng",
+   "gom": [
+    "Hải Dương"
+   ],
+   "vung": "Đồng bằng sông Hồng",
+   "dac_diem": "Thành phố cảng, có đảo Cát Bà, di tích xứ Đông.",
+   "khi_hau": "Biển đẹp tháng 5–8; food tour, di tích tháng 10–4.",
+   "diem_noi_bat": "Cát Bà, vịnh Lan Hạ, Đồ Sơn, Nhà hát lớn, Tràng Kênh, Côn Sơn – Kiếp Bạc, làng cò Chi Lăng Nam, đảo Bạch Long Vĩ.",
+   "mon": "Bánh đa cua, nem cua bể, bánh mì cay, giá bể, bánh đậu xanh, vải thiều Thanh Hà.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "hai_phong",
+    "cat_ba",
+    "hai_duong"
+   ]
+  },
+  {
+   "id": 12,
+   "ten": "Quảng Ninh",
+   "gom": [],
+   "vung": "Đồng bằng sông Hồng",
+   "dac_diem": "Vịnh đảo đá vôi, núi Yên Tử, biên giới Móng Cái.",
+   "khi_hau": "Hè tắm biển (4–8), thu trời trong; đầu năm đi lễ Yên Tử.",
+   "diem_noi_bat": "Vịnh Hạ Long, Bái Tử Long, Cô Tô, Quan Lạn, Yên Tử, Bảo tàng Quảng Ninh, Bãi Cháy, Bình Liêu, Trà Cổ.",
+   "mon": "Chả mực, sá sùng, bún bề bề, ngán, gà đồi Tiên Yên.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "ha_long",
+    "co_to"
+   ]
+  },
+  {
+   "id": 13,
+   "ten": "Bắc Ninh",
+   "gom": [
+    "Bắc Giang"
+   ],
+   "vung": "Đồng bằng sông Hồng",
+   "dac_diem": "Cái nôi quan họ Kinh Bắc, thêm vùng đồi núi Bắc Giang.",
+   "khi_hau": "Nên đi tháng 1–3 âm lịch (hội Lim, lễ hội) hoặc tháng 6 (vải thiều).",
+   "diem_noi_bat": "Chùa Phật Tích, chùa Dâu, chùa Bút Tháp, đền Đô, làng gốm Phù Lãng, tranh Đông Hồ, Tây Yên Tử, vườn vải Lục Ngạn, Suối Mỡ.",
+   "mon": "Bánh phu thê Đình Bảng, nem Bùi, mỳ Chũ, gà đồi Yên Thế, rượu làng Vân.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "bac_ninh",
+    "bac_giang"
+   ]
+  },
+  {
+   "id": 14,
+   "ten": "Hưng Yên",
+   "gom": [
+    "Thái Bình"
+   ],
+   "vung": "Đồng bằng sông Hồng",
+   "dac_diem": "Đồng bằng giữa sông Hồng, giáp biển ở phía Thái Bình, làng quê yên bình.",
+   "khi_hau": "Nên đi tháng 7–8 (nhãn lồng) hoặc lễ hội đầu xuân.",
+   "diem_noi_bat": "Phố Hiến, đền Mẫu, đền Chử Đồng Tử, làng Nôm, chùa Keo, biển Đồng Châu, Cồn Vành, đền Trần Thái Bình.",
+   "mon": "Nhãn lồng, tương Bần, bún thang lươn, bánh cáy, canh cá Quỳnh Côi.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "hung_yen",
+    "thai_binh"
+   ]
+  },
+  {
+   "id": 15,
+   "ten": "Ninh Bình",
+   "gom": [
+    "Hà Nam",
+    "Nam Định"
+   ],
+   "vung": "Đồng bằng sông Hồng",
+   "dac_diem": "Núi đá vôi xen sông nước, cố đô Hoa Lư, bờ biển Nam Định.",
+   "khi_hau": "Đẹp tháng 1–3 (lễ hội) và cuối tháng 5 – đầu 6 (lúa Tam Cốc).",
+   "diem_noi_bat": "Tràng An, Tam Cốc – Bích Động, Hang Múa, cố đô Hoa Lư, Bái Đính, Cúc Phương, Vân Long, Tam Chúc, chùa Phổ Minh, đền Trần, nhà thờ Phát Diệm.",
+   "mon": "Thịt dê núi, cơm cháy, phở bò Nam Định, bún cá rô đồng, cá kho làng Vũ Đại.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "ninh_binh",
+    "ha_nam",
+    "nam_dinh"
+   ]
+  },
+  {
+   "id": 16,
+   "ten": "Thanh Hóa",
+   "gom": [],
+   "vung": "Bắc Trung Bộ",
+   "dac_diem": "Đủ biển, đồng bằng, núi; đất phát tích nhiều triều đại.",
+   "khi_hau": "Biển tháng 4–8; Pù Luông đẹp tháng 5–6 và 9–10.",
+   "diem_noi_bat": "Sầm Sơn, Hải Tiến, Pù Luông, thành Nhà Hồ, Lam Kinh, suối cá Cẩm Lương, Bến En.",
+   "mon": "Nem chua, chả tôm, bánh cuốn, bánh gai Tứ Trụ, chè lam Phủ Quảng.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "thanh_hoa",
+    "sam_son",
+    "pu_luong"
+   ]
+  },
+  {
+   "id": 17,
+   "ten": "Nghệ An",
+   "gom": [],
+   "vung": "Bắc Trung Bộ",
+   "dac_diem": "Tỉnh rộng, quê Bác, rừng nguyên sinh phía tây.",
+   "khi_hau": "Hè rất nóng, gió Lào. Biển tháng 5–7; núi tháng 10–12.",
+   "diem_noi_bat": "Kim Liên, Cửa Lò, Pù Mát, thác Khe Kèm, đồi chè Thanh Chương, Truông Bồn, Mường Lống.",
+   "mon": "Súp lươn, cháo lươn, bánh mướt, nhút Thanh Chương, cam Vinh.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "nghe_an"
+   ]
+  },
+  {
+   "id": 18,
+   "ten": "Hà Tĩnh",
+   "gom": [],
+   "vung": "Bắc Trung Bộ",
+   "dac_diem": "Nằm giữa dãy Trường Sơn và biển, quê Nguyễn Du.",
+   "khi_hau": "Nên đi tháng 4–7; tránh mùa bão lũ tháng 9–11.",
+   "diem_noi_bat": "Biển Thiên Cầm, Ngã ba Đồng Lộc, khu lưu niệm Nguyễn Du, chùa Hương Tích, hồ Kẻ Gỗ, Vũ Quang.",
+   "mon": "Kẹo cu đơ, ram bánh mướt, hến sông La, bưởi Phúc Trạch, mực nhảy Vũng Áng.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "ha_tinh"
+   ]
+  },
+  {
+   "id": 19,
+   "ten": "Quảng Trị",
+   "gom": [
+    "Quảng Bình"
+   ],
+   "vung": "Bắc Trung Bộ",
+   "dac_diem": "Vương quốc hang động, bờ biển dài và di tích chiến tranh.",
+   "khi_hau": "Nên đi tháng 3–8; mùa mưa lũ nhiều hang đóng.",
+   "diem_noi_bat": "Phong Nha – Kẻ Bàng, động Thiên Đường, Sơn Đoòng, biển Nhật Lệ, cồn cát Quang Phú, Thành cổ Quảng Trị, địa đạo Vịnh Mốc, cầu Hiền Lương, Cửa Tùng, đảo Cồn Cỏ.",
+   "mon": "Cháo canh, bánh bột lọc, khoai deo, cháo vạt giường, thịt trâu lá trơng.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "quang_tri",
+    "phong_nha"
+   ]
+  },
+  {
+   "id": 20,
+   "ten": "Huế",
+   "gom": [],
+   "vung": "Bắc Trung Bộ",
+   "dac_diem": "Cố đô bên sông Hương, di sản cung đình, đầm phá Tam Giang.",
+   "khi_hau": "Mưa nhiều tháng 9–12. Nên đi tháng 1–4.",
+   "diem_noi_bat": "Quần thể di tích Cố đô, lăng Tự Đức, Khải Định, Minh Mạng, chùa Thiên Mụ, phá Tam Giang, Lăng Cô, Bạch Mã.",
+   "mon": "Bún bò Huế, cơm hến, bánh bèo – nậm – lọc, chè Huế, mè xửng.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "hue",
+    "lang_co"
+   ]
+  },
+  {
+   "id": 21,
+   "ten": "Đà Nẵng",
+   "gom": [
+    "Quảng Nam"
+   ],
+   "vung": "Nam Trung Bộ và Tây Nguyên",
+   "dac_diem": "Thành phố biển, có hai di sản Hội An và Mỹ Sơn, núi Bà Nà.",
+   "khi_hau": "Nên đi tháng 2–8; mưa bão tháng 10–12.",
+   "diem_noi_bat": "Mỹ Khê, Bà Nà, Sơn Trà, Ngũ Hành Sơn, cầu Rồng, phố cổ Hội An, thánh địa Mỹ Sơn, Cù Lao Chàm, đèo Hải Vân.",
+   "mon": "Mì Quảng, bánh tráng cuốn thịt heo, cao lầu, cơm gà Hội An, bánh xèo.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "da_nang",
+    "hoi_an"
+   ]
+  },
+  {
+   "id": 22,
+   "ten": "Quảng Ngãi",
+   "gom": [
+    "Kon Tum"
+   ],
+   "vung": "Nam Trung Bộ và Tây Nguyên",
+   "dac_diem": "Nối biển đảo Lý Sơn với rừng núi Măng Đen.",
+   "khi_hau": "Lý Sơn tháng 4–8; Măng Đen mát, mùa khô tháng 12–4.",
+   "diem_noi_bat": "Đảo Lý Sơn, Măng Đen, khu chứng tích Sơn Mỹ, Đăk Tô, Ngục Kon Tum, Sa Huỳnh, nhà thờ gỗ Kon Tum, cầu treo Kon Klor.",
+   "mon": "Don, cá bống sông Trà, tỏi Lý Sơn, gỏi lá Kon Tum, gà nướng Măng Đen.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "quang_ngai",
+    "ly_son",
+    "kon_tum",
+    "mang_den"
+   ]
+  },
+  {
+   "id": 23,
+   "ten": "Gia Lai",
+   "gom": [
+    "Bình Định"
+   ],
+   "vung": "Nam Trung Bộ và Tây Nguyên",
+   "dac_diem": "Biển Quy Nhơn nối cao nguyên đất đỏ Pleiku; đăng cai Năm Du lịch quốc gia 2026.",
+   "khi_hau": "Quy Nhơn tháng 2–8; Pleiku tháng 11–4.",
+   "diem_noi_bat": "Kỳ Co, Eo Gió, Cù Lao Xanh, núi lửa Chư Đăng Ya, Biển Hồ, Kon Ka Kinh, tháp Chăm, bảo tàng Quang Trung.",
+   "mon": "Bánh xèo tôm nhảy, bún chả cá Quy Nhơn, nem chợ Huyện, phở khô Gia Lai, bò một nắng.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "gia_lai",
+    "quy_nhon"
+   ]
+  },
+  {
+   "id": 24,
+   "ten": "Khánh Hòa",
+   "gom": [
+    "Ninh Thuận"
+   ],
+   "vung": "Nam Trung Bộ và Tây Nguyên",
+   "dac_diem": "Vịnh biển đẹp, phía nam khô nóng bán khô hạn.",
+   "khi_hau": "Nắng gần như quanh năm; đẹp tháng 2–8.",
+   "diem_noi_bat": "Nha Trang, tháp Bà Ponagar, đảo Bình Ba, Cam Ranh, vịnh Ninh Vân, Vĩnh Hy, Phan Rang, Ninh Chữ, tháp Po Klong Garai.",
+   "mon": "Bún cá sứa, nem nướng Ninh Hòa, bánh căn, thịt cừu nướng, nho Ninh Thuận.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "nha_trang",
+    "phan_rang"
+   ]
+  },
+  {
+   "id": 25,
+   "ten": "Lâm Đồng",
+   "gom": [
+    "Đắk Nông",
+    "Bình Thuận"
+   ],
+   "vung": "Nam Trung Bộ và Tây Nguyên",
+   "dac_diem": "Có cả cao nguyên Đà Lạt, núi lửa Đắk Nông và biển Mũi Né.",
+   "khi_hau": "Đà Lạt mát, đẹp tháng 11–3; Mũi Né nắng, ít mưa.",
+   "diem_noi_bat": "Hồ Xuân Hương, Langbiang, hồ Tuyền Lâm, thác Pongour, hồ Tà Đùng, công viên địa chất Đắk Nông, đồi cát Mũi Né, đảo Phú Quý.",
+   "mon": "Bánh tráng nướng, lẩu gà lá é, atisô, lẩu thả, bánh canh chả cá Phan Thiết.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "da_lat",
+    "dak_nong",
+    "mui_ne"
+   ]
+  },
+  {
+   "id": 26,
+   "ten": "Đắk Lắk",
+   "gom": [
+    "Phú Yên"
+   ],
+   "vung": "Nam Trung Bộ và Tây Nguyên",
+   "dac_diem": "Thủ phủ cà phê nối với biển Tuy Hòa.",
+   "khi_hau": "Cao nguyên tháng 11–4; ven biển mưa tháng 9–12.",
+   "diem_noi_bat": "Buôn Đôn, thác Dray Nur, hồ Lắk, bảo tàng Thế giới Cà phê, Ghềnh Đá Đĩa, Mũi Điện, Bãi Xép, đầm Ô Loan.",
+   "mon": "Bún đỏ, cà phê Buôn Ma Thuột, gà nướng cơm lam, mắt cá ngừ đại dương, sò huyết đầm Ô Loan.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "buon_ma_thuot",
+    "phu_yen"
+   ]
+  },
+  {
+   "id": 27,
+   "ten": "Đồng Nai",
+   "gom": [
+    "Bình Phước"
+   ],
+   "vung": "Đông Nam Bộ",
+   "dac_diem": "Rừng, hồ và sông Đồng Nai, hợp du lịch sinh thái, nghỉ dưỡng.",
+   "khi_hau": "Nên đi mùa khô tháng 12–4.",
+   "diem_noi_bat": "Vườn quốc gia Cát Tiên, hồ Trị An, Văn miếu Trấn Biên, Bửu Long, cù lao Phố, Bù Gia Mập, núi Bà Rá.",
+   "mon": "Bưởi Tân Triều, gỏi cá Biên Hòa, lẩu lá khoai mì, hạt điều Bình Phước, sầu riêng Long Khánh.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "dong_nai",
+    "cat_tien",
+    "binh_phuoc"
+   ]
+  },
+  {
+   "id": 28,
+   "ten": "TP. Hồ Chí Minh",
+   "gom": [
+    "Bình Dương",
+    "Bà Rịa – Vũng Tàu"
+   ],
+   "vung": "Đông Nam Bộ",
+   "dac_diem": "Đô thị lớn nhất, nay có thêm biển và làng nghề, hơn 681 tài nguyên du lịch.",
+   "khi_hau": "Nóng quanh năm, mùa khô tháng 12–4.",
+   "diem_noi_bat": "Dinh Độc Lập, chợ Bến Thành, Bưu điện trung tâm, địa đạo Củ Chi, Cần Giờ, Vũng Tàu, Long Hải, Côn Đảo, Hồ Tràm, Đại Nam, gốm Lái Thiêu.",
+   "mon": "Cơm tấm, hủ tiếu, bánh mì, ốc, bánh khọt Vũng Tàu, lẩu cá đuối, măng cụt Lái Thiêu.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "tp_hcm",
+    "binh_duong",
+    "vung_tau",
+    "con_dao"
+   ]
+  },
+  {
+   "id": 29,
+   "ten": "Tây Ninh",
+   "gom": [
+    "Long An"
+   ],
+   "vung": "Đông Nam Bộ",
+   "dac_diem": "Cửa ngõ nối Đông Nam Bộ với đồng bằng, giáp Campuchia.",
+   "khi_hau": "Mùa khô tháng 12–4; lễ hội núi Bà đầu năm.",
+   "diem_noi_bat": "Núi Bà Đen, Tòa thánh Cao Đài, hồ Dầu Tiếng, Ma Thiên Lãnh, Lò Gò – Xa Mát, làng nổi Tân Lập.",
+   "mon": "Bánh tráng phơi sương Trảng Bàng, bánh canh Trảng Bàng, muối tôm, bò tơ, lạp xưởng Cần Đước.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "tay_ninh",
+    "long_an"
+   ]
+  },
+  {
+   "id": 30,
+   "ten": "Cần Thơ",
+   "gom": [
+    "Sóc Trăng",
+    "Hậu Giang"
+   ],
+   "vung": "Đồng bằng sông Cửu Long",
+   "dac_diem": "Trung tâm miền Tây, sông nước, văn hóa Kinh – Khmer – Hoa.",
+   "khi_hau": "Mùa trái cây tháng 6–8; mùa khô tháng 12–4.",
+   "diem_noi_bat": "Chợ nổi Cái Răng, bến Ninh Kiều, nhà cổ Bình Thủy, làng du lịch Mỹ Khánh, vườn cò Bằng Lăng, chùa Dơi, Lung Ngọc Hoàng.",
+   "mon": "Lẩu mắm, lẩu cá linh bông điên điển, bánh cống, bún nước lèo, bánh pía.",
+   "loai": "thanh_pho",
+   "ma_diem_den": [
+    "can_tho",
+    "soc_trang",
+    "hau_giang"
+   ]
+  },
+  {
+   "id": 31,
+   "ten": "Vĩnh Long",
+   "gom": [
+    "Bến Tre",
+    "Trà Vinh"
+   ],
+   "vung": "Đồng bằng sông Cửu Long",
+   "dac_diem": "Cù lao, miệt vườn, xứ dừa và chùa Khmer.",
+   "khi_hau": "Nóng ẩm; mùa trái cây tháng 5–8, ngày khô tháng 12–4.",
+   "diem_noi_bat": "Cù lao An Bình, lò gạch Mang Thít, vườn Cái Mơn, cồn Phụng, ao Bà Om, chùa Âng, biển Ba Động.",
+   "mon": "Cá tai tượng chiên xù, kẹo dừa, đuông dừa, bún suông, bưởi Năm Roi, dừa sáp.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "vinh_long",
+    "ben_tre",
+    "tra_vinh"
+   ]
+  },
+  {
+   "id": 32,
+   "ten": "Đồng Tháp",
+   "gom": [
+    "Tiền Giang"
+   ],
+   "vung": "Đồng bằng sông Cửu Long",
+   "dac_diem": "Đồng sen Đồng Tháp Mười, cù lao sông Tiền, biển Gò Công.",
+   "khi_hau": "Sen tháng 5–8; nước nổi tháng 9–11.",
+   "diem_noi_bat": "Tràm Chim, Gáo Giồng, làng hoa Sa Đéc, nhà cổ Huỳnh Thủy Lê, Xẻo Quít, cù lao Thới Sơn, chùa Vĩnh Tràng, chợ nổi Cái Bè.",
+   "mon": "Cá lóc nướng trui cuốn lá sen non, hủ tiếu Sa Đéc, hủ tiếu Mỹ Tho, nem Lai Vung, vú sữa Lò Rèn.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "dong_thap",
+    "my_tho"
+   ]
+  },
+  {
+   "id": 33,
+   "ten": "An Giang",
+   "gom": [
+    "Kiên Giang"
+   ],
+   "vung": "Đồng bằng sông Cửu Long",
+   "dac_diem": "Vùng Bảy Núi, biên giới, đảo Phú Quốc, được ví như Việt Nam thu nhỏ.",
+   "khi_hau": "Phú Quốc đẹp tháng 11–4; Trà Sư đẹp mùa nước nổi 9–11.",
+   "diem_noi_bat": "Miếu Bà Chúa Xứ, rừng tràm Trà Sư, núi Sam, núi Cấm, Phú Quốc, Hà Tiên, quần đảo Nam Du, Hòn Sơn.",
+   "mon": "Bún cá Châu Đốc, mắm Châu Đốc, gỏi cá trích, bún quậy, bò bảy món Núi Sam, thốt nốt.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "chau_doc",
+    "phu_quoc",
+    "ha_tien",
+    "rach_gia",
+    "nam_du"
+   ]
+  },
+  {
+   "id": 34,
+   "ten": "Cà Mau",
+   "gom": [
+    "Bạc Liêu"
+   ],
+   "vung": "Đồng bằng sông Cửu Long",
+   "dac_diem": "Cực Nam đất liền, rừng ngập mặn và rừng tràm.",
+   "khi_hau": "Mùa khô tháng 12–4.",
+   "diem_noi_bat": "Mũi Cà Mau, U Minh Hạ, nhà Công tử Bạc Liêu, quảng trường Cao Văn Lầu, vườn chim Bạc Liêu, nhà thờ Tắc Sậy, cánh đồng điện gió, Hòn Đá Bạc.",
+   "mon": "Cua Cà Mau, lẩu mắm U Minh, cá thòi lòi nướng, ba khía muối, bún bò cay Bạc Liêu.",
+   "loai": "tinh",
+   "ma_diem_den": [
+    "ca_mau",
+    "bac_lieu"
+   ]
+  }
+ ]
+}

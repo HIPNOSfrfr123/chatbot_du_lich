@@ -25,6 +25,9 @@ public sealed record AppSettings(
     string? AdminToken = null,   // mã quản trị cho /api/usage; để trống thì tắt endpoint
     string HistoryDbPath = "")   // file lịch sử trò chuyện
 {
+    /// <summary>Mô hình dự phòng (LLM_FALLBACK_MODELS, cách nhau dấu phẩy): dùng khi mô hình chính hết hạn mức (429), quá tải (5xx) hoặc không tồn tại (404).</summary>
+    public IReadOnlyList<string> FallbackModels { get; init; } = [];
+
     public static AppSettings Load(string contentRoot)
     {
         var apiKey = Env("LLM_API_KEY", "");
@@ -33,7 +36,7 @@ public sealed record AppSettings(
                 "Thiếu LLM_API_KEY. Hãy sao chép .env.example thành .env rồi điền API key (không commit file .env).");
 
         var dbPath = Path.GetFullPath(Env("DB_PATH", "../../02_Data_DuLich/du_lich.db"), contentRoot);
-        var defaultPrompt = Path.Combine(AppContext.BaseDirectory, "prompts", "system_prompt_v3.md");
+        var defaultPrompt = Path.Combine(AppContext.BaseDirectory, "prompts", "system_prompt_v4.md");
         var promptPath = Path.GetFullPath(Env("PROMPT_PATH", defaultPrompt), contentRoot);
 
         DateTime? nowOverride = null;
@@ -50,7 +53,7 @@ public sealed record AppSettings(
             BaseUrl: Env("LLM_BASE_URL", "https://api.openai.com/v1"),
             Model: Env("LLM_MODEL", "gpt-4o-mini"),
             Temperature: double.Parse(Env("LLM_TEMPERATURE", "0.3"), CultureInfo.InvariantCulture),
-            MaxTokens: int.Parse(Env("LLM_MAX_TOKENS", "500"), CultureInfo.InvariantCulture),
+            MaxTokens: int.Parse(Env("LLM_MAX_TOKENS", "2000"), CultureInfo.InvariantCulture),
             TimeoutSeconds: int.Parse(Env("LLM_TIMEOUT_SECONDS", "30"), CultureInfo.InvariantCulture),
             MaxTokensParam: Env("LLM_MAX_TOKENS_PARAM", "max_tokens"),
             SendTemperature: !string.Equals(Env("LLM_SEND_TEMPERATURE", "true"), "false", StringComparison.OrdinalIgnoreCase),
@@ -65,7 +68,10 @@ public sealed record AppSettings(
             PriceOutputPer1M: decimal.Parse(Env("LLM_PRICE_OUTPUT_PER_1M_USD", "0"), CultureInfo.InvariantCulture),
             UsdToVnd: Env("USD_TO_VND", "") is { Length: > 0 } rate ? decimal.Parse(rate, CultureInfo.InvariantCulture) : null,
             AdminToken: Env("ADMIN_TOKEN", "") is { Length: >= 16 } admin ? admin : null,
-            HistoryDbPath: Path.GetFullPath(Env("HISTORY_DB_PATH", "data/lich_su.db"), contentRoot));
+            HistoryDbPath: Path.GetFullPath(Env("HISTORY_DB_PATH", "data/lich_su.db"), contentRoot))
+        {
+            FallbackModels = Env("LLM_FALLBACK_MODELS", "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+        };
     }
 
     private static string Env(string key, string fallback)

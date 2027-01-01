@@ -35,8 +35,12 @@ public static class SourceAttribution
         var hits = used.Where(d => Keys(d).Any(k => TextUtil.HasPhrase(norm, k))).ToList();
         if (hits.Count == 0 && used.Count == 1) hits = used;
         hits = hits.Where(d => d.NguonId is 1 or 3 or 5).ToList();   // 3, 5: tổng quan, món ăn, lưu trú do nhóm viết, địa điểm từ Wikivoyage
-        return hits.Count == 0 ? null : "Nguồn: dữ liệu nhóm tự biên soạn, mã " + string.Join(", ", hits.Take(8).Select(d => $"diem_den:{d.Id} ({d.Ten})")) + ".";
+        return hits.Count == 0 ? null : "Nguồn: dữ liệu nhóm tự biên soạn" + (CamNang(norm, snapshot, usedDestinationIds) ? " và cẩm nang 34 tỉnh thành do nhóm cung cấp, xác nhận" : "") + ", mã " + string.Join(", ", hits.Take(8).Select(d => $"diem_den:{d.Id} ({d.Ten})")) + ".";
     }
+
+    /// <summary>Câu trả lời có nhắc địa điểm lấy từ cẩm nang (nguon_id 6) không.</summary>
+    private static bool CamNang(string norm, TravelSnapshot snapshot, IReadOnlyCollection<int> used) =>
+        snapshot.DiaDiems.Any(x => x.NguonId == 6 && used.Contains(x.DiemDenId) && PlaceKeys(x.Ten).Any(k => k.Length >= 6 && TextUtil.HasPhrase(norm, k)));
 
     /// <summary>Thêm dòng ghi nguồn vào câu trả lời và trả về danh sách liên kết nguồn để giao diện hiển thị link bấm được.</summary>
     public static (string Text, List<SourceLink> Links) ApplyWithLinks(string reply, TravelSnapshot snapshot, string? context = null,

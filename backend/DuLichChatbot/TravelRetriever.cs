@@ -72,21 +72,46 @@ public static class TravelRetriever
         ["am_thuc"] = new[] { "an uong", "am thuc" },
     };
 
-    private static readonly Dictionary<string, int> MonthWords = new()
-    {
-        ["gieng"] = 1, ["mot"] = 1, ["hai"] = 2, ["ba"] = 3, ["tu"] = 4, ["bon"] = 4, ["nam"] = 5, ["sau"] = 6, ["bay"] = 7,
-        ["tam"] = 8, ["chin"] = 9, ["muoi"] = 10, ["muoi mot"] = 11, ["muoi hai"] = 12, ["chap"] = 12,
-    };
-
-    private static readonly Regex MonthNum = new(@" thang (\d{1,2}) ", RegexOptions.Compiled);
-    private static readonly Regex MonthWord = new(@" thang (muoi hai|muoi mot|gieng|chap|mot|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi) ", RegexOptions.Compiled);
-    private static readonly Regex DaysRx = new(@" (\d{1,2}) ?(?:ngay|n ?\d{1,2} ?d) ", RegexOptions.Compiled);
-
     public static string Vnd(int level) => level switch { 1 => "tiết kiệm", 2 => "trung bình", _ => "cao" };
 
     // ---------- Nhận diện ----------
     public record Detected(List<DiemDen> Destinations, List<string> CountriesFound, List<int> Months, int? Days,
-        HashSet<string> Intents, HashSet<string> Tags, string? Scope, bool FromPrevious);
+        HashSet<string> Intents, HashSet<string> Tags, string? Scope, bool FromPrevious)
+    {
+        /// <summary>Vùng miền khách hỏi ("Tây Nguyên nên đi đâu").</summary>
+        public QuestionParser.Region? Region { get; init; }
+        /// <summary>Khách hỏi nơi lân cận của điểm đến này ("gần Hà Nội có gì chơi").</summary>
+        public DiemDen? Near { get; init; }
+        /// <summary>Nơi xuất phát ("từ Hà Nội đi Sa Pa").</summary>
+        public DiemDen? Origin { get; init; }
+        /// <summary>Địa điểm tham quan được gọi đúng tên trong câu hỏi.</summary>
+        public List<DiaDiem> Places { get; init; } = [];
+        /// <summary>Tỉnh, thành được hỏi theo tên (tên mới hoặc tên cũ trước 01/07/2025).</summary>
+        public List<TinhThanh> Provinces { get; init; } = [];
+        public int? DaysAsked { get; init; }
+        /// <summary>Khách muốn chọn một trong nhiều nơi ("Sa Pa hay Mộc Châu").</summary>
+        public bool Compare { get; init; }
+        public Profile Khach { get; init; } = new();
+    }
+
+    /// <summary>Những điều khách đã cho biết trong cả cuộc trò chuyện (câu mới nhất được ưu tiên).</summary>
+    public sealed record Profile(int? People = null, long? Budget = null, int? Days = null)
+    {
+        public List<string> Companions { get; init; } = [];
+        public List<int> Months { get; init; } = [];
+        public int? PriceLevel { get; init; }   // 1 tiết kiệm, 3 cao cấp
+        public string? Text()
+        {
+            var parts = new List<string>();
+            if (People is not null) parts.Add($"{People} người");
+            if (Companions.Count > 0) parts.Add("đi cùng: " + string.Join(", ", Companions));
+            if (Months.Count > 0) parts.Add("tháng dự định: " + string.Join(", ", Months));
+            if (Days is not null) parts.Add($"số ngày dự định: {Days}");
+            if (Budget is not null) parts.Add("ngân sách khách nêu: " + QuestionParser.BudgetText(Budget.Value));
+            if (PriceLevel is not null) parts.Add(PriceLevel == 1 ? "muốn tiết kiệm" : "muốn cao cấp");
+            return parts.Count == 0 ? null : string.Join("; ", parts);
+        }
+    }
 
     // Cụm từ thường gặp chứa tên một điểm đến nhưng không nói về điểm đến đó
     private static readonly string[] NotDestinations =
@@ -104,10 +129,14 @@ public static class TravelRetriever
     /// <summary>So khớp tên gọi với câu hỏi. Tên ghi đúng dấu trong CSDL (có chữ hoa) phải khớp cả dấu với từng từ của câu;
     /// từ gõ không dấu vẫn được nhận ("di nghe an"). Tên ghi chữ thường không dấu (tên nước ngoài, viết tắt) chỉ so phần chữ.</summary>
     public static List<DiemDen> DetectDestinations(TravelSnapshot s, string question, List<string> countries)
+        => FindNames(s, question, countries).Select(f => f.D).ToList();
+
+    /// <summary>Tên điểm đến trong câu, kèm vị trí (thứ tự từ bắt đầu, số từ).</summary>
+    private static List<(int Start, int Words, string Phrase, DiemDen D)> FindNames(TravelSnapshot s, string question, List<string> countries)
     {
         var norm = TextUtil.Normalize(question);
         var surface = TextUtil.SurfaceTokens(question);
-        var found = new List<(int Pos, int Len, DiemDen D)>();
+        var found = new List<(int Pos, string Phrase, DiemDen D)>();
         var phrases = s.TenGois.Select(t => (Name: t.CachGoi, t.DiemDenId))
             .Concat(s.DiemDens.Select(d => (Name: d.Ten, DiemDenId: d.Id)))
             .Concat(NotDestinations.Select(p => (Name: p, DiemDenId: 0)))
@@ -126,14 +155,14 @@ public static class TravelRetriever
             {
                 if (taken[idx + 1] || !AccentsMatch(norm, idx, phrase, forms, surface)) continue;
                 for (var i = idx + 1; i < idx + 1 + phrase.Length; i++) taken[i] = true;
-                if (id != 0 && found.All(f => f.D.Id != id)) found.Add((idx, phrase.Length, s.DiemDens.First(x => x.Id == id)));
+                if (id != 0 && found.All(f => f.D.Id != id)) found.Add((idx, phrase, s.DiemDens.First(x => x.Id == id)));
             }
         }
         foreach (var (key, c) in Countries)
             if (TextUtil.HasPhrase(norm, key) && !countries.Contains(c)) countries.Add(c);
         foreach (var (rx, c) in CountryPatterns)
             if (rx.IsMatch(norm) && !countries.Contains(c)) countries.Add(c);
-        return found.OrderBy(f => f.Pos).Select(f => f.D).ToList();
+        return found.OrderBy(f => f.Pos).Select(f => (norm.AsSpan(0, f.Pos + 1).Count(' ') - 1, f.Phrase.AsSpan().Count(' ') + 1, f.Phrase, f.D)).ToList();
     }
 
     public static bool RequiresAccents(string phrase) => NeedAccents.Contains(phrase);
@@ -149,61 +178,192 @@ public static class TravelRetriever
             TextUtil.SameAccents(surface[first + i], f[i]) || !strict && TextUtil.IsBare(surface[first + i])));
     }
 
-    public static List<int> DetectMonths(string norm, DateTime now)
+    private static string Word(string[] norm, int i) => i >= 0 && i < norm.Length ? norm[i] : "";
+    private static bool HasAny(string norm, params string[] phrases) => phrases.Any(p => TextUtil.HasPhrase(norm, p));
+
+    // Nhắc lại nơi đang nói tới mà không gọi tên
+    private static readonly string[] Anaphora = { "noi do", "o do", "cho do", "den do", "diem do", "tren do", "vung do", "tinh do", "cho nay", "noi nay", "o day", "ngoai do", "trong do", "di do" };
+    private static readonly string[] AskWhere = { "di dau", "di noi nao", "di cho nao", "diem den nao", "noi nao", "dia diem nao khac", "goi y noi", "goi y diem den", "cho khac", "noi khac" };
+    private static readonly Regex ShortFollowUp = new(@"^ (?:con|the con|the|vay|vay con|the thi|con neu|neu) |^ (?:tiep tuc|tiep di|viet tiep|noi tiep)|(?: thi sao| duoc khong| on khong| sao) $", RegexOptions.Compiled);
+
+    private sealed record Parsed(string Norm, List<DiemDen> Dest, List<string> Countries, HashSet<string> Intents, HashSet<string> Tags, List<int> Months, int? Days,
+        QuestionParser.Region? Region, DiemDen? Near, DiemDen? Origin, List<DiaDiem> Places);
+
+    /// <summary>Đọc riêng một câu, chưa xét ngữ cảnh trò chuyện.</summary>
+    private static Parsed Parse(TravelSnapshot s, string question, DateTime now)
     {
-        var months = new List<int>();
-        foreach (Match m in MonthNum.Matches(norm))
-            if (int.TryParse(m.Groups[1].Value, out var v) && v is >= 1 and <= 12 && !months.Contains(v)) months.Add(v);
-        foreach (Match m in MonthWord.Matches(norm))
-            if (MonthWords.TryGetValue(m.Groups[1].Value, out var v) && !months.Contains(v)) months.Add(v);
-        void Add(params int[] ms) { foreach (var x in ms) if (!months.Contains(x)) months.Add(x); }
-        if (TextUtil.HasPhrase(norm, "mua he")) Add(6, 7, 8);
-        if (TextUtil.HasPhrase(norm, "mua thu")) Add(9, 10, 11);
-        if (TextUtil.HasPhrase(norm, "mua dong")) Add(12, 1, 2);
-        if (TextUtil.HasPhrase(norm, "mua xuan")) Add(2, 3, 4);
-        if (TextUtil.HasPhrase(norm, "tet")) Add(1, 2);
-        if (TextUtil.HasPhrase(norm, "thang nay")) Add(now.Month);
-        if (TextUtil.HasPhrase(norm, "thang sau") || TextUtil.HasPhrase(norm, "thang toi")) Add(now.Month % 12 + 1);
-        return months;
+        var norm = TextUtil.Normalize(question);
+        var words = norm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var countries = new List<string>();
+        var names = FindNames(s, question, countries);
+        var region = QuestionParser.FindRegion(question);
+        // "miền Tây" vừa là tên gọi khác của Cần Thơ vừa là tên vùng: hiểu là vùng
+        if (region is not null) names.RemoveAll(n => region.Ask.Contains(n.Phrase));
+
+        // Địa điểm được gọi đúng tên: thêm điểm đến chứa địa điểm đó
+        var places = new List<DiaDiem>();
+        foreach (var hit in QuestionParser.Places(s, question))
+        {
+            var inside = names.Where(n => n.Start >= hit.Start && n.Start + n.Words <= hit.Start + hit.Length).ToList();
+            var same = hit.Places.Where(p => names.Any(n => n.D.Id == p.DiemDenId)).ToList();
+            var pick = same.Count > 0 ? same : hit.Places;
+            if (same.Count == 0)
+            {
+                // Tên dài hơn chứa một tên điểm đến khác ("Nhà thờ Đức Bà Paris" không phải Sài Gòn): theo tên địa điểm
+                if (inside.Any(n => n.Words == hit.Length)) continue;
+                if (inside.Count > 0) { if (hit.Places.Select(p => p.DiemDenId).Distinct().Count() > 1) continue; foreach (var n in inside) names.Remove(n); }
+                if (countries.Count == 0 && pick.Any(p => IsDomestic(s, p.DiemDenId))) pick = pick.Where(p => IsDomestic(s, p.DiemDenId)).ToList();
+                // Đã có điểm đến khác mà tên địa điểm mơ hồ (nhiều tỉnh có): không đoán thêm
+                if (names.Count > 0 && pick.Select(p => p.DiemDenId).Distinct().Count() > 1) continue;
+                foreach (var id in pick.Select(p => p.DiemDenId).Distinct().Take(3))
+                    names.Add((hit.Start, hit.Length, "", s.DiemDens.First(d => d.Id == id)));
+            }
+            places.AddRange(pick.Where(p => places.All(x => x.Id != p.Id)));
+        }
+        names = names.OrderBy(n => n.Start).ToList();
+
+        // Nơi xuất phát và nơi lân cận
+        DiemDen? origin = null, near = null;
+        bool IsOrigin((int Start, int Words, string Phrase, DiemDen D) n) => n.Phrase.Length > 0
+            && (Word(words, n.Start - 1) == "tu" || Word(words, n.Start - 1) == "o" && Word(words, n.Start - 2) is "minh" or "em" or "toi" or "nha" or "dang" or "song" or "phat"
+                || Word(words, n.Start - 2) == "tu" && Word(words, n.Start - 1) is "tp" or "pho");
+        foreach (var n in names.ToList())
+        {
+            var isOwnName = n.Phrase.Length > 0 && (TextUtil.Normalize(n.D.Ten).Trim() == n.Phrase || n.Phrase is "sai gon" or "tp hcm" or "tphcm" or "hcm" or "ha noi" or "hn" or "thu do");
+            if (isOwnName && near is null && (Word(words, n.Start - 1) is "gan" or "quanh" || Word(words, n.Start - 2) + " " + Word(words, n.Start - 1) is "ngoai o" or "lan can" or "ngoai thanh" or "ven do"
+                || Word(words, n.Start - 2) is "quanh" or "gan" && Word(words, n.Start - 1) is "tp" or "pho"))
+            {
+                if (names.Count(x => x.D.Id != n.D.Id) == 0) { near = n.D; names.Clear(); break; }
+            }
+            else if (IsOrigin(n))
+            {
+                if (names.Any(x => x.D.Id != n.D.Id) || countries.Any(c => c != "Việt Nam") || region is not null) { origin ??= n.D; names.Remove(n); }
+                else if (HasAny(norm, AskWhere) || Word(words, n.Start - 1) == "o" && HasAny(norm, "muon di", "di bien", "tam bien", "leo nui", "di dao", "di choi xa")) { near = n.D; names.Clear(); break; }
+            }
+        }
+        var dest = names.Select(n => n.D).DistinctBy(d => d.Id).ToList();
+
+        var intents = Intents.Where(kv => kv.Value.Any(p => TextUtil.HasPhrase(norm, p))).Select(kv => kv.Key).ToHashSet();
+        var tags = Tags.Where(kv => kv.Value.Any(p => TextUtil.HasPhrase(norm, p))).Select(kv => kv.Key).ToHashSet();
+        var days = QuestionParser.Days(question);
+        if (days is not null) intents.Add("lich_trinh");
+        return new Parsed(norm, dest, countries, intents, tags, QuestionParser.Months(question, now), days, region, near, origin, places);
     }
 
-    public static int? DetectDays(string norm)
-    {
-        var m = DaysRx.Match(norm);
-        if (m.Success && int.TryParse(m.Groups[1].Value, out var d)) return Math.Clamp(d, 1, 7);
-        if (TextUtil.HasPhrase(norm, "cuoi tuan")) return 2;
-        return null;
-    }
+    private static bool IsDomestic(TravelSnapshot s, int diemDenId) => s.DiemDens.First(d => d.Id == diemDenId).PhamVi == "trong_nuoc";
 
     public static Detected Detect(TravelSnapshot s, string question, IReadOnlyList<string> previous, DateTime now)
     {
-        var norm = TextUtil.Normalize(question);
-        var countries = new List<string>();
-        var dest = DetectDestinations(s, question, countries);
-        var intents = Intents.Where(kv => kv.Value.Any(p => TextUtil.HasPhrase(norm, p))).Select(kv => kv.Key).ToHashSet();
-        var tags = Tags.Where(kv => kv.Value.Any(p => TextUtil.HasPhrase(norm, p))).Select(kv => kv.Key).ToHashSet();
-        string? scope = TextUtil.HasPhrase(norm, "nuoc ngoai") || TextUtil.HasPhrase(norm, "quoc te") ? "nuoc_ngoai"
-            : TextUtil.HasPhrase(norm, "trong nuoc") || TextUtil.HasPhrase(norm, "viet nam") ? "trong_nuoc" : null;
-        var months = DetectMonths(norm, now);
-        var days = DetectDays(norm);
-        if (days is not null) intents.Add("lich_trinh");
+        var q = Parse(s, question, now);
+        var norm = q.Norm;
+        var (dest, countries, intents, tags, months, days) = (q.Dest, q.Countries, q.Intents, q.Tags, q.Months, q.Days);
+        var (region, near, places) = (q.Region, q.Near, q.Places);
+        string? scope = HasAny(norm, "nuoc ngoai", "quoc te") ? "nuoc_ngoai" : HasAny(norm, "trong nuoc", "viet nam") ? "trong_nuoc" : null;
         var fromPrevious = false;
+        var wordCount = norm.AsSpan().Count(' ') - 1;
+        var anaphora = HasAny(norm, Anaphora);
+        var followUp = wordCount <= 10 && ShortFollowUp.IsMatch(norm);
+        var provinces = FindProvinces(s, question, dest);
 
-        // Câu nối tiếp ("còn ăn gì?", "4 ngày thì sao?"): lấy điểm đến từ câu hỏi trước
-        if (dest.Count == 0 && countries.Count == 0 && tags.Count == 0 && months.Count == 0 || dest.Count == 0 && countries.Count == 0 && intents.Count > 0 && months.Count == 0)
+        // Câu nối tiếp ("còn ăn gì?", "4 ngày thì sao?", "nơi đó tháng 10 thế nào?"): lấy điểm đến từ câu hỏi trước
+        var noPlace = dest.Count == 0 && countries.Count == 0 && region is null && near is null && scope is null && provinces.Count == 0;
+        if (noPlace && (anaphora || tags.Count == 0 && months.Count == 0 || intents.Count > 0 && months.Count == 0
+                        || months.Count > 0 && !HasAny(norm, AskWhere)))
         {
             foreach (var prev in previous)
             {
-                var pn = TextUtil.Normalize(prev);
-                var pc = new List<string>();
-                var pd = DetectDestinations(s, prev, pc);
-                if (pd.Count == 0) continue;
-                dest = pd; fromPrevious = true;
-                if (days is null && intents.Contains("lich_trinh")) days = DetectDays(pn);
+                var p = Parse(s, prev, now);
+                if (p.Dest.Count == 0 && p.Region is null && p.Near is null && p.Countries.All(c => c == "Việt Nam")) continue;
+                dest = p.Dest; region = p.Region; near = p.Near; countries = p.Countries; fromPrevious = true;
+                // "Giá vé bao nhiêu?" sau khi hỏi riêng một địa điểm: vẫn nói về địa điểm đó
+                if (places.Count == 0) places = p.Places;
+                if (days is null && intents.Contains("lich_trinh")) days = p.Days;
+                if (TextUtil.HasPhrase(norm, "tiep tuc") || norm.StartsWith(" tiep ") || norm.StartsWith(" viet tiep "))
+                { intents.UnionWith(p.Intents); days ??= p.Days; }
+                else if (p.Region is not null || p.Near is not null) { tags.UnionWith(p.Tags); if (months.Count == 0) months = p.Months; }
                 break;
             }
         }
-        return new Detected(dest, countries, months, days, intents, tags, scope, fromPrevious);
+        // "Còn Nha Trang thì sao?": nơi mới, nhưng hỏi cùng một ý với câu trước
+        else if (!noPlace && followUp && intents.Count == 0 && tags.Count == 0 && months.Count == 0 && previous.Count > 0 && !HasAny(norm, AskHours))
+        {
+            var p = Parse(s, previous[0], now);
+            intents.UnionWith(p.Intents); tags.UnionWith(p.Tags); months = p.Months; days = p.Days;
+        }
+
+        var all = previous.Prepend(question).ToList();
+        T? Latest<T>(Func<string, T?> f) where T : struct => all.Select(f).FirstOrDefault(x => x is not null);
+        var khach = new Profile(Latest(x => QuestionParser.People(x)), Latest(x => QuestionParser.Budget(x)), days ?? Latest(x => QuestionParser.Days(x)))
+        {
+            Companions = all.Select(QuestionParser.Companions).FirstOrDefault(c => c.Count > 0) ?? [],
+            Months = months.Count > 0 ? months : all.Select(x => QuestionParser.Months(x, now)).FirstOrDefault(m => m.Count > 0) ?? [],
+            PriceLevel = Latest(x => TextUtil.Normalize(x) is var n && HasAny(n, "tiet kiem", "gia re", "re thoi", "sinh vien", "it tien", "binh dan") ? 1
+                : HasAny(n, "sang trong", "cao cap", "sang chanh", "nghi duong", "resort") ? 3 : (int?)null),
+        };
+        // Khách trả lời từng ý ("Mình thích núi" → "khoảng 3 ngày" → "tháng 10"): ghép sở thích, tháng, vùng đã nói trước đó
+        if (dest.Count == 0 && countries.Count == 0 && near is null && previous.Count > 0 && places.Count == 0
+            && (q.Days is not null || q.Months.Count > 0 || followUp || QuestionParser.Companions(question).Count > 0 || QuestionParser.Budget(question) is not null))
+        {
+            foreach (var p in previous.Take(4).Select(x => Parse(s, x, now)))
+            {
+                if (p.Dest.Count > 0) break;   // đã chuyển sang nói về một nơi cụ thể
+                if (tags.Count == 0) tags.UnionWith(p.Tags);
+                region ??= p.Region;
+                if (months.Count == 0) months = p.Months;
+            }
+        }
+        if (days is null && intents.Contains("lich_trinh") && !HasAny(norm, "may ngay", "bao nhieu ngay", "bao lau")) days = khach.Days;
+        return new Detected(dest, countries, months, days is null ? null : Math.Clamp(days.Value, 1, QuestionParser.MaxDays), intents, tags, scope, fromPrevious)
+        {
+            Region = region, Near = near, Origin = q.Origin, Places = places, DaysAsked = days, Khach = khach, Provinces = provinces,
+            Compare = dest.Count > 1 && HasAny(norm, "hay", "hoac", "so sanh", "hon", "khac nhau", "chon"),
+        };
+    }
+
+    // ---------- 34 tỉnh, thành ----------
+    private static readonly string[] AskProvince = { "sap nhap", "tinh nao", "tinh moi", "tinh cu", "34 tinh", "bao nhieu tinh", "thanh pho nao", "gop", "thuoc tinh" };
+
+    /// <summary>Tỉnh, thành được gọi tên trong câu. Chỉ xét khi khách hỏi chuyện tỉnh, hoặc tên đó là tên tỉnh mới gồm nhiều tỉnh cũ.</summary>
+    private static List<TinhThanh> FindProvinces(TravelSnapshot s, string question, List<DiemDen> dest)
+    {
+        var norm = TextUtil.Normalize(question);
+        var surface = TextUtil.SurfaceTokens(question);
+        var asks = HasAny(norm, AskProvince);
+        var words = norm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        bool Named(string name)
+        {
+            var key = TextUtil.Normalize(name).Trim();
+            var form = TextUtil.SurfaceTokens(name);
+            for (var i = 0; i + form.Length <= Math.Min(words.Length, surface.Length); i++)
+                if (string.Join(' ', words, i, form.Length) == key && Enumerable.Range(0, form.Length).All(k => TextUtil.SameAccents(surface[i + k], form[k]) || TextUtil.IsBare(surface[i + k])))
+                    return true;
+            return false;
+        }
+        return s.TinhThanhs.Where(t => t.GomTinhCu.Count > 0 && Named(t.Ten) && dest.All(d => t.DiemDenIds.Contains(d.Id) && !TextUtil.Normalize(d.Ten).StartsWith(TextUtil.Normalize(t.Ten)))
+                                       || asks && (Named(t.Ten) || t.GomTinhCu.Any(Named) || dest.Any(d => t.DiemDenIds.Contains(d.Id)))).Take(4).ToList();
+    }
+
+    private static TinhThanh? ProvinceOf(TravelSnapshot s, int diemDenId) => s.TinhThanhs.FirstOrDefault(t => t.DiemDenIds.Contains(diemDenId));
+
+    private static string ProvinceText(TinhThanh t) => (t.LaThanhPho ? "thành phố " : "tỉnh ") + t.Ten +
+        (t.GomTinhCu.Count > 0 ? $" (gộp {t.Ten} và {string.Join(", ", t.GomTinhCu)} cũ từ 01/07/2025)" : " (không sáp nhập)");
+
+    private static void AppendProvinces(StringBuilder sb, TravelSnapshot s, Detected det, string norm)
+    {
+        if (det.Provinces.Count > 0)
+        {
+            sb.AppendLine("## TỈNH, THÀNH SAU SÁP NHẬP 01/07/2025");
+            foreach (var t in det.Provinces)
+                sb.AppendLine($"- {t.Ten}: {ProvinceText(t)}; vùng {t.Vung}. {t.DacDiem} Khí hậu, mùa đẹp: {t.KhiHau} Điểm nổi bật: {t.DiemNoiBat} Món nên thử: {t.MonNenThu} " +
+                              "Điểm đến có dữ liệu chi tiết: " + string.Join(", ", t.DiemDenIds.Select(id => s.DiemDens.First(d => d.Id == id).Ten)) + ".");
+            sb.AppendLine();
+        }
+        else if (det.Destinations.Count == 0 && HasAny(norm, "sap nhap", "34 tinh", "bao nhieu tinh", "tinh moi", "cac tinh"))
+        {
+            sb.AppendLine("## 34 TỈNH, THÀNH SAU SÁP NHẬP 01/07/2025 (trong ngoặc là các tỉnh cũ gộp thêm)");
+            sb.AppendLine("- " + string.Join("; ", s.TinhThanhs.Select(t => t.Ten + (t.GomTinhCu.Count > 0 ? $" ({string.Join(", ", t.GomTinhCu)})" : ""))) + ".");
+            sb.AppendLine("- Thành phố trực thuộc trung ương: " + string.Join(", ", s.TinhThanhs.Where(t => t.LaThanhPho).Select(t => t.Ten)) + ".\n");
+        }
     }
 
     // ---------- Dựng khối dữ liệu ----------
@@ -237,25 +397,46 @@ public static class TravelRetriever
         out IReadOnlyList<int> usedDestinationIds)
     {
         var det = Detect(s, question, previousUserMessages, now);
+        var norm = TextUtil.Normalize(question);
         var sb = new StringBuilder();
         sb.AppendLine($"Hôm nay: {now.ToString("dd/MM/yyyy", Inv)}.");
-        sb.AppendLine("Nhận diện từ câu hỏi: điểm đến = " + (det.Destinations.Count == 0
-                ? (det.CountriesFound.Count > 0 ? "chưa chọn điểm cụ thể (khách hỏi theo quốc gia: giới thiệu các điểm đến của quốc gia đó bên dưới)" : "chưa rõ")
-                : string.Join(", ", det.Destinations.Select(d => d.Ten)))
+        sb.AppendLine("Nhận diện từ câu hỏi: điểm đến = " + (det.Destinations.Count > 0 ? string.Join(", ", det.Destinations.Select(d => d.Ten))
+                : det.Near is not null ? $"chưa chọn (khách hỏi nơi gần {det.Near.Ten})"
+                : det.Region is not null ? $"chưa chọn (khách hỏi cả vùng {det.Region.Ten})"
+                : det.CountriesFound.Count > 0 ? "chưa chọn điểm cụ thể (khách hỏi theo quốc gia: giới thiệu các điểm đến của quốc gia đó bên dưới)" : "chưa rõ")
                       + (det.FromPrevious ? " (hiểu theo câu hỏi trước của khách)" : "")
+                      + (det.Places.Count > 0 ? "; địa điểm khách hỏi = " + string.Join(", ", det.Places.Select(p => p.Ten).Distinct().Take(4)) : "")
+                      + (det.Origin is not null ? $"; xuất phát từ = {det.Origin.Ten}" : "")
                       + (det.CountriesFound.Count > 0 ? "; quốc gia = " + string.Join(", ", det.CountriesFound) : "")
                       + (det.Months.Count > 0 ? "; tháng = " + string.Join(", ", det.Months) : "")
                       + (det.Days is not null ? $"; số ngày = {det.Days}" : "")
                       + (det.Intents.Count > 0 ? "; ý định = " + string.Join(", ", det.Intents) : "")
-                      + (det.Tags.Count > 0 ? "; sở thích = " + string.Join(", ", det.Tags) : "") + ".");
+                      + (det.Tags.Count > 0 ? "; sở thích = " + string.Join(", ", det.Tags) : "")
+                      + (det.Compare ? "; khách đang so sánh các nơi" : "") + ".");
+        if (det.Khach.Text() is { } hoSo) sb.AppendLine($"Khách đã cho biết (cả cuộc trò chuyện): {hoSo}.");
+        if (det.DaysAsked > QuestionParser.MaxDays) sb.AppendLine($"Khách muốn đi {det.DaysAsked} ngày; hệ thống chỉ xếp lịch tối đa {QuestionParser.MaxDays} ngày.");
         sb.AppendLine();
+        AppendProvinces(sb, s, det, norm);
 
-        var dests = det.Destinations.Take(3).ToList();
-        if (dests.Count == 0 && det.CountriesFound.Count > 0)
-            dests = s.DiemDens.Where(d => det.CountriesFound.Contains(d.QuocGia) && d.QuocGia != "Việt Nam").ToList();
+        var dests = det.Destinations.Take(det.Compare || !det.Intents.Contains("lich_trinh") ? 3 : 4).ToList();
+        if (dests.Count == 0 && det.Region is null && det.CountriesFound.Count > 0)
+            dests = Rank(s, s.DiemDens.Where(d => det.CountriesFound.Contains(d.QuocGia) && d.QuocGia != "Việt Nam"), det, byMonth: false).ToList();
+
+        // "Nhật Bản 7 ngày": xếp một tuyến qua 1 đến 3 nơi tiêu biểu, các nơi khác chỉ nêu tên
+        var countryTour = new List<DiemDen>();
+        if (det.Destinations.Count == 0 && det.Region is null && det.CountriesFound.Count == 1 && det.Days is { } tourDays && dests.Count > 0)
+        {
+            foreach (var d in dests)
+                if (countryTour.Count == 0 || countryTour.Count < 3 && countryTour.Sum(x => x.NgayTu) + d.NgayTu <= tourDays) countryTour.Add(d);
+        }
 
         // Quốc gia có nhiều điểm đến: chỉ trình bày chi tiết 8 điểm đầu, các điểm còn lại chỉ nêu tên để ngữ cảnh không quá dài
         var extraNames = new List<string>();
+        if (countryTour.Count > 0)
+        {
+            extraNames = dests.Except(countryTour).Select(d => d.Ten).ToList();
+            dests = countryTour;
+        }
         if (dests.Count > 8 && det.Destinations.Count == 0)
         {
             extraNames = dests.Skip(8).Select(d => d.Ten).ToList();
@@ -267,34 +448,173 @@ public static class TravelRetriever
         if (dests.Count == 0)
             recommended = season.Count > 0 ? season : AppendRecommendations(sb, s, det);
         else
+        {
             foreach (var d in dests)
             {
                 AppendDestination(sb, s, d, det, compact: dests.Count > 1);
-                if (dests.Count <= 2) AppendCoSo(sb, s, d, det, TextUtil.Normalize(question));
+                if (dests.Count <= 2) AppendCoSo(sb, s, d, det, norm);
             }
+            if (det.Destinations.Count is > 0 and <= 2) recommended.AddRange(AppendAlternatives(sb, s, det, dests));
+            if (det.Intents.Contains("lich_trinh") && !det.Compare && dests.Count is > 1 and <= 4)
+                AppendTour(sb, s, dests, det, countryTour.Count > 0 ? "hệ thống đề xuất, khách có thể đổi" : "khách nêu");
+        }
         if (extraNames.Count > 0)
             sb.AppendLine($"## CÁC ĐIỂM ĐẾN KHÁC CÙNG QUỐC GIA (chưa nêu chi tiết, khách có thể hỏi riêng)\n- {string.Join(", ", extraNames)}\n");
 
         // RAG: đoạn mô tả, kinh nghiệm liên quan
         var ids = dests.Count > 0 ? dests.Select(d => d.Id).ToList() : recommended;
-        usedDestinationIds = ids;
-        var hits = dests.Count == 0 && recommended.Count == 0
-            ? new List<(TaiLieu Doc, double Score)>()
-            : GetRag(s).Search(TextUtil.Normalize(question), ids, k: dests.Count > 0 ? 4 : 3);
+        var hits = dests.Count == 0 ? ContentSearch(s, question, norm, det) : GetRag(s).Search(norm, ids, k: 4);
+        if (dests.Count == 0 && recommended.Count > 0)
+            hits = hits.Take(4).Concat(GetRag(s).Search(norm, recommended, k: 3)).DistinctBy(h => h.Doc.Id).Take(6).ToList();
+        usedDestinationIds = ids.Concat(recommended).Concat(hits.Where(h => h.Doc.DiemDenId is not null).Select(h => h.Doc.DiemDenId!.Value)).Distinct().ToList();
         sb.AppendLine("## ĐOẠN TÀI LIỆU LIÊN QUAN (truy xuất RAG, nguyên văn)");
         if (hits.Count == 0) sb.AppendLine("- Không có đoạn tài liệu đủ liên quan.");
         foreach (var (doc, score) in hits) sb.AppendLine($"- [{doc.TieuDe}] (độ liên quan {score:0.0}): {doc.NoiDung}");
         sb.AppendLine();
 
-        sb.AppendLine("## DANH SÁCH ĐIỂM ĐẾN CÓ TRONG DỮ LIỆU (chỉ để biết phạm vi)");
-        sb.AppendLine("- Trong nước: " + string.Join(", ", s.DiemDens.Where(d => d.PhamVi == "trong_nuoc").Select(d => d.Ten)));
-        // Gom theo quốc gia cho ngắn gọn (200 điểm đến)
-        sb.AppendLine("- Nước ngoài: " + string.Join("; ", s.DiemDens.Where(d => d.PhamVi == "nuoc_ngoai")
-            .GroupBy(d => d.QuocGia).Select(g => $"{g.Key}: {string.Join(", ", g.Select(d => d.Ten))}")));
+        // Đã biết khách hỏi nơi nào thì không cần danh sách 235 điểm đến (tiết kiệm khoảng 1.500 token mỗi lượt)
+        if (det.Destinations.Count == 0)
+        {
+            sb.AppendLine("## DANH SÁCH ĐIỂM ĐẾN CÓ TRONG DỮ LIỆU (chỉ để biết phạm vi)");
+            sb.AppendLine("- Trong nước: " + string.Join(", ", s.DiemDens.Where(d => d.PhamVi == "trong_nuoc").Select(d => d.Ten)));
+            // Gom theo quốc gia cho ngắn gọn (160 điểm đến)
+            sb.AppendLine("- Nước ngoài: " + string.Join("; ", s.DiemDens.Where(d => d.PhamVi == "nuoc_ngoai")
+                .GroupBy(d => d.QuocGia).Select(g => $"{g.Key}: {string.Join(", ", g.Select(d => d.Ten))}")));
+        }
+        sb.AppendLine("## PHẠM VI SỐ LIỆU");
         sb.AppendLine("- Phần nhóm tự biên soạn KHÔNG có giá vé, giá phòng, giờ mở cửa; chi phí chỉ có mức tương đối (tiết kiệm, trung bình, cao). "
             + "Giá, giờ mở cửa, điện thoại chỉ có trong mục CƠ SỞ THAM KHẢO và phần [ ] của địa điểm lấy từ Wikivoyage (dữ liệu cũ, ghi năm cập nhật); không tự ước tính con số nào khác.");
         return sb.ToString().TrimEnd();
     }
+
+    // Từ chung khi hỏi du lịch: không dùng để đánh giá đoạn tài liệu có đúng nội dung khách hỏi không
+    private static readonly HashSet<string> CommonWords = new(("dau nao gi sao khong co duoc muon can hoi cho minh em anh chi ban toi nen di choi o den tu va voi hay hoac thich nhat dep ngon noi cho nhung cac mot hai ba thi la ma nhu the nay do " +
+        "giup goi y tu van xem biet ve trong ngoai tren duoi nhieu it bao may ngay thang nam nguoi du lich dia diem diem tinh viet nam nuoc neu con cung rat hon kinh nghiem lich trinh ke hoach tham quan trai nghiem " +
+        "gan xa noi tieng hap dan thu vi gioi thieu chuyen mua luc khi tai bi cua ve qua lai ra vao nua ah a nhe nha cuoi tuan lich ngan dai voi khoang tam loai mon an uong quan dac san").Split(' '));
+
+    /// <summary>Tìm theo nội dung trên toàn kho khi chưa biết điểm đến ("làng gốm ở đâu", "săn mây ở đâu"). Chỉ nhận đoạn có đủ phần lớn từ riêng của câu hỏi.</summary>
+    private static List<(TaiLieu Doc, double Score)> ContentSearch(TravelSnapshot s, string question, string norm, Detected det)
+    {
+        var words = norm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var surface = QuestionParser.Surface(question).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length != surface.Length) return [];
+        // Từ riêng của câu hỏi, giữ dấu khi khách gõ có dấu (so cả dấu để "mây" không khớp "máy")
+        var key = words.Zip(surface).Where(w => w.First.Length > 1 && !CommonWords.Contains(w.First) && !w.First.All(char.IsDigit)).DistinctBy(w => w.First).ToList();
+        if (key.Count is 0 or > 8) return [];
+        if (det.Region is not null) key.RemoveAll(w => det.Region.Ask.Any(a => a.Split(' ').Contains(w.First)));
+        if (key.Count == 0 || det.Near is not null) return [];
+        bool Allowed(TaiLieu t)
+        {
+            if (t.DiemDenId is null) return det.Scope != "nuoc_ngoai" && det.Region is null;
+            var d = s.DiemDens.First(x => x.Id == t.DiemDenId);
+            return (det.Scope is null || d.PhamVi == det.Scope) && (det.Region is null || QuestionParser.InRegion(d, det.Region))
+                   && (det.CountriesFound.Count == 0 || det.CountriesFound.Contains(d.QuocGia));
+        }
+        return GetRag(s).Search(norm, Array.Empty<int>(), k: 60).Where(h => Allowed(h.Doc) && Covers(h.Doc)).Take(6).ToList();
+
+        bool Covers(TaiLieu doc)
+        {
+            var text = QuestionParser.Surface(doc.TieuDe + " " + doc.NoiDung);
+            var bare = TextUtil.Normalize(text);
+            var n = key.Count(w => TextUtil.IsBare(w.Second.Normalize(NormalizationForm.FormD)) ? TextUtil.HasPhrase(bare, w.First) : text.Contains(" " + w.Second + " ", StringComparison.Ordinal));
+            return key.Count == 1 ? n == 1 && key[0].First.Length >= 4 : n >= Math.Max(2, Math.Ceiling(key.Count * 0.66));
+        }
+    }
+
+    // ---------- Xếp hạng, gợi ý ----------
+    // Điểm đến quen thuộc, dùng để phá thế hòa khi nhiều nơi cùng phù hợp
+    private static readonly string[] Popular = ("da_lat phu_quoc da_nang hoi_an sa_pa ha_long nha_trang hue ninh_binh ha_giang quy_nhon mui_ne moc_chau con_dao phong_nha phu_yen ha_noi tp_hcm vung_tau " +
+        "can_tho cat_ba chau_doc buon_ma_thuot pu_luong cao_bang ly_son tam_dao mai_chau gia_lai mang_den lang_co ben_tre " +
+        "bangkok tokyo seoul singapore bali kyoto osaka dai_bac hong_kong chiang_mai phuket siem_reap kuala_lumpur busan jeju luang_prabang paris london rome bac_kinh thuong_hai le_giang dubai istanbul sydney " +
+        "barcelona amsterdam venice zurich prague sapporo ma_cao penang vang_vieng krabi manila boracay cebu delhi agra kathmandu cairo").Split(' ');
+
+    private static double AvgLevel(TravelSnapshot s, int destId, IReadOnlyList<int> months) => months.Count == 0 ? 2
+        : months.Average(m => s.Thangs.FirstOrDefault(t => t.DiemDenId == destId && t.Thang == m)?.MucDo ?? 2);
+
+    private static IEnumerable<DiemDen> Rank(TravelSnapshot s, IEnumerable<DiemDen> list, Detected det, bool byMonth = true)
+    {
+        var tags = det.Tags;
+        double Score(DiemDen d)
+        {
+            var score = 0.0;
+            if (byMonth) score += 4 * AvgLevel(s, d.Id, det.Months);
+            else if (det.Months.Count > 0) score += AvgLevel(s, d.Id, det.Months);
+            score += 1.5 * tags.Count(t => d.LoaiHinh.Split(',').Contains(t));
+            if (det.Khach.PriceLevel is { } level) score += level == 1 ? (3 - d.ChiPhi) * 0.8 : (d.ChiPhi - 1) * 0.8;
+            foreach (var c in det.Khach.Companions)
+                if (s.LuuTrus.Any(o => o.DiemDenId == d.Id && QuestionParser.CompanionFit(c).Any(f => o.PhuHop.Contains(f, StringComparison.OrdinalIgnoreCase)))) score += 0.6;
+            // Đi với trẻ nhỏ, người lớn tuổi: giảm điểm nơi chủ yếu là đèo dốc, leo núi
+            if (det.Khach.Companions.Any(c => c is "gia đình có trẻ nhỏ" or "người lớn tuổi") && d.Ma is "ha_giang" or "cao_bang" or "lai_chau" or "yen_bai" or "con_minh") score -= 1;
+            if (byMonth && det.Days is { } n) score -= Math.Max(0, d.NgayTu - n) * 0.5;
+            var p = Array.IndexOf(Popular, d.Ma);
+            if (det.Region is { Ma.Length: > 0 } && Array.IndexOf(det.Region.Ma, d.Ma) is >= 0 and var r) p = r;
+            return score + (p < 0 ? 0 : Math.Max(0.1, 1 - p * 0.02));
+        }
+        return list.Select(d => (D: d, S: Score(d))).OrderByDescending(x => x.S).ThenBy(x => x.D.Id).Select(x => x.D);
+    }
+
+    /// <summary>Tháng khách hỏi không hợp với nơi đã chọn: gợi ý nơi cùng kiểu, rất nên đi trong tháng đó.</summary>
+    private static List<int> AppendAlternatives(StringBuilder sb, TravelSnapshot s, Detected det, List<DiemDen> dests)
+    {
+        var shown = new List<int>();
+        if (det.Months.Count is 0 or > 4) return shown;
+        foreach (var d in dests.Where(d => AvgLevel(s, d.Id, det.Months) < 1.9))
+        {
+            var tags = d.LoaiHinh.Split(',');
+            var alt = Rank(s, s.DiemDens.Where(x => x.Id != d.Id && x.PhamVi == d.PhamVi && dests.All(y => y.Id != x.Id) && AvgLevel(s, x.Id, det.Months) >= 2.9
+                            && tags.Any(t => t is "bien" or "nui" ? x.LoaiHinh.Split(',').Contains(t) : false)), det).Take(3).ToList();
+            if (alt.Count == 0) alt = Rank(s, s.DiemDens.Where(x => x.Id != d.Id && x.PhamVi == d.PhamVi && AvgLevel(s, x.Id, det.Months) >= 2.9
+                            && tags.Any(t => x.LoaiHinh.Split(',').Contains(t))), det).Take(3).ToList();
+            if (alt.Count == 0) continue;
+            sb.AppendLine($"## NƠI THAY THẾ CHO {d.Ten.ToUpperInvariant()} TRONG THÁNG {string.Join(", ", det.Months)} (cùng kiểu, tháng này rất nên đi)");
+            foreach (var x in alt)
+            {
+                shown.Add(x.Id);
+                sb.AppendLine($"- {x.Ten}: {x.MoTa} " + string.Join("; ", det.Months.Select(m => MonthText(s, x.Id, m))) + ".");
+            }
+            sb.AppendLine();
+        }
+        return shown;
+    }
+
+    private static readonly Regex DayLine = new(@"^- Ngày (\d+)", RegexOptions.Compiled);
+
+    /// <summary>Lịch trình qua nhiều điểm đến: chia ngày theo số ngày gợi ý của từng nơi, giữ thứ tự cho trước.</summary>
+    private static void AppendTour(StringBuilder sb, TravelSnapshot s, List<DiemDen> dests, Detected det, string orderBy)
+    {
+        var total = det.Days ?? Math.Min(QuestionParser.MaxDays, dests.Sum(d => d.NgayTu));
+        var skipped = dests.Skip(total).ToList();
+        dests = dests.Take(total).ToList();
+        // Mỗi nơi ít nhất 1 ngày; ngày còn lại lần lượt cho nơi còn thiếu nhiều nhất so với số ngày gợi ý
+        var share = dests.Select(_ => 1).ToArray();
+        for (var left = total - dests.Count; left > 0; left--)
+        {
+            var best = Enumerable.Range(0, dests.Count).OrderByDescending(i => share[i] < dests[i].NgayTu ? 10 + dests[i].NgayTu - share[i] : (double)dests[i].NgayDen / share[i]).First();
+            share[best]++;
+        }
+        sb.AppendLine($"## LỊCH TRÌNH GỢI Ý {total} NGÀY QUA {string.Join(", ", dests.Select(d => d.Ten.ToUpperInvariant()))} (hệ thống xếp từ CSDL; thứ tự theo {orderBy})");
+        if (skipped.Count > 0) sb.AppendLine($"- {total} ngày không đủ cho tất cả; chưa xếp: {string.Join(", ", skipped.Select(d => d.Ten))}.");
+        if (total < dests.Sum(d => d.NgayTu))
+            sb.AppendLine($"- Lưu ý: lịch khá gấp, số ngày gợi ý tối thiểu là {string.Join(", ", dests.Select(d => $"{d.Ten} {d.NgayTu}"))} ngày. Nên nói với khách có thể bớt nơi hoặc thêm ngày.");
+        var n = 0;
+        for (var i = 0; i < dests.Count; i++)
+        {
+            var d = dests[i];
+            if (i > 0)
+            {
+                var km = QuestionParser.Km(s, dests[i - 1].Id, d.Id);
+                sb.AppendLine($"- Chuyển từ {dests[i - 1].Ten} sang {d.Ten}" + (km is null ? "" : $" (cách khoảng {Math.Max(5, Math.Round(km.Value / 5) * 5):0} km đường chim bay, đường đi thực tế dài hơn)")
+                              + $" vào sáng Ngày {n + 1} hoặc tối hôm trước. Cách đi đến {d.Ten}: {d.DiChuyen}");
+            }
+            foreach (var line in ItineraryBuilder.Build(s.DiaDiems.Where(x => x.DiemDenId == d.Id).ToList(), share[i], Capacity(det)))
+                sb.AppendLine(DayLine.IsMatch(line) ? DayLine.Replace(line, m => $"- Ngày {n + int.Parse(m.Groups[1].Value)} ở {d.Ten}") : $"{line.Replace("- Chưa xếp", $"- {d.Ten}, chưa xếp").Replace("- Chuyến nhiều", $"- {d.Ten}, chuyến nhiều")}");
+            n += share[i];
+        }
+        sb.AppendLine();
+    }
+
+    /// <summary>Giờ tham quan tối đa mỗi ngày: đi với trẻ nhỏ, người lớn tuổi thì lịch nhẹ hơn.</summary>
+    private static double Capacity(Detected det) => det.Khach.Companions.Any(c => c is "gia đình có trẻ nhỏ" or "người lớn tuổi") ? 5.5 : 7.0;
 
     private static string MonthText(TravelSnapshot s, int destId, int m)
     {
@@ -309,10 +629,12 @@ public static class TravelRetriever
         var all = det.Intents.Count == 0;   // câu hỏi chung về điểm đến: đưa đủ các mục chính
         sb.AppendLine($"## ĐIỂM ĐẾN: {d.Ten} ({d.QuocGia}, {d.Vung})");
         sb.AppendLine($"- Mô tả: {d.MoTa}");
+        if (ProvinceOf(s, d.Id) is { } tinh) sb.AppendLine($"- Thuộc: {ProvinceText(tinh)}.");
         sb.AppendLine($"- Khí hậu: {d.KhiHau}");
         sb.AppendLine($"- Số ngày gợi ý: {d.NgayTu} đến {d.NgayDen} ngày. Mức chi phí tương đối: {Vnd(d.ChiPhi)}.");
-        if (all || det.Intents.Contains("di_chuyen") || det.Intents.Contains("lich_trinh"))
-            sb.AppendLine($"- Di chuyển: {d.DiChuyen}");
+        if (all || det.Intents.Contains("di_chuyen") || det.Intents.Contains("lich_trinh") || det.Origin is not null)
+            sb.AppendLine($"- Di chuyển: {d.DiChuyen}" + (det.Origin is not null && QuestionParser.Km(s, det.Origin.Id, d.Id) is { } km
+                ? $" Cách {det.Origin.Ten} khoảng {Math.Round(km / 10) * 10:0} km đường chim bay (đường đi thực tế dài hơn)." : ""));
         if (!string.IsNullOrWhiteSpace(d.LuuY)) sb.AppendLine($"- Lưu ý: {d.LuuY}");
         if (!string.IsNullOrWhiteSpace(d.NguonUrl))
             sb.AppendLine(d.NguonId is 3 or 5
@@ -333,8 +655,10 @@ public static class TravelRetriever
         var shownPlaces = wantPlaces ? places : places.Where(x => x.UuTien == 1).ToList();
         if (compact) shownPlaces = shownPlaces.Where(x => x.UuTien == 1).ToList();
         sb.AppendLine("### Địa điểm tham quan" + (wantPlaces && !compact ? "" : " (chỉ các điểm nổi bật)"));
+        var asked = det.Places.Where(x => x.DiemDenId == d.Id).ToList();
+        shownPlaces = asked.Concat(shownPlaces.Where(x => asked.All(a => a.Id != x.Id))).ToList();
         foreach (var x in shownPlaces)
-            sb.AppendLine($"- {x.Ten} [{LoaiText(x.Loai)}; khu vực {x.KhuVuc}; {(x.Gio > 12 ? "tour nhiều ngày" : $"khoảng {x.Gio.ToString("0.#", Inv)} giờ")}; {BuoiText(x.Buoi)}; ưu tiên {x.UuTien}"
+            sb.AppendLine($"- {(asked.Contains(x) ? "(ĐỊA ĐIỂM KHÁCH HỎI) " : "")}{x.Ten} [{LoaiText(x.Loai)}; khu vực {x.KhuVuc}; {(x.Gio > 12 ? "chuyến nhiều ngày" : $"khoảng {x.Gio.ToString("0.#", Inv)} giờ")}; {BuoiText(x.Buoi)}; ưu tiên {x.UuTien}"
                           + (x.NgoaiThanh ? "; xa trung tâm" : "") + $"]: {x.MoTa}" + (x.LuuY is null ? "" : $" Lưu ý: {x.LuuY}"));
 
         if (all || det.Intents.Contains("an_uong") || det.Intents.Contains("lich_trinh"))
@@ -362,7 +686,14 @@ public static class TravelRetriever
             var days = det.Days ?? d.NgayTu;
             sb.AppendLine($"### LỊCH TRÌNH GỢI Ý {days} NGÀY (hệ thống xếp từ CSDL theo ưu tiên, khu vực và thời lượng)");
             if (days < d.NgayTu) sb.AppendLine($"- Lưu ý: số ngày khách chọn ít hơn mức gợi ý tối thiểu ({d.NgayTu} ngày), lịch trình sẽ khá dày.");
-            foreach (var line in ItineraryBuilder.Build(places, days)) sb.AppendLine(line);
+            if (days > d.NgayDen)
+            {
+                var near = s.DiemDens.Where(x => x.Id != d.Id).Select(x => (D: x, Km: QuestionParser.Km(s, d.Id, x.Id))).Where(x => x.Km <= 200).OrderBy(x => x.Km).Take(4).ToList();
+                sb.AppendLine($"- Lưu ý: {d.Ten} thường đi {d.NgayTu} đến {d.NgayDen} ngày" + (near.Count == 0 ? "." :
+                    "; còn dư ngày thì nên kết hợp nơi gần: " + string.Join(", ", near.Select(x => $"{x.D.Ten} (khoảng {Math.Round(x.Km!.Value / 5) * 5:0} km đường chim bay)")) + "."));
+            }
+            if (Capacity(det) < 7) sb.AppendLine("- Lịch đã giảm số giờ mỗi ngày vì đi cùng trẻ nhỏ hoặc người lớn tuổi.");
+            foreach (var line in ItineraryBuilder.Build(places, days, Capacity(det))) sb.AppendLine(line);
         }
         sb.AppendLine();
     }
@@ -392,6 +723,18 @@ public static class TravelRetriever
         ["cong vien"] = new[] { "park" }, ["vuon quoc gia"] = new[] { "national park" }, ["phao dai"] = new[] { "fort", "fortress" },
         ["thanh co"] = new[] { "citadel", "castle", "old town" }, ["lau dai"] = new[] { "castle" }, ["dao"] = new[] { "island" },
     };
+    private static readonly HashSet<string> CommonPairs = ["nha hang", "khach san", "quan an", "ca phe", "viet nam", "night market", "the best", "du lich", "trung tam", "da lat", "ha noi", "sai gon", "gia re"];
+    // Địa danh Việt Nam được Wikivoyage ghi bằng tên tiếng Anh
+    private static readonly (string Vi, string En)[] PlaceNamesEn =
+    {
+        ("dinh doc lap", "independence palace reunification palace"), ("dinh thong nhat", "independence palace reunification palace"),
+        ("nha tho duc ba", "notre dame cathedral"), ("bao tang chung tich", "war remnants museum"), ("buu dien", "central post office"),
+        ("van mieu", "temple of literature"), ("lang bac", "ho chi minh mausoleum"), ("lang chu tich", "ho chi minh mausoleum"), ("hoang thanh", "imperial citadel"),
+        ("dai noi", "imperial citadel imperial city"), ("chua mot cot", "one pillar pagoda"), ("nha tu hoa lo", "hoa lo prison"), ("bao tang dan toc", "museum of ethnology"),
+        ("cho ben thanh", "ben thanh market"), ("dia dao cu chi", "cu chi tunnels"), ("chua thien mu", "thien mu pagoda"), ("lang khai dinh", "tomb of khai dinh"),
+        ("lang tu duc", "tomb of tu duc"), ("lang minh mang", "tomb of minh mang"), ("chua cau", "japanese covered bridge"), ("thanh dia my son", "my son sanctuary"),
+        ("ngu hanh son", "marble mountains"), ("bao tang cham", "cham museum"), ("thap ba", "po nagar"), ("nui fansipan", "fansipan cable car"), ("nha hat lon", "opera house"),
+    };
     private static readonly string[] AskHours = { "mo cua", "may gio", "gio mo", "dong cua", "gio giac", "gia ve", "ve vao", "ve bao nhieu", "mat phi", "mien phi" };
     private static readonly Dictionary<string, string> CoSoText = new()
     {
@@ -400,9 +743,14 @@ public static class TravelRetriever
     };
 
     /// <summary>Cơ sở tham khảo Wikivoyage (bản 12/2026) theo ý định câu hỏi; giữ nguyên giá, giờ, điện thoại kèm ngày cập nhật.</summary>
+    /// <summary>Tụ điểm giải trí người lớn trong Wikivoyage (phố đèn đỏ, bar go-go): không giới thiệu cho khách.</summary>
+    private static readonly Regex AdultOnly = new(@"\b(?:brothels?|red[- ]light|a?go-?gos?|strip clubs?|adult fantasy|prostitut\w*)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    private static readonly Regex UsdPrice = new(@"(?:USD|US\$|\$)\s?(\d{1,5})|(\d{1,5})\s?(?:USD|US\$|\$)", RegexOptions.Compiled);
+
     private static void AppendCoSo(StringBuilder sb, TravelSnapshot s, DiemDen d, Detected det, string norm)
     {
-        var items = s.CoSos.Where(x => x.DiemDenId == d.Id).ToList();
+        var items = s.CoSos.Where(x => x.DiemDenId == d.Id && !AdultOnly.IsMatch(x.Ten + " " + x.MoTa)).ToList();
         if (items.Count == 0) return;
         var want = new Dictionary<string, int>();
         void Want(string loai, int n) => want[loai] = Math.Max(want.GetValueOrDefault(loai), n);
@@ -417,14 +765,29 @@ public static class TravelRetriever
         if (det.Intents.Contains("lich_trinh")) Want("hoat_dong", 3);
         if (det.Tags.Contains("mua_sam")) Want("mua_sam", 6);
         if (AskHours.Any(k => TextUtil.HasPhrase(norm, k))) Want("tham_quan", 8);
-        if (want.Count == 0) { Want("an_uong", 3); Want("luu_tru", 3); Want("hoat_dong", 3); }
 
         var terms = en.Select(w => w.ToLowerInvariant()).Distinct().ToList();
+        // Mục được gọi đúng tên phải lên đầu: so cặp từ liền nhau của câu hỏi với tên mục, kèm tên tiếng Anh của địa danh quen thuộc
+        var ask = norm + string.Concat(PlaceNamesEn.Where(p => TextUtil.HasPhrase(norm, p.Vi) || det.Places.Any(x => TextUtil.HasPhrase(TextUtil.Normalize(x.Ten), p.Vi))).Select(p => p.En + " "));
+        var askWords = ask.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var pairs = askWords.Zip(askWords.Skip(1), (a, b) => a + " " + b).ToHashSet();
+        var city = TextUtil.Normalize(d.Ten);
+        int Named(CoSo x)
+        {
+            var w = TextUtil.Normalize(x.Ten).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return w.Zip(w.Skip(1), (a, b) => a + " " + b).Count(p => pairs.Contains(p) && !TextUtil.HasPhrase(city, p) && !CommonPairs.Contains(p));
+        }
         double Score(CoSo x)
         {
             var text = (x.Ten + " " + x.MoTa).ToLowerInvariant();
-            return terms.Count(t => text.Contains(t)) * 3 + (x.MoTa is null ? 0 : 1) + (x.Gia is null ? 0 : 0.5) + (x.GioMoCua is null ? 0 : 0.3);
+            // Khách muốn tiết kiệm: không đưa khách sạn, nhà hàng đắt lên trước (giá thấp nhất ghi bằng USD trên 40)
+            var dear = det.Khach.PriceLevel == 1 && x.Gia is not null && UsdPrice.Match(x.Gia) is { Success: true } p
+                       && int.Parse(p.Groups[1].Success ? p.Groups[1].Value : p.Groups[2].Value) > 40 ? 15 : 0;
+            return Named(x) * 20 - dear + terms.Count(t => text.Contains(t)) * 3 + (x.MoTa is null ? 0 : 1) + (x.Gia is null ? 0 : 0.5) + (x.GioMoCua is null ? 0 : 0.3);
         }
+        // Khách gọi tên một cơ sở cụ thể ("khách sạn Majestic", "Independence Palace"): thêm nhóm chứa mục đó
+        foreach (var x in items.Where(x => Named(x) > 0).Take(3)) Want(x.Loai, 3);
+        if (want.Count == 0) { Want("an_uong", 3); Want("luu_tru", 3); Want("hoat_dong", 3); }
         sb.AppendLine($"### CƠ SỞ THAM KHẢO TẠI {d.Ten.ToUpperInvariant()} (Wikivoyage, các cộng tác viên Wikivoyage, CC BY-SA 4.0; mỗi mục có ngày cập nhật riêng ghi đầu ngoặc, giá, giờ, điện thoại có thể đã thay đổi)");
         foreach (var (loai, n) in want)
         {
@@ -461,6 +824,13 @@ public static class TravelRetriever
         ("hoa dã quỳ", new[] { "dã quỳ", "hoa da quy" }, new[] { "dã quỳ" }),
         ("lúa chín", new[] { "lúa chín", "mùa lúa", "lua chin", "mua lua" }, new[] { "lúa chín" }),
         ("mùa nước nổi", new[] { "nước nổi", "nuoc noi" }, new[] { "nước nổi" }),
+        ("mùa nước đổ", new[] { "nước đổ", "mùa đổ nước", "nuoc do" }, new[] { "nước đổ", "đổ nước" }),
+        ("hoa ban", new[] { "hoa ban" }, new[] { "hoa ban" }),
+        ("hoa mận, hoa đào", new[] { "hoa mận", "hoa đào", "mận đào", "hoa man", "hoa dao" }, new[] { "hoa mận", "hoa đào", "mận", "đào nở" }),
+        ("hoa cải", new[] { "hoa cải", "hoa cai" }, new[] { "hoa cải", "cải trắng" }),
+        ("hoa sen", new[] { "hoa sen", "mùa sen", "sen nở", "mua sen" }, new[] { "sen nở", "mùa sen", "hoa sen" }),
+        ("mùa trái cây", new[] { "trái cây", "vải thiều", "nhãn lồng", "trai cay", "mùa vải" }, new[] { "trái cây", "vải thiều", "mùa nhãn", "nhãn lồng" }),
+        ("tuyết, băng giá", new[] { "tuyết", "băng giá", "ngắm tuyết", "tuyet", "bang gia" }, new[] { "tuyết", "băng giá" }),
     };
 
     private static List<int> AppendSeason(StringBuilder sb, TravelSnapshot s, string question, Detected det, List<DiemDen> dests)
@@ -472,7 +842,8 @@ public static class TravelRetriever
             if (!ask.Any(a => q.Contains(" " + a + " ", StringComparison.Ordinal))) continue;
             var rows = s.Thangs.Where(t => t.GhiChu is not null && note.Any(n => t.GhiChu.Contains(n, StringComparison.OrdinalIgnoreCase)))
                 .GroupBy(t => t.DiemDenId).Select(g => (D: s.DiemDens.First(d => d.Id == g.Key), Ms: g.OrderBy(t => t.Thang).ToList()))
-                .Where(x => (det.Scope is null || x.D.PhamVi == det.Scope) && (dests.Count == 0 || dests.Contains(x.D))).Take(12).ToList();
+                .Where(x => (det.Scope is null || x.D.PhamVi == det.Scope) && (det.Region is null || QuestionParser.InRegion(x.D, det.Region)) && (dests.Count == 0 || dests.Contains(x.D))).Take(12).ToList();
+            if (rows.Count == 0 && dests.Count == 0 && det.Region is null && det.Scope is null) continue;   // để phần tìm theo nội dung trả lời
             sb.AppendLine($"## NƠI CÓ GHI CHÚ VỀ {label.ToUpperInvariant()} TRONG DỮ LIỆU (chỉ những nơi này; không suy ra cho nơi khác)");
             if (rows.Count == 0) sb.AppendLine("- Không có điểm đến nào phù hợp điều kiện đã nêu có ghi chú này.");
             foreach (var (d, ms) in rows)
@@ -490,39 +861,101 @@ public static class TravelRetriever
         var shown = new List<int>();
         var cand = s.DiemDens.AsEnumerable();
         if (det.Scope is not null) cand = cand.Where(d => d.PhamVi == det.Scope);
-        if (det.Tags.Count > 0) cand = cand.Where(d => det.Tags.Any(t => d.LoaiHinh.Split(',').Contains(t)));
-        var list = cand.ToList();
-        if (det.Months.Count > 0)
+        if (det.Region is not null) cand = cand.Where(d => QuestionParser.InRegion(d, det.Region));
+        if (det.Near is not null)
         {
-            sb.AppendLine($"## GỢI Ý ĐIỂM ĐẾN THEO THÁNG {string.Join(", ", det.Months)}" + (det.Scope is null ? "" : det.Scope == "nuoc_ngoai" ? " (nước ngoài)" : " (trong nước)"));
-            var ranked = list.Select(d => (D: d, Score: det.Months.Average(m => s.Thangs.FirstOrDefault(t => t.DiemDenId == d.Id && t.Thang == m)?.MucDo ?? 2)))
-                .Where(x => x.Score >= 2.5).OrderByDescending(x => x.Score).ThenBy(x => x.D.PhamVi).Take(8).ToList();
-            if (ranked.Count == 0) sb.AppendLine("- Không có điểm đến nào trong dữ liệu được đánh giá rất phù hợp cho thời gian này với điều kiện đã nêu.");
-            foreach (var (d, _) in ranked)
+            // Nơi lân cận: trong nước theo khoảng cách, nước ngoài theo cùng quốc gia
+            cand = det.Near.PhamVi == "trong_nuoc"
+                ? cand.Where(d => d.Id != det.Near.Id && QuestionParser.Km(s, det.Near.Id, d.Id) <= (det.Days >= 3 ? 260 : 130))
+                : cand.Where(d => d.Id != det.Near.Id && d.QuocGia == det.Near.QuocGia);
+        }
+        if (det.Tags.Count > 0 && cand.Where(d => det.Tags.Any(t => d.LoaiHinh.Split(',').Contains(t))).ToList() is { Count: > 0 } tagged) cand = tagged;
+        var list = cand.ToList();
+        var where = det.Near is not null ? $" GẦN {det.Near.Ten.ToUpperInvariant()}" : det.Region is not null ? $" Ở {det.Region.Ten.ToUpperInvariant()}"
+            : det.Scope is null ? "" : det.Scope == "nuoc_ngoai" ? " (nước ngoài)" : " (trong nước)";
+        if (det.Region?.VungKhiHau is { } vk && s.VungKhiHaus.FirstOrDefault(v => v.Ten == vk) is { } kh)
+            sb.AppendLine($"## KHÍ HẬU VÙNG {kh.Ten.ToUpperInvariant()}\n- {kh.KhiHau}. Thời điểm nên đi: {kh.ThoiDiem}.\n");
+        if (det.Near is not null)
+        {
+            var ngoai = s.DiaDiems.Where(x => x.DiemDenId == det.Near.Id && x.NgoaiThanh && x.Gio <= 12).Take(8).ToList();
+            if (ngoai.Count > 0)
             {
-                shown.Add(d.Id);
-                sb.AppendLine($"- {d.Ten} ({d.QuocGia}; {d.LoaiHinh.Replace(",", ", ")}): {d.MoTa} " +
-                              string.Join("; ", det.Months.Select(m => MonthText(s, d.Id, m))) + "." + Foods(s, d, det));
+                shown.Add(det.Near.Id);
+                sb.AppendLine($"## ĐỊA ĐIỂM NGOẠI THÀNH {det.Near.Ten.ToUpperInvariant()} (đi trong ngày)");
+                foreach (var x in ngoai) sb.AppendLine($"- {x.Ten} [{LoaiText(x.Loai)}; khu vực {x.KhuVuc}; khoảng {x.Gio.ToString("0.#", Inv)} giờ]: {x.MoTa}" + (x.LuuY is null ? "" : $" Lưu ý: {x.LuuY}"));
+                sb.AppendLine();
             }
         }
-        else if (det.Tags.Count > 0 || det.Scope is not null)
+
+        string Distance(DiemDen d) => det.Near is not null && QuestionParser.Km(s, det.Near.Id, d.Id) is { } km ? $"cách {det.Near.Ten} khoảng {Math.Round(km / 5) * 5:0} km đường chim bay; " : "";
+        // Chưa nói trong nước hay nước ngoài: phần lớn là trong nước, thêm vài nơi nước ngoài
+        List<DiemDen> Pick(IEnumerable<DiemDen> src, int n)
         {
-            sb.AppendLine("## ĐIỂM ĐẾN PHÙ HỢP SỞ THÍCH" + (det.Tags.Count > 0 ? " (" + string.Join(", ", det.Tags) + ")" : ""));
+            var ranked = Rank(s, src, det).ToList();
+            if (det.Scope is not null || det.Region is not null || det.Near is not null) return ranked.Take(n).ToList();
+            var trong = ranked.Where(d => d.PhamVi == "trong_nuoc").Take(n - 2).ToList();
+            return trong.Concat(ranked.Where(d => d.PhamVi != "trong_nuoc").Take(n - trong.Count)).ToList();
+        }
+
+        if (det.Months.Count > 0)
+        {
+            sb.AppendLine($"## GỢI Ý ĐIỂM ĐẾN{where} THEO THÁNG {string.Join(", ", det.Months)}");
+            var good = list.Where(d => AvgLevel(s, d.Id, det.Months) >= 2.5).ToList();
+            if (good.Count == 0 && list.Count > 0)
+            {
+                sb.AppendLine("- Không có nơi nào được đánh giá \"rất nên đi\" trong thời gian này; dưới đây là các nơi vẫn đi được, nói rõ điều này với khách.");
+                good = list.Where(d => AvgLevel(s, d.Id, det.Months) >= 1.9).ToList();
+            }
+            if (good.Count == 0) sb.AppendLine("- Không có điểm đến nào trong dữ liệu được đánh giá rất phù hợp cho thời gian này với điều kiện đã nêu.");
+            var top = Pick(good, 8);
+            foreach (var d in top)
+            {
+                shown.Add(d.Id);
+                sb.AppendLine($"- {d.Ten} ({Distance(d)}{d.QuocGia}; {string.Join(", ", d.LoaiHinh.Split(',').Select(TagText))}; {d.NgayTu} đến {d.NgayDen} ngày; chi phí {Vnd(d.ChiPhi)}): {d.MoTa} " +
+                              string.Join("; ", det.Months.Select(m => MonthText(s, d.Id, m))) + "." + Foods(s, d, det));
+            }
+            var rest = Rank(s, good, det).Where(d => !top.Contains(d)).Take(20).Select(d => d.Ten).ToList();
+            if (rest.Count > 0) sb.AppendLine("- Cũng rất phù hợp: " + string.Join(", ", rest) + ".");
+            var bad = Rank(s, list.Where(d => AvgLevel(s, d.Id, det.Months) < 1.5 && Popular.Contains(d.Ma)), det, byMonth: false).Take(5)
+                .Select(d => $"{d.Ten} ({s.Thangs.FirstOrDefault(t => t.DiemDenId == d.Id && det.Months.Contains(t.Thang) && t.GhiChu is not null)?.GhiChu ?? "thời tiết không thuận lợi"})").ToList();
+            if (bad.Count > 0) sb.AppendLine("- Không khuyến khích trong thời gian này: " + string.Join("; ", bad) + ".");
+        }
+        else if (det.Tags.Count > 0 || det.Scope is not null || det.Region is not null || det.Near is not null || det.Khach.Companions.Count > 0 || det.Khach.Budget is not null || det.Khach.PriceLevel is not null && det.Intents.Count > 0)
+        {
+            sb.AppendLine($"## ĐIỂM ĐẾN PHÙ HỢP{where}" + (det.Tags.Count > 0 ? " (sở thích: " + string.Join(", ", det.Tags.Select(TagText)) + ")" : ""));
+            if (list.Count == 0) sb.AppendLine("- Không có điểm đến nào trong dữ liệu khớp điều kiện đã nêu.");
             // Hỏi món ăn: ưu tiên điểm đến nổi tiếng ẩm thực để trải đủ vùng miền
-            foreach (var d in (det.Intents.Contains("an_uong") ? list.OrderByDescending(d => d.LoaiHinh.Contains("am_thuc")) : list.AsEnumerable()).Take(10))
+            var top = Pick(det.Intents.Contains("an_uong") && list.Any(d => d.LoaiHinh.Contains("am_thuc")) && det.Region is null ? list.Where(d => d.LoaiHinh.Contains("am_thuc")) : list, 10);
+            foreach (var d in top)
             {
                 shown.Add(d.Id);
                 var best = s.Thangs.Where(t => t.DiemDenId == d.Id && t.MucDo == 3).Select(t => t.Thang);
-                sb.AppendLine($"- {d.Ten} ({d.QuocGia}): {d.MoTa} Tháng rất nên đi: {string.Join(", ", best)}. Chi phí tương đối: {Vnd(d.ChiPhi)}." + Foods(s, d, det));
+                sb.AppendLine($"- {d.Ten} ({Distance(d)}{d.QuocGia}): {d.MoTa} Số ngày gợi ý: {d.NgayTu} đến {d.NgayDen}. Tháng rất nên đi: {string.Join(", ", best)}. Chi phí tương đối: {Vnd(d.ChiPhi)}." + Foods(s, d, det));
             }
+            var rest = Rank(s, list, det).Where(d => !top.Contains(d)).Take(20).Select(d => d.Ten).ToList();
+            if (rest.Count > 0) sb.AppendLine("- Nơi khác cùng điều kiện: " + string.Join(", ", rest) + ".");
         }
         else
         {
             sb.AppendLine("## KẾT QUẢ TRA CỨU");
-            sb.AppendLine("- Không nhận ra điểm đến, tháng hay sở thích cụ thể trong câu hỏi. Nếu khách hỏi về du lịch, hãy hỏi lại điểm đến, thời gian, số ngày hoặc sở thích; " +
-                          "nếu khách hỏi điểm đến không có trong danh sách bên dưới thì nói chưa có dữ liệu.");
+            sb.AppendLine("- Không nhận ra điểm đến, tháng hay sở thích cụ thể trong câu hỏi. Nếu mục ĐOẠN TÀI LIỆU LIÊN QUAN bên dưới có nội dung khách hỏi thì trả lời theo đó; " +
+                          "nếu không thì hỏi lại điểm đến, thời gian, số ngày hoặc sở thích; nếu khách hỏi điểm đến không có trong danh sách bên dưới thì nói chưa có dữ liệu.");
         }
         sb.AppendLine();
+
+        // Hỏi lịch trình cho cả vùng: đề xuất một tuyến qua các điểm chính của vùng
+        if (det.Region is { Ma.Length: > 0 } && det.Intents.Contains("lich_trinh"))
+        {
+            var route = new List<DiemDen>();
+            var budgetDays = det.Days ?? 4;
+            foreach (var d in Rank(s, list.Where(d => det.Months.Count == 0 || AvgLevel(s, d.Id, det.Months) >= 2), det))
+            {
+                if (route.Count > 0 && (route.Sum(x => x.NgayTu) + d.NgayTu > budgetDays || route.Min(x => QuestionParser.Km(s, x.Id, d.Id) ?? 999) > 230)) continue;
+                route.Add(d);
+                if (route.Count == 3) break;
+            }
+            if (route.Count > 0) AppendTour(sb, s, route, det, "hệ thống đề xuất, khách có thể đổi");
+        }
         return shown;
     }
 
@@ -537,6 +970,11 @@ public static class TravelRetriever
         "mua_sam" => "mua sắm", "tam_linh" => "tâm linh", "am_thuc" => "ẩm thực", _ => "check-in",
     };
 
+    private static string TagText(string t) => t switch
+    {
+        "bien" => "biển", "nui" => "núi", "thanh_pho" => "thành phố", "giai_tri" => "giải trí", "check_in" => "check-in", _ => LoaiText(t),
+    };
+
     private static string MonText(string l) => l switch
     {
         "mon_chinh" => "món chính", "an_vat" => "ăn vặt", "do_uong" => "đồ uống", _ => "đặc sản mang về",
@@ -549,9 +987,9 @@ public static class TravelRetriever
 /// </summary>
 public static class ItineraryBuilder
 {
-    private const double DayCapacity = 7.0, EveningCapacity = 3.0;
+    private const double EveningCapacity = 3.0;
 
-    public static List<string> Build(IReadOnlyList<DiaDiem> places, int days)
+    public static List<string> Build(IReadOnlyList<DiaDiem> places, int days, double DayCapacity = 7.0)
     {
         var lines = new List<string>();
         // Tour nhiều ngày (ví dụ thám hiểm hang Sơn Đoòng) không xếp vào lịch trình thông thường
@@ -565,6 +1003,11 @@ public static class ItineraryBuilder
         // Điểm cả ngày nhưng không xa trung tâm (ví dụ du thuyền, khu vui chơi): xử lý như ngày riêng nếu còn ngày trống
         var fullDay = pool.Where(p => p.Buoi == "ca_ngay").ToList();
         pool = pool.Except(fullDay).ToList();
+        // Điểm ngắn ở rất xa (ví dụ 1,5 giờ tham quan cách 115 km): chỉ xếp khi đã hết điểm gần
+        pool = pool.OrderBy(p => Far(p) && p.UuTien >= 2 ? 1 : 0).ToList();
+        // Chuyến 1-2 ngày: bỏ hẳn điểm phụ ở xa (từ 45 km) nếu các điểm gần đã đủ dùng, chỉ nêu ở phần chưa xếp
+        var minor = pool.Where(p => days <= 2 && p.UuTien == 3 && p.NgoaiThanh && KmRx.Match(p.KhuVuc) is { Success: true } m && int.Parse(m.Groups[1].Value) >= 45).ToList();
+        if (pool.Except(minor).Where(p => p.Buoi != "toi").Sum(p => p.Gio) >= 3.5 * days) pool = pool.Except(minor).ToList(); else minor = [];
 
         var cityDays = new List<List<DiaDiem>>();
         var slotsForCity = days - chosenTrips.Count;
@@ -599,18 +1042,21 @@ public static class ItineraryBuilder
             // Ngày ở khu xa trung tâm: ghép các điểm cùng khu trong sức chứa của cả ngày (đã đi xa thì đi hết khu đó)
             bool FitsSameArea(DiaDiem p) => !seed.NgoaiThanh ? Fits(p)
                 : p.Buoi == "toi" ? evening + p.Gio <= EveningCapacity : used + p.Gio <= DayCapacity;
+            // Ngày cuối: điểm ưu tiên 1 ở khu khác trong trung tâm phải vào lịch trước điểm phụ cùng khu
+            if (i == normalDays - 1 && !seed.NgoaiThanh)
+                foreach (var p in pool.Where(p => p.UuTien == 1 && !p.NgoaiThanh).ToList()) if (Fits(p)) Take(p);
             foreach (var p in pool.Where(p => p.KhuVuc == seed.KhuVuc).ToList()) if (FitsSameArea(p)) Take(p);
             // Điểm xa trung tâm chỉ ghép với điểm cùng khu vực, không ghép vào ngày ở khu khác
             foreach (var p in pool.Where(p => p.UuTien <= 2 && !p.NgoaiThanh && !seed.NgoaiThanh).ToList()) if (Fits(p)) Take(p);
             // Ngày cuối lấp chỗ trống: trước hết điểm gần trung tâm hoặc cùng khu vực, còn chỗ mới thêm điểm xa
             if (i == normalDays - 1)
             {
-                foreach (var p in pool.Where(p => !p.NgoaiThanh || p.KhuVuc == seed.KhuVuc).ToList()) if (Fits(p)) Take(p);
+                foreach (var p in pool.Where(p => !p.NgoaiThanh && !Far(seed) || p.KhuVuc == seed.KhuVuc).ToList()) if (Fits(p)) Take(p);
                 // Điểm xa: chỉ thêm các điểm cùng một khu vực, không chạy nhiều hướng trong một ngày
                 string? farArea = seed.NgoaiThanh ? seed.KhuVuc : null;
                 foreach (var p in pool.ToList())
                 {
-                    if (p.NgoaiThanh && farArea is not null && p.KhuVuc != farArea) continue;
+                    if (p.NgoaiThanh && farArea is not null && p.KhuVuc != farArea || (Far(p) || Far(seed)) && Area(p.KhuVuc) != Area(seed.KhuVuc)) continue;
                     if (Fits(p)) { Take(p); if (p.NgoaiThanh) farArea ??= p.KhuVuc; }
                 }
             }
@@ -627,7 +1073,7 @@ public static class ItineraryBuilder
             {
                 var roots = day.Select(p => Area(p.KhuVuc)).ToHashSet();
                 var next = pool.Where(p => p.Buoi is not ("toi" or "ca_ngay") && p.Gio < 4 && DayHours(day) + p.Gio <= 6.5
-                                           && (roots.Contains(Area(p.KhuVuc)) || !otherArea))
+                                           && (roots.Contains(Area(p.KhuVuc)) || !otherArea && !Far(p) && !day.Any(Far)))
                     .OrderBy(p => roots.Contains(Area(p.KhuVuc)) ? 0 : 1).ThenBy(p => p.UuTien).FirstOrDefault();
                 if (next is null) break;
                 if (!roots.Contains(Area(next.KhuVuc))) otherArea = true;
@@ -693,14 +1139,18 @@ public static class ItineraryBuilder
             n++;
         }
         for (; n <= days; n++) lines.Add($"- Ngày {n}: thời gian tự do, nghỉ ngơi, ăn uống, mua sắm hoặc quay lại điểm yêu thích.");
-        var left = pool.Concat(dayTrips.Except(chosenTrips)).Concat(fullDay.Except(fullDaysUsed)).ToList();
+        var left = pool.Concat(minor).Concat(dayTrips.Except(chosenTrips)).Concat(fullDay.Except(fullDaysUsed)).ToList();
         if (left.Count > 0) lines.Add("- Chưa xếp vào lịch (có thể thay thế nếu thêm ngày): " + string.Join(", ", left.Select(p => p.Ten)));
-        if (multiDay.Count > 0) lines.Add("- Tour nhiều ngày, đặt riêng (không nằm trong lịch trên): " + string.Join(", ", multiDay.Select(p => p.Ten)));
+        if (multiDay.Count > 0) lines.Add("- Chuyến nhiều ngày, đi riêng (không nằm trong lịch trên): " + string.Join(", ", multiDay.Select(p => p.Ten)));
         return lines;
     }
 
     // "Vĩnh Linh (ven biển, ...)" và "Vĩnh Linh – Gio Linh (...)" cùng vùng "Vĩnh Linh"
     private static string Area(string khuVuc) => Regex.Split(khuVuc, @"\s*[(,–]|\s-\s")[0].Trim();
+
+    private static readonly Regex KmRx = new(@"khoảng (\d+) km", RegexOptions.Compiled);
+    /// <summary>Cách trung tâm từ 60 km: không ghép chung ngày với khu vực khác.</summary>
+    private static bool Far(DiaDiem p) => p.NgoaiThanh && KmRx.Match(p.KhuVuc) is { Success: true } m && int.Parse(m.Groups[1].Value) >= 60;
 
     private static int Order(string buoi) => buoi switch { "ca_ngay" => 0, "sang" => 1, "bat_ky" => 2, "chieu" => 3, _ => 4 };
 }

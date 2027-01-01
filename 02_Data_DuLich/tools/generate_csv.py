@@ -14,6 +14,7 @@ from seed_tu_viet_2 import VN as TV2_VN, QT as TV2_QT
 from seed_dot3 import VN as D3_VN, QT as D3_QT
 import bo_sung_traveloka
 import bo_sung_tinh_thanh
+import bo_sung_cam_nang
 from loc_dien_thoai import loc as loc_dien_thoai
 
 OUT = os.path.join(HERE, "..", "csv")
@@ -65,7 +66,10 @@ def main():
              (4, "Wikivoyage tiếng Việt (vi.wikivoyage.org), bản xuất ngày 02/12/2026, tác giả: các cộng tác viên Wikivoyage", "giay_phep_mo",
               "CC BY-SA 4.0",
               "Trích, rút gọn mô tả địa điểm (đường dẫn trang ở cột nguon_url); giữ giờ mở cửa, giá vé kèm ngày sửa đổi của bài; không lấy số điện thoại vì đối chiếu thấy không đáng tin. "
-              "Phần phái sinh phát hành cùng giấy phép CC BY-SA 4.0.")]
+              "Phần phái sinh phát hành cùng giấy phép CC BY-SA 4.0."),
+             (6, "Cẩm nang du lịch 34 tỉnh thành Việt Nam (file Word do nhóm cung cấp, 01/2027)", "tu_viet", "Dùng cho mục đích học tập",
+              "Tên, mô tả ngắn lấy từ cẩm nang; loại, khu vực, thời lượng, buổi, ưu tiên và mô tả món ăn do nhóm tự đánh giá, tự viết. "
+              "Nhóm đồ án xác nhận nội dung ngày 01/01/2027. Danh sách 34 tỉnh, thành theo Nghị quyết 202/2025/QH15.")]
     diem_den, dia_diem, mon_an, luu_tru, thang, alias, tai_lieu = [], [], [], [], [], [], []
     seen_alias = set()
     import json, re, unicodedata
@@ -75,6 +79,9 @@ def main():
     def khong_dau(t):
         t = unicodedata.normalize("NFD", t.lower().replace("đ", "d"))
         return " ".join(re.sub(r"[^0-9a-z]+", " ", "".join(c for c in t if unicodedata.category(c) != "Mn")).split())
+    mon_moi = {}
+    for ma, ten, loai, mota in bo_sung_cam_nang.mon_an():
+        mon_moi.setdefault(ma, []).append((ten, loai, mota))
     for i, (d, pv) in enumerate(dests, start=1):
         url = d.get("url")
         NGUON = d.get("nguon") or (NGUON_WIKIVOYAGE if url else NGUON_TU_VIET)
@@ -107,11 +114,34 @@ def main():
                          f"{d['ten']} ({d['qg']}, {d['vung']}): {d['mota']} Khí hậu: {d['khihau']} Di chuyển: {d['dichuyen']}"
                          + (f" Lưu ý: {d['luuy']}" if d.get('luuy') else ""), NGUON, none(url)))
         tai_lieu.append((None, i, "am_thuc", f"Ẩm thực {d['ten']}",
-                         f"Món nên thử ở {d['ten']}: " + "; ".join(f"{t}: {mt}" for (t, _, mt, _) in d["mon"]), NGUON, none(url)))
+                         f"Món nên thử ở {d['ten']}: " + "; ".join(f"{t}: {mt}" for (t, mt) in [(m[0], m[2]) for m in d["mon"]] + [(m[0], m[2]) for m in mon_moi.get(d["ma"], [])]), NGUON, none(url)))
         tai_lieu.append((None, i, "luu_tru", f"Nơi ở tại {d['ten']}",
                          f"Khu vực lưu trú ở {d['ten']}: " + "; ".join(f"{k} ({lh}, hợp {ph}): {mt}" for (k, lh, ph, _, mt) in d["o"]), NGUON, none(url)))
         for tip in d.get("kn", []):
             tai_lieu.append((None, i, "kinh_nghiem", f"Kinh nghiệm du lịch {d['ten']}", tip, NGUON, none(url)))
+    # Bổ sung từ cẩm nang 34 tỉnh thành (bo_sung_cam_nang.py): nối vào cuối các bảng để id cũ không đổi
+    ma_id = {r[1]: r[0] for r in diem_den}
+    ten_dd = {r[1]: (r[2], r[3]) for r in diem_den}
+    for ma, ten, loai, khu, mota, gio, buoi, ut, ngoai, luuy in bo_sung_cam_nang.dia_diem():
+        dia_diem.append((len(dia_diem) + 1, ma_id[ma], ten, loai, khu, mota, gio, buoi, ut, ngoai, none(luuy), bo_sung_cam_nang.NGUON, ""))
+        tai_lieu.append((None, ma_id[ma], "dia_diem", f"{ten} ({ten_dd[ma][0]})",
+                         f"{ten} thuộc điểm đến {ten_dd[ma][0]} ({ten_dd[ma][1]}), khu vực {khu}. {mota}" + (f" Lưu ý: {luuy}" if luuy else ""),
+                         bo_sung_cam_nang.NGUON, ""))
+    for ma, ds in mon_moi.items():
+        for ten, loai, mota in ds:
+            mon_an.append((len(mon_an) + 1, ma_id[ma], ten, loai, mota, ""))
+    cam_nang = bo_sung_cam_nang.tinh_thanh()
+    vung_kh = [(k + 1, v["ten"], v["khi_hau"], v["thoi_diem"]) for k, v in enumerate(cam_nang["vung"])]
+    tinh, tinh_dd = [], []
+    for t in cam_nang["tinh"]:
+        tinh.append((t["id"], t["ten"], t["loai"], ", ".join(t["gom"]), t["vung"], t["dac_diem"], t["khi_hau"], t["diem_noi_bat"], t["mon"],
+                     bo_sung_cam_nang.NGUON))
+        tinh_dd += [(t["id"], ma_id[m]) for m in t["ma_diem_den"]]
+        kieu = "thành phố" if t["loai"] == "thanh_pho" else "tỉnh"
+        gom = f"gộp từ {t['ten']} và {', '.join(t['gom'])} cũ (từ 01/07/2025)" if t["gom"] else "không sáp nhập với tỉnh khác"
+        tai_lieu.append((None, None, "tinh_thanh", f"{kieu.capitalize()} {t['ten']} sau sáp nhập",
+                         f"{t['ten']} ({kieu}, vùng {t['vung']}) {gom}. {t['dac_diem']} Khí hậu, mùa đẹp: {t['khi_hau']} "
+                         f"Điểm nổi bật: {t['diem_noi_bat']} Món nên thử: {t['mon']}", bo_sung_cam_nang.NGUON, ""))
     tai_lieu = [(k + 1,) + r[1:] for k, r in enumerate(tai_lieu)]
 
     print("Ghi CSV vào", os.path.normpath(OUT))
@@ -127,7 +157,6 @@ def main():
     # Cơ sở tham khảo Wikivoyage (build_co_so.py -> co_so_wikivoyage.json, bản xuất 01/12/2026)
     import json as _json
     co_so = []
-    ma_id = {r[1]: r[0] for r in diem_den}
     trong_nuoc = {r[1] for r in diem_den if r[5] == "trong_nuoc"}
     cs_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "co_so_wikivoyage.json")
     if os.path.exists(cs_path):
@@ -140,7 +169,12 @@ def main():
                               none(x.get("mo_ta")), none(x.get("ngay_cap_nhat")), 3, x["url"]))
     write("co_so_tham_khao.csv", ["co_so_id", "diem_den_id", "loai", "ten", "khu_vuc", "dia_chi", "chi_duong", "dien_thoai", "gio_mo_cua",
                                   "gia", "website", "mo_ta", "ngay_cap_nhat", "nguon_id", "nguon_url"], co_so)
-    write("tai_lieu.csv", ["tai_lieu_id", "diem_den_id", "loai", "tieu_de", "noi_dung", "nguon_id", "nguon_url"], tai_lieu)
+    write("tai_lieu.csv", ["tai_lieu_id", "diem_den_id", "loai", "tieu_de", "noi_dung", "nguon_id", "nguon_url"],
+          [[none(v) for v in r] for r in tai_lieu])
+    write("tinh_thanh.csv", ["tinh_id", "ten", "loai", "gom_tinh_cu", "vung", "dac_diem", "khi_hau", "diem_noi_bat", "mon_nen_thu", "nguon_id"], tinh)
+    write("tinh_thanh_diem_den.csv", ["tinh_id", "diem_den_id"], tinh_dd)
+    write("toa_do_diem_den.csv", ["diem_den_id", "vi_do", "kinh_do"], [(ma_id[m], v, k) for m, v, k in bo_sung_cam_nang.toa_do()])
+    write("vung_khi_hau.csv", ["vung_id", "ten", "khi_hau", "thoi_diem"], vung_kh)
     for name, hdr in [("chat_sessions.csv", ["session_id", "started_at", "channel"]),
                       ("chat_messages.csv", ["message_id", "session_id", "role", "content", "intent", "is_answered", "created_at"])]:
         write(name, hdr, [])

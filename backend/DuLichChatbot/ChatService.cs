@@ -13,6 +13,9 @@ public sealed class ChatService
 
     private const string FallbackReply =
         "Xin lỗi, mình đang gặp sự cố kết nối nên chưa trả lời được. Bạn thử lại sau ít phút nhé.";
+    private const string QuotaReply =
+        "Xin lỗi, chatbot đã dùng hết lượt gọi miễn phí của mô hình AI lúc này. Bạn thử lại sau ít phút, hoặc ngày mai nếu vẫn chưa được nhé.";
+    private const string TruncatedNote = "(Câu trả lời dài nên tạm dừng ở đây. Nhắn \"tiếp tục\" để xem phần còn lại.)";
     private const string NoInfoReply =
         "Mình chưa có thông tin về nội dung này trong dữ liệu. Bạn có thể hỏi về các điểm đến mình đang có, hoặc tham khảo trang du lịch chính thức nhé.";
     private const string GuardReply =
@@ -117,6 +120,7 @@ public sealed class ChatService
                 var first = await _llm.CompleteAsync(messages, ct);
                 promptTokens += first.PromptTokens;
                 completionTokens += first.CompletionTokens;
+                var truncated = first.Truncated;
                 var raw = first.Text;
 
                 // Kiểm tra số liệu: giá, giờ, điện thoại phải có trong dữ liệu đã truy xuất và đúng địa điểm
@@ -134,11 +138,12 @@ public sealed class ChatService
                         new("assistant", raw),
                         new("user", "[Kiểm tra tự động của hệ thống] Câu trả lời vừa rồi có thông tin không khớp DỮ LIỆU DU LỊCH: " +
                                     string.Join(", ", problems) + ". Hãy viết lại câu trả lời cho câu hỏi trước đó của khách, chỉ dùng " +
-                                    "DỮ LIỆU DU LỊCH; không nêu giá tiền, giờ mở cửa, số điện thoại nếu dữ liệu không có.")
+                                    "DỮ LIỆU DU LỊCH. Sửa hoặc bỏ đúng những số liệu vừa liệt kê, giữ nguyên các giá, giờ mở cửa, số điện thoại khác đã đúng với dữ liệu.")
                     };
                     var second = await _llm.CompleteAsync(retry, ct);
                     promptTokens += second.PromptTokens;
                     completionTokens += second.CompletionTokens;
+                    truncated = second.Truncated;
                     raw = second.Text;
                     var stillWrong = Problems(raw);
                     if (stillWrong.Count > 0)
@@ -151,18 +156,22 @@ public sealed class ChatService
                 }
 
                 timer.Stop();
+                // Bị cắt vì hết LLM_MAX_TOKENS: bỏ dòng dở dang cuối cùng và báo cho khách
+                if (truncated && Mode == AnswerMode.Full && !raw.Contains(NoInfoMarker, StringComparison.Ordinal))
+                    raw = (raw.LastIndexOf('\n') is > 80 and var cut ? raw[..cut].TrimEnd() : raw) + "\n\n" + TruncatedNote;
                 (reply, answered) = ParseReply(raw);
                 if (Mode == AnswerMode.Full)
                 {
                     reply = FactCheck.VietnameseCountries(FactCheck.FixAddresses(reply, snapshot, items));
-                    if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, text, previousUser, now) is { Destinations.Count: 0, CountriesFound.Count: 0 })
+                    if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, text, previousUser, now) is { Destinations.Count: 0, CountriesFound.Count: 0, Region: null, Near: null, Provinces.Count: 0 })
                         answered = false;
                 }
                 // Ghi nguồn Wikivoyage do code thêm (chỉ khi câu trả lời thật sự nói về điểm đến đó)
                 (reply, sources) = Mode != AnswerMode.Full ? (reply, []) : answered ? SourceAttribution.ApplyWithLinks(reply, snapshot, context, usedIds)
                                             : SourceAttribution.ApplyWithLinks(reply, snapshot with { DiemDens = [], DiaDiems = [] }, context);
                 if (Mode == AnswerMode.Full && answered && TravelRetriever.Detect(snapshot, text, previousUser, now) is var hoi
-                    && (hoi.Destinations.Count > 0 || hoi.CountriesFound.Count > 0 || hoi.Months.Count > 0 || hoi.Tags.Count > 0)
+                    && (hoi.Destinations.Count > 0 || hoi.CountriesFound.Count > 0 || hoi.Months.Count > 0 || hoi.Tags.Count > 0
+                        || hoi.Region is not null || hoi.Near is not null)
                     && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
                     reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
                 _log.LogInformation("Phiên {Db}: LLM mất {Ms} ms, token vào={In}, ra={Out}, viết lại={Retry}, answered={Answered}",
@@ -171,7 +180,7 @@ public sealed class ChatService
             catch (LlmException ex)
             {
                 _log.LogError(ex, "Gọi LLM thất bại (status {Status})", ex.StatusCode);
-                reply = FallbackReply;
+                reply = ex.StatusCode == 429 ? QuotaReply : FallbackReply;
                 answered = false;
                 llmOk = false;
             }

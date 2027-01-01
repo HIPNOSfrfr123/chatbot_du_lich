@@ -1,0 +1,63 @@
+# Món ăn, đặc sản bổ sung từ "Cẩm nang du lịch 34 tỉnh thành Việt Nam" (file chỉ ghi tên món; mô tả ngắn do nhóm tự viết).
+# mã điểm đến | tên | loại (c món chính, v ăn vặt, u đồ uống, d đặc sản mang về) | mô tả
+ha_giang|Thắng cố|c|Món hầm từ thịt và nội tạng (ngựa, bò) với gia vị vùng cao, thường bán ở chợ phiên.
+ha_giang|Xôi ngũ sắc|v|Xôi nếp nhuộm năm màu bằng lá cây rừng.
+cao_bang|Phở chua Cao Bằng|c|Bánh phở trộn thịt, lạp xưởng và nước sốt chua ngọt.
+cao_bang|Bánh coóng phù|v|Bánh trôi nếp ăn với nước đường gừng nóng, hợp ngày lạnh.
+lang_son|Bánh áp chao|v|Bánh chiên bột nếp nhân thịt vịt, ăn khi trời lạnh.
+thai_nguyen|Cơm lam Định Hóa|v|Gạo nếp nướng trong ống tre, ăn với muối vừng.
+bac_kan|Tôm chua Ba Bể|d|Tôm sông làm chua, ăn kèm thịt luộc và rau.
+sa_pa|Lợn cắp nách|c|Lợn bản nhỏ nuôi thả, thường nướng hoặc quay.
+lai_chau|Cá bống vùi tro|c|Cá bống tẩm gia vị, gói lá rồi vùi trong tro nóng.
+lai_chau|Rêu đá nướng|c|Rêu suối ướp gia vị, gói lá nướng; món của người Thái.
+lai_chau|Xôi tím|v|Xôi nếp nhuộm màu tím từ lá cây rừng.
+lai_chau|Thảo quả pha mật ong|u|Đồ uống từ thảo quả và mật ong.
+dien_bien_phu|Gạo tám Điện Biên|d|Gạo dẻo thơm trồng ở cánh đồng Mường Thanh.
+dien_bien_phu|Gà đen Tủa Chùa|c|Gà đen của người Mông, thịt chắc, thường nấu canh hoặc nướng.
+dien_bien_phu|Nộm rau ban|c|Hoa và lá ban trộn nộm, có theo mùa hoa ban.
+dien_bien_phu|Chè tuyết shan Tủa Chùa|d|Chè từ cây chè shan tuyết cổ thụ.
+moc_chau|Thịt trâu gác bếp|d|Thịt trâu tẩm gia vị, hun khói trên gác bếp.
+moc_chau|Nậm pịa|c|Món nước từ nội tạng bò, dê với gia vị; vị đắng, khá kén người ăn.
+moc_chau|Mận hậu|d|Mận giòn, chua ngọt, vào mùa khoảng tháng 5 đến 6.
+phu_tho|Bánh tai|v|Bánh bột tẻ nhân thịt, hình giống cái tai.
+phu_tho|Cọ ỏm|v|Quả cọ om trong nước ấm, vị bùi béo.
+mai_chau|Cá sông Đà|c|Cá sông nướng hoặc hấp, món thường gặp quanh hồ Hòa Bình.
+ha_noi|Bún thang|c|Bún nước trong với gà xé, giò, trứng thái sợi.
+hai_phong|Nem cua bể|c|Nem rán vuông nhân cua biển và thịt.
+hai_phong|Giá bể xào|c|Loài nhuyễn thể vùng biển Hải Phòng, xào chua cay.
+ha_long|Bún bề bề|c|Bún nước với bề bề (tôm tít) tươi.
+ha_long|Ngán|c|Loài nhuyễn thể vùng triều Quảng Ninh, nướng, hấp hoặc nấu cháo.
+ha_long|Gà đồi Tiên Yên|c|Gà đồi vùng Tiên Yên, thịt chắc, da vàng.
+bac_giang|Rượu làng Vân|d|Rượu nếp nấu truyền thống của làng Vân ven sông Cầu.
+hung_yen|Bún thang lươn|c|Bún với thịt lươn xào, nước dùng trong; món của Phố Hiến.
+ninh_binh|Bún cá rô đồng|c|Bún với cá rô đồng rán và nước dùng từ xương cá.
+thanh_hoa|Bánh cuốn Thanh Hóa|c|Bánh cuốn tráng mỏng nhân tôm thịt.
+thanh_hoa|Chè lam Phủ Quảng|d|Kẹo chè lam dẻo từ bột nếp, mật mía, gừng và lạc.
+nghe_an|Súp lươn|c|Súp lươn cay thơm, ăn với bánh mì hoặc bánh mướt.
+ha_tinh|Hến sông La|c|Hến nấu canh hoặc xào xúc bánh đa.
+ha_tinh|Mực nhảy Vũng Áng|c|Mực tươi bắt tại bè, hấp hoặc nướng.
+phong_nha|Bánh bột lọc|v|Bánh bột sắn trong, nhân tôm thịt.
+quang_tri|Thịt trâu lá trơng|c|Thịt trâu nấu hoặc xào với lá trơng có mùi thơm riêng.
+da_nang|Bánh xèo Đà Nẵng|c|Bánh xèo giòn nhân tôm thịt, cuốn bánh tráng và rau sống, chấm nước chấm đậm.
+mui_ne|Bánh canh chả cá Phan Thiết|c|Bánh canh nước dùng cá với chả cá Phan Thiết.
+dong_nai|Gỏi cá Biên Hòa|c|Cá tươi thái mỏng trộn thính, cuốn rau và bánh tráng.
+dong_nai|Lẩu lá khoai mì|c|Lẩu nấu với lá khoai mì non, vị chua nhẹ.
+dong_nai|Sầu riêng Long Khánh|d|Trái cây đặc sản vùng Long Khánh, rộ vào khoảng tháng 5 đến 7.
+tay_ninh|Bánh tráng phơi sương Trảng Bàng|c|Bánh tráng dẻo phơi sương, cuốn thịt luộc và nhiều loại rau rừng.
+tay_ninh|Bánh canh Trảng Bàng|c|Bánh canh bột gạo với nước hầm xương và giò heo.
+tay_ninh|Bò tơ Tây Ninh|c|Thịt bò tơ mềm, làm món hấp, nướng, nhúng giấm.
+can_tho|Lẩu cá linh bông điên điển|c|Lẩu cá linh với bông điên điển, món của mùa nước nổi (khoảng tháng 9 đến 11).
+can_tho|Bánh cống|v|Bánh chiên bột gạo với đậu xanh, thịt và tôm, ăn kèm rau.
+soc_trang|Bún nước lèo Sóc Trăng|c|Bún nước dùng mắm với cá, tôm, thịt quay.
+vinh_long|Cá tai tượng chiên xù|c|Cá chiên nguyên con, cuốn bánh tráng với rau và bún.
+vinh_long|Bưởi Năm Roi|d|Bưởi ngọt thanh, đặc sản của vùng Bình Minh.
+ben_tre|Đuông dừa|c|Ấu trùng sống trong thân dừa, món lạ của xứ dừa, khá kén người ăn.
+tra_vinh|Bún suông|c|Bún nước với chả tôm nặn dài giống con đuông.
+dong_thap|Cá lóc nướng trui cuốn lá sen non|c|Cá lóc nướng rơm, cuốn lá sen non với rau và nước mắm me.
+my_tho|Vú sữa Lò Rèn|d|Vú sữa vùng Vĩnh Kim, ngọt thơm.
+chau_doc|Bò bảy món Núi Sam|c|Các món từ thịt bò phục vụ theo bộ, quán quanh núi Sam.
+chau_doc|Thốt nốt|v|Nước, cơm trái và bánh bò thốt nốt của vùng Bảy Núi.
+ca_mau|Lẩu mắm U Minh|c|Lẩu mắm với cá đồng và nhiều loại rau rừng.
+ca_mau|Cá thòi lòi nướng|c|Cá vùng bãi bồi, nướng muối ớt.
+quang_ngai|Tỏi Lý Sơn|d|Tỏi trồng trên đất núi lửa của đảo Lý Sơn, thơm và ít cay gắt.
+gia_lai|Gà nướng, cơm lam Gia Lai|c|Gà nướng than ăn với cơm lam và muối lá é.
