@@ -208,4 +208,28 @@ public static class FactCheck
     // Câu mở đầu nói rõ chưa có dữ liệu về nơi khách hỏi (mô hình đôi khi quên thêm dấu hiệu [[CHUA_CO_THONG_TIN]])
     private static readonly Regex NoDataOpening = new(@"^[^.!?\n]*(?:chưa|không) có (?:trong|dữ liệu|thông tin)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     public static bool SaysNoData(string reply) => NoDataOpening.IsMatch(reply.TrimStart());
+
+    private static readonly Regex Bold = new(@"\*\*([^*\n]+?)\*\*", RegexOptions.Compiled);
+    private static readonly Regex FirstSentence = new(@"^[^.!?\n]*[.!?]?", RegexOptions.Compiled);
+
+    /// <summary>
+    /// Câu trả lời "chưa có dữ liệu về nơi này" chỉ được gợi ý nơi có trong dữ liệu. Mô hình đôi khi gợi ý nơi nó tự biết
+    /// (hỏi Tashkent thì gợi ý Almaty): khi đó viết lại phần gợi ý, giữ nơi đúng và bù bằng nơi đẹp trong tháng này.
+    /// </summary>
+    public static string OnlyKnownSuggestions(string reply, string question, TravelSnapshot s, int month)
+    {
+        var asked = TextUtil.Normalize(question);
+        var names = s.DiemDens.SelectMany(d => d.Ten.Split('(', ')').Append(d.QuocGia)).Concat(s.TenGois.Select(t => t.CachGoi))
+            .Select(t => TextUtil.Normalize(t).Trim()).Where(t => t.Length > 1).ToHashSet();
+        var bold = Bold.Matches(reply).Select(m => m.Groups[1].Value.Trim()).Distinct()
+            .Select(t => (Text: t, Key: TextUtil.Normalize(t).Trim())).Where(x => x.Key.Length > 0 && !TextUtil.HasPhrase(asked, x.Key)).ToList();
+        bool Known(string key) => names.Any(n => TextUtil.HasPhrase($" {key} ", n) || TextUtil.HasPhrase($" {n} ", key));
+        if (bold.All(x => Known(x.Key))) return reply;
+        var keep = bold.Where(x => Known(x.Key)).Select(x => x.Text).Take(3).ToList();
+        var best = s.Thangs.Where(t => t.Thang == month && t.MucDo == 3).Select(t => t.DiemDenId).ToHashSet();
+        keep.AddRange(s.DiemDens.Where(d => best.Contains(d.Id) && !keep.Any(k => TextUtil.HasPhrase($" {TextUtil.Normalize(k).Trim()} ", TextUtil.Normalize(d.Ten.Split('(')[0]).Trim())))
+            .OrderByDescending(d => d.PhamVi == "nuoc_ngoai").ThenBy(d => d.Id).Select(d => d.Ten).Take(3 - keep.Count));
+        return FirstSentence.Match(reply.TrimStart()).Value + " Bạn có muốn đổi sang " + string.Join(", ", keep.SkipLast(1).Select(k => $"**{k}**"))
+            + (keep.Count > 1 ? " hoặc " : "") + $"**{keep[^1]}** không?";
+    }
 }

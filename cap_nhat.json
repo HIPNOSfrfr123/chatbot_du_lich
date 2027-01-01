@@ -4,6 +4,7 @@
     "ngay": "2027-01-02",
     "diemMoi": [
       "Trả lời bằng mô hình Gemini 3.5 Flash-Lite, tự chuyển sang 3.1 khi hết lượt.",
+      "Hỏi nơi chưa có dữ liệu thì chỉ gợi ý những nơi chatbot có thông tin.",
       "Thêm thông báo bản quyền."
     ]
   },

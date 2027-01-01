@@ -219,6 +219,12 @@ public static class SelfTest
         var addr = FactCheck.FixAddresses("- **Sweet Family Guesthouse**\n  - Khu vực: 14 Bát Sủ\n- **Especen Hotel** (28-38 Thợ Nhuộm & 41 Ngõ Huyện)", s, hnItems);
         Check(addr.Contains("14 Bát Sứ") && addr.Contains("28-38 Thọ Xương & 41 Ngõ Huyện"), "Tên đường đoán sai được sửa theo dữ liệu", addr);
         Check(FactCheck.VietnameseCountries("Tokyo (Japan)") == "Tokyo (Nhật Bản)", "Tên quốc gia viết bằng tiếng Việt");
+        const string goiYDung = "Dữ liệu chưa có thông tin về **Tashkent**. Bạn có muốn đổi sang **Hà Nội**, **Hong Kong** hoặc **Bangkok** (Thái Lan) không?";
+        Check(FactCheck.OnlyKnownSuggestions(goiYDung, "Lịch trình 3 ngày ở Tashkent", s, 1) == goiYDung, "Gợi ý nơi có dữ liệu thì giữ nguyên", FactCheck.OnlyKnownSuggestions(goiYDung, "Lịch trình 3 ngày ở Tashkent", s, 1));
+        var nhamNoi = FactCheck.OnlyKnownSuggestions("Dữ liệu hiện chưa có thông tin về Buenos Aires. Bạn có muốn đổi sang **Rio de Janeiro** (Brazil), **Santiago** (Chile) không?", "Lịch trình 3 ngày ở Buenos Aires", s, 1);
+        Check(nhamNoi.Contains("chưa có thông tin về Buenos Aires.") && nhamNoi.Contains("**Rio de Janeiro**") && !nhamNoi.Contains("Santiago") && nhamNoi.Split("**").Length == 7, "Bỏ nơi không có dữ liệu khỏi phần gợi ý", nhamNoi);
+        var nhamHet = FactCheck.OnlyKnownSuggestions("Dữ liệu hiện chưa có thông tin về Tashkent. Bạn thử **Almaty**, **Bishkek** nhé?", "Lịch trình 3 ngày ở Tashkent", s, 7);
+        Check(!nhamHet.Contains("Almaty") && nhamHet.Split("**").Length == 7, "Gợi ý sai hết thì thay bằng nơi đẹp trong tháng", nhamHet);
         Check(FactCheck.SaysNoData("Buenos Aires chưa có trong danh sách điểm đến.") && !FactCheck.SaysNoData("Tháng 7 nên đi Bali. Mình chưa có dữ liệu giá."), "Nhận ra câu trả lời nói chưa có dữ liệu");
         Check(!TravelRetriever.Build(s, "Ở Varanasi nên ở khu nào?", [], now, out _).Contains("Nhận phòng ?"), "Ngữ cảnh không còn \"Nhận phòng ?\"");
     }
