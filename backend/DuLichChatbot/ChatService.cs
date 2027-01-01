@@ -200,7 +200,7 @@ public sealed class ChatService
                             || hoi.Region is not null || hoi.Near is not null)
                         && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
                         reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
-                    if (Mode == AnswerMode.Full && answered) sources = GoogleMaps.Nuts(reply, snapshot, usedIds).Concat(sources).ToList();
+                    if (Mode == AnswerMode.Full && answered) sources = GoogleMaps.NutsTheoLuot(text, reply, state.History.LastOrDefault(m => m.Role == "assistant")?.Content, snapshot, usedIds).Concat(sources).ToList();
                     if (suCo is not null)
                     {
                         // Trả lời chuyện du lịch nhưng có nhắc nơi khám: thêm bản đồ của nơi đó

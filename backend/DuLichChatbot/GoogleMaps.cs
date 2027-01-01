@@ -27,37 +27,60 @@ public static class GoogleMaps
         var noi = s.DiemDens.FirstOrDefault(d => d.Id == h.DiemDenId);
         var phan = new List<string> { ten };
         if (h.DiaChi is { } dc && !dc.StartsWith("gần ")) phan.Add(BoNgoac(dc));
-        if (noi is not null) phan.Add(BoNgoac(noi.Ten));
-        phan.Add(BoNgoac(h.QuocGia));
-        return Nut(h.Ten, string.Join(", ", phan.Distinct()));
+        return Nut(h.Ten, Ghep(phan, noi, h.QuocGia));
+    }
+
+    // Không lặp tên nơi khi tên hoặc địa chỉ đã có sẵn
+    private static string Ghep(List<string> phan, DiemDen? d, string quocGia)
+    {
+        foreach (var x in new[] { d is null ? null : BoNgoac(d.Ten), BoNgoac(quocGia) })
+            if (x is not null && !(phan.Count > 1 && phan[1].Contains(x, StringComparison.OrdinalIgnoreCase)) && !phan.Contains(x)) phan.Add(x);
+        return string.Join(", ", phan);
+    }
+
+    /// <summary>Tìm quanh vị trí hiện tại của khách (Google Maps tự dùng định vị trên máy khách, chatbot không biết vị trí này).</summary>
+    public static SourceLink QuanhDay(string loai, bool nuocNgoai) => loai == "benh_vien"
+        ? Nut("Bệnh viện gần chỗ bạn", nuocNgoai ? "hospital near me" : "bệnh viện gần đây")
+        : Nut(nuocNgoai ? "Đồn cảnh sát gần chỗ bạn" : "Công an gần chỗ bạn", nuocNgoai ? "police station near me" : "công an phường gần đây");
+
+    private static readonly string[] HoiBanDo = { "ban do", "google map", "google maps", "chi duong", "duong di", "map" };
+
+    /// <summary>Khách xin bản đồ mà câu trả lời không nhắc lại tên nơi: lấy các nơi của câu trả lời trước, không có thì mở cả điểm đến.</summary>
+    public static List<SourceLink> NutsTheoLuot(string hoi, string reply, string? traLoiTruoc, TravelSnapshot s, IReadOnlyCollection<int> usedIds)
+    {
+        var nuts = Nuts(reply, s, usedIds);
+        var norm = TextUtil.Normalize(hoi);
+        if (nuts.Count > 0 || !reply.Contains("Google Maps", StringComparison.OrdinalIgnoreCase) && !HoiBanDo.Any(k => TextUtil.HasPhrase(norm, k))) return nuts;
+        if (traLoiTruoc is not null) nuts = Nuts(traLoiTruoc, s, usedIds);
+        return nuts.Count > 0 ? nuts : s.DiemDens.Where(d => usedIds.Contains(d.Id)).Take(3).Select(d => Nut(BoNgoac(d.Ten), Ghep([BoNgoac(d.Ten)], null, d.QuocGia))).ToList();
     }
 
     /// <summary>Địa điểm, quán, khách sạn của các điểm đến đã dùng, xếp theo thứ tự xuất hiện trong câu trả lời.</summary>
     public static List<SourceLink> Nuts(string reply, TravelSnapshot s, IReadOnlyCollection<int> usedIds)
     {
         var text = SourceAttribution.BoDongNguon(reply).Normalize(NormalizationForm.FormC);
-        var thay = new List<(int Pos, int Len, string Ten, DiemDen D)>();
+        var thay = new List<(int Pos, int Len, string Ten, DiemDen D, string? DiaChi)>();
         foreach (var d in s.DiemDens.Where(d => usedIds.Contains(d.Id)))
         {
             foreach (var x in s.DiaDiems.Where(x => x.DiemDenId == d.Id)) Them(TenTim(x.Ten), d);
-            foreach (var x in s.CoSos.Where(x => x.DiemDenId == d.Id && x.Ten.Length >= 6)) Them([BoNgoac(x.Ten)], d);
+            foreach (var x in s.CoSos.Where(x => x.DiemDenId == d.Id && x.Ten.Length >= 6)) Them([BoNgoac(x.Ten)], d, x.DiaChi);
         }
-        void Them(IEnumerable<string> tens, DiemDen d)
+        void Them(IEnumerable<string> tens, DiemDen d, string? diaChi = null)
         {
             // Có đủ tên thì một nút; mô hình nhắc riêng từng phần thì mỗi phần một nút
             var dau = true;
             foreach (var ten in tens)
             {
-                if (ViTri(text, ten) is >= 0 and var p) { thay.Add((p, ten.Length, ten, d)); if (dau) return; }
+                if (ViTri(text, ten) is >= 0 and var p) { thay.Add((p, ten.Length, ten, d, diaChi)); if (dau) return; }
                 dau = false;
             }
         }
         // "Chợ Đà Lạt" nằm trong "Chợ Đà Lạt và chợ đêm": giữ tên dài nhất tại mỗi chỗ
-        var giu = new List<(int Pos, int Len, string Ten, DiemDen D)>();
+        var giu = new List<(int Pos, int Len, string Ten, DiemDen D, string? DiaChi)>();
         foreach (var x in thay.OrderByDescending(x => x.Len).ThenBy(x => x.Pos))
             if (giu.All(g => x.Pos >= g.Pos + g.Len || g.Pos >= x.Pos + x.Len)) giu.Add(x);
         return giu.OrderBy(x => x.Pos).Take(ToiDa)
-            .Select(x => Nut(x.Ten, string.Join(", ", new[] { MotNoi(x.Ten), BoNgoac(x.D.Ten), BoNgoac(x.D.QuocGia) }.Distinct()))).ToList();
+            .Select(x => Nut(x.Ten, Ghep(x.DiaChi is { Length: < 60 } dc && dc.Any(char.IsDigit) ? [x.Ten, BoNgoac(dc)] : [MotNoi(x.Ten)], x.D, x.D.QuocGia))).ToList();
     }
 
     // Tên trong dữ liệu, rồi tới từng phần nếu mô hình chỉ nhắc một phần: "Nhà thờ Đức Bà và Bưu điện Thành phố"

@@ -468,6 +468,15 @@ public static class SelfTest
         Check(GoogleMaps.Nuts("Ga Đà Lạt", s, [Id("Huế")]).Count == 0, "chỉ gắn nơi thuộc điểm đến đang nói");
         var bv = s.HoTros.First(h => h.Ten == "Severance Hospital");
         Check(GoogleMaps.NutHoTro(bv, s).BanDo == "세브란스병원, Seoul, Hàn Quốc", "bệnh viện nước ngoài tìm bằng tên bản địa", GoogleMaps.NutHoTro(bv, s).BanDo);
+        var vq = s.HoTros.First(h => h.Ten == "Bệnh viện Vinmec Phú Quốc");
+        Check(GoogleMaps.NutHoTro(vq, s).BanDo is { } vqb && vqb.Split("Phú Quốc").Length == 3, "không lặp tên nơi trong ô tìm", GoogleMaps.NutHoTro(vq, s).BanDo);
+        var ha = s.CoSos.First(x => x.DiemDenId == Id("Hội An") && x.Ten == "Bale Well Restaurant");
+        Check(GoogleMaps.Nuts("Ghé Bale Well Restaurant.", s, [Id("Hội An")])[0].BanDo!.Contains(ha.DiaChi!), "quán ăn tìm kèm địa chỉ", GoogleMaps.Nuts("Ghé Bale Well Restaurant.", s, [Id("Hội An")])[0].BanDo);
+        Check(GoogleMaps.NutsTheoLuot("cho tôi xem bản đồ", "Bấm nút Google Maps ở dưới.", "Ghé **Ga Đà Lạt** nhé.", s, [Id("Đà Lạt")])[0].Label == "Ga Đà Lạt", "xin bản đồ thì lấy nơi của câu trước");
+        Check(GoogleMaps.NutsTheoLuot("bản đồ Huế", "Bấm nút ở dưới.", null, s, [Id("Huế")])[0].BanDo == "Huế, Việt Nam", "xin bản đồ cả điểm đến");
+        Check(GoogleMaps.NutsTheoLuot("Huế có món gì", "Bún bò Huế.", null, s, [Id("Huế")]).Count == 0, "không hỏi bản đồ thì không thêm nút thừa");
+        var mv = KhanCap.Doc(s, "mất ví ở Hội An", [], now)!;
+        Check(KhanCap.GhiNguon("Gọi 113.", s, mv).Links.Any(l => l.BanDo == "công an phường gần đây"), "mất ví thì có nút tìm công an gần chỗ khách");
         // Lưu vào lịch sử rồi đọc lại vẫn là nút bản đồ; nguồn thường không có trường banDo
         var json = System.Text.Json.JsonSerializer.Serialize(dl[0], new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
         Check(json.Contains("\"banDo\"") && System.Text.Json.JsonSerializer.Deserialize<SourceLink>(json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) == dl[0], "nút bản đồ lưu được vào lịch sử", json);

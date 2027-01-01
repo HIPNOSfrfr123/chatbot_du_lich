@@ -336,19 +336,20 @@ public static class KhanCap
                 : t.Loai == Loai.YTe && noi is null ? "- Chưa có dấu hiệu nguy hiểm: câu đầu hỏi thăm, rồi hỏi khách đang ở tỉnh, thành phố hoặc nước nào và có triệu chứng gì để chỉ nơi khám. Sau đó một câu: khi nặng thì gọi số nào. Không mở đầu bằng \"gọi ngay\"."
                 : "- Trả lời thẳng nơi cần đến, kèm địa chỉ và số gọi ở trên. Viết ngắn, dưới 120 từ.");
             if (ds.Any(h => h.KhoangCach is > 8)) sb.AppendLine("- Nơi nào ở trên ghi khoảng cách thì nói khoảng cách đó, để khách chọn nơi gần.");
-            if (t.Loai == Loai.AnNinh && !t.ChiHoi) sb.AppendLine("- Mất ví, thẻ, điện thoại, tiền: theo thứ tự (1) nếu còn bị đe dọa thì đến chỗ đông người và gọi số ở trên; (2) gọi ngân hàng khóa thẻ, gọi nhà mạng khóa SIM; (3) trình báo công an, cảnh sát và xin giấy xác nhận; (4) hết tiền thì nhờ người nhà chuyển tiền, ở nước ngoài thì hỏi thêm cơ quan đại diện Việt Nam. Chỉ nói bước hợp với điều khách kể.");
             bool Ke(params string[] k) => k.Any(x => TextUtil.HasPhrase(t.Ke, x));
+            if (t.Loai == Loai.AnNinh && !t.ChiHoi) sb.AppendLine("- Mất ví, thẻ, điện thoại, tiền: " + (Ke("cuop", "giat", "de doa", "tan cong", "danh", "hanh hung", "theo doi", "quay roi", "sam so") ? "trước hết đến chỗ đông người, an toàn rồi gọi số ở trên; sau đó " : "") + "(1) gọi ngân hàng khóa thẻ, gọi nhà mạng khóa SIM; (2) trình báo công an, cảnh sát và xin giấy xác nhận; (3) hết tiền thì nhờ người nhà chuyển tiền, ở nước ngoài thì hỏi thêm cơ quan đại diện Việt Nam. Chỉ nói bước hợp với điều khách kể.");
             // Sơ cứu theo Tổ chức Y tế Thế giới (who.int, tờ thông tin về bệnh dại và rắn cắn)
             if (Ke("cho can", "meo can", "khi can", "doi can", "chuot can"))
                 sb.AppendLine("- Ngay câu đầu: rửa vết cắn bằng xà phòng dưới vòi nước chảy khoảng 15 phút, rồi đi khám ngay trong ngày để bác sĩ xem có cần tiêm phòng dại không, kể cả vết nhỏ.");
             if (Ke("ran can"))
                 sb.AppendLine("- Dặn: tránh xa con rắn, nằm yên và giữ yên chỗ bị cắn, tháo nhẫn, vòng; không garô, không rạch, không hút vết cắn.");
             if (Ke("ngat", "bat tinh", "hon me", "ngat xiu"))
-                sb.AppendLine("- Khách đã nói có người ngất: đây là việc cần xe cấp cứu, không gợi ý tự chở hay đi taxi. Ngay sau số gọi, dặn: gọi số cấp cứu, bật loa ngoài, xem người đó còn thở không và làm theo hướng dẫn của tổng đài. Bệnh viện chỉ nêu để báo cho xe cấp cứu hoặc người nhà.");
+                sb.AppendLine("- Khách đã nói có người ngất: đây là việc cần xe cấp cứu, không gợi ý tự chở hay đi taxi. Ngay sau số gọi, dặn: gọi số cấp cứu, bật loa ngoài, xem người đó còn thở không và làm theo hướng dẫn của tổng đài. Bệnh viện nêu sau cùng, mở đầu bằng \"Bệnh viện gần đó:\".");
             if (!t.NuocNgoai && Ke("cccd", "can cuoc", "giay to", "mat vi", "mat bop"))
                 sb.AppendLine("- Nếu mất căn cước: căn cước điện tử trong ứng dụng VNeID dùng thay được khi cần giấy tờ; việc cấp lại thẻ thì hỏi công an khi trình báo.");
             if (Ke("lac con", "lac mat", "mat tich", "lac chau", "lac em"))
                 sb.AppendLine("- Dặn: báo ngay bảo vệ, lễ tân hoặc ban quản lý nơi đó để phát loa; một người ở lại chỗ lạc nhau; chuẩn bị ảnh và mô tả quần áo để đưa công an, cảnh sát." + (t.NuocNgoai ? "" : " Trẻ em bị lạc ở Việt Nam thì gọi thêm 111."));
+            if (!t.ChiHoi) sb.AppendLine(t.Loai == Loai.YTe ? "- Dưới câu trả lời có sẵn nút \"Bệnh viện gần chỗ bạn\" mở Google Maps theo vị trí của khách: nhắc trong một câu." : "- Dưới câu trả lời có sẵn nút mở Google Maps tìm " + (t.NuocNgoai ? "đồn cảnh sát" : "công an") + " gần chỗ khách: nhắc trong một câu.");
             sb.AppendLine("- Chỉ nêu số hợp với việc khách gặp, không liệt kê cả danh sách số" + (t.Loai == Loai.YTe ? "." : " (mất đồ thì không nhắc cứu hỏa, cứu nạn)."));
             if (t.TuHai) sb.AppendLine("- Khách nói tới việc không muốn sống hoặc tự làm hại mình: trước hết nói mình lo cho bạn, hỏi bạn có đang an toàn không; khuyên gọi số cấp cứu, nhắn ngay người thân và đừng ở một mình. Không giảng giải, không nhắc cách thức.");
             if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. " + (t.NguyHiem ? "" : "Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. ") + "Kết bằng tối đa một câu hỏi về triệu chứng; không hứa gọi điện hay liên hệ giúp khách.");
@@ -418,6 +419,8 @@ public static class KhanCap
     {
         var nhac = DaDua(s, t).Where(h => NhacTen(reply, h)).ToList();
         var links = nhac.Take(6).Select(h => GoogleMaps.NutHoTro(h, s)).ToList();
+        if (t.ChiHoTro && !t.ChiHoi) links.Add(GoogleMaps.QuanhDay(t.Loai == Loai.YTe ? "benh_vien" : "cong_an", t.NuocNgoai));
+        else if (t.ChiCongAn) links.Add(GoogleMaps.QuanhDay("cong_an", t.NuocNgoai));
         if (nhac.Any(h => h.NguonId is 7 or 8)) links.Add(new SourceLink("OpenStreetMap", "https://www.openstreetmap.org/copyright", "ODbL 1.0", "https://opendatacommons.org/licenses/odbl/1-0/"));
         var so = s.SoKhanCaps.FirstOrDefault(x => x.QuocGia == (t.QuocGia ?? "Việt Nam"));
         if (so is not null && SoNgan.Matches($"{so.CapCuu} {so.CanhSat}").Any(m => Regex.IsMatch(reply, $@"(?<!\d){m.Value}(?!\d)")))
