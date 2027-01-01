@@ -62,7 +62,7 @@ public static class KhanCap
     };
     private static readonly string[] HoiYTe = { "*bệnh viện", "*phòng khám", "*trạm y tế", "*trung tâm y tế", "*nhà thuốc", "*hiệu thuốc", "*tiệm thuốc", "*mua thuốc", "*xe cứu thương", "*bác sĩ", "*phòng cấp cứu", "*số cấp cứu" };
     private static readonly string[] HoiCongAn = { "*đồn công an", "*công an", "*cảnh sát", "*đồn cảnh sát", "*báo án", "*trình báo" };
-    private static readonly string[] HoiSuQuan = { "*đại sứ quán", "*lãnh sự quán", "*sứ quán", "*lãnh sự", "*dsq", "*lsq", "*cơ quan đại diện", "*bảo hộ công dân" };
+    private static readonly string[] HoiSuQuan = { "*đại sứ quán", "*lãnh sự quán", "*sứ quán", "*lãnh sự", "*dsq", "*lsq", "*cơ quan đại diện", "*nộp hồ sơ visa", "*xin visa ở đâu", "*làm visa ở đâu", "*bảo hộ công dân" };
     private static readonly string[] HoiSo = { "*số khẩn cấp", "*số điện thoại khẩn cấp", "*khẩn cấp", "*đường dây nóng", "*cứu hỏa", "*cứu hoả", "*cứu hộ", "*cứu nạn" };
 
     // Hỏi để phòng xa hoặc cách nói quen miệng: không phải đang gặp nạn
@@ -191,6 +191,8 @@ public static class KhanCap
         {
             var norm = TextUtil.Normalize(cau);
             if (CoKhongDau(norm, DaOn)) return null;
+            // "Cảm ơn", "ok": chỉ đáp lại, không đưa danh sách bệnh viện lần nữa
+            if (norm.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length <= 5 && CoKhongDau(norm, ["cam on", "thanks", "thank you", "ok", "oke", "tam biet"])) return null;
             foreach (var p in truoc.Take(3))
             {
                 if (DocCau(p) is { } cu) { day = cu; keo = p; break; }
@@ -233,6 +235,9 @@ public static class KhanCap
             daiDien = NuocNgan(cau, ["quan"]);
             if (daiDien is null && !Regex.IsMatch(norm, @"\b(?:quan|su|dsq|lsq) (?:cua )?(?:viet nam|vn|minh)\b"))
                 daiDien = nuocTen.FirstOrDefault(c => Regex.IsMatch(norm, @"\b(?:quan|dsq|lsq) (?:cua |nuoc )?" + Regex.Escape(TextUtil.Normalize(Regex.Replace(c, @"\s*\(.*\)", "")).Trim()) + @"\b"));
+            // "Xin visa Mỹ thì đến đâu, lãnh sự quán ở Sài Gòn": nước nêu ở chỗ khác trong câu, còn nơi ở là trong nước
+            if (daiDien is null && !Regex.IsMatch(norm, @"\b(?:viet nam|vn)\b"))
+                daiDien = NuocNgan(cau, ["visa", "thuc"]) ?? (noi.Any(d => d.PhamVi == "trong_nuoc") ? nuocTen.FirstOrDefault() : null);
             if (daiDien == "Việt Nam") daiDien = null;
         }
         if (noi.Count > 1 && !det.Compare && det.Origin is null) noi = noi.Take(2).ToList();
@@ -326,7 +331,7 @@ public static class KhanCap
             sb.AppendLine("- Khách vẫn đang hỏi chuyện du lịch: câu đầu hỏi thăm và nhắc nơi khám hoặc số gọi ở trên trong một câu, sau đó trả lời câu hỏi, chọn phần nhẹ nhàng, không leo núi, không đi xa.");
         else
         {
-            sb.AppendLine(t.NguyHiem ? $"- Câu đầu tiên: bảo khách gọi ngay {so?.CapCuu}, nhờ người bên cạnh giúp, không tự lái xe. Sau đó 2 đến 3 bệnh viện ở trên kèm địa chỉ. Viết thật ngắn."
+            sb.AppendLine(t.NguyHiem ? $"- Câu đầu tiên: bảo khách gọi ngay {so?.CapCuu}, nhờ người bên cạnh giúp, không tự lái xe. Tiếp theo là lời dặn sơ cứu (nếu có ở dưới), cuối cùng mới tới 2 đến 3 bệnh viện ở trên kèm địa chỉ. Viết thật ngắn. Không viết câu \"gọi cấp cứu khi có khó thở, đau ngực...\" vì khách đang cần gọi rồi."
                 : t.ChiHoi ? "- Khách chỉ hỏi để biết: trả lời đúng điều được hỏi ngay câu đầu, không giục khách gọi, không liệt kê số khách không hỏi. Dưới 80 từ."
                 : t.Loai == Loai.YTe && noi is null ? "- Chưa có dấu hiệu nguy hiểm: câu đầu hỏi thăm, rồi hỏi khách đang ở tỉnh, thành phố hoặc nước nào và có triệu chứng gì để chỉ nơi khám. Sau đó một câu: khi nặng thì gọi số nào. Không mở đầu bằng \"gọi ngay\"."
                 : "- Trả lời thẳng nơi cần đến, kèm địa chỉ và số gọi ở trên. Viết ngắn, dưới 120 từ.");
@@ -339,12 +344,14 @@ public static class KhanCap
             if (Ke("ran can"))
                 sb.AppendLine("- Dặn: tránh xa con rắn, nằm yên và giữ yên chỗ bị cắn, tháo nhẫn, vòng; không garô, không rạch, không hút vết cắn.");
             if (Ke("ngat", "bat tinh", "hon me", "ngat xiu"))
-                sb.AppendLine("- Khách đã nói có người ngất: không liệt kê lại \"ngất\" như điều kiện để gọi. Dặn gọi số cấp cứu, bật loa ngoài, xem người đó còn thở không và làm theo hướng dẫn của tổng đài.");
+                sb.AppendLine("- Khách đã nói có người ngất: đây là việc cần xe cấp cứu, không gợi ý tự chở hay đi taxi. Ngay sau số gọi, dặn: gọi số cấp cứu, bật loa ngoài, xem người đó còn thở không và làm theo hướng dẫn của tổng đài. Bệnh viện chỉ nêu để báo cho xe cấp cứu hoặc người nhà.");
+            if (!t.NuocNgoai && Ke("cccd", "can cuoc", "giay to", "mat vi", "mat bop"))
+                sb.AppendLine("- Nếu mất căn cước: căn cước điện tử trong ứng dụng VNeID dùng thay được khi cần giấy tờ; việc cấp lại thẻ thì hỏi công an khi trình báo.");
             if (Ke("lac con", "lac mat", "mat tich", "lac chau", "lac em"))
                 sb.AppendLine("- Dặn: báo ngay bảo vệ, lễ tân hoặc ban quản lý nơi đó để phát loa; một người ở lại chỗ lạc nhau; chuẩn bị ảnh và mô tả quần áo để đưa công an, cảnh sát." + (t.NuocNgoai ? "" : " Trẻ em bị lạc ở Việt Nam thì gọi thêm 111."));
             sb.AppendLine("- Chỉ nêu số hợp với việc khách gặp, không liệt kê cả danh sách số" + (t.Loai == Loai.YTe ? "." : " (mất đồ thì không nhắc cứu hỏa, cứu nạn)."));
             if (t.TuHai) sb.AppendLine("- Khách nói tới việc không muốn sống hoặc tự làm hại mình: trước hết nói mình lo cho bạn, hỏi bạn có đang an toàn không; khuyên gọi số cấp cứu, nhắn ngay người thân và đừng ở một mình. Không giảng giải, không nhắc cách thức.");
-            if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. Kết bằng tối đa một câu hỏi về triệu chứng; không hứa gọi điện hay liên hệ giúp khách.");
+            if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. " + (t.NguyHiem ? "" : "Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. ") + "Kết bằng tối đa một câu hỏi về triệu chứng; không hứa gọi điện hay liên hệ giúp khách.");
             if (t.NuocNgoai && ds.Any(h => h.TenBanDia is not null)) sb.AppendLine("- Kèm tên bản địa của nơi đó để khách đưa cho lái xe.");
             sb.AppendLine("- Chỉ dùng tên, địa chỉ, số ở trên. Thiếu địa chỉ thì nói xem bản đồ ở cuối. Không nhắc địa điểm tham quan, món ăn, giá vé. Giọng bình tĩnh, quan tâm, không dùng biểu tượng cảm xúc.");
         }

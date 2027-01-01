@@ -402,6 +402,12 @@ public static class SelfTest
         Ctx(["lạc mất con ở Đà Nẵng"], ["gọi thêm 111", "phát loa"], []);
         Ctx(["bạn tôi ngất rồi"], ["còn thở không"], []);
         Check(KhanCap.GhiNguon("Lãnh sự quán Hoa Kỳ ở số 4 Lê Duẩn.", s, KhanCap.Doc(s, "lãnh sự quán Mỹ ở sài gòn", [], now)!).Text.Contains("Nguồn:"), "nhận ra cơ quan qua địa chỉ");
+        Ctx(["xin visa Mỹ thì đến đâu, lãnh sự quán ở sài gòn địa chỉ nào"], ["Cơ quan đại diện của Mỹ tại Việt Nam", "4 Lê Duẩn"], []);
+        Ctx(["lãnh sự quán Nhật Bản ở sài gòn"], ["Cơ quan đại diện của Nhật Bản tại Việt Nam"], []);
+        Ctx(["đại sứ quán Việt Nam ở Nhật Bản"], ["Cơ quan đại diện Việt Nam ở Nhật Bản"], ["Cơ quan đại diện của"]);
+        Ctx(["tôi bị sốt ở Đà Lạt", "cảm ơn"], [], [Giup]);
+        Ctx(["tôi bị sốt ở Đà Lạt", "cảm ơn", "nên đi đâu?"], [Giup], []);
+        Ctx(["mất ví ở Hội An, trong đó có cccd"], ["VNeID", "khóa thẻ"], []);
         Ctx(["bị cướp ở Mỹ"], ["911"], []);
         Ctx(["Dinh Độc Lập vé bao nhiêu"], ["CƠ SỞ THAM KHẢO"], [Giup]);
 
