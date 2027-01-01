@@ -151,7 +151,12 @@ app.Use(async (ctx, next) =>
 
 app.UseRateLimiter();
 app.UseDefaultFiles();
-app.UseStaticFiles();
+// Trình duyệt phải hỏi lại máy chủ trước khi dùng bản đã lưu, để giao diện mới hiện ngay sau khi cập nhật (phông chữ thì không đổi)
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = c => c.Context.Response.Headers.CacheControl =
+        c.Context.Request.Path.StartsWithSegments("/fonts") ? "public, max-age=2592000" : "no-cache"
+});
 
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = AppInfo.Version, web = WebCongKhai.Bat }));
 
