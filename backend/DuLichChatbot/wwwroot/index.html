@@ -2,79 +2,148 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Trợ lý du lịch và lịch trình</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1a20" media="(prefers-color-scheme: dark)">
+  <title>Trợ lý du lịch: điểm đến và lịch trình</title>
+  <meta name="description" content="Hỏi bằng tiếng Việt để được gợi ý điểm đến, món ăn, nơi ở và lịch trình theo ngày cho 235 điểm đến trong và ngoài nước.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Trợ lý du lịch">
+  <meta property="og:description" content="Gợi ý điểm đến, món ăn, nơi ở và lịch trình theo ngày cho 235 điểm đến trong và ngoài nước.">
+  <meta property="og:image" content="https://tro-ly-du-lich.onrender.com/og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
-    <aside class="side" aria-label="Thông tin về trợ lý">
-      <div class="brand">
-        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <path class="mark-route" d="M9 31 C 9 20, 31 22, 31 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 4.6"/>
-          <circle class="mark-start" cx="9" cy="31" r="4.2"/>
-          <circle class="mark-end" cx="31" cy="9" r="4.2" fill="none" stroke-width="2.6"/>
-        </svg>
-        <div>
-          <p class="brand-name">Trợ lý du lịch</p>
-          <p class="brand-sub">Điểm đến, món ăn, nơi ở và lịch trình theo ngày</p>
+    <aside id="side" class="side" aria-label="Các cuộc trò chuyện">
+      <div class="side-top">
+        <div class="brand">
+          <img src="logo.svg" alt="" width="42" height="42">
+          <div>
+            <p class="brand-name">Trợ lý du lịch</p>
+            <p class="brand-sub">Trong và ngoài nước</p>
+          </div>
         </div>
+        <button id="closeMenu" class="icon-btn only-narrow" type="button" aria-label="Đóng danh sách trò chuyện">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
 
-      <button id="newChat" class="new-chat" type="button">Cuộc trò chuyện mới</button>
+      <button id="newChat" class="new-chat" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Cuộc trò chuyện mới
+      </button>
 
-      <details id="history" class="history">
-        <summary>Lịch sử trò chuyện</summary>
+      <section id="history" class="history" aria-labelledby="historyTitle">
+        <h2 id="historyTitle" class="sr-only">Lịch sử trò chuyện</h2>
         <nav id="historyList" class="history-list" aria-label="Các cuộc trò chuyện đã lưu"></nav>
-        <button id="clearHistory" class="clear-history" type="button" hidden>Xóa tất cả lịch sử</button>
         <p id="historyMsg" class="history-msg" role="status"></p>
-      </details>
+        <button id="clearHistory" class="clear-history" type="button" hidden>Xóa tất cả lịch sử</button>
+      </section>
 
-      <details id="about" class="about">
-        <summary>Về dữ liệu</summary>
-        <div class="about-body">
-          <p>235 điểm đến ở 44 quốc gia và vùng lãnh thổ với 1.500 địa điểm tham quan. Trong nước có 75 điểm đến, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ.</p>
-          <p>Giá, giờ mở cửa, số điện thoại lấy từ Wikivoyage, mỗi mục kèm ngày cập nhật. Thông tin có thể đã thay đổi, hãy kiểm tra trang chính thức trước khi đi.</p>
-          <p>Thủ tục thị thực, nhập cảnh: trợ lý chỉ nhắc bạn tra cứu cơ quan chính thức.</p>
-          <p>Lịch sử trò chuyện lưu trên máy chủ của đồ án, chỉ trình duyệt này xem được. Bạn xóa được từng cuộc hoặc tất cả. Bản trên web có thể mất lịch sử khi máy chủ khởi động lại.</p>
-          <p>Câu hỏi được gửi tới Google Gemini để tạo câu trả lời, và Google có thể dùng nội dung đó để cải thiện sản phẩm. Đừng nhập thông tin cá nhân.</p>
-          <p id="usage" class="usage">Phiên này chưa dùng token.</p>
-          <p class="credit">
-            Dữ liệu do nhóm đồ án biên soạn, phỏng dịch và trích từ
-            <a href="https://en.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage tiếng Anh</a>,
-            <a href="https://vi.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage tiếng Việt</a>
-            (các cộng tác viên Wikivoyage), giấy phép
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> và
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.vi" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.
-            Phông chữ Be Vietnam Pro, giấy phép SIL Open Font License.
-          </p>
-        </div>
-      </details>
-
-      <p class="project">Đồ án học tập: chatbot AI kết hợp cơ sở dữ liệu</p>
+      <div class="side-foot">
+        <button id="openAbout" class="foot-link" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>
+          Nguồn dữ liệu và quyền riêng tư
+        </button>
+      </div>
     </aside>
+    <div id="scrim" class="scrim"></div>
 
     <main class="conv">
+      <header class="topbar">
+        <button id="openMenu" class="icon-btn only-narrow" type="button" aria-label="Mở danh sách trò chuyện" aria-controls="side" aria-expanded="false">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <img class="only-narrow" src="logo.svg" alt="" width="28" height="28">
+        <p id="convTitle" class="conv-title">Trợ lý du lịch</p>
+        <button id="newChatTop" class="icon-btn only-narrow" type="button" aria-label="Cuộc trò chuyện mới">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </header>
+
       <section id="log" class="log" aria-live="polite" aria-label="Cuộc trò chuyện"></section>
+
       <div class="composer-wrap">
         <button id="toEnd" class="to-end" type="button" aria-label="Xuống tin nhắn mới nhất" aria-hidden="true" tabindex="-1">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
         </button>
         <form id="form" class="composer" autocomplete="off">
           <label for="input" class="sr-only">Câu hỏi của bạn</label>
           <textarea id="input" rows="1" maxlength="500" placeholder="Hỏi về điểm đến, lịch trình, món ăn hoặc nơi ở"></textarea>
           <span id="count" class="count" aria-live="polite"></span>
-          <button id="send" type="submit" aria-label="Gửi câu hỏi">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg>
-            <span>Gửi</span>
+          <button id="send" type="submit" aria-label="Gửi câu hỏi" title="Gửi (Enter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg>
           </button>
         </form>
-        <p class="hint">Enter để gửi, Shift + Enter để xuống dòng</p>
+        <p class="hint">Câu trả lời do AI soạn từ dữ liệu có sẵn. Hãy kiểm tra lại giá và giờ mở cửa trước khi đi.</p>
       </div>
     </main>
   </div>
+
+  <dialog id="about" class="about" aria-labelledby="aboutTitle">
+    <div class="about-head">
+      <h2 id="aboutTitle">Nguồn dữ liệu và quyền riêng tư</h2>
+      <button id="closeAbout" class="icon-btn" type="button" aria-label="Đóng">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="about-body">
+      <h3>Phạm vi</h3>
+      <p>235 điểm đến ở 44 quốc gia và vùng lãnh thổ với 1.500 địa điểm tham quan. Trong nước có 75 điểm đến, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ.</p>
+      <p>Giá, giờ mở cửa, số điện thoại lấy từ Wikivoyage, mỗi mục kèm ngày cập nhật. Thông tin có thể đã thay đổi, hãy kiểm tra trang chính thức trước khi đi. Với thị thực và nhập cảnh, trợ lý chỉ nhắc bạn tra cứu cơ quan chính thức.</p>
+      <h3>Quyền riêng tư</h3>
+      <p>Câu hỏi được gửi tới Google Gemini để tạo câu trả lời, và Google có thể dùng nội dung đó để cải thiện sản phẩm. Đừng nhập thông tin cá nhân.</p>
+      <p>Lịch sử trò chuyện lưu trên máy chủ của đồ án, chỉ trình duyệt này xem được. Bạn xóa được từng cuộc hoặc tất cả. Bản trên web có thể mất lịch sử khi máy chủ khởi động lại.</p>
+      <h3>Ghi công</h3>
+      <p>
+        Dữ liệu do nhóm đồ án biên soạn, phỏng dịch và trích từ
+        <a href="https://en.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage tiếng Anh</a>,
+        <a href="https://vi.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage tiếng Việt</a>
+        (các cộng tác viên Wikivoyage), giấy phép
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> và
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.vi" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.
+        Phông chữ Be Vietnam Pro, giấy phép SIL Open Font License.
+      </p>
+      <h3>Lượng dùng AI</h3>
+      <p id="usage">Cuộc trò chuyện này chưa dùng token.</p>
+      <p class="project">Đồ án học tập: chatbot AI kết hợp cơ sở dữ liệu.</p>
+    </div>
+  </dialog>
+
+  <!-- Tranh ở màn hình chào: vịnh biển, núi đá vôi và thuyền buồm. Màu đặt trong style.css để đổi theo nền sáng, tối -->
+  <template id="heroArt">
+    <svg class="hero-art" viewBox="0 0 1200 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop class="s-sky1"/><stop class="s-sky2" offset=".8"/></linearGradient>
+        <linearGradient id="hSea" x1="0" y1="0" x2="0" y2="1"><stop class="s-sea1"/><stop class="s-sea2" offset="1"/></linearGradient>
+      </defs>
+      <path fill="url(#hSky)" d="M0 0h1200v270H0z"/>
+      <circle class="a-halo" cx="850" cy="130" r="82"/>
+      <circle class="a-sun" cx="850" cy="130" r="46"/>
+      <g class="a-cloud">
+        <path d="M930 78c4-14 24-17 32-6 9-9 27-5 29 7 12-1 17 13 7 17h-70c-11-2-9-17 2-18z"/>
+        <path d="M640 62c3-10 17-12 23-4 6-6 19-4 21 5 8-1 12 9 5 12h-50c-8-1-7-12 1-13z"/>
+      </g>
+      <path class="a-far" d="M420 270c20-4 34-26 48-52 9-17 25-18 34-3 10 17 18 30 34 30 20 0 24-32 40-66 12-26 33-27 45-2 15 31 20 50 42 50 23 0 28-40 47-80 13-27 36-28 50-1 20 40 24 74 48 74 20 0 26-30 42-58 11-19 29-19 40-1 16 27 24 46 44 46 24 0 31-52 52-96 13-27 38-27 51 0 17 36 27 62 47 66 20 3 26-14 40-32 24-30 56-24 90 2v123z"/>
+      <path class="a-mid" d="M560 270c16-3 26-16 36-34 8-14 22-14 30 0 9 16 16 20 30 18 22-4 27-44 44-84 12-28 38-28 50 0 16 38 20 62 38 68 20 6 30-8 44-28 10-14 24-13 33 1 11 17 18 26 34 24 26-4 30-60 52-112 14-33 44-33 58 0 20 46 26 78 48 82 20 4 28-18 44-34 32-32 66-20 99 4v95z"/>
+      <path fill="url(#hSea)" d="M0 266h1200v94H0z"/>
+      <g class="a-glint"><path d="M806 276h88v3h-88zM820 288h60v3h-60zM796 301h52v3h-52zM858 306h46v3h-46zM828 320h44v3h-44z"/></g>
+      <g class="a-wave"><path d="M120 292h70v2.5h-70zM300 318h96v2.5h-96zM520 296h60v2.5h-60zM610 338h80v2.5h-80zM1030 300h74v2.5h-74zM960 334h90v2.5h-90zM60 340h90v2.5H60z"/></g>
+      <g class="a-near"><path d="M1040 360c14-10 20-34 32-64 9-22 27-22 37-1 8 17 15 26 28 24 18-2 22-38 38-70 7-14 17-19 25-17v128z"/></g>
+      <g transform="translate(676 196)"><g class="boat">
+        <path class="a-sail" d="M50 2c20 16 30 38 30 66H50zM45 12c-17 14-27 32-29 56h29zM86 26c11 11 17 24 17 42H86z"/>
+        <path class="a-rib" d="M50 24h19M50 44h27M45 32H26M45 50H19M86 48h14"/>
+        <path class="a-hull" d="M0 74h120c-4 14-13 22-27 22H30C15 96 4 88 0 74zM46 0h3.5v75H46zM83 24h2.5v51H83z"/>
+      </g></g>
+      <g class="a-bird"><path d="M700 96c6-7 11-7 14 0 4-7 9-7 14 0M744 116c5-6 9-6 12 0 3-6 7-6 11 0M664 128c4-5 8-5 10 0 3-5 6-5 10 0"/></g>
+    </svg>
+  </template>
   <script src="app.js"></script>
 </body>
 </html>

@@ -7,10 +7,13 @@ const countEl = document.getElementById('count');
 const usageEl = document.getElementById('usage');
 const about = document.getElementById('about');
 const toEnd = document.getElementById('toEnd');
-const historyBox = document.getElementById('history');
 const historyList = document.getElementById('historyList');
 const historyMsg = document.getElementById('historyMsg');
 const clearBtn = document.getElementById('clearHistory');
+const convTitle = document.getElementById('convTitle');
+const side = document.getElementById('side');
+const conv = document.querySelector('.conv');
+const openMenu = document.getElementById('openMenu');
 const MAX_LEN = 500;
 
 let sessionToken = null; // mã cuộc trò chuyện đang mở; lịch sử nằm ở máy chủ, nhận ra trình duyệt bằng cookie HttpOnly
@@ -19,10 +22,26 @@ let activeReveal = null; // câu trả lời đang hiện dần (để bỏ qua 
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const wide = window.matchMedia('(min-width: 901px)');
-// Màn hình hẹp: thu gọn phần "Về dữ liệu" và dùng gợi ý ngắn trong ô nhập
+
+// ---------- Ngăn kéo danh sách trò chuyện (màn hình hẹp) và hộp thoại nguồn dữ liệu ----------
+function setMenu(open) {
+  document.body.classList.toggle('nav-open', open);
+  openMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+  conv.inert = open;                                // khi ngăn kéo mở, phím Tab không lạc ra phần phía sau
+}
+openMenu.addEventListener('click', () => { setMenu(true); document.getElementById('closeMenu').focus(); });
+document.getElementById('closeMenu').addEventListener('click', () => { setMenu(false); openMenu.focus(); });
+document.getElementById('scrim').addEventListener('click', () => setMenu(false));
+side.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.defaultPrevented && document.body.classList.contains('nav-open')) { setMenu(false); openMenu.focus(); }
+});
+document.getElementById('openAbout').addEventListener('click', () => { setMenu(false); about.showModal(); });
+document.getElementById('closeAbout').addEventListener('click', () => about.close());
+about.addEventListener('click', e => { if (e.target === about) about.close(); });   // bấm ra ngoài hộp thoại
+
+// Màn hình hẹp: dùng gợi ý ngắn trong ô nhập
 function fitWidth(isWide) {
-  about.open = false;
-  historyBox.open = isWide;
+  setMenu(false);
   input.placeholder = isWide ? 'Hỏi về điểm đến, lịch trình, món ăn hoặc nơi ở' : 'Nhập câu hỏi du lịch';
 }
 fitWidth(wide.matches);
@@ -58,8 +77,8 @@ toEnd.addEventListener('click', () => { if (activeReveal) activeReveal.finish();
 function fmtUsd(v) { return Number(v).toLocaleString('en-US', { maximumFractionDigits: 6 }) + ' USD'; }
 function fmtVnd(v) { return Math.round(v).toLocaleString('vi-VN') + ' đ'; }
 function costText(usd, u) {
-  if (!u.priceConfigured) return 'chi phí 0 đ (giá token đặt là 0 trong .env)';
-  let t = 'chi phí khoảng ' + fmtUsd(usd);
+  if (!u.priceConfigured) return '';
+  let t = ', chi phí khoảng ' + fmtUsd(usd);
   if (u.usdToVnd) t += ' (khoảng ' + fmtVnd(usd * u.usdToVnd) + ')';
   return t;
 }
@@ -107,7 +126,20 @@ const ATTR_RE = /^(Thông tin nhà hàng|Nguồn: Wikivoyage|Nguồn: dữ liệ
 const DATE_RE = /^(Ngày cập nhật trên Wikivoyage|Wikivoyage không ghi ngày cập nhật cho)/;
 const DAY_RE = /^(Ngày\s+\d+)\s*(?:[:.\-–—]\s*)?(.*)$/i;
 const SLOT_RE = /^((?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày))\s*[:\-–]\s*(.*)$/i;
+// Mỗi buổi một biểu tượng: mặt trời mọc, mặt trời đứng bóng, mặt trời lặn, trăng
+const SLOTS = {
+  'sáng': ['slot-sang', 'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 4l2.5 2.5M4.5 11.5l1.5 1.5M19.5 11.5 18 13'],
+  'trưa': ['slot-trua', 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'],
+  'chiều': ['slot-chieu', 'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 9l2.5-2.5M4.5 11.5l1.5 1.5M19.5 11.5 18 13'],
+  'tối': ['slot-toi', 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'],
+  'đêm': ['slot-toi', 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'],
+  'cả ngày': ['slot-ngay', 'M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM4 10h16M8 3.5v4M16 3.5v4'],
+};
+const ICON_INFO = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.8v.2';
 const BULLET_RE = /^(\s*)(?:[-*•+]|(\d+)[.)])\s+(.*)$/;
+
+// Máy chủ ghi kèm mã dòng dữ liệu để kiểm tra; khách chỉ cần thấy tên nơi
+const clean = text => text.replace(/, mã (diem_den:\d+ .*)\.$/gm, (_, l) => ' (' + [...l.matchAll(/diem_den:\d+ \((.*?)\)(?=, diem_den|$)/g)].map(m => m[1]).join(', ') + ').');
 
 function renderAnswer(text) {
   const wrap = el('div', 'body');
@@ -139,29 +171,37 @@ function renderAnswer(text) {
     const ol = el('ol', 'stops');
     sec.appendChild(ol);
     wrap.appendChild(sec);
-    day = { ol, lastLi: null, baseIndent: null, gap: false };
+    day = { ol, lastLi: null, slot: null, baseIndent: null, gap: false };
   }
 
   function addStop(indent, content) {
     if (day.baseIndent === null) day.baseIndent = indent;
     if (indent > day.baseIndent && day.lastLi) {     // chi tiết phụ của điểm dừng trước
-      let ul = day.lastLi.querySelector(':scope > ul');
-      if (!ul) { ul = el('ul'); day.lastLi.appendChild(ul); }
+      const what = day.lastLi.querySelector('.what');
+      let ul = what.lastElementChild;
+      if (!ul || ul.tagName !== 'UL') { ul = el('ul'); what.appendChild(ul); }
       ul.appendChild(inline(el('li'), content));
       return;
     }
-    const li = el('li');
     const m = plain(content).match(SLOT_RE);
-    if (m) {
-      li.appendChild(el('span', 'slot', m[1]));
-      const rest = content.replace(/^\s*\**\s*(?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày)\s*\**\s*[:\-–]\s*\**\s*/i, '');
-      li.appendChild(inline(el('span'), rest));
-    } else {
-      li.className = 'no-slot';
-      li.appendChild(inline(el('span'), content));
+    const name = m ? m[1].replace(/^Buổi\s+/i, '').toLowerCase() : null;
+    const text = m ? content.replace(/^\s*\**\s*(?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày)\s*\**\s*[:\-–]\s*\**\s*/i, '') : content;
+    if (name && name === day.slot) {                 // hai nơi cùng một buổi: gộp vào một hàng
+      day.lastLi.querySelector('.what').appendChild(inline(el('p', 'stop'), text));
+      return;
     }
+    const li = el('li', m ? null : 'no-slot');
+    if (m) {
+      const s = el('span', 'slot ' + (SLOTS[name] || SLOTS['cả ngày'])[0]);
+      s.append(svgIcon((SLOTS[name] || SLOTS['cả ngày'])[1], 'ic'), document.createTextNode(m[1].replace(/^Buổi\s+/i, '').replace(/^./, c => c.toUpperCase())));
+      li.appendChild(s);
+    }
+    const what = el('div', 'what');
+    what.appendChild(inline(el('p', 'stop'), text));
+    li.appendChild(what);
     day.ol.appendChild(li);
     day.lastLi = li;
+    day.slot = name;
   }
 
   function addListItem(indent, ordered, content) {
@@ -199,6 +239,7 @@ function renderAnswer(text) {
     // Sau một dòng trống, gạch đầu dòng không phải "Sáng/Chiều/Tối" là danh sách mới, không thuộc ngày trước
     if (day && bm && day.gap && day.lastLi && !SLOT_RE.test(plain(content))) closeDay();
     if (day && bm) { day.gap = false; addStop(indent, content); continue; }
+    if (day && !bm && SLOT_RE.test(plain(content))) { addStop(0, content); continue; }   // "Sáng: ..." không có gạch đầu dòng
     if (day && !bm) closeDay();
 
     if (bm) { addListItem(indent, bm[2] != null, content); continue; }
@@ -213,7 +254,7 @@ function renderAnswer(text) {
   }
 
   const extras = [];
-  for (const n of notes) extras.push(el('p', 'note', n));
+  for (const n of notes) { const p = el('p', 'note', n); p.prepend(svgIcon(ICON_INFO, 'ic')); extras.push(p); }
   if (attrs.length) {
     const foot = el('div', 'foot');
     for (const a of attrs) foot.appendChild(el('p', null, a));
@@ -368,7 +409,7 @@ async function copyText(text) {
 function copyButton(text) {
   const b = el('button', 'copy');
   b.type = 'button';
-  const label = el('span', null, 'Chép câu trả lời');
+  const label = el('span', null, 'Sao chép');
   b.append(svgIcon(ICON_COPY, 'doc'), svgIcon(ICON_OK, 'ok'), label);
   let timer = 0;
   b.addEventListener('click', async e => {
@@ -376,14 +417,15 @@ function copyButton(text) {
     try { await copyText(text); label.textContent = 'Đã chép'; b.classList.add('done'); }
     catch (_) { label.textContent = 'Không chép được, hãy bôi đen để chép'; }
     clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = 'Chép câu trả lời'; b.classList.remove('done'); }, 1800);
+    timer = setTimeout(() => { label.textContent = 'Sao chép'; b.classList.remove('done'); }, 1800);
   });
   return b;
 }
 
 function fillBot(box, data, animate = true) {
   box.textContent = '';
-  const { body, extras } = renderAnswer(data.reply || '');
+  const reply = clean(data.reply || '');
+  const { body, extras } = renderAnswer(reply);
   box.appendChild(body);
   if (Array.isArray(data.sources) && data.sources.length) {
     let foot = extras.find(e => e.classList.contains('foot'));
@@ -391,12 +433,11 @@ function fillBot(box, data, animate = true) {
     foot.appendChild(sourceLinks(data.sources));
   }
   const actions = el('div', 'actions');
-  actions.appendChild(copyButton(data.reply || ''));
+  actions.appendChild(copyButton(reply));
   const u = data.usage;
   if (u) {
-    actions.appendChild(el('p', 'meta',
-      `${num(u.promptTokens + u.completionTokens)} token (vào ${num(u.promptTokens)}, ra ${num(u.completionTokens)}), ${costText(u.costUsd, u)}`));
-    usageEl.textContent = `Phiên này: ${num(u.sessionTokens)} token, ${costText(u.sessionCostUsd, u)}.`;
+    usageEl.textContent = `Câu trả lời gần nhất: ${num(u.promptTokens + u.completionTokens)} token (vào ${num(u.promptTokens)}, ra ${num(u.completionTokens)})${costText(u.costUsd, u)}. ` +
+      `Cả cuộc trò chuyện: ${num(u.sessionTokens)} token${costText(u.sessionCostUsd, u)}.`;
   }
   extras.push(actions);
   for (const e of extras) box.appendChild(e);
@@ -411,30 +452,43 @@ function failBot(box, text) {
 
 // ---------- Màn hình chào ----------
 const SUGGESTIONS = [
-  ['Tháng 12 nên đi du lịch ở đâu trong nước?', 'Gợi ý theo mùa đẹp nhất'],
-  ['Lên lịch trình 3 ngày ở Đà Lạt', 'Xếp sáng, chiều, tối theo khu vực'],
-  ['Đi Huế nên ăn gì?', 'Món đặc sản và nơi ăn'],
-  ['Đi Phú Quốc nên ở khu nào?', 'Khu lưu trú và mức giá tương đối'],
-  ['Đi Nhật Bản nên đi đâu?', 'Điểm đến nước ngoài theo quốc gia'],
+  ['Lên lịch trình 3 ngày ở Đà Lạt', 'Chia sẵn sáng, chiều, tối', SLOTS['cả ngày'][1]],
+  ['Tháng 12 đi đâu trong nước?', 'Chọn nơi theo mùa đẹp nhất', SLOTS['trưa'][1]],
+  ['Đi Huế nên ăn gì?', 'Món đặc sản nên thử', 'M4 11h16a8 8 0 0 1-16 0zM8 20h8M9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3'],
+  ['Đi Phú Quốc nên ở khu nào?', 'So sánh các khu lưu trú', 'M3 19V6M3 16h18v3M21 16v-2.5a3 3 0 0 0-3-3h-7V16M7 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z'],
+  ['Đi Nhật Bản nên đi đâu?', 'Điểm đến ở nước ngoài', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z'],
+  ['Nên đi Đà Lạt hay Sa Pa?', 'So sánh để dễ quyết định', 'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0z'],
 ];
 function showWelcome() {
   const w = el('section', 'welcome intro');
-  w.appendChild(el('h1', null, 'Bạn định đi đâu?'));
-  w.appendChild(el('p', 'lead',
-    'Mình gợi ý điểm đến theo tháng, chỗ chơi, món ăn, nơi ở và tự xếp lịch trình theo số ngày cho 235 điểm đến trong nước và nước ngoài. Chọn một câu dưới đây hoặc tự gõ câu hỏi.'));
-  const ul = el('ul', 'route-list');
-  SUGGESTIONS.forEach(([q, sub], i) => {
+  const hero = el('div', 'hero');
+  hero.appendChild(document.getElementById('heroArt').content.cloneNode(true));
+  const text = el('div', 'hero-text');
+  text.appendChild(el('h1', null, 'Bạn định đi đâu?'));
+  text.appendChild(el('p', 'lead', 'Gợi ý điểm đến, món ăn, nơi ở và lịch trình theo ngày cho 235 điểm đến trong và ngoài nước.'));
+  hero.appendChild(text);
+  w.appendChild(hero);
+  w.appendChild(el('h2', 'ask-title', 'Thử một câu hỏi'));
+  const ul = el('ul', 'cards');
+  SUGGESTIONS.forEach(([q, sub, icon], i) => {
     const li = el('li');
     li.style.setProperty('--i', i);
-    const b = el('button', 'suggest', q);
+    const b = el('button', 'suggest');
     b.type = 'button';
-    b.appendChild(el('span', null, sub));
+    const tile = el('span', 'tile');
+    tile.appendChild(svgIcon(icon, 'ic'));
+    const t = el('span', null, q);
+    t.appendChild(el('small', null, sub));
+    b.append(tile, t);
     b.addEventListener('click', () => send(q, li));
     li.appendChild(b);
     ul.appendChild(li);
   });
   w.appendChild(ul);
   log.appendChild(w);
+  document.body.classList.add('at-welcome');
+  convTitle.textContent = 'Trợ lý du lịch';
+  log.scrollTop = 0;
   updateToEnd();
 }
 
@@ -466,6 +520,8 @@ async function send(text, pickedLi) {
     if (pickedLi) { pickedLi.classList.add('picked'); await wait(140); }
     await leave(welcome, 180);
     welcome.remove();
+    document.body.classList.remove('at-welcome');
+    convTitle.textContent = text;
   }
   addUser(text);
   const pending = addBotPending();
@@ -516,7 +572,7 @@ async function startNew() {
   busy = true;
   if (activeReveal) activeReveal.finish();
   sessionToken = null;
-  usageEl.textContent = 'Phiên này chưa dùng token.';
+  usageEl.textContent = 'Cuộc trò chuyện này chưa dùng token.';
   markCurrent();
   if (log.children.length && !log.querySelector('.welcome')) await leave([...log.children], 170);
   log.textContent = '';
@@ -524,7 +580,8 @@ async function startNew() {
   busy = false;
   if (wide.matches) input.focus();
 }
-document.getElementById('newChat').addEventListener('click', startNew);
+document.getElementById('newChat').addEventListener('click', () => { setMenu(false); startNew(); });
+document.getElementById('newChatTop').addEventListener('click', startNew);
 
 // ---------- Lịch sử trò chuyện ----------
 const ICON_TRASH = 'M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5';
@@ -535,7 +592,7 @@ function groupName(updatedAt, now) {
 }
 function markCurrent() {
   for (const b of historyList.querySelectorAll('.h-open')) {
-    if (b.dataset.id === sessionToken) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if (b.dataset.id === sessionToken) { b.setAttribute('aria-current', 'true'); convTitle.textContent = b.title; } else b.removeAttribute('aria-current');
   }
 }
 let listSeq = 0;
@@ -592,7 +649,7 @@ function askDelete(li, c) {
   yes.setAttribute('aria-label', 'Xóa hẳn: ' + c.title);
   const cancel = () => { li.replaceChildren(...kept); kept[1].focus(); };
   no.addEventListener('click', cancel);
-  box.addEventListener('keydown', e => { if (e.key === 'Escape') cancel(); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); cancel(); } });
   yes.addEventListener('click', () => removeHistory(c.id));
   box.append(el('span', null, 'Xóa cuộc này?'), yes, no);
   li.replaceChildren(box);
@@ -617,7 +674,7 @@ clearBtn.addEventListener('click', () => {
 });
 async function openConversation(id) {
   if (busy) { historyMsg.textContent = 'Chờ trả lời xong rồi mở cuộc khác.'; return; }
-  if (id === sessionToken) { if (!wide.matches) historyBox.open = false; return; }
+  if (id === sessionToken) { setMenu(false); return; }
   if (activeReveal) activeReveal.finish();
   busy = true;
   try {
@@ -627,6 +684,7 @@ async function openConversation(id) {
     const c = await res.json();
     await leave([...log.children], 170);
     log.textContent = '';
+    document.body.classList.remove('at-welcome');
     for (const m of c.messages) {
       if (m.role === 'user') { addUser(m.content); continue; }
       const box = el('article', 'msg-bot');
@@ -634,14 +692,14 @@ async function openConversation(id) {
       log.appendChild(box);
     }
     sessionToken = c.id;
-    usageEl.textContent = c.tokens ? `Phiên này: ${num(c.tokens)} token.` : 'Phiên này chưa dùng token.';
+    usageEl.textContent = c.tokens ? `Cả cuộc trò chuyện: ${num(c.tokens)} token.` : 'Cuộc trò chuyện này chưa dùng token.';
     historyMsg.textContent = '';
     markCurrent();
-    if (!wide.matches) historyBox.open = false;
+    setMenu(false);
     scrollToEnd(false);
     updateToEnd();
     if (wide.matches) input.focus({ preventScroll: true });
-  } catch (_) { historyMsg.textContent = 'Không mở được cuộc trò chuyện. Kiểm tra cửa sổ dotnet run còn mở.'; }
+  } catch (_) { historyMsg.textContent = 'Không mở được cuộc trò chuyện. Tải lại trang rồi thử lại.'; }
   finally { busy = false; }
 }
 
