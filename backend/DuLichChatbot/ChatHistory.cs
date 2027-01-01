@@ -5,7 +5,7 @@ using Microsoft.Data.Sqlite;
 namespace DuLichChatbot;
 
 public record ConversationInfo(string Id, string Title, string UpdatedAt);
-public record HistoryMessage(string Role, string Content, IReadOnlyList<SourceLink>? Sources);
+public record HistoryMessage(string Role, string Content, IReadOnlyList<SourceLink>? Sources, NutXuat? Xuat = null);
 public record ConversationDetail(string Id, string Title, IReadOnlyList<HistoryMessage> Messages, int Tokens, decimal CostUsd);
 
 /// <summary>

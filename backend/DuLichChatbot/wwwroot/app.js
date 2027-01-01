@@ -18,6 +18,7 @@ const MAX_LEN = 500;
 
 let sessionToken = null; // mã cuộc trò chuyện đang mở; lịch sử nằm ở máy chủ, nhận ra trình duyệt bằng cookie HttpOnly
 let busy = false;
+let turns = [];          // các lượt hỏi đáp đang xem {hoi, dap, nguon}, để xuất ra file (không gồm lượt báo lỗi, lượt chỉ xin file)
 let activeReveal = null; // câu trả lời đang hiện dần (để bỏ qua khi cần)
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -185,7 +186,7 @@ function renderAnswer(text) {
     }
     const m = plain(content).match(SLOT_RE);
     const name = m ? m[1].replace(/^Buổi\s+/i, '').toLowerCase() : null;
-    const text = m ? content.replace(/^\s*\**\s*(?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày)\s*\**\s*[:\-–]\s*\**\s*/i, '') : content;
+    const text = m ? content.replace(/^\s*(?:\*\*\s*(?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày)\s*(?:[:\-–]\s*\*\*|\*\*\s*[:\-–])|(\*\*)?\s*(?:Buổi\s+)?(?:Sáng|Trưa|Chiều|Tối|Đêm|Cả ngày)\s*[:\-–])\s*/i, '$1') : content;
     if (name && name === day.slot) {                 // hai nơi cùng một buổi: gộp vào một hàng
       day.lastLi.querySelector('.what').appendChild(inline(el('p', 'stop'), text));
       return;
@@ -422,26 +423,115 @@ function copyButton(text) {
   return b;
 }
 
-function fillBot(box, data, animate = true) {
+// ---------- Xuất ra file PDF, Word, văn bản ----------
+const ICON_DOWN = 'M12 4v11M7 10.5l5 5 5-5M5 20h14';
+const DANG = { pdf: 'PDF', docx: 'Word', txt: 'Văn bản' };
+// loai: 'tat-ca' (từ đầu tới lượt thứ i), 'lich-trinh' hoặc 'tra-loi' (chỉ lượt thứ i)
+async function exportFile(loai, dang, i) {
+  const chon = loai === 'tat-ca' ? turns.slice(0, i + 1) : turns.slice(i, i + 1);
+  const messages = chon.flatMap(t => [{ role: 'user', content: t.hoi }, { role: 'assistant', content: t.dap, sources: t.nguon }]);
+  let res;
+  try {
+    res = await fetch('/api/xuat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dang, loai, tieuDe: convTitle.textContent, messages })
+    });
+  } catch (_) { throw new Error('Không kết nối được tới máy chủ. Thử lại sau ít phút.'); }
+  if (!res.ok) {
+    let msg = res.status === 429 ? 'Bạn tải quá nhanh. Chờ một phút rồi thử lại.' : res.status === 413 ? 'Cuộc trò chuyện quá dài để xuất một lần.' : 'Chưa tạo được file. Thử lại sau ít phút.';
+    try { const err = await res.json(); if (err.error) msg = err.error; } catch (_) {}
+    throw new Error(msg);
+  }
+  const ten = (res.headers.get('Content-Disposition') || '').match(/filename=([^;]+)/);
+  const a = el('a');
+  a.href = URL.createObjectURL(await res.blob());
+  a.download = ten ? ten[1].replace(/"/g, '') : 'travelowkey.' + dang;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+// Hàng nút chọn dạng file. dang: dạng đứng đầu là dạng khách muốn
+function exportButtons(loai, dang, index) {
+  const row = el('div', 'export');
+  const msg = el('span', 'export-msg');
+  msg.setAttribute('role', 'status');
+  const run = async d => {
+    if (row.dataset.busy) return;
+    row.dataset.busy = '1';
+    msg.textContent = `Đang tạo file ${DANG[d]}`;
+    try { await exportFile(loai, d, index()); msg.textContent = `Đã tải file ${DANG[d]}`; }
+    catch (e) { msg.textContent = e.message; }
+    delete row.dataset.busy;
+  };
+  dang.forEach((d, k) => {
+    const b = el('button', 'export-btn' + (k === 0 ? ' first' : ''), DANG[d]);
+    b.type = 'button';
+    b.setAttribute('aria-label', `Tải file ${DANG[d]}`);
+    b.prepend(svgIcon(ICON_DOWN, 'ic'));
+    b.addEventListener('click', e => { e.stopPropagation(); run(d); });
+    row.appendChild(b);
+  });
+  row.appendChild(msg);
+  row.start = () => run(dang[0]);
+  return row;
+}
+function exportToggle(loai, index) {                 // nút "Tải về" dưới câu trả lời, bấm vào mới hiện các dạng file
+  const b = el('button', 'copy');
+  b.type = 'button';
+  b.setAttribute('aria-expanded', 'false');
+  b.append(svgIcon(ICON_DOWN, 'doc'), el('span', null, loai === 'lich-trinh' ? 'Tải lịch trình' : 'Tải về'));
+  let row = null;
+  b.addEventListener('click', e => {
+    e.stopPropagation();
+    if (row) { row.remove(); row = null; }
+    else { row = exportButtons(loai, ['pdf', 'docx', 'txt'], index); b.parentElement.after(row); row.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' }); }
+    b.setAttribute('aria-expanded', row ? 'true' : 'false');
+  });
+  return b;
+}
+// Nút ở thanh trên: tải cả cuộc trò chuyện
+const exportAll = document.getElementById('exportAll');
+const exportMenu = document.getElementById('exportMenu');
+function setExportMenu(open) {
+  exportMenu.hidden = !open;
+  exportAll.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) { exportMenu.replaceChildren(el('p', null, 'Tải cả cuộc trò chuyện'), exportButtons('tat-ca', ['pdf', 'docx', 'txt'], () => turns.length - 1)); exportMenu.querySelector('button').focus(); }
+}
+const showExportAll = () => { exportAll.hidden = turns.length === 0; if (!turns.length) setExportMenu(false); };
+exportAll.addEventListener('click', () => setExportMenu(exportMenu.hidden));
+exportMenu.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); setExportMenu(false); exportAll.focus(); } });
+document.addEventListener('click', e => { if (!exportMenu.hidden && !exportMenu.contains(e.target) && !exportAll.contains(e.target)) setExportMenu(false); });
+
+function fillBot(box, data, animate = true, hoi = '') {
   box.textContent = '';
   const reply = clean(data.reply || '');
   const { body, extras } = renderAnswer(reply);
   box.appendChild(body);
+  const xuat = data.xuat;
+  const coNoiDung = !data.loi && !(xuat && xuat.lenh);
+  if (coNoiDung) { turns.push({ hoi, dap: data.reply || '', nguon: data.sources || null }); showExportAll(); }
+  const viTri = turns.length - 1 - (xuat ? xuat.lui : 0);
   if (Array.isArray(data.sources) && data.sources.length) {
     let foot = extras.find(e => e.classList.contains('foot'));
     if (!foot) { foot = el('div', 'foot'); extras.push(foot); }
     foot.appendChild(sourceLinks(data.sources));
   }
   const actions = el('div', 'actions');
-  actions.appendChild(copyButton(reply));
+  if (!xuat || !xuat.lenh) actions.appendChild(copyButton(reply));
+  let nut = null;
+  if (xuat && xuat.dang.length && viTri >= 0) { nut = exportButtons(xuat.loai, xuat.dang, () => viTri); extras.push(nut); }
+  else if (coNoiDung) actions.appendChild(exportToggle(body.querySelector('.stops > li') ? 'lich-trinh' : 'tra-loi', () => viTri));
   const u = data.usage;
   if (u) {
     usageEl.textContent = `Câu trả lời gần nhất: ${num(u.promptTokens + u.completionTokens)} token (vào ${num(u.promptTokens)}, ra ${num(u.completionTokens)})${costText(u.costUsd, u)}. ` +
       `Cả cuộc trò chuyện: ${num(u.sessionTokens)} token${costText(u.sessionCostUsd, u)}.`;
   }
-  extras.push(actions);
+  if (actions.children.length) extras.push(actions);
   for (const e of extras) box.appendChild(e);
   if (animate) reveal(box, body, extras);
+  if (animate && nut && xuat.tuTai) nut.start();
 }
 function failBot(box, text) {
   box.textContent = '';
@@ -536,7 +626,7 @@ async function send(text, pickedLi) {
     }
     pending.stop();
     await leave(pending.typing, 150);
-    if (data) { sessionToken = data.sessionToken; fillBot(pending.box, data); loadHistory(); }
+    if (data) { sessionToken = data.sessionToken; fillBot(pending.box, data, true, text); loadHistory(); }
     else failBot(pending.box, msg);
   } catch (_) {
     pending.stop();
@@ -576,6 +666,8 @@ async function startNew() {
   markCurrent();
   if (log.children.length && !log.querySelector('.welcome')) await leave([...log.children], 170);
   log.textContent = '';
+  turns = [];
+  showExportAll();
   showWelcome();
   busy = false;
   if (wide.matches) input.focus();
@@ -685,10 +777,13 @@ async function openConversation(id) {
     await leave([...log.children], 170);
     log.textContent = '';
     document.body.classList.remove('at-welcome');
+    turns = [];
+    showExportAll();
+    let hoi = '';
     for (const m of c.messages) {
-      if (m.role === 'user') { addUser(m.content); continue; }
+      if (m.role === 'user') { addUser(m.content); hoi = m.content; continue; }
       const box = el('article', 'msg-bot');
-      fillBot(box, { reply: m.content, sources: m.sources }, false);
+      fillBot(box, { reply: m.content, sources: m.sources, xuat: m.xuat }, false, hoi);
       log.appendChild(box);
     }
     sessionToken = c.id;

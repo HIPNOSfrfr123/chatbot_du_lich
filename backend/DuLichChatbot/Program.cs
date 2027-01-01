@@ -224,10 +224,10 @@ app.MapGet("/api/conversations", (HttpContext ctx, ChatHistory history, Func<Dat
     ctx.Response.Headers.CacheControl = "no-store";
     return Results.Ok(new { conversations = history.List(ClientId(ctx)), now = ChatHistory.Stamp(now()) });
 });
-app.MapGet("/api/conversations/{id}", (string id, HttpContext ctx, ChatHistory history) =>
+app.MapGet("/api/conversations/{id}", (string id, HttpContext ctx, ChatService chat) =>
 {
     ctx.Response.Headers.CacheControl = "no-store";
-    return history.Get(id, ClientId(ctx)) is { } c ? Results.Ok(c) : Results.NotFound(new { error = "Không tìm thấy cuộc trò chuyện này." });
+    return chat.OpenConversation(id, ClientId(ctx)) is { } c ? Results.Ok(c) : Results.NotFound(new { error = "Không tìm thấy cuộc trò chuyện này." });
 });
 app.MapDelete("/api/conversations/{id}", (string id, HttpContext ctx, ChatService chat) =>
     chat.DeleteConversations(id, ClientId(ctx)) > 0 ? Results.NoContent() : Results.NotFound(new { error = "Không tìm thấy cuộc trò chuyện này." }));
@@ -249,6 +249,27 @@ app.MapPost("/api/chat", async (ChatRequest req, HttpContext ctx, ChatService ch
     }
 }).RequireRateLimiting("chat");
 
+// Xuất lịch trình, câu trả lời hoặc cả cuộc trò chuyện ra PDF, Word, văn bản. Nội dung do trình duyệt gửi lên, máy chủ không lưu lại.
+using var luotXuat = new SemaphoreSlim(2);   // dựng tối đa hai file một lúc: máy chủ miễn phí chỉ có 512 MB bộ nhớ
+app.MapPost("/api/xuat", async (XuatRequest req, HttpContext ctx, ITravelRepository repo, Func<DateTime> now, IWebHostEnvironment env, CancellationToken ct) =>
+{
+    await luotXuat.WaitAsync(ct);
+    try
+    {
+        var ban = XuatNoiDung.Tao(req, repo.GetSnapshot(), now());
+        var logo = Path.Combine(env.WebRootPath, "icon-192.png");
+        var dang = req.Dang ?? "";
+        var (file, kieu) = XuatNoiDung.Xuat(ban, dang, File.Exists(logo) ? File.ReadAllBytes(logo) : null);
+        ctx.Response.Headers.CacheControl = "no-store";
+        return Results.File(file, kieu, XuatNoiDung.TenFile(ban, dang));
+    }
+    catch (ChatInputException ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+    finally { luotXuat.Release(); }
+}).RequireRateLimiting("xuat").WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(XuatNoiDung.SoByteToiDa));
+
 if (GoiChiaSe.Bat) app.Lifetime.ApplicationStarted.Register(() => GoiChiaSe.DaChay(app.Urls.First()));
 await app.RunAsync();
 return 0;
@@ -257,5 +278,5 @@ return 0;
 /// <summary>Phiên bản mã. In ra khi khởi động để biết đang chạy đúng bản mới nhất.</summary>
 static class AppInfo
 {
-    public const string Version = "v2.4.1 (2027-01-02): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
+    public const string Version = "v2.5.0 (2027-01-02): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
 }

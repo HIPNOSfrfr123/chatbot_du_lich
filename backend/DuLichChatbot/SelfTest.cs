@@ -28,6 +28,7 @@ public static class SelfTest
         PhienBanTests();
         DataTests(s);
         HistoryTests(s, now);
+        XuatTests(s, now);
         ThucNghiemTests(s);
         ParserTests(s, now);
         ContextTests(s, now);
@@ -315,11 +316,12 @@ public static class SelfTest
     {
         public IReadOnlyList<LlmMessage> Last = [];
         public Func<Task>? Before;
+        public string? Reply;
         public async Task<LlmResult> CompleteAsync(IReadOnlyList<LlmMessage> messages, CancellationToken ct)
         {
             Last = messages.ToList();
             if (Before is not null) await Before();
-            return new LlmResult("Trả lời thử " + messages.Count(m => m.Role == "user"), 12, 10, 2);
+            return new LlmResult(Reply ?? "Trả lời thử " + messages.Count(m => m.Role == "user"), 12, 10, 2);
         }
     }
 
@@ -335,6 +337,94 @@ public static class SelfTest
         { if (Started.TryGetValue(sessionId, out var t) && t == startedAt) Log.RemoveAll(x => x.Session == sessionId); }
         public void LogUsage(long sessionId, DateTime now, string model, int promptTokens, int completionTokens, decimal costUsd, bool guardRetry) { }
         public UsageSummary GetUsageSummary(DateTime now) => new(0, 0, 0, 0, 0, 0);
+    }
+
+    // ---------- Xuất ra file ----------
+    private const string LichMau = "Lịch **Đà Lạt** nhẹ nhàng.\n\n- **Ngày 1: trung tâm**\n  - Sáng: **Hồ Xuân Hương** (khoảng 1 giờ); sau đó **Ga Đà Lạt**\n  - Tối: **Chợ Đà Lạt**\n- **Ngày 2**\n  - Cả ngày: **Langbiang**\n\nMẹo: mang áo ấm.\n\nNguồn: dữ liệu nhóm tự biên soạn, mã diem_den:13 (Đà Lạt).";
+
+    private static void XuatTests(TravelSnapshot s, DateTime now)
+    {
+        // Câu xin file: loại nội dung và dạng đầu tiên. null: không phải câu xin file.
+        foreach (var (cau, mong) in new (string, string?)[]
+        {
+            ("Xuất lịch trình ra PDF", "lich-trinh pdf"), ("in ra file pdf giúp mình", "tra-loi pdf"), ("cho mình file word lịch trình vừa rồi", "lich-trinh docx"),
+            ("xuat lich trinh ra file docs", "lich-trinh docx"), ("in toàn bộ lịch sử chat từ đầu ra word", "tat-ca docx"), ("Xuất cả cuộc trò chuyện ra pdf", "tat-ca pdf"),
+            ("lưu đoạn chat này thành file văn bản", "tat-ca txt"), ("tải lịch trình về máy", "lich-trinh -"), ("in toàn bộ lịch trình ra pdf", "lich-trinh pdf"),
+            ("xuất ra excel được không", "tra-loi -"), ("Lên lịch trình 3 ngày ở Đà Lạt rồi xuất file pdf", "lich-trinh pdf"), ("in cho tôi lịch trình", "lich-trinh -"),
+            ("xuất ra word và pdf", "tra-loi docx"), ("in lịch sử trò chuyện từ lúc đầu", "tat-ca -"),
+            ("Lịch trình 3 ngày ở Đà Lạt", null), ("Có gì chơi dọc bờ biển?", null), ("Lưu trú ở đâu tại Huế?", null), ("Thủ tục xuất nhập cảnh Lào", null),
+            ("Tải trọng cáp treo Bà Nà", null), ("Xuất phát từ Hà Nội đi Sa Pa", null), ("Tháng 12 đi đâu?", null), ("Xuất phát lúc mấy giờ trong lịch trình?", null), ("Đọc sách ở quán nào?", null),
+        })
+        {
+            var y = YeuCauXuat.Doc(cau);
+            var co = y is null ? null : y.Loai + " " + (y.RoDang ? y.Dang[0] : "-");
+            Check(co == mong, $"Xin file: \"{cau}\"", co ?? "(không)");
+        }
+        foreach (var (cau, mong) in new[]
+        {
+            ("Lên lịch trình 3 ngày ở Đà Lạt rồi xuất file pdf", "Lên lịch trình 3 ngày ở Đà Lạt"), ("Lịch trình 2 ngày Huế, in ra file pdf và word giúp mình nhé", "Lịch trình 2 ngày Huế"),
+            ("Đi Huế ăn gì, xuất word luôn", "Đi Huế ăn gì"), ("Cho mình lịch trình 4 ngày Phú Quốc dạng PDF", "Cho mình lịch trình 4 ngày Phú Quốc"),
+        })
+            Check(YeuCauXuat.BoPhanXinFile(cau) == mong, "Bỏ phần xin file trước khi hỏi mô hình", YeuCauXuat.BoPhanXinFile(cau));
+
+        List<(string, string)> truoc = [("Lịch trình 2 ngày ở Đà Lạt", LichMau), ("Huế ăn gì?", "Nên thử **bún bò Huế**.")];
+        (string TraLoi, NutXuat? Nut)? Xl(string c, List<(string, string)>? t = null) => YeuCauXuat.XuLy(c, YeuCauXuat.Doc(c)!, t ?? truoc, s, now);
+        Check(Xl("Xuất lịch trình ra PDF") is { Nut: { Loai: "lich-trinh", Lui: 1, TuTai: true, Lenh: true } } x1 && x1.TraLoi.Contains("Lịch trình Đà Lạt 2 ngày"), "Xuất đúng lịch trình gần nhất, dù sau đó đã hỏi chuyện khác");
+        Check(Xl("xuất lịch trình Đà Lạt ra word") is { Nut: { Lui: 1 } }, "Xuất lịch trình đã có theo tên nơi");
+        Check(Xl("lịch trình 5 ngày Đà Lạt ra file pdf") is null && Xl("lịch trình Huế 2 ngày, xuất pdf") is null, "Chưa có lịch trình đó thì hỏi mô hình");
+        Check(Xl("in ra pdf") is { Nut: { Loai: "tra-loi", Lui: 0 } }, "Không nói gì thêm thì xuất câu trả lời gần nhất");
+        Check(Xl("in ra pdf", truoc[..1]) is { Nut: { Loai: "lich-trinh", Lui: 0 } }, "Câu trả lời gần nhất là lịch trình");
+        Check(Xl("in cả cuộc trò chuyện ra word") is { Nut: { Loai: "tat-ca", Lui: 0 } }, "Xuất cả cuộc trò chuyện");
+        Check(Xl("xuất lịch trình ra pdf", truoc[1..]) is { Nut: null } x2 && x2.TraLoi.Contains("chưa có lịch trình") && Xl("xuất ra pdf", []) is { Nut: null }, "Chưa có gì để xuất thì nói rõ");
+        Check(Xl("xuất lịch trình ra excel") is { Nut: { TuTai: false } } x3 && x3.TraLoi.Contains("chưa xuất được Excel"), "Excel: nói chưa hỗ trợ, mời chọn dạng khác");
+
+        var k = XuatNoiDung.Doc(LichMau);
+        Check(k.Count(x => x.Loai == LoaiKhoi.Ngay) == 2 && k.Count(x => x.Loai == LoaiKhoi.Buoi) == 3 && k.Any(x => x is { Loai: LoaiKhoi.Buoi, Nhan: "Cả ngày" }) && k[^1] is { Loai: LoaiKhoi.Nguon } && k[^1].Chu.EndsWith("(Đà Lạt).") && !k[^1].Chu.Contains("diem_den"),
+            "Đọc lịch trình thành ngày, buổi, dòng nguồn", string.Join(" | ", k));
+        var yeuCau = new XuatRequest(null, "lich-trinh", null, [new("user", "Lịch trình 2 ngày ở Đà Lạt", null), new("assistant", LichMau + "\u0001", [new("Đà Lạt", "https://vi.wikivoyage.org/wiki/Đà_Lạt", "CC BY-SA 4.0", ""), new("xấu", "javascript:alert(1)", "", "")])]);
+        var ban = XuatNoiDung.Tao(yeuCau, s, now);
+        Check(ban.TieuDe == "Lịch trình Đà Lạt 2 ngày" && XuatNoiDung.TenFile(ban, "pdf") == "lich-trinh-da-lat-2-ngay.pdf" && ban.Luot[0].Nguon.Count == 1, "Tên file theo nơi và số ngày, chỉ giữ link Wikivoyage", ban.TieuDe);
+        var pdf = XuatNoiDung.Xuat(ban, "pdf").File;
+        Check(pdf.Length > 10_000 && System.Text.Encoding.ASCII.GetString(pdf, 0, 5) == "%PDF-", "Tạo được PDF", pdf.Length.ToString());
+        using (var zip = new System.IO.Compression.ZipArchive(new MemoryStream(XuatNoiDung.Xuat(ban with { TieuDe = "<&>\"" }, "docx").File)))
+        {
+            var chu = "";
+            foreach (var e in zip.Entries) { using var st = e.Open(); var xml = System.Xml.Linq.XDocument.Load(st); if (e.FullName == "word/document.xml") chu = xml.Root!.Value; }
+            Check(zip.Entries.Count == 8 && chu.Contains("Hồ Xuân Hương") && chu.Contains("<&>"), "File Word gồm các XML hợp lệ, đủ nội dung");
+        }
+        Check(XuatNoiDung.Txt(ban).Contains("NGÀY 1: trung tâm") && !XuatNoiDung.Txt(ban).Contains("**"), "Văn bản thường không còn dấu **", XuatNoiDung.Txt(ban));
+        var bo = false;
+        Check(XuatPdf.ThayChu("Nhà hàng (广州) ₹500 😀 Đặng", ref bo).Replace("  ", " ") == "Nhà hàng INR 500 Đặng" && bo, "PDF: thay chữ phông không có");
+        Check(new Func<bool>(() => { try { XuatNoiDung.Tao(new("pdf", "tat-ca", null, []), s, now); return false; } catch (ChatInputException) { return true; } })(), "Không có nội dung thì báo lỗi");
+
+        // Cả luồng chat: câu xin file không gọi mô hình, không lẫn vào ngữ cảnh, mở lại vẫn có nút
+        var dir = Path.Combine(Path.GetTempPath(), "dulich_xuat_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var prompt = Path.Combine(dir, "prompt.md");
+            File.WriteAllText(prompt, "Trợ lý du lịch.");
+            var llm = new FakeLlm { Reply = LichMau };
+            var chat = new ChatService(new FakeRepo(s), llm, new AppSettings("x", "http://localhost", "gia-lap", 0.4, 100, 10, "max_tokens", true, null, "", prompt, 500, 10, null, false, 0, 0, null), () => now,
+                Microsoft.Extensions.Logging.Abstractions.NullLogger<ChatService>.Instance, new ChatHistory(Path.Combine(dir, "ls.db")));
+            ChatResponse Hoi(string q, string? t) => chat.HandleAsync(q, t, CancellationToken.None, "a").GetAwaiter().GetResult();
+            var r1 = Hoi("Lịch trình 2 ngày ở Đà Lạt, xuất ra pdf luôn", null);
+            Check(llm.Last[^1].Content == "Lịch trình 2 ngày ở Đà Lạt" && r1.Xuat is { Loai: "lich-trinh", Lui: 0, TuTai: true, Lenh: false }, "Vừa hỏi vừa xin file: mô hình chỉ nhận câu hỏi, câu trả lời kèm nút tải");
+            llm.Last = [];
+            var r2 = Hoi("xuất lại ra word", r1.SessionToken);
+            Check(llm.Last.Count == 0 && r2.Usage is null && r2.Xuat is { Loai: "lich-trinh", Lenh: true } && r2.Xuat.Dang[0] == "docx", "Chỉ xin file thì không gọi mô hình");
+            Hoi("Ở đó ăn gì?", r1.SessionToken);
+            Check(llm.Last.Count == 4 && llm.Last.All(m => !m.Content.Contains("xuất lại")) && llm.Last[0].Content.Contains("Đà Lạt"), "Lượt xin file không lẫn vào ngữ cảnh, vẫn hiểu 'ở đó'", llm.Last.Count.ToString());
+            var mo = chat.OpenConversation(r1.SessionToken, "a")!;
+            Check(mo.Messages.Count == 6 && mo.Messages[1].Xuat is { Lenh: false, TuTai: false } && mo.Messages[3].Xuat is { Lenh: true, Lui: 0 } && mo.Messages[5].Xuat is null && chat.OpenConversation(r1.SessionToken, "b") is null, "Mở lại cuộc cũ vẫn có nút tải, người khác không mở được");
+            Check(mo.Messages[0].Content.EndsWith("xuất ra pdf luôn"), "Lịch sử giữ nguyên câu khách viết");
+        }
+        catch (Exception ex) { Check(false, "Xuất file: lỗi khi chạy", ex.ToString()); }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            try { Directory.Delete(dir, true); } catch (IOException) { }
+        }
     }
 
     private static void HistoryTests(TravelSnapshot s, DateTime now)

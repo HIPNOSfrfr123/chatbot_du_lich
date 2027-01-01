@@ -222,6 +222,19 @@ h2, h3, p { margin: 0; }
 .copy.done { color: var(--brand); background: var(--brand-soft); }
 .copy.done .doc { display: none; }
 .copy.done .ok { display: inline; animation: pop var(--t-mid) var(--ease-out) both; }
+.copy[aria-expanded="true"] { color: var(--brand); background: var(--brand-soft); }
+/* Tải ra file: hàng nút dưới câu trả lời và bảng chọn ở thanh trên */
+.export { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; scroll-margin-bottom: 40px; }
+.export-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); font-size: .875rem; font-weight: 500; transition: border-color var(--t-fast), color var(--t-fast); }
+.export-btn:hover { border-color: var(--brand); color: var(--brand); }
+.export-btn.first { border-color: var(--brand); color: var(--brand); }
+.export-btn .ic { width: 16px; height: 16px; }
+.export-msg { font-size: .8125rem; color: var(--muted); }
+.export-msg:empty { display: none; }
+.export-all { position: relative; flex: none; }
+.icon-btn[hidden], .export-menu[hidden] { display: none; }
+.export-menu { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-2); animation: rise var(--t-fast) var(--ease-out) both; }
+.export-menu > p { font-size: .875rem; font-weight: 600; }
 
 /* Đang soạn câu trả lời: một chấm đi dọc tuyến đường nét đứt tới điểm đến, lặp lại */
 .typing { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .9375rem; min-height: 28px; animation: fade-in var(--t-mid) ease 120ms both; }
@@ -351,6 +364,9 @@ h2, h3, p { margin: 0; }
   .only-narrow { display: grid; }
   img.only-narrow { display: block; }
   .app { grid-template-columns: minmax(0, 1fr); }
+  .topbar { position: relative; }
+  .export-all { position: static; }
+  .export-menu { right: 12px; }
   .side { position: fixed; z-index: 20; inset: 0 auto 0 0; width: min(316px, 86vw); padding-bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-102%); visibility: hidden; transition: transform var(--t-mid) var(--ease-out), visibility 0s var(--t-mid); }
   .scrim { display: block; position: fixed; z-index: 10; inset: 0; background: rgba(8, 26, 32, .5); opacity: 0; pointer-events: none; transition: opacity var(--t-mid); }
   .nav-open .side { transform: none; visibility: visible; transition: transform var(--t-mid) var(--ease-out); box-shadow: var(--shadow-2); }

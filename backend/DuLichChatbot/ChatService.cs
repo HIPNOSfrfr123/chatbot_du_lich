@@ -80,7 +80,7 @@ public sealed class ChatService
             var restored = NewState(clientId);
             restored.Tokens = saved.Tokens;
             restored.CostUsd = saved.CostUsd;
-            restored.History.AddRange(saved.Messages.TakeLast(_settings.MaxHistoryMessages / 2 * 2).Select(m => new LlmMessage(m.Role, m.Content)));
+            restored.History.AddRange(BoLuotXuatFile(saved.Messages).TakeLast(_settings.MaxHistoryMessages / 2 * 2).Select(m => new LlmMessage(m.Role, m.Content)));
             state = _sessions.GetOrAdd(token, restored);
         }
         else
@@ -96,6 +96,21 @@ public sealed class ChatService
         {
             state.LastUsedUtc = DateTime.UtcNow;
             var now = _now();
+
+            // Xin file PDF, Word của nội dung đã có: trả lời ngay, không gọi mô hình. Không đưa lượt này vào ngữ cảnh gửi mô hình.
+            var xinFile = Mode == AnswerMode.Full ? YeuCauXuat.Doc(text) : null;
+            if (xinFile is not null && YeuCauXuat.XuLy(text, xinFile, LuotTruoc(token, clientId, state), _repo.GetSnapshot(), now) is { } xuat)
+            {
+                if (!state.Deleted)
+                {
+                    SafeLog(state.DbId, "user", text, true, now);
+                    SafeLog(state.DbId, "assistant", xuat.TraLoi, true, now);
+                    if (clientId is not null) SafeSaveTurn(token, clientId, state, text, xuat.TraLoi, [], now);
+                }
+                return new ChatResponse(xuat.TraLoi, token, true, null, null, xuat.Nut ?? new("", [], 0, false, true));
+            }
+            var cauDay = text;
+            if (xinFile is not null) text = YeuCauXuat.BoPhanXinFile(text);
 
             // Câu hỏi trước của khách (mới nhất trước) giúp hiểu câu nối tiếp như "Còn xe máy thì sao?"
             var previousUser = state.History.Where(m => m.Role == "user").Select(m => m.Content).Reverse().Take(6).ToList();
@@ -202,9 +217,9 @@ public sealed class ChatService
             // Khách xóa cuộc trò chuyện trong lúc đang chờ trả lời: không ghi lại nội dung nữa
             if (!state.Deleted)
             {
-                SafeLog(state.DbId, "user", text, answered, now);
+                SafeLog(state.DbId, "user", cauDay, answered, now);
                 SafeLog(state.DbId, "assistant", reply, true, now);
-                if (llmOk && clientId is not null) SafeSaveTurn(token, clientId, state, text, reply, sources, now);
+                if (llmOk && clientId is not null) SafeSaveTurn(token, clientId, state, cauDay, reply, sources, now);
             }
             if (promptTokens + completionTokens > 0)
                 SafeLogUsage(state.DbId, now, promptTokens, completionTokens, cost, guardRetry);
@@ -212,13 +227,30 @@ public sealed class ChatService
             var usage = new UsageInfo(promptTokens, completionTokens, decimal.Round(cost, 6),
                 state.Tokens, decimal.Round(state.CostUsd, 6),
                 _settings.PriceInputPer1M > 0 || _settings.PriceOutputPer1M > 0, _settings.UsdToVnd);
-            return new ChatResponse(reply, token, answered, usage, sources.Count > 0 ? sources : null);
+            return new ChatResponse(reply, token, answered, usage, sources.Count > 0 ? sources : null,
+                llmOk && xinFile is not null ? YeuCauXuat.KemTraLoi(xinFile, reply) : null, !llmOk);
         }
         finally
         {
             state.Gate.Release();
         }
     }
+
+    // Bỏ các lượt chỉ yêu cầu xuất file (câu hỏi và câu trả lời đi liền nhau)
+    private static List<HistoryMessage> BoLuotXuatFile(IReadOnlyList<HistoryMessage> tin) =>
+        tin.Where((m, i) => !(m.Role == "user" ? i + 1 < tin.Count && YeuCauXuat.LaTraLoi(tin[i + 1].Content) : YeuCauXuat.LaTraLoi(m.Content))).ToList();
+
+    /// <summary>Các lượt hỏi đáp trước của cuộc trò chuyện: lấy đủ trong lịch sử, không có thì lấy phần còn nhớ.</summary>
+    private List<(string, string)> LuotTruoc(string token, string? clientId, SessionState state)
+    {
+        var tin = clientId is not null && SafeLoad(token, clientId) is { } luu ? BoLuotXuatFile(luu.Messages).Select(m => (m.Role, m.Content)).ToList()
+            : state.History.Select(m => (m.Role, m.Content)).ToList();
+        return tin.Zip(tin.Skip(1)).Where(x => x.First.Role == "user" && x.Second.Role == "assistant").Select(x => (x.First.Content, x.Second.Content)).ToList();
+    }
+
+    /// <summary>Một cuộc trò chuyện cũ kèm nút tải file ở những lượt khách đã xin.</summary>
+    public ConversationDetail? OpenConversation(string id, string clientId) =>
+        _history?.Get(id, clientId) is { } c ? c with { Messages = YeuCauXuat.GanNut(c.Messages, _repo.GetSnapshot(), _now()) } : null;
 
     private string Sanitize(string? message)
     {

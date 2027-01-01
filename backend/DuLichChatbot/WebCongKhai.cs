@@ -30,6 +30,7 @@ public static class WebCongKhai
     public static void GioiHan(Microsoft.AspNetCore.RateLimiting.RateLimiterOptions o)
     {
         o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+        o.AddPolicy("xuat", ctx => RateLimitPartition.GetFixedWindowLimiter(DiaChi(ctx), _ => Cua(20, TimeSpan.FromMinutes(1))));
         if (!Bat)
         {
             o.AddPolicy("chat", ctx => RateLimitPartition.GetFixedWindowLimiter(DiaChi(ctx), _ => Cua(20, TimeSpan.FromMinutes(1))));

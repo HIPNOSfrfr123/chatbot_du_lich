@@ -1,5 +1,13 @@
 [
   {
+    "phienBan": "2.5.0",
+    "ngay": "2027-01-02",
+    "diemMoi": [
+      "Xuất lịch trình hoặc cả cuộc trò chuyện ra PDF, Word, văn bản.",
+      "Nhắn \"xuất lịch trình ra PDF\" hoặc bấm nút tải dưới câu trả lời."
+    ]
+  },
+  {
     "phienBan": "2.4.1",
     "ngay": "2027-01-02",
     "diemMoi": [

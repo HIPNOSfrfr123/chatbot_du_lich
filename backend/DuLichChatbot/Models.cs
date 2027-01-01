@@ -52,7 +52,7 @@ public record UsageInfo(int PromptTokens, int CompletionTokens, decimal CostUsd,
 public record SourceLink(string Label, string Url, string License, string LicenseUrl);
 
 public record ChatResponse(string Reply, string SessionToken, bool Answered, UsageInfo? Usage = null,
-    IReadOnlyList<SourceLink>? Sources = null);
+    IReadOnlyList<SourceLink>? Sources = null, NutXuat? Xuat = null, bool Loi = false);
 
 public record UsageSummary(int Calls, long Tokens, decimal CostUsd, int TodayCalls, long TodayTokens, decimal TodayCostUsd);
 

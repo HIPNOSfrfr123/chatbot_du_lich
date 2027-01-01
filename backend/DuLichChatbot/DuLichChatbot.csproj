@@ -22,6 +22,14 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <!-- Bản e_sqlite3 2.1.10 đi kèm có lỗ hổng GHSA-2m69-gcr7-jv3q (NU1903): dùng bản đã vá -->
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+    <!-- Xuất PDF. Giữ bản 6.2.x (giấy phép MIT): từ 6.5 đổi sang AGPL và đòi khóa bản quyền -->
+    <PackageReference Include="PDFsharp-MigraDoc" Version="6.2.4" />
+    <!-- PDFsharp kéo theo Pkcs 8.0.1 có lỗ hổng (NU1902, NU1903): dùng bản đã vá -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="phong-chu\*.ttf" LogicalName="phong-chu.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
