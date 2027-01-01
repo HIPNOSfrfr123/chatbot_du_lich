@@ -95,7 +95,7 @@ Tọa độ trong bảng `toa_do_diem_den` là số gần đúng do nhóm điề
 - **OpenStreetMap, ODbL 1.0** (`nguon_id = 8`): bệnh viện, công an, cơ quan đại diện nước ngoài, địa chỉ. © các cộng tác viên OpenStreetMap, https://www.openstreetmap.org/copyright. Bảng `co_so_ho_tro` là cơ sở dữ liệu phái sinh, **cả bảng phát hành theo ODbL 1.0** (https://opendatacommons.org/licenses/odbl/1-0/).
 - **Danh bạ cơ quan đại diện** (`nguon_id = 9`, loại `tham_khao`): chỉ dùng địa chỉ, trang web (dữ kiện), không chép nội dung; đường dẫn ở cột `nguon_url`.
 - Số bảo hộ công dân +84 981 84 84 84, +84 965 41 11 18: của Cục Lãnh sự, Bộ Ngoại giao, theo thông tin báo chí dẫn lại.
-- Chọn dữ liệu: mỗi điểm đến lấy các bệnh viện, trung tâm y tế gần nhất theo tọa độ (`khoang_cach_km`), ưu tiên bệnh viện đa khoa. Số điện thoại chưa đối chiếu được thì **để trống**. Trụ sở công an trong nước chỉ có ở một số điểm đến vì nhiều nơi đổi sau sáp nhập 2025; nơi chưa có thì chatbot hướng dẫn gọi 113.
+- Chọn dữ liệu: mỗi điểm đến lấy các bệnh viện, trung tâm y tế gần nhất theo tọa độ (`khoang_cach_km`), ưu tiên bệnh viện đa khoa. Số điện thoại chưa đối chiếu được thì **để trống**. Địa chỉ ghi "gần đường ..." là tên đường tra ngược từ tọa độ bằng Nominatim (OpenStreetMap), chỉ để định vị. Trụ sở công an trong nước chỉ có ở một số điểm đến vì nhiều nơi đổi sau sáp nhập 2025; nơi chưa có thì chatbot hướng dẫn gọi 113.
 - Ghi công trong sản phẩm: `KhanCap.cs` thêm dòng "© các cộng tác viên OpenStreetMap (ODbL)" và đường dẫn bản đồ khi câu trả lời nhắc tên nơi trợ giúp.
 
 ## Phần mã nguồn

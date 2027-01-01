@@ -180,14 +180,14 @@ public sealed class ChatService
                 (reply, answered) = ParseReply(raw);
                 if (Mode == AnswerMode.Full)
                 {
-                    reply = FactCheck.VietnameseCountries(FactCheck.FixUpdateDates(FactCheck.FixAddresses(reply, snapshot, items), items));
+                    reply = FactCheck.BoGhiChuNoiBo(FactCheck.VietnameseCountries(FactCheck.FixUpdateDates(FactCheck.FixAddresses(reply, snapshot, items), items)));
                     if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, text, previousUser, now) is { Destinations.Count: 0, CountriesFound.Count: 0, Region: null, Near: null, Provinces.Count: 0 })
                         answered = false;
                     if (!answered && FactCheck.SaysNoData(reply)) reply = FactCheck.OnlyKnownSuggestions(reply, text, snapshot, now.Month);
                 }
                 if (suCo is { ChiHoTro: true })
                 {
-                    (reply, sources) = KhanCap.GhiNguon(KhanCap.BoSung(reply, snapshot, suCo), snapshot, suCo);
+                    (reply, sources) = KhanCap.GhiNguon(KhanCap.BoSung(SourceAttribution.BoDongNguon(reply), snapshot, suCo), snapshot, suCo);
                     answered = true;
                 }
                 // Ghi nguồn Wikivoyage do code thêm (chỉ khi câu trả lời thật sự nói về điểm đến đó)

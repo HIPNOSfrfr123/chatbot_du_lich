@@ -229,8 +229,12 @@ public static class FactCheck
         Regex.Replace(reply, @"\((" + string.Join("|", Countries.Keys) + @")\)", m => $"({Countries[m.Groups[1].Value]})");
 
     // Câu mở đầu nói rõ chưa có dữ liệu về nơi khách hỏi (mô hình đôi khi quên thêm dấu hiệu [[CHUA_CO_THONG_TIN]])
-    private static readonly Regex NoDataOpening = new(@"^[^.!?\n]*(?:chưa|không) có (?:trong|dữ liệu|thông tin)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex NoDataOpening = new(@"^[^.!?\n]*(?:chưa|không) (?:có|ghi nhận|tìm thấy)(?: được)? (?:trong|dữ liệu|thông tin)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     public static bool SaysNoData(string reply) => NoDataOpening.IsMatch(reply.TrimStart());
+
+    // Mô hình đôi khi chép cả phần ghi chú trong ngữ cảnh: "Thảo Cầm Viên [giải trí; khu vực Quận 1; khoảng 2 giờ; hợp buổi sáng]"
+    private static readonly Regex GhiChuNoiBo = new(@"[ \t]*\[[^\[\]\n]*(?:khu vực |khoảng [\d.,]+ giờ|ưu tiên \d|hợp buổi|buổi nào cũng được)[^\[\]\n]*\](?!\()", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    public static string BoGhiChuNoiBo(string reply) => GhiChuNoiBo.Replace(reply, "");
 
     private static readonly Regex Bold = new(@"\*\*([^*\n]+?)\*\*", RegexOptions.Compiled);
     private static readonly Regex FirstSentence = new(@"^[^.!?\n]*[.!?]?", RegexOptions.Compiled);

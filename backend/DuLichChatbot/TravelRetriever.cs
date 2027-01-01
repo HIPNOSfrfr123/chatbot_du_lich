@@ -196,6 +196,7 @@ public static class TravelRetriever
         var words = norm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var countries = new List<string>();
         var names = FindNames(s, question, countries);
+        if (names.Count == 0 && countries.Count == 0 && KhanCap.NuocGoiTat(question) is { } goiTat) countries.Add(goiTat);
         var region = QuestionParser.FindRegion(question);
         // "miền Tây" vừa là tên gọi khác của Cần Thơ vừa là tên vùng: hiểu là vùng
         if (region is not null) names.RemoveAll(n => region.Ask.Contains(n.Phrase));
@@ -431,6 +432,8 @@ public static class TravelRetriever
         if (ChiNeuNoi(det))
             sb.AppendLine($"Khách mới chỉ nói muốn đi {det.Destinations[0].Ten}: trả lời đủ ý để khách hình dung được chuyến đi, gồm 3 đến 5 địa điểm nổi bật (mỗi nơi một dòng, nói có gì hay), " +
                           "2 đến 3 món nên thử, khu nên ở, thời điểm đẹp và số ngày gợi ý; kết bằng một câu hỏi về số ngày hoặc người đi cùng để lên lịch. Không nêu giá.");
+        else if (det is { Destinations.Count: 0, CountriesFound.Count: 1, Intents.Count: 0, Months.Count: 0, Tags.Count: 0, Places.Count: 0, FromPrevious: false, Region: null, Days: null, Near: null } && det.CountriesFound[0] != "Việt Nam")
+            sb.AppendLine($"Khách mới chỉ nói muốn đi {det.CountriesFound[0]}: gợi ý ngay 3 đến 4 điểm đến của nước này có trong dữ liệu (mỗi nơi một dòng: có gì hay, hợp với ai, tháng đẹp), rồi hỏi một câu về thời gian đi và số ngày. Không chỉ hỏi lại.");
         sb.AppendLine();
         AppendProvinces(sb, s, det, norm);
 

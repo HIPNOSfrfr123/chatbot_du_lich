@@ -23,6 +23,8 @@ public static class KhanCap
         public string? NuocDaiDien { get; init; }
         /// <summary>Chỉ hỏi công an, không hỏi nơi khám.</summary>
         public bool ChiCongAn { get; init; }
+        /// <summary>Hỏi tra cứu ("số cấp cứu ở Thái Lan"), không phải đang gặp nạn.</summary>
+        public bool ChiHoi { get; init; }
         /// <summary>Khách nói tới việc tự làm hại mình: trả lời ấm áp, không liệt kê khô khan.</summary>
         public bool TuHai { get; init; }
         public bool NuocNgoai => QuocGia is not null && QuocGia != "Việt Nam";
@@ -114,7 +116,9 @@ public static class KhanCap
         {
             var neu = CoKhongDau(norm, NeuMa);
             if (Co(cau, norm, GiayToMat)) return new(Loai.GiayTo, false, true);
-            if (Co(cau, norm, YTeNang)) return new(Loai.YTe, !neu, false, Co(cau, norm, TuHai));
+            // "Số cấp cứu ở Thái Lan là gì" chỉ là hỏi số
+            var boSo = Regex.Replace(cau.Normalize(NormalizationForm.FormC), @"(?:số|phòng|so|phong)\s+(?:điện thoại\s+|dien thoai\s+)?(?:cấp cứu|cap cuu)", " ", RegexOptions.IgnoreCase);
+            if (Co(boSo, TextUtil.Normalize(boSo), YTeNang)) return new(Loai.YTe, !neu, false, Co(cau, norm, TuHai));
             if (Co(cau, norm, AnNinhGap)) return new(Loai.AnNinh, false, suQuan);
             if (Co(cau, norm, YTeNhe)) return new(Loai.YTe, false, false);
         }
@@ -150,6 +154,23 @@ public static class KhanCap
                 if (i + f.Length > be.Length || !Enumerable.Range(0, f.Length).All(k => TextUtil.SameAccents(be[i + k], f[k]))) continue;
                 return nuoc;
             }
+        }
+        return null;
+    }
+
+    private static readonly string[] SauTenNuoc = { "du", "lich", "thang", "mua", "may", "bao", "tu", "voi", "cung", "co", "nen", "di", "vao", "khi", "choi", "tet", "thi", "mot", "ngay", "tam", "khoang", "dip", "nam", "a", "nhe", "duoc" };
+
+    /// <summary>"Muốn đi nhật", "sang hàn tháng 3": tên nước gọi tắt, chỉ nhận khi đứng sau "đi, sang, qua" và câu dừng ở đó hoặc nối bằng từ quen thuộc.</summary>
+    public static string? NuocGoiTat(string cau)
+    {
+        var words = TextUtil.Normalize(cau).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var be = TextUtil.SurfaceTokens(cau);
+        if (words.Length != be.Length) return null;
+        for (var i = 1; i < words.Length; i++)
+        {
+            if (words[i - 1] is not ("di" or "sang" or "qua" or "lich") || i + 1 < words.Length && !SauTenNuoc.Contains(words[i + 1]) && !char.IsDigit(words[i + 1][0])) continue;
+            foreach (var ten in (string[])["nhật", "hàn", "thái", "lào", "đức", "pháp", "úc", "mỹ", "sing"])
+                if (TextUtil.SameAccents(be[i], TextUtil.SurfaceTokens(ten)[0])) return TenNgan.First(t => t.Ten == ten).Nuoc;
         }
         return null;
     }
@@ -214,7 +235,7 @@ public static class KhanCap
         if (noi.Count > 1 && !det.Compare && det.Origin is null) noi = noi.Take(2).ToList();
         var quocGia = noi.Count > 0 ? noi[0].QuocGia : nuoc;
         if (daiDien is not null && noi.Count == 0) quocGia = nuoc == daiDien ? null : nuoc;
-        return new TinhHuong(day.Loai, day.NguyHiem, chiHoTro, tuTruoc, noi, tuCauTruoc, quocGia) { HoiCoQuanDaiDien = day.SuQuan, NuocDaiDien = daiDien, TuHai = day.TuHai, ChiCongAn = day.ChiCongAn };
+        return new TinhHuong(day.Loai, day.NguyHiem, chiHoTro, tuTruoc, noi, tuCauTruoc, quocGia) { HoiCoQuanDaiDien = day.SuQuan, NuocDaiDien = daiDien, TuHai = day.TuHai, ChiCongAn = day.ChiCongAn, ChiHoi = day.ChiHoi };
     }
 
     // ---------- Ngữ cảnh cho mô hình ----------
@@ -266,7 +287,7 @@ public static class KhanCap
             Loai.GiayTo => "khách mất hộ chiếu hoặc giấy tờ",
             _ => "khách hỏi nơi trợ giúp hoặc số liên hệ",
         } + (t.TuCauTruoc ? " (nêu ở câu trước; câu này hỏi tiếp, \"đi đâu\" nghĩa là đến đâu để được giúp)" : "") + ".");
-        sb.AppendLine("- Nơi: " + (noi is null ? "chưa biết. Đưa số gọi ngay trước, rồi hỏi khách đang ở tỉnh, thành phố hoặc nước nào."
+        sb.AppendLine("- Nơi: " + (noi is null ? (t.NguyHiem ? "chưa biết. Đưa số gọi ngay trước, rồi hỏi" : "chưa biết. Hỏi") + " khách đang ở tỉnh, thành phố hoặc nước nào."
             : noi + (t.NoiTuCauTruoc ? ". Nơi này lấy từ câu trước, có thể khách chưa tới: nói rõ danh sách là cho nơi này, nếu đang ở chỗ khác thì nhắn tên nơi đó." : ".")
               + (t.Noi.Count == 0 && t.Loai == Loai.YTe ? " Chưa biết thành phố: đưa số gọi trước rồi hỏi khách đang ở thành phố nào để chỉ bệnh viện." : "")));
         sb.AppendLine("### Số gọi khẩn cấp");
@@ -303,9 +324,13 @@ public static class KhanCap
         else
         {
             sb.AppendLine(t.NguyHiem ? $"- Câu đầu tiên: bảo khách gọi ngay {so?.CapCuu}, nhờ người bên cạnh giúp, không tự lái xe. Sau đó 2 đến 3 bệnh viện ở trên kèm địa chỉ. Viết thật ngắn."
+                : t.ChiHoi ? "- Khách chỉ hỏi để biết: trả lời đúng điều được hỏi ngay câu đầu, không giục khách gọi, không liệt kê số khách không hỏi. Dưới 80 từ."
+                : t.Loai == Loai.YTe && noi is null ? "- Chưa có dấu hiệu nguy hiểm: câu đầu hỏi thăm, rồi hỏi khách đang ở tỉnh, thành phố hoặc nước nào và có triệu chứng gì để chỉ nơi khám. Sau đó một câu: khi nặng thì gọi số nào. Không mở đầu bằng \"gọi ngay\"."
                 : "- Trả lời thẳng nơi cần đến, kèm địa chỉ và số gọi ở trên. Viết ngắn, dưới 120 từ.");
+            if (ds.Any(h => h.KhoangCach is > 8)) sb.AppendLine("- Nơi nào ở trên ghi khoảng cách thì nói khoảng cách đó, để khách chọn nơi gần.");
+            if (t.Loai == Loai.AnNinh && !t.ChiHoi) sb.AppendLine("- Mất ví, thẻ, điện thoại, tiền: theo thứ tự (1) nếu còn bị đe dọa thì đến chỗ đông người và gọi số ở trên; (2) gọi ngân hàng khóa thẻ, gọi nhà mạng khóa SIM; (3) trình báo công an, cảnh sát và xin giấy xác nhận; (4) hết tiền thì nhờ người nhà chuyển tiền, ở nước ngoài thì hỏi thêm cơ quan đại diện Việt Nam. Chỉ nói bước hợp với điều khách kể.");
             if (t.TuHai) sb.AppendLine("- Khách nói tới việc không muốn sống hoặc tự làm hại mình: trước hết nói mình lo cho bạn, hỏi bạn có đang an toàn không; khuyên gọi số cấp cứu, nhắn ngay người thân và đừng ở một mình. Không giảng giải, không nhắc cách thức.");
-            if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. Khách kể triệu chứng thì hỏi thêm tối đa một câu.");
+            if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. Kết bằng tối đa một câu hỏi về triệu chứng; không hứa gọi điện hay liên hệ giúp khách.");
             if (t.NuocNgoai && ds.Any(h => h.TenBanDia is not null)) sb.AppendLine("- Kèm tên bản địa của nơi đó để khách đưa cho lái xe.");
             sb.AppendLine("- Chỉ dùng tên, địa chỉ, số ở trên. Thiếu địa chỉ thì nói xem bản đồ ở cuối. Không nhắc địa điểm tham quan, món ăn, giá vé. Giọng bình tĩnh, quan tâm, không dùng biểu tượng cảm xúc.");
         }
@@ -375,10 +400,10 @@ public static class KhanCap
             h.NguonId == 9 ? h.NguonUrl : "https://www.openstreetmap.org/copyright")).ToList();
         var so = s.SoKhanCaps.FirstOrDefault(x => x.QuocGia == (t.QuocGia ?? "Việt Nam"));
         if (so is not null && SoNgan.Matches($"{so.CapCuu} {so.CanhSat}").Any(m => Regex.IsMatch(reply, $@"(?<!\d){m.Value}(?!\d)")))
-            links.Add(new SourceLink($"Số khẩn cấp: {so.QuocGia}", so.NguonUrl, "GOV.UK, OGL 3.0", "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"));
+            links.Add(new SourceLink($"Số khẩn cấp: {so.QuocGia}", so.NguonUrl, so.NguonUrl.Contains("gov.uk") ? "GOV.UK, OGL 3.0" : "báo chí", so.NguonUrl.Contains("gov.uk") ? "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" : so.NguonUrl));
         var ngay = Ngay(so?.NgayKiemTra ?? s.SoKhanCaps[0].NgayKiemTra);
-        var dong = nhac.Any(h => h.NguonId is 7 or 8) ? $"Địa chỉ, bản đồ: © các cộng tác viên OpenStreetMap (ODbL){(nhac.Any(h => h.NguonId == 7) ? ", Wikidata" : "")}; đối chiếu ngày {ngay}, hãy gọi hoặc xem trang chính thức nếu không quá gấp."
-            : nhac.Count > 0 ? $"Địa chỉ theo danh bạ cơ quan đại diện, đối chiếu ngày {ngay}; hãy gọi xác nhận trước khi đến." : null;
+        var dong = nhac.Any(h => h.NguonId is 7 or 8) ? $"Nguồn: địa chỉ, bản đồ © các cộng tác viên OpenStreetMap (ODbL){(nhac.Any(h => h.NguonId == 7) ? ", Wikidata" : "")}; lấy ngày {ngay}."
+            : nhac.Count > 0 ? $"Nguồn: danh bạ cơ quan đại diện, đối chiếu ngày {ngay}; hãy gọi xác nhận trước khi đến." : null;
         return (dong is null ? reply : reply + "\n\n" + dong, links);
     }
 }

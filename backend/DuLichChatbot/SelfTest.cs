@@ -388,6 +388,15 @@ public static class SelfTest
         Ctx(["đại sứ quán Hàn Quốc ở Hà Nội"], ["Cơ quan đại diện của Hàn Quốc tại Việt Nam"], ["Cơ quan đại diện Việt Nam ở"]);
         Ctx(["đại sứ quán Việt Nam ở Hàn Quốc"], ["Cơ quan đại diện Việt Nam ở Hàn Quốc"], ["Cơ quan đại diện của"]);
         Ctx(["đồn công an ở Hà Nội"], ["### Công an", "113"], ["### Bệnh viện"]);
+        Ctx(["số cấp cứu ở Thái Lan là gì"], ["1669", "Khách chỉ hỏi để biết"], []);
+        Ctx(["bị móc túi ở Paris mất hết tiền"], ["khóa thẻ", "Miromesnil"], []);
+        foreach (var (c, n) in new (string, string?)[] { ("sang hàn tháng 3", "Hàn Quốc"), ("du lịch thái 5 ngày", "Thái Lan"), ("đi mỹ tho", null), ("đi sinh nhật", null), ("đi úp mì", null), ("đi thái nguyên", null), ("đi chủ nhật", null) })
+            Check(KhanCap.NuocGoiTat(c) == n, "tên nước gọi tắt: " + c, KhanCap.NuocGoiTat(c));
+        Check(KhanCap.Doc(s, "gọi cấp cứu giúp tôi", [], now) is { NguyHiem: true }, "cần cấp cứu vẫn là nguy hiểm");
+        Ctx(["muốn đi nhật"], ["gợi ý ngay 3 đến 4 điểm đến", "Tokyo"], [Giup]);
+        Check(FactCheck.BoGhiChuNoiBo("Ghé **Thảo Cầm Viên** [giải trí; khu vực Quận 1; khoảng 2 giờ; hợp buổi sáng] - vườn thú.") == "Ghé **Thảo Cầm Viên** - vườn thú.", "bỏ ghi chú nội bộ trong ngoặc vuông");
+        Check(SourceAttribution.BoDongNguon("Đến Bệnh viện A.\n\nNguồn: địa chỉ, bản đồ © các cộng tác viên OpenStreetMap (ODbL); lấy ngày 02/01/2027.") == "Đến Bệnh viện A.", "bỏ dòng nguồn mô hình chép lại");
+        Check(FactCheck.SaysNoData("Dữ liệu của mình hiện chưa ghi nhận thông tin về Tashkent."), "nhận ra câu chưa ghi nhận thông tin");
         Ctx(["bị cướp ở Mỹ"], ["911"], []);
         Ctx(["Dinh Độc Lập vé bao nhiêu"], ["CƠ SỞ THAM KHẢO"], [Giup]);
 

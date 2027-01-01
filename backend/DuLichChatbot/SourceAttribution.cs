@@ -11,8 +11,11 @@ namespace DuLichChatbot;
 public static class SourceAttribution
 {
     private static readonly Regex ModelSourceLine = new(
-        @"^[\s\-\*_>]*(?:nguồn|nguon|source)[^\n]*wikivoyage[^\n]*$\n?",
+        @"^[\s\-\*_>]*(?:(?:nguồn|nguon|source)\b[^\n]*wikivoyage|(?:nguồn|nguon|source)\s*:|địa chỉ, bản đồ: ©)[^\n]*$\n?",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.Multiline);
+
+    /// <summary>Xóa dòng ghi nguồn mô hình tự viết hoặc chép lại từ câu trả lời trước; code sẽ thêm dòng đúng.</summary>
+    public static string BoDongNguon(string reply) => ModelSourceLine.Replace(reply, "").TrimEnd();
 
     public static string Apply(string reply, TravelSnapshot snapshot, string? context = null, IReadOnlyCollection<int>? usedDestinationIds = null)
         => ApplyWithLinks(reply, snapshot, context, usedDestinationIds).Text;
