@@ -25,7 +25,7 @@ if (args.Length > 1 && args[0] == "--xem-ngu-canh")
     var truoc = new List<string>();
     foreach (var cau in args.Skip(1))
     {
-        var ctx = TravelRetriever.Build(snap, cau, truoc, DateTime.UtcNow.AddHours(7));
+        var ctx = ChatService.NguCanh(snap, cau, truoc, truoc, DateTime.UtcNow.AddHours(7)).Context;
         Console.WriteLine($"===== {cau} ({ctx.Length} ký tự)\n{ctx}\n");
         truoc.Insert(0, cau);
     }

@@ -117,7 +117,8 @@ public sealed class ChatService
             var daTraLoi = state.History.Where(m => m.Role == "assistant").Select(m => m.Content).ToList();
             var snapshot = _repo.GetSnapshot();
             var suCo = Mode == AnswerMode.Full ? KhanCap.Doc(snapshot, text, previousUser, now) : null;
-            var quan = Mode == AnswerMode.Full && suCo is null ? TimQuan.Doc(snapshot, text, TimQuan.CauTruoc(state.History, 6)) : null;
+            var cauTruoc = TimQuan.CauTruoc(state.History, 6);
+            var quan = Mode == AnswerMode.Full && suCo is null ? TimQuan.Doc(snapshot, text, cauTruoc) : null;
 
             // "Loanh quanh Hà Đông có quán ăn nào": danh sách tên, địa chỉ lấy thẳng từ dữ liệu, không gọi mô hình
             var veQuan = Mode == AnswerMode.Full && suCo is null ? TimQuan.VeQuan(snapshot, text, daTraLoi) : null;
@@ -134,8 +135,7 @@ public sealed class ChatService
                 return new ChatResponse(danhSach, token, true, null, nut, xinFile is not null ? YeuCauXuat.KemTraLoi(xinFile, danhSach) : null);
             }
 
-            var context = TravelRetriever.Build(snapshot, quan is null ? text : TimQuan.CauTraCuu(snapshot, text, quan), previousUser, now, out var usedIds);
-            if (quan is not null && TimQuan.NguCanh(snapshot, quan) is { Length: > 0 } quanAn) context = quanAn + "\n\n" + context;
+            (var tra, suCo, quan, var context, var usedIds) = Mode == AnswerMode.Full ? NguCanh(snapshot, text, previousUser, cauTruoc, now) : (new(text, previousUser, null), null, null, TravelRetriever.Build(snapshot, text, previousUser, now, out var ids), ids);
             var messages = new List<LlmMessage>(state.History.Count + 2)
             {
                 new("system", Mode == AnswerMode.Plain ? PlainPrompt : LoadPrompt() + "\n\n# DỮ LIỆU DU LỊCH\n" + (Mode == AnswerMode.Rag ? TravelRetriever.Bm25Only(snapshot, text) : context))
@@ -200,9 +200,10 @@ public sealed class ChatService
                 if (Mode == AnswerMode.Full)
                 {
                     reply = FactCheck.BoGhiChuNoiBo(FactCheck.VietnameseCountries(FactCheck.FixUpdateDates(FactCheck.FixAddresses(reply, snapshot, items), items)));
-                    if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, text, previousUser, now) is { Destinations.Count: 0, CountriesFound.Count: 0, Region: null, Near: null, Provinces.Count: 0 })
+                    if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, tra.Text, tra.Truoc, now) is { Destinations.Count: 0, CountriesFound.Count: 0, Region: null, Near: null, Provinces.Count: 0 })
                         answered = false;
-                    if (!answered && FactCheck.SaysNoData(reply)) reply = FactCheck.OnlyKnownSuggestions(reply, text, snapshot, now.Month);
+                    if (quan is not null) reply = TimQuan.InDam(snapshot, quan, reply);
+                    if (!answered && FactCheck.SaysNoData(reply)) reply = FactCheck.OnlyKnownSuggestions(reply, tra.Text, snapshot, now.Month);
                 }
                 if (suCo is { ChiHoTro: true })
                 {
@@ -214,16 +215,18 @@ public sealed class ChatService
                 {
                     (reply, sources) = Mode != AnswerMode.Full ? (reply, []) : answered ? SourceAttribution.ApplyWithLinks(reply, snapshot, context, usedIds)
                                                 : SourceAttribution.ApplyWithLinks(reply, snapshot with { DiemDens = [], DiaDiems = [] }, context);
-                    if (Mode == AnswerMode.Full && answered && TravelRetriever.Detect(snapshot, text, previousUser, now) is var hoi
+                    if (Mode == AnswerMode.Full && answered && TravelRetriever.Detect(snapshot, tra.Text, tra.Truoc, now) is var hoi
                         && (hoi.Destinations.Count > 0 || hoi.CountriesFound.Count > 0 || hoi.Months.Count > 0 || hoi.Tags.Count > 0
                             || hoi.Region is not null || hoi.Near is not null)
                         && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
                         reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
                     if (Mode == AnswerMode.Full && answered)
                     {
-                        var nutQuan = quan is not null ? TimQuan.NutTrongCau(snapshot, quan, reply) : TimQuan.NutNhacLai(snapshot, text, reply, daTraLoi);
-                        if (quan is not null && nutQuan.Count > 0) (reply, sources) = (reply + (SourceAttribution.BoDongNguon(reply) != reply ? "\n" : "\n\n") + TimQuan.DongNguon, [.. sources, TimQuan.OSM]);
-                        sources = nutQuan.Concat(GoogleMaps.NutsTheoLuot(text, reply, daTraLoi.LastOrDefault(), snapshot, usedIds).Where(n => nutQuan.All(q => q.Label != n.Label))).Concat(sources).ToList();
+                        // Quán được nhắc tên: link vào tên quán; địa chỉ quán không tính là nhắc tới địa điểm tham quan
+                        var quans = quan is not null ? TimQuan.QuanTrongCau(snapshot, quan, reply) : TimQuan.QuanNhacLai(snapshot, text, reply, daTraLoi);
+                        var nut = quans.Select(GoogleMaps.NutQuan).Concat(GoogleMaps.NutsTheoLuot(text, TimQuan.BoDiaChi(reply, quans), daTraLoi.LastOrDefault(), snapshot, usedIds)).DistinctBy(n => n.Label).Concat(TimQuan.NutThem(snapshot, text, quan, tra)).ToList();
+                        if (quan is not null && quans.Count > 0) (reply, sources) = (reply + (SourceAttribution.BoDongNguon(reply) != reply ? "\n" : "\n\n") + TimQuan.DongNguon, [.. sources, TimQuan.OSM]);
+                        sources = [.. nut, .. sources];
                     }
                     if (suCo is not null)
                     {
@@ -284,6 +287,18 @@ public sealed class ChatService
         {
             state.Gate.Release();
         }
+    }
+
+    /// <summary>Dữ liệu đưa cho mô hình ở một lượt: quán ăn, khu vực khách hỏi và dữ liệu điểm đến. truocQuan: các câu trước dùng để hiểu câu hỏi quán, xem <see cref="TimQuan.CauTruoc"/>.</summary>
+    public static (TimQuan.CauTra Tra, KhanCap.TinhHuong? SuCo, TimQuan.YeuCau? Quan, string Context, IReadOnlyList<int> UsedIds) NguCanh(
+        TravelSnapshot s, string text, IReadOnlyList<string> truoc, IReadOnlyList<string> truocQuan, DateTime now)
+    {
+        var quan = KhanCap.Doc(s, text, truoc, now) is null ? TimQuan.Doc(s, text, truocQuan) : null;
+        var tra = TimQuan.ChuanBi(s, text, truoc, quan);
+        var suCo = KhanCap.Doc(s, tra.Text, tra.Truoc, now, tra.Khu);
+        quan = suCo is not null ? null : quan ?? TimQuan.QuanChoLich(text, tra.Khu);
+        var context = TravelRetriever.Build(s, tra.Text, tra.Truoc, now, out var usedIds, tra.Khu, quan);
+        return (tra, suCo, quan, quan is not null && TimQuan.NguCanh(s, quan) is { Length: > 0 } quanAn ? quanAn + "\n\n" + context : context, usedIds);
     }
 
     private void GhiNho(SessionState state, string hoi, string traLoi)

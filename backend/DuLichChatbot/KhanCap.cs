@@ -29,6 +29,8 @@ public static class KhanCap
         public bool ChiHoi { get; init; }
         /// <summary>Khách nói tới việc tự làm hại mình: trả lời ấm áp, không liệt kê khô khan.</summary>
         public bool TuHai { get; init; }
+        /// <summary>Quận, phường... khách nêu ("bệnh viện ở Hà Đông"): xếp nơi gần khu vực đó trước.</summary>
+        public TimQuan.KhuHoi? Khu { get; init; }
         public bool NuocNgoai => QuocGia is not null && QuocGia != "Việt Nam";
     }
 
@@ -177,7 +179,7 @@ public static class KhanCap
         return null;
     }
 
-    public static TinhHuong? Doc(TravelSnapshot s, string cau, IReadOnlyList<string> truoc, DateTime now)
+    public static TinhHuong? Doc(TravelSnapshot s, string cau, IReadOnlyList<string> truoc, DateTime now, TimQuan.KhuHoi? khu = null)
     {
         if (s.SoKhanCaps.Count == 0) return null;   // CSDL cũ chưa có dữ liệu này
         var day = DocCau(cau);
@@ -243,7 +245,7 @@ public static class KhanCap
         if (noi.Count > 1 && !det.Compare && det.Origin is null) noi = noi.Take(2).ToList();
         var quocGia = noi.Count > 0 ? noi[0].QuocGia : nuoc;
         if (daiDien is not null && noi.Count == 0) quocGia = nuoc == daiDien ? null : nuoc;
-        return new TinhHuong(day.Loai, day.NguyHiem, chiHoTro, tuTruoc, noi, tuCauTruoc, quocGia) { HoiCoQuanDaiDien = day.SuQuan, NuocDaiDien = daiDien, TuHai = day.TuHai, ChiCongAn = day.ChiCongAn, ChiHoi = day.ChiHoi, Ke = TextUtil.Normalize(keo) };
+        return new TinhHuong(day.Loai, day.NguyHiem, chiHoTro, tuTruoc, noi, tuCauTruoc, quocGia) { HoiCoQuanDaiDien = day.SuQuan, NuocDaiDien = daiDien, TuHai = day.TuHai, ChiCongAn = day.ChiCongAn, ChiHoi = day.ChiHoi, Ke = TextUtil.Normalize(keo), Khu = khu is not null && noi is [var n] && n.Id == khu.DiemDen.Id ? khu : null };
     }
 
     // ---------- Ngữ cảnh cho mô hình ----------
@@ -258,8 +260,17 @@ public static class KhanCap
         (h.KhoangCach is > 8 ? $"; cách {(h.KhoangCach > 40 ? "rất xa, " : "")}khoảng {h.KhoangCach.Value.ToString("0", CultureInfo.InvariantCulture)} km đường chim bay" : "") +
         (h.DienThoai is null ? "" : $"; điện thoại: {h.DienThoai}") + (h.Website is null || h.Loai is "benh_vien" or "cong_an" ? "" : $"; web: {h.Website}");
 
-    public static List<HoTro> BenhVien(TravelSnapshot s, TinhHuong t) => t.Noi.SelectMany(d => s.HoTros.Where(h => h.Loai == "benh_vien" && h.DiemDenId == d.Id).Take(t.Noi.Count > 1 ? 2 : 4)).ToList();
-    private static List<HoTro> CongAn(TravelSnapshot s, TinhHuong t) => t.Noi.SelectMany(d => s.HoTros.Where(h => h.Loai == "cong_an" && h.DiemDenId == d.Id).Take(2)).ToList();
+    private static readonly Regex TreNho = new(@" (?:em be|be nha|be bi|be dang|be sot|tre em|tre nho|con (?:minh|toi|em|tui|to|nha|be|nho|trai|gai|bi|sot)|chau (?:minh|toi|em|nha|be|nho|bi|sot)|so sinh) ", RegexOptions.Compiled);
+    public static List<HoTro> BenhVien(TravelSnapshot s, TinhHuong t)
+    {
+        var ds = t.Khu is { } k ? [.. TimQuan.BenhVienGan(s, k), .. GanKhu(s, k, "benh_vien").Take(3)] : t.Noi.SelectMany(d => s.HoTros.Where(h => h.Loai == "benh_vien" && h.DiemDenId == d.Id).Take(t.Noi.Count > 1 ? 2 : 4)).ToList();
+        // Trẻ nhỏ ốm thì bệnh viện nhi lên đầu, người lớn thì xuống cuối
+        var tre = TreNho.IsMatch(t.Ke);
+        return ds.OrderBy(h => TextUtil.HasPhrase(TextUtil.Normalize(h.Ten), "nhi") == tre ? 0 : 1).ToList();
+    }
+    private static IEnumerable<HoTro> GanKhu(TravelSnapshot s, TimQuan.KhuHoi k, string loai) => s.HoTros.Where(h => h.Loai == loai && h.DiemDenId == k.DiemDen.Id)
+        .Select(h => h.ViDo is { } a && h.KinhDo is { } b ? h with { KhoangCach = TimQuan.Km(a, b, k.Noi.Lat, k.Noi.Lon) } : h).OrderBy(h => h.KhoangCach ?? 99);
+    private static List<HoTro> CongAn(TravelSnapshot s, TinhHuong t) => t.Khu is { } k ? GanKhu(s, k, "cong_an").Take(2).ToList() : t.Noi.SelectMany(d => s.HoTros.Where(h => h.Loai == "cong_an" && h.DiemDenId == d.Id).Take(2)).ToList();
 
     private static List<HoTro> DaiDienVietNam(TravelSnapshot s, string quocGia, IReadOnlyList<DiemDen> noi)
     {
@@ -285,7 +296,7 @@ public static class KhanCap
     public static string NguCanh(TravelSnapshot s, TinhHuong t, DateTime now)
     {
         var sb = new StringBuilder();
-        var noi = t.Noi.Count > 0 ? string.Join(", ", t.Noi.Select(d => d.Ten)) + (t.NuocNgoai ? $" ({t.QuocGia})" : "") : t.QuocGia;
+        var noi = t.Khu is { } k ? k.Noi.TenDayDu : t.Noi.Count > 0 ? string.Join(", ", t.Noi.Select(d => d.Ten)) + (t.NuocNgoai ? $" ({t.QuocGia})" : "") : t.QuocGia;
         if (t.ChiHoTro) sb.AppendLine($"Hôm nay: {now.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)}.");
         sb.AppendLine("## KHÁCH CẦN TRỢ GIÚP" + (t.ChiHoTro ? " (chỉ trả lời việc này, không gợi ý chỗ chơi)" : ""));
         sb.AppendLine("- Tình huống: " + t.Loai switch
@@ -397,7 +408,7 @@ public static class KhanCap
         var ds = DaDua(s, t).Take(6).ToList();
         if (ds.Count > 0)
         {
-            sb.AppendLine($"\nNơi có thể đến{(t.Noi.Count > 0 ? " ở " + string.Join(", ", t.Noi.Select(d => d.Ten)) : "")}:");
+            sb.AppendLine($"\nNơi có thể đến{(t.Noi.Count > 0 ? " ở " + (t.Khu?.Noi.TenDayDu ?? string.Join(", ", t.Noi.Select(d => d.Ten))) : "")}:");
             foreach (var h in ds) sb.AppendLine($"- **{h.Ten}**" + (h.DiaChi is null ? "" : $", {h.DiaChi}") + (h.DienThoai is null ? "" : $", điện thoại {h.DienThoai}"));
         }
         sb.AppendLine(t.Noi.Count == 0 || t.NoiTuCauTruoc ? "\nBạn đang ở tỉnh, thành phố nào? Nhắn mình để mình tìm nơi gần bạn." : "\nNhờ lễ tân nơi ở hoặc người bên cạnh giúp bạn đi cùng nhé.");
@@ -419,6 +430,7 @@ public static class KhanCap
     {
         var nhac = DaDua(s, t).Where(h => NhacTen(reply, h)).ToList();
         var links = nhac.Take(6).Select(h => GoogleMaps.NutHoTro(h, s)).ToList();
+        if (t.Khu is { } k) links.Add(t.ChiCongAn || t.Loai is Loai.AnNinh or Loai.GiayTo ? GoogleMaps.Nut($"Công an gần {k.Noi.TenGoi}", $"công an phường gần {k.Noi.TenDayDu}") : GoogleMaps.Nut($"Bệnh viện gần {k.Noi.TenGoi}", $"bệnh viện gần {k.Noi.TenDayDu}"));
         if (t.ChiHoTro && !t.ChiHoi) links.Add(GoogleMaps.QuanhDay(t.Loai == Loai.YTe ? "benh_vien" : "cong_an", t.NuocNgoai));
         else if (t.ChiCongAn) links.Add(GoogleMaps.QuanhDay("cong_an", t.NuocNgoai));
         if (nhac.Any(h => h.NguonId is 7 or 8)) links.Add(new SourceLink("OpenStreetMap", "https://www.openstreetmap.org/copyright", "ODbL 1.0", "https://opendatacommons.org/licenses/odbl/1-0/"));

@@ -16,7 +16,7 @@ Chatbot gợi ý điểm đến theo tháng và sở thích, giới thiệu đ�
 
 ## Tìm quán ăn quanh khu vực (từ v2.8.0)
 
-- Hỏi `loanh quanh Hà Đông có quán ăn nào`, `quán cà phê gần Hồ Gươm`, `lẩu quận 10`, `quán ăn đường Tô Hiệu Hà Đông`: chatbot liệt kê tên và địa chỉ 8 quán, nhắn `quán khác` để xem tiếp. Nhận ra 13.088 tên khu vực: quận, huyện, phường, xã cũ và mới, khu đô thị, đường, chợ, hồ, trường, bệnh viện, trung tâm thương mại.
+- Hỏi `loanh quanh Hà Đông có quán ăn nào`, `quán cà phê gần Hồ Gươm`, `lẩu quận 10`, `quán ăn đường Tô Hiệu Hà Đông`: chatbot liệt kê tên và địa chỉ 8 quán, nhắn `quán khác` để xem tiếp. Nhận ra 13.086 tên khu vực: quận, huyện, phường, xã cũ và mới, khu đô thị, đường, chợ, hồ, trường, bệnh viện, trung tâm thương mại.
 - Bấm tên quán thì mở Google Maps theo tên và địa chỉ; quán chưa có số nhà thì mở theo tọa độ. Nút "Ghim vị trí" luôn mở đúng tọa độ.
 - Câu chỉ hỏi quán không gọi Gemini nên không tốn lượt. Hỏi cả một điểm đến (`quán ăn ở Đà Lạt`) hoặc kèm lịch trình thì Gemini trả lời, danh sách quán được đưa thêm vào dữ liệu.
 - Dữ liệu từ OpenStreetMap ngày 01/12/2026, không phải từ Google: chỉ có tên và địa chỉ, không có đánh giá, giá, giờ mở cửa. Nơi nhiều nhất là TP. Hồ Chí Minh (5.100 quán), Hà Nội (3.300), Đà Nẵng (2.600); tỉnh ít nhất là Lai Châu (14).
