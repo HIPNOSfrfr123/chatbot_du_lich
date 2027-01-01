@@ -328,6 +328,20 @@ h2, h3, p { margin: 0; }
 .dl-log h3 { display: flex; align-items: baseline; gap: 10px; font-size: 1rem; font-weight: 600; }
 .dl-log h3 span { font-size: .8438rem; font-weight: 400; color: var(--muted); }
 .dl-log li { margin: 4px 0; color: var(--ink-2); font-size: .9375rem; }
+/* Trang lịch sử hình thành: các mốc nối nhau như một tuyến đường */
+.dl-main .tl { max-width: 720px; margin: 44px auto 0; padding: 0; list-style: none; }
+.dl-main .tl > li { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 56px; margin: 0; padding: 0 0 40px; }
+.tl > li::before { content: ""; position: absolute; left: 131px; top: 14px; bottom: -14px; border-left: 2px dashed var(--line-2); }
+.tl > li:last-child::before { display: none; }
+.tl > li::after { content: ""; position: absolute; left: 124px; top: 6px; width: 16px; height: 16px; box-sizing: border-box; border: 4px solid var(--brand); border-radius: 50%; background: var(--bg); }
+.tl > li:last-child::after { background: var(--brand); }
+.tl time { padding-top: 3px; font-size: .9063rem; font-weight: 600; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.tl h2 { margin: 0; }
+.tl p { margin: 6px 0 0; color: var(--ink-2); text-wrap: pretty; }
+.tl .tl-so { color: var(--ink); }
+.tl .tl-so strong { font-size: 1.5rem; letter-spacing: -.02em; color: var(--brand); }
+.tl-ket { margin-top: 0; text-align: center; }
+.tl-ket .dl-btn { margin-top: 0; }
 .dl-foot { padding-top: 20px; padding-bottom: 28px; font-size: .8438rem; color: var(--muted); }
 
 /* ---------- Màn hình hẹp: danh sách trò chuyện thành ngăn kéo ---------- */
@@ -352,6 +366,10 @@ h2, h3, p { margin: 0; }
 }
 @media (max-width: 640px) {
   .msg-bot { padding-left: 0; }
+  .dl-main .tl > li { display: block; padding: 0 0 32px 34px; }
+  .tl > li::before { left: 7px; }
+  .tl > li::after { left: 0; top: 4px; }
+  .tl time { display: block; padding: 0 0 2px; text-align: left; }
   .msg-bot::before { display: none; }
   .hero { min-height: 312px; border-radius: 20px; }
   .hero-text { padding: 22px 20px 0; }
