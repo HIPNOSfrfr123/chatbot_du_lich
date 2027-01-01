@@ -487,7 +487,7 @@ function showWelcome() {
   w.appendChild(ul);
   log.appendChild(w);
   document.body.classList.add('at-welcome');
-  convTitle.textContent = 'Trợ lý du lịch';
+  convTitle.textContent = 'Chợ Ní Lu Dịch';
   log.scrollTop = 0;
   updateToEnd();
 }

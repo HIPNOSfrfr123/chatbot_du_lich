@@ -30,7 +30,7 @@ public static class GoiChiaSe
     public static async Task<bool> ChuanBiAsync()
     {
         Console.OutputEncoding = Encoding.UTF8;
-        try { Console.Title = "Trợ lý du lịch"; } catch (Exception ex) when (ex is IOException or PlatformNotSupportedException) { }
+        try { Console.Title = "Chợ Ní Lu Dịch"; } catch (Exception ex) when (ex is IOException or PlatformNotSupportedException) { }
 
         // Mở file chạy ngay trong cửa sổ xem file nén thì chỉ có mình nó, thiếu dữ liệu bên cạnh
         if (!File.Exists(Path.Combine(ThuMuc, "du_lich.db")) || !Directory.Exists(Path.Combine(ThuMuc, "wwwroot")))
@@ -59,7 +59,7 @@ public static class GoiChiaSe
     private static async Task<bool> HoiKeyAsync()
     {
         Console.WriteLine("""
-            TRỢ LÝ DU LỊCH: cài đặt lần đầu
+            CHỢ NÍ LU DỊCH: cài đặt lần đầu
 
             Chatbot cần một API key Gemini của chính bạn (miễn phí):
               1. Mở trang https://aistudio.google.com/apikey và đăng nhập Google.
@@ -95,7 +95,7 @@ public static class GoiChiaSe
             key = "";
         }
         File.WriteAllText(FileCauHinh,
-            "# Cài đặt của Trợ lý du lịch. Xóa file này nếu muốn nhập lại key. Không gửi file này cho người khác.\n" +
+            "# Cài đặt của Chợ Ní Lu Dịch. Xóa file này nếu muốn nhập lại key. Không gửi file này cho người khác.\n" +
             $"LLM_API_KEY={key}\nLLM_MODEL={Environment.GetEnvironmentVariable("LLM_MODEL")}\n", new UTF8Encoding(false));
         Environment.SetEnvironmentVariable("LLM_API_KEY", key);
         Console.WriteLine("Key dùng được, đã lưu.\n");
@@ -148,7 +148,7 @@ public static class GoiChiaSe
 
     public static void DaChay(string url)
     {
-        Console.WriteLine($"\nTrợ lý du lịch đang chạy tại {url}\nTrình duyệt sẽ tự mở. Nếu không, hãy chép địa chỉ trên vào trình duyệt.\nGiữ cửa sổ này mở khi đang dùng. Đóng cửa sổ để tắt chatbot.");
+        Console.WriteLine($"\nChợ Ní Lu Dịch đang chạy tại {url}\nTrình duyệt sẽ tự mở. Nếu không, hãy chép địa chỉ trên vào trình duyệt.\nGiữ cửa sổ này mở khi đang dùng. Đóng cửa sổ để tắt chatbot.");
         MoTrang(url);
     }
 
