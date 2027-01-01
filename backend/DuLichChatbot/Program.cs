@@ -166,7 +166,7 @@ app.UseStaticFiles(new StaticFileOptions
 
 // Trang tải bản Windows và thông tin bản mới nhất. Chỉ bản đóng gói mới được gợi ý cập nhật (coBanMoi), trang web thì luôn là bản mới.
 app.MapGet("/tai-ve", (IWebHostEnvironment env) => Results.File(Path.Combine(env.WebRootPath, "tai-ve.html"), "text/html; charset=utf-8"));
-app.MapGet("/gioi-thieu", (IWebHostEnvironment env) => Results.File(Path.Combine(env.WebRootPath, "gioi-thieu.html"), "text/html; charset=utf-8"));
+app.MapGet("/gioi-thieu", () => Results.Redirect("/tai-ve#lich-su"));
 app.MapGet("/api/phien-ban", async (CapNhat pb, HttpContext ctx) =>
 {
     ctx.Response.Headers.CacheControl = "no-store";
