@@ -513,6 +513,12 @@ public static class SelfTest
     private static void PhienBanTests()
     {
         Check(Version.TryParse(CapNhat.HienTai, out _), "Đọc được số phiên bản đang chạy", CapNhat.HienTai);
+        // Đường dẫn css, js kèm số bản để trình duyệt từng mở bản cũ không dùng lại file cũ
+        foreach (var trang in new[] { "index.html", "tai-ve.html" }.Select(t => Path.Combine("wwwroot", t)).Where(File.Exists))
+        {
+            var duongDan = System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(trang), "(?:src|href)=\"([a-z-]+\\.(?:css|js)[^\"]*)\"").Select(m => m.Groups[1].Value).ToList();
+            Check(duongDan.Count >= 3 && duongDan.All(d => d.EndsWith("?v=" + CapNhat.HienTai)), $"{trang}: css, js kèm ?v={CapNhat.HienTai}", string.Join(", ", duongDan));
+        }
         Check(CapNhat.MoiHon("2.10.0", "2.9.0") && !CapNhat.MoiHon("2.3.0", "2.3.0") && !CapNhat.MoiHon("2.2.9", "2.3.0") && !CapNhat.MoiHon("x", "2.3.0"), "So sánh phiên bản");
         const string dung = """{"dungLuongMB":50.1,"trangTai":"https://vi.du/tai","lichSu":[{"phienBan":"2.4.0","ngay":"2027-02-01","diemMoi":["a"]}]}""";
         Check(CapNhat.Doc(dung) is { LichSu: [{ PhienBan: "2.4.0" }], TrangTai: "https://vi.du/tai" }, "Đọc file phiên bản");
