@@ -17,6 +17,7 @@
 
 /* Bảng màu: xanh vịnh biển làm màu chính, hổ phách của mặt trời làm màu nhấn, nền trắng và xám xanh rất nhạt */
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --side: #f4f8f7;
   --surface: #ffffff;
@@ -50,31 +51,31 @@
   --ease-in: cubic-bezier(.55, 0, .8, .3);
   --ease-move: cubic-bezier(.45, 0, .25, 1);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1a20;
-    --side: #0a1419;
-    --surface: #14242b;
-    --raised: #14242b;
-    --ink: #e6eef0;
-    --ink-2: #c5d2d6;
-    --muted: #93a6ad;
-    --line: #21343c;
-    --line-2: #33494f;
-    --brand: #45c0ab;
-    --brand-2: #6bd3c1;
-    --brand-soft: #123733;
-    --on-brand: #04241f;
-    --pin: #f2be6a;
-    --pin-line: #4b3a1a;
-    --pin-soft: #251f12;
-    --danger: #ff9c86;
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
-    --shadow-2: 0 14px 34px -14px rgba(0, 0, 0, .7);
-    --h-sky1: #0f2a3a; --h-sky2: #2b4f5c; --h-halo: #2f5361; --h-sun: #f4e3b5; --h-cloud: #3d5f6c;
-    --h-far: #27505a; --h-mid: #1a3f48; --h-near: #0d2a31; --h-sea1: #1d4650; --h-sea2: #102e37;
-    --h-glint: #f4e3b5; --h-wave: #9cc5c8; --h-sail: #c4592b; --h-rib: #8a3713; --h-hull: #0a1a1f; --h-bird: #9cc5c8;
-  }
+/* nen.js đặt data-nen theo lựa chọn của người dùng, chưa chọn thì theo cài đặt của máy */
+:root[data-nen="toi"] {
+  color-scheme: dark;
+  --bg: #0e1a20;
+  --side: #0a1419;
+  --surface: #14242b;
+  --raised: #14242b;
+  --ink: #e6eef0;
+  --ink-2: #c5d2d6;
+  --muted: #93a6ad;
+  --line: #21343c;
+  --line-2: #33494f;
+  --brand: #45c0ab;
+  --brand-2: #6bd3c1;
+  --brand-soft: #123733;
+  --on-brand: #04241f;
+  --pin: #f2be6a;
+  --pin-line: #4b3a1a;
+  --pin-soft: #251f12;
+  --danger: #ff9c86;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-2: 0 14px 34px -14px rgba(0, 0, 0, .7);
+  --h-sky1: #0f2a3a; --h-sky2: #2b4f5c; --h-halo: #2f5361; --h-sun: #f4e3b5; --h-cloud: #3d5f6c;
+  --h-far: #27505a; --h-mid: #1a3f48; --h-near: #0d2a31; --h-sea1: #1d4650; --h-sea2: #102e37;
+  --h-glint: #f4e3b5; --h-wave: #9cc5c8; --h-sail: #c4592b; --h-rib: #8a3713; --h-hull: #0a1a1f; --h-bird: #9cc5c8;
 }
 
 * { box-sizing: border-box; }
@@ -99,6 +100,10 @@ h2, h3, p { margin: 0; }
 .icon-btn { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); transition: background-color var(--t-fast); }
 .icon-btn:hover { background: var(--brand-soft); color: var(--brand); }
 .only-narrow { display: none; }
+/* Nút đổi nền: đang sáng hiện mặt trăng, đang tối hiện mặt trời */
+.troi, [data-nen="toi"] .trang { display: none; }
+[data-nen="toi"] .troi { display: block; }
+.side-top > .doi-nen { margin-left: auto; }
 
 /* ---------- Khung trang ---------- */
 .app { display: grid; grid-template-columns: 288px minmax(0, 1fr); height: 100vh; height: 100dvh; }
@@ -307,6 +312,7 @@ h2, h3, p { margin: 0; }
 .dl-bar, .dl-main, .dl-foot { width: 100%; max-width: 980px; margin: 0 auto; padding-left: clamp(16px, 4vw, 40px); padding-right: clamp(16px, 4vw, 40px); }
 .dl-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
 .dl-bar .brand { color: inherit; text-decoration: none; }
+.dl-nut { display: flex; align-items: center; gap: 8px; }
 .dl-web { padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 999px; font-size: .9063rem; font-weight: 600; text-decoration: none; }
 .dl-web:hover { border-color: var(--brand); background: var(--brand-soft); }
 .dl-main { flex: 1; padding-bottom: 40px; }

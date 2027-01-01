@@ -1,5 +1,13 @@
 [
   {
+    "phienBan": "2.4.0",
+    "ngay": "2027-01-01",
+    "diemMoi": [
+      "Nút chuyển nền sáng hoặc tối, lần sau mở lại vẫn giữ lựa chọn.",
+      "Xem được lịch sử hình thành của Travelowkey."
+    ]
+  },
+  {
     "phienBan": "2.3.0",
     "ngay": "2027-01-01",
     "diemMoi": [
