@@ -487,7 +487,7 @@ function showWelcome() {
   w.appendChild(ul);
   log.appendChild(w);
   document.body.classList.add('at-welcome');
-  convTitle.textContent = 'Chợ Ní Lu Dịch';
+  convTitle.textContent = 'Travelowkey';
   log.scrollTop = 0;
   updateToEnd();
 }
@@ -710,7 +710,7 @@ async function checkVersion() {
     if (!res.ok) return;
     const v = await res.json();
     document.getElementById('phienBan').textContent = `Phiên bản ${v.hienTai}.`;
-    document.getElementById('taiVe').hidden = v.banWindows;
+    document.getElementById('taiVe').hidden = v.banWindows || !v.moiNhat;   // chưa phát hành bản nào thì chưa có gì để tải
     if (!v.coBanMoi || !/^https:\/\//.test(v.trangTai) || sessionStorage.getItem('deSau') === v.moiNhat) return;
     document.getElementById('updateText').textContent = `Đã có bản ${v.moiNhat}, bạn đang dùng bản ${v.hienTai}. Key và lịch sử trò chuyện vẫn được giữ lại.`;
     document.getElementById('updateLink').href = v.trangTai;

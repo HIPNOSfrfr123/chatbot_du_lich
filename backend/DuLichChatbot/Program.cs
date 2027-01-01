@@ -68,7 +68,7 @@ builder.Services.AddSingleton<ITravelRepository>(_ => new SqliteTravelRepository
 builder.Services.AddSingleton(_ =>
 {
     var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = 256 * 1024 };
-    http.DefaultRequestHeaders.UserAgent.ParseAdd("ChoNiLuDich/" + CapNhat.HienTai);
+    http.DefaultRequestHeaders.UserAgent.ParseAdd("Travelowkey/" + CapNhat.HienTai);
     return new CapNhat(http);
 });
 builder.Services.AddSingleton<Func<DateTime>>(_ =>

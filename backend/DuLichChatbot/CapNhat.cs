@@ -14,7 +14,7 @@ public sealed record BanPhatHanh(double DungLuongMB, string? TrangTai, List<MucC
 public sealed class CapNhat
 {
     private const string Goc = "https://github.com/HIPNOSfrfr123/chatbot_du_lich/releases/latest/download/";
-    public const string FileTai = Goc + "ChoNiLuDich-win-x64.zip";
+    public const string FileTai = Goc + "Travelowkey-win-x64.zip";
     public const string TrangTaiMacDinh = "https://tro-ly-du-lich.onrender.com/tai-ve";
     public static readonly string HienTai = Regex.Match(AppInfo.Version, @"\d+(\.\d+)+").Value;
 

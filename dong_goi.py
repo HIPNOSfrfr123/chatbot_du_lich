@@ -1,6 +1,6 @@
 """Đóng gói chatbot để gửi người khác chạy trên Windows, không cần cài .NET.
 
-    python dong_goi.py                      -> dist/ChoNiLuDich-win-x64.zip
+    python dong_goi.py                      -> dist/Travelowkey-win-x64.zip
     python dong_goi.py --rid linux-x64      -> bản Linux, dùng để chạy thử trên máy không có Windows
 
 Gói không chứa API key và không chứa nhật ký trò chuyện. Thư mục ra phải chưa tồn tại (không tự xóa gì).
@@ -9,12 +9,12 @@ import argparse, hashlib, json, re, shutil, sqlite3, subprocess, sys, tempfile, 
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
-TEN = "ChoNiLuDich"
-HUONG_DAN = """CHỢ NÍ LU DỊCH: gợi ý điểm đến, món ăn, nơi ở và lịch trình du lịch
+TEN = "Travelowkey"
+HUONG_DAN = """TRAVELOWKEY: gợi ý điểm đến, món ăn, nơi ở và lịch trình du lịch
 
 CÁCH CHẠY (Windows 10 hoặc 11, 64-bit, cần có mạng)
 1. Bấm chuột phải vào file nén, chọn Extract All (Giải nén tất cả). Đừng chạy ngay trong cửa sổ file nén.
-2. Mở thư mục vừa giải nén, bấm đúp ChoNiLuDich.exe.
+2. Mở thư mục vừa giải nén, bấm đúp Travelowkey.exe.
 3. Nếu Windows hiện "Windows protected your PC": bấm More info, rồi Run anyway.
    Cảnh báo này hiện ra vì chương trình là đồ án, chưa mua chữ ký số.
 4. Lần đầu, chương trình hỏi API key Gemini. Tạo key miễn phí tại https://aistudio.google.com/apikey,
@@ -22,7 +22,7 @@ CÁCH CHẠY (Windows 10 hoặc 11, 64-bit, cần có mạng)
 5. Trình duyệt tự mở trang chatbot. Giữ cửa sổ đen mở trong lúc dùng, đóng cửa sổ đó để tắt.
 
 LƯU Ý
-- Key và lịch sử trò chuyện lưu riêng trên máy bạn, trong %LOCALAPPDATA%\\ChoNiLuDich (dán dòng này vào thanh địa chỉ
+- Key và lịch sử trò chuyện lưu riêng trên máy bạn, trong %LOCALAPPDATA%\\ChatbotDuLich (dán dòng này vào thanh địa chỉ
   của File Explorer để mở). Đừng gửi thư mục đó cho người khác. Muốn đổi key thì xóa file cau-hinh.txt trong đó rồi chạy lại.
 - Khi có bản mới, trang chatbot hiện dòng gợi ý kèm nút tải. Giải nén bản mới rồi chạy, không phải dán lại key.
   Bản mới nhất luôn có tại https://tro-ly-du-lich.onrender.com/tai-ve

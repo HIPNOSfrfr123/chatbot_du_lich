@@ -9,7 +9,7 @@ namespace DuLichChatbot;
 
 /// <summary>
 /// Bản đóng gói để gửi người khác (dong_goi.py dựng với -p:GoiChiaSe=true): bấm đúp là chạy, không cần cài .NET.
-/// Chương trình và dữ liệu du lịch nằm cạnh file chạy. Key và lịch sử trò chuyện nằm ở thư mục riêng của người dùng (%LOCALAPPDATA%\ChoNiLuDich),
+/// Chương trình và dữ liệu du lịch nằm cạnh file chạy. Key và lịch sử trò chuyện nằm ở thư mục riêng của người dùng (%LOCALAPPDATA%\ChatbotDuLich),
 /// nên đổi sang bản mới không phải nhập lại. Lần đầu hỏi API key Gemini của người dùng và thử key trước khi lưu.
 /// </summary>
 public static class GoiChiaSe
@@ -25,10 +25,10 @@ public static class GoiChiaSe
     private const string MoHinh = "gemini-3.1-flash-lite";
 
     public static string ThuMuc => AppContext.BaseDirectory;
-    /// <summary>Thư mục của người dùng, dùng chung cho mọi phiên bản. Máy không có thì dùng thư mục chương trình.</summary>
+    /// <summary>Thư mục của người dùng, dùng chung cho mọi phiên bản. Không đổi tên thư mục này khi đổi tên chatbot, nếu không người dùng mất key và lịch sử. Máy không có thì dùng thư mục chương trình.</summary>
     public static readonly string ThuMucRieng =
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create) is { Length: > 0 } d
-            ? Path.Combine(d, "ChoNiLuDich") : AppContext.BaseDirectory;
+            ? Path.Combine(d, "ChatbotDuLich") : AppContext.BaseDirectory;
     private static string FileCauHinh => Path.Combine(ThuMucRieng, "cau-hinh.txt");
     private static string FileLichSu => Path.Combine(ThuMucRieng, "data", "lich_su.db");
 
@@ -49,7 +49,7 @@ public static class GoiChiaSe
     public static async Task<bool> ChuanBiAsync()
     {
         Console.OutputEncoding = Encoding.UTF8;
-        try { Console.Title = "Chợ Ní Lu Dịch"; } catch (Exception ex) when (ex is IOException or PlatformNotSupportedException) { }
+        try { Console.Title = "Travelowkey"; } catch (Exception ex) when (ex is IOException or PlatformNotSupportedException) { }
 
         // Mở file chạy ngay trong cửa sổ xem file nén thì chỉ có mình nó, thiếu dữ liệu bên cạnh
         if (!File.Exists(Path.Combine(ThuMuc, "du_lich.db")) || !Directory.Exists(Path.Combine(ThuMuc, "wwwroot")))
@@ -80,7 +80,7 @@ public static class GoiChiaSe
     private static async Task<bool> HoiKeyAsync()
     {
         Console.WriteLine("""
-            CHỢ NÍ LU DỊCH: cài đặt lần đầu
+            TRAVELOWKEY: cài đặt lần đầu
 
             Chatbot cần một API key Gemini của chính bạn (miễn phí):
               1. Mở trang https://aistudio.google.com/apikey và đăng nhập Google.
@@ -117,7 +117,7 @@ public static class GoiChiaSe
         }
         Directory.CreateDirectory(ThuMucRieng);
         File.WriteAllText(FileCauHinh,
-            "# Cài đặt của Chợ Ní Lu Dịch. Xóa file này nếu muốn nhập lại key. Không gửi file này cho người khác.\n" +
+            "# Cài đặt của Travelowkey. Xóa file này nếu muốn nhập lại key. Không gửi file này cho người khác.\n" +
             $"LLM_API_KEY={key}\nLLM_MODEL={Environment.GetEnvironmentVariable("LLM_MODEL")}\n", new UTF8Encoding(false));
         Environment.SetEnvironmentVariable("LLM_API_KEY", key);
         Console.WriteLine($"Key dùng được, đã lưu tại {FileCauHinh}\n");
@@ -170,7 +170,7 @@ public static class GoiChiaSe
 
     public static void DaChay(string url)
     {
-        Console.WriteLine($"\nChợ Ní Lu Dịch đang chạy tại {url}\nTrình duyệt sẽ tự mở. Nếu không, hãy chép địa chỉ trên vào trình duyệt.\nGiữ cửa sổ này mở khi đang dùng. Đóng cửa sổ để tắt chatbot.");
+        Console.WriteLine($"\nTravelowkey đang chạy tại {url}\nTrình duyệt sẽ tự mở. Nếu không, hãy chép địa chỉ trên vào trình duyệt.\nGiữ cửa sổ này mở khi đang dùng. Đóng cửa sổ để tắt chatbot.");
         MoTrang(url);
     }
 
