@@ -5,7 +5,7 @@
 
 Gói không chứa API key và không chứa nhật ký trò chuyện. Thư mục ra phải chưa tồn tại (không tự xóa gì).
 """
-import argparse, shutil, sqlite3, subprocess, sys, tempfile, zipfile
+import argparse, hashlib, json, re, shutil, sqlite3, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
@@ -22,10 +22,11 @@ CÁCH CHẠY (Windows 10 hoặc 11, 64-bit, cần có mạng)
 5. Trình duyệt tự mở trang chatbot. Giữ cửa sổ đen mở trong lúc dùng, đóng cửa sổ đó để tắt.
 
 LƯU Ý
-- Key được lưu trong cau-hinh.txt cạnh chương trình. Đừng gửi file đó hoặc cả thư mục đã dùng cho người khác,
-  hãy gửi file nén gốc. Muốn đổi key thì xóa cau-hinh.txt rồi chạy lại.
+- Key và lịch sử trò chuyện lưu riêng trên máy bạn, trong %LOCALAPPDATA%\\ChoNiLuDich (dán dòng này vào thanh địa chỉ
+  của File Explorer để mở). Đừng gửi thư mục đó cho người khác. Muốn đổi key thì xóa file cau-hinh.txt trong đó rồi chạy lại.
+- Khi có bản mới, trang chatbot hiện dòng gợi ý kèm nút tải. Giải nén bản mới rồi chạy, không phải dán lại key.
+  Bản mới nhất luôn có tại https://tro-ly-du-lich.onrender.com/tai-ve
 - Câu hỏi được gửi tới Google Gemini, và Google có thể dùng nội dung đó để cải thiện sản phẩm. Đừng nhập thông tin cá nhân.
-- Lịch sử trò chuyện chỉ lưu trên máy bạn, trong thư mục data và file du_lich.db.
 - Giá và giờ mở cửa có thể đã thay đổi, hãy kiểm tra lại trước khi đi.
 
 Giấy phép dữ liệu: xem DATA_LICENSE.md.
@@ -37,6 +38,10 @@ def main():
     ap.add_argument("--rid", default="win-x64")
     ap.add_argument("--ra", type=Path, default=GOC / "dist")
     a = ap.parse_args()
+    lich_su = json.loads((GOC / "cap_nhat.json").read_text("utf-8"))
+    ban = re.search(r'Version = "v([\d.]+)', (GOC / "backend/DuLichChatbot/Program.cs").read_text("utf-8")).group(1)
+    if lich_su[0]["phienBan"] != ban:
+        sys.exit(f"Program.cs là bản {ban} nhưng cap_nhat.json mới tới bản {lich_su[0]['phienBan']}. Hãy thêm mục cho bản {ban}.")
     dich = a.ra / f"{TEN}-{a.rid}" / TEN
     tep_nen = a.ra / f"{TEN}-{a.rid}.zip"
     if dich.parent.exists() or tep_nen.exists():
@@ -71,6 +76,12 @@ def main():
         for p in sorted(dich.rglob("*")):
             if p.is_file():
                 z.write(p, p.relative_to(dich.parent))
+    # Đính kèm file này cùng file nén khi phát hành trên GitHub: trang tải và bản Windows cũ đọc nó để biết bản mới nhất
+    (a.ra / "phien-ban.json").write_text(json.dumps({
+        "dungLuongMB": round(tep_nen.stat().st_size / 1e6, 1),
+        "sha256": hashlib.sha256(tep_nen.read_bytes()).hexdigest(),
+        "trangTai": "https://tro-ly-du-lich.onrender.com/tai-ve",
+        "lichSu": lich_su}, ensure_ascii=False, indent=2), "utf-8")
     print(tep_nen, f"{tep_nen.stat().st_size / 1e6:.1f} MB")
 
 

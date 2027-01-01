@@ -25,6 +25,7 @@ public static class SelfTest
         GuardTests();
         FactTests(s, now);
         AttributionTests(s, now);
+        PhienBanTests();
         DataTests(s);
         HistoryTests(s, now);
         ThucNghiemTests(s);
@@ -507,6 +508,16 @@ public static class SelfTest
         Check(d.R?.Text == "ok" && d.Models.Count == 2, "Hết lượt phút: chờ theo thời gian Gemini báo rồi gọi lại");
         Check(Call(settings, m => m == "chinh" ? (429, "limit per minute. Please retry in 27.5s.") : (200, Ok("stop"))).Models.SequenceEqual(["chinh", "phu"]), "Hết lượt phút, có dự phòng: chuyển mô hình thay vì chờ 27 giây");
         Check(Call(settings, _ => (200, Ok("length"))).R is { Truncated: true }, "Nhận ra câu trả lời bị cắt");
+    }
+
+    private static void PhienBanTests()
+    {
+        Check(Version.TryParse(CapNhat.HienTai, out _), "Đọc được số phiên bản đang chạy", CapNhat.HienTai);
+        Check(CapNhat.MoiHon("2.10.0", "2.9.0") && !CapNhat.MoiHon("2.3.0", "2.3.0") && !CapNhat.MoiHon("2.2.9", "2.3.0") && !CapNhat.MoiHon("x", "2.3.0"), "So sánh phiên bản");
+        const string dung = """{"dungLuongMB":50.1,"trangTai":"https://vi.du/tai","lichSu":[{"phienBan":"2.4.0","ngay":"2027-02-01","diemMoi":["a"]}]}""";
+        Check(CapNhat.Doc(dung) is { LichSu: [{ PhienBan: "2.4.0" }], TrangTai: "https://vi.du/tai" }, "Đọc file phiên bản");
+        Check(CapNhat.Doc(dung.Replace("https://vi.du/tai", "javascript:alert(1)")) is { TrangTai: null }, "Bỏ địa chỉ trang tải không phải https");
+        Check(CapNhat.Doc("{}") is null && CapNhat.Doc("<html>") is null && CapNhat.Doc("""{"lichSu":[{"phienBan":"abc"}]}""") is null, "File phiên bản sai dạng thì bỏ qua");
     }
 
     // ---------- Ràng buộc dữ liệu cơ bản ----------

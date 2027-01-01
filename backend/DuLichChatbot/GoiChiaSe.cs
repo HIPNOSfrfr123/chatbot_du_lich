@@ -9,7 +9,8 @@ namespace DuLichChatbot;
 
 /// <summary>
 /// Bản đóng gói để gửi người khác (dong_goi.py dựng với -p:GoiChiaSe=true): bấm đúp là chạy, không cần cài .NET.
-/// Mọi file nằm cạnh file chạy. Lần đầu hỏi API key Gemini của người dùng, thử key rồi lưu vào cau-hinh.txt trên máy họ.
+/// Chương trình và dữ liệu du lịch nằm cạnh file chạy. Key và lịch sử trò chuyện nằm ở thư mục riêng của người dùng (%LOCALAPPDATA%\ChoNiLuDich),
+/// nên đổi sang bản mới không phải nhập lại. Lần đầu hỏi API key Gemini của người dùng và thử key trước khi lưu.
 /// </summary>
 public static class GoiChiaSe
 {
@@ -24,7 +25,25 @@ public static class GoiChiaSe
     private const string MoHinh = "gemini-3.1-flash-lite";
 
     public static string ThuMuc => AppContext.BaseDirectory;
-    private static string FileCauHinh => Path.Combine(ThuMuc, "cau-hinh.txt");
+    /// <summary>Thư mục của người dùng, dùng chung cho mọi phiên bản. Máy không có thì dùng thư mục chương trình.</summary>
+    public static readonly string ThuMucRieng =
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create) is { Length: > 0 } d
+            ? Path.Combine(d, "ChoNiLuDich") : AppContext.BaseDirectory;
+    private static string FileCauHinh => Path.Combine(ThuMucRieng, "cau-hinh.txt");
+    private static string FileLichSu => Path.Combine(ThuMucRieng, "data", "lich_su.db");
+
+    /// <summary>Bản 2.2.0 để key và lịch sử cạnh file chạy: nếu giải nén bản mới đè lên thư mục cũ thì chuyển sang thư mục riêng.</summary>
+    private static void ChuyenTuBanCu()
+    {
+        foreach (var (cu, moi) in new[] { (Path.Combine(ThuMuc, "cau-hinh.txt"), FileCauHinh), (Path.Combine(ThuMuc, "data", "lich_su.db"), FileLichSu) })
+            try
+            {
+                if (!File.Exists(cu) || File.Exists(moi) || Path.GetFullPath(cu) == Path.GetFullPath(moi)) continue;
+                Directory.CreateDirectory(Path.GetDirectoryName(moi)!);
+                File.Move(cu, moi);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Console.WriteLine("Không chuyển được file cũ: " + ex.Message); }
+    }
 
     /// <summary>Chuẩn bị cấu hình. Trả về false nếu không chạy tiếp được (đã in lý do).</summary>
     public static async Task<bool> ChuanBiAsync()
@@ -39,8 +58,10 @@ public static class GoiChiaSe
             return false;
         }
 
+        ChuyenTuBanCu();
         DotEnv.Load(FileCauHinh);
         MacDinh("DB_PATH", "du_lich.db");
+        MacDinh("HISTORY_DB_PATH", FileLichSu);
         MacDinh("LLM_BASE_URL", BaseUrl);
         MacDinh("LLM_MODEL", MoHinh);
         MacDinh("LLM_FALLBACK_MODELS", "gemini-3.5-flash-lite");
@@ -66,7 +87,7 @@ public static class GoiChiaSe
               2. Bấm Create API key, rồi chép key.
               3. Quay lại cửa sổ này, bấm chuột phải để dán, rồi nhấn Enter.
 
-            Key chỉ lưu trong file cau-hinh.txt trên máy bạn. Đừng gửi file đó cho người khác.
+            Key chỉ lưu trên máy bạn, những lần sau và các bản mới không phải nhập lại.
             """);
         Console.Write("\nNhấn Enter để mở trang lấy key, hoặc dán key luôn nếu đã có: ");
         var key = Console.ReadLine();
@@ -94,11 +115,12 @@ public static class GoiChiaSe
             Console.WriteLine(loi);
             key = "";
         }
+        Directory.CreateDirectory(ThuMucRieng);
         File.WriteAllText(FileCauHinh,
             "# Cài đặt của Chợ Ní Lu Dịch. Xóa file này nếu muốn nhập lại key. Không gửi file này cho người khác.\n" +
             $"LLM_API_KEY={key}\nLLM_MODEL={Environment.GetEnvironmentVariable("LLM_MODEL")}\n", new UTF8Encoding(false));
         Environment.SetEnvironmentVariable("LLM_API_KEY", key);
-        Console.WriteLine("Key dùng được, đã lưu.\n");
+        Console.WriteLine($"Key dùng được, đã lưu tại {FileCauHinh}\n");
         return true;
     }
 

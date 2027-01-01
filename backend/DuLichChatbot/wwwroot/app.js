@@ -703,6 +703,24 @@ async function openConversation(id) {
   finally { busy = false; }
 }
 
+// ---------- Phiên bản: bản Windows cũ thì gợi ý tải bản mới, trang web thì có đường tới trang tải ----------
+async function checkVersion() {
+  try {
+    const res = await fetch('/api/phien-ban');
+    if (!res.ok) return;
+    const v = await res.json();
+    document.getElementById('phienBan').textContent = `Phiên bản ${v.hienTai}.`;
+    document.getElementById('taiVe').hidden = v.banWindows;
+    if (!v.coBanMoi || !/^https:\/\//.test(v.trangTai) || sessionStorage.getItem('deSau') === v.moiNhat) return;
+    document.getElementById('updateText').textContent = `Đã có bản ${v.moiNhat}, bạn đang dùng bản ${v.hienTai}. Key và lịch sử trò chuyện vẫn được giữ lại.`;
+    document.getElementById('updateLink').href = v.trangTai;
+    const bar = document.getElementById('update');
+    bar.hidden = false;
+    document.getElementById('updateLater').addEventListener('click', () => { bar.hidden = true; sessionStorage.setItem('deSau', v.moiNhat); });
+  } catch (_) { /* không có mạng thì thôi, chatbot vẫn dùng được */ }
+}
+
 showWelcome();
 loadHistory();
+checkVersion();
 if (wide.matches) input.focus();

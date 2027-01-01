@@ -59,6 +59,7 @@ public sealed class SqliteTravelRepository : ITravelRepository
 
     public void LogMessage(long sessionId, string role, string content, bool isAnswered, DateTime now)
     {
+        if (GoiChiaSe.Bat) return;   // bản gửi người khác: nội dung chỉ nằm ở lịch sử trong thư mục riêng, không nằm trong thư mục chương trình
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText =

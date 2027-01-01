@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1a20" media="(prefers-color-scheme: dark)">
+  <title>Tải Chợ Ní Lu Dịch cho Windows</title>
+  <meta name="description" content="Tải bản Windows mới nhất của Chợ Ní Lu Dịch, chatbot gợi ý điểm đến, món ăn và lịch trình du lịch. Không cần cài đặt.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Tải Chợ Ní Lu Dịch cho Windows">
+  <meta property="og:description" content="Bản Windows mới nhất, giải nén là chạy, không cần cài đặt.">
+  <meta property="og:image" content="https://tro-ly-du-lich.onrender.com/og.png">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dl">
+  <header class="dl-bar">
+    <a class="brand" href="/">
+      <img src="logo.svg" alt="" width="36" height="36">
+      <span class="brand-name">Chợ Ní Lu Dịch</span>
+    </a>
+    <a class="dl-web" href="/">Dùng trên web</a>
+  </header>
+
+  <main class="dl-main">
+    <section class="dl-hero">
+      <img src="logo.svg" alt="" width="104" height="104">
+      <h1>Chợ Ní Lu Dịch cho Windows</h1>
+      <p class="dl-lead">Giải nén là chạy, không cần cài đặt. Dùng key Gemini miễn phí của chính bạn nên không bị chia lượt hỏi với người khác.</p>
+      <a id="tai" class="dl-btn" href="https://github.com/HIPNOSfrfr123/chatbot_du_lich/releases/latest/download/ChoNiLuDich-win-x64.zip">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+        <span id="taiChu">Tải bản mới nhất</span>
+      </a>
+      <p id="thongTin" class="dl-meta">Windows 10 hoặc 11, 64-bit. Cần có mạng khi dùng.</p>
+    </section>
+
+    <div class="dl-cols">
+      <section aria-labelledby="h1">
+        <h2 id="h1">Dùng lần đầu</h2>
+        <ol>
+          <li>Bấm chuột phải vào file vừa tải, chọn <strong>Extract All</strong> (Giải nén tất cả).</li>
+          <li>Mở thư mục vừa giải nén, bấm đúp <strong>ChoNiLuDich.exe</strong>.</li>
+          <li>Nếu Windows hiện "Windows protected your PC", bấm <strong>More info</strong>, rồi <strong>Run anyway</strong>. Cảnh báo hiện ra vì chương trình là đồ án, chưa có chữ ký số.</li>
+          <li>Tạo key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>, dán vào cửa sổ vừa mở, nhấn Enter. Trình duyệt sẽ tự mở chatbot.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="h2">
+        <h2 id="h2">Cập nhật từ bản cũ</h2>
+        <ol>
+          <li>Đóng cửa sổ chatbot đang chạy.</li>
+          <li>Tải bản mới, giải nén và chạy như lần đầu. Key và lịch sử trò chuyện vẫn còn.</li>
+          <li>Xóa thư mục của bản cũ.</li>
+        </ol>
+        <p class="dl-note"><strong>Đang dùng bản 2.2.0?</strong> Bản đó lưu key ngay trong thư mục chương trình. Hãy chép các file mới đè lên thư mục cũ để giữ key và lịch sử. Từ bản 2.3.0 thì không cần làm vậy nữa.</p>
+      </section>
+    </div>
+
+    <section id="moi" class="dl-log" aria-labelledby="h3" hidden>
+      <h2 id="h3">Các bản đã phát hành</h2>
+      <div id="lichSu"></div>
+    </section>
+  </main>
+
+  <footer class="dl-foot">
+    <p>Đồ án học tập. Dữ liệu một phần từ <a href="https://vi.wikivoyage.org" target="_blank" rel="noopener noreferrer">Wikivoyage</a>, giấy phép CC BY-SA. <a href="https://github.com/HIPNOSfrfr123/chatbot_du_lich" target="_blank" rel="noopener noreferrer">Mã nguồn trên GitHub</a></p>
+  </footer>
+  <script src="tai-ve.js"></script>
+</body>
+</html>

@@ -47,6 +47,10 @@
       </section>
 
       <div class="side-foot">
+        <a id="taiVe" class="foot-link" href="/tai-ve" hidden>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          Tải bản Windows
+        </a>
         <button id="openAbout" class="foot-link" type="button">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>
           Nguồn dữ liệu và quyền riêng tư
@@ -66,6 +70,13 @@
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </header>
+
+      <div id="update" class="update" role="status" hidden>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+        <p id="updateText"></p>
+        <a id="updateLink" target="_blank" rel="noopener noreferrer">Tải bản mới</a>
+        <button id="updateLater" type="button">Để sau</button>
+      </div>
 
       <section id="log" class="log" aria-live="polite" aria-label="Cuộc trò chuyện"></section>
 
@@ -112,7 +123,7 @@
       </p>
       <h3>Lượng dùng AI</h3>
       <p id="usage">Cuộc trò chuyện này chưa dùng token.</p>
-      <p class="project">Đồ án học tập: chatbot AI kết hợp cơ sở dữ liệu.</p>
+      <p class="project">Đồ án học tập: chatbot AI kết hợp cơ sở dữ liệu. <span id="phienBan"></span></p>
     </div>
   </dialog>
 

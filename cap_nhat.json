@@ -1,0 +1,19 @@
+[
+  {
+    "phienBan": "2.3.0",
+    "ngay": "2027-01-01",
+    "diemMoi": [
+      "Chatbot tự báo khi có bản mới, kèm nút mở trang tải.",
+      "Key và lịch sử trò chuyện được giữ lại khi đổi sang bản mới."
+    ]
+  },
+  {
+    "phienBan": "2.2.0",
+    "ngay": "2027-01-01",
+    "diemMoi": [
+      "Tên mới Chợ Ní Lu Dịch, logo và giao diện mới, có nền tối.",
+      "Dữ liệu đủ 34 tỉnh thành mới: 1.500 địa điểm và 959 món ăn tại 235 điểm đến.",
+      "Lịch trình hiện thành thẻ theo từng ngày."
+    ]
+  }
+]

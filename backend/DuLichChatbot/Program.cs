@@ -65,6 +65,12 @@ builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 16 * 1024);
 
 builder.Services.AddSingleton(settings);
 builder.Services.AddSingleton<ITravelRepository>(_ => new SqliteTravelRepository(settings.DbPath));
+builder.Services.AddSingleton(_ =>
+{
+    var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = 256 * 1024 };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd("ChoNiLuDich/" + CapNhat.HienTai);
+    return new CapNhat(http);
+});
 builder.Services.AddSingleton<Func<DateTime>>(_ =>
     settings.NowOverride is { } fixedNow ? () => fixedNow : () => DateTime.UtcNow.AddHours(7)); // giờ Việt Nam (UTC+7)
 builder.Services.AddSingleton<ILlmClient>(sp => new OpenAiCompatibleClient(
@@ -158,6 +164,26 @@ app.UseStaticFiles(new StaticFileOptions
         c.Context.Request.Path.StartsWithSegments("/fonts") ? "public, max-age=2592000" : "no-cache"
 });
 
+// Trang tải bản Windows và thông tin bản mới nhất. Chỉ bản đóng gói mới được gợi ý cập nhật (coBanMoi), trang web thì luôn là bản mới.
+app.MapGet("/tai-ve", (IWebHostEnvironment env) => Results.File(Path.Combine(env.WebRootPath, "tai-ve.html"), "text/html; charset=utf-8"));
+app.MapGet("/api/phien-ban", async (CapNhat pb, HttpContext ctx) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    var ban = await pb.MoiNhatAsync();
+    var moi = ban?.LichSu[0];
+    return Results.Ok(new
+    {
+        hienTai = CapNhat.HienTai,
+        banWindows = GoiChiaSe.Bat,
+        coBanMoi = GoiChiaSe.Bat && moi is not null && CapNhat.MoiHon(moi.PhienBan, CapNhat.HienTai),
+        moiNhat = moi?.PhienBan,
+        dungLuongMB = ban?.DungLuongMB,
+        lichSu = ban?.LichSu,
+        trangTai = ban?.TrangTai ?? CapNhat.TrangTaiMacDinh,
+        fileTai = CapNhat.FileTai
+    });
+});
+
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = AppInfo.Version, web = WebCongKhai.Bat }));
 
 // Thống kê token và chi phí ước tính (toàn bộ và hôm nay): chỉ quản trị viên, gửi header X-Admin-Token đúng ADMIN_TOKEN trong .env.
@@ -230,5 +256,5 @@ return 0;
 /// <summary>Phiên bản mã. In ra khi khởi động để biết đang chạy đúng bản mới nhất.</summary>
 static class AppInfo
 {
-    public const string Version = "v2.2.0 (2027-01-01): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
+    public const string Version = "v2.3.0 (2027-01-01): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
 }
