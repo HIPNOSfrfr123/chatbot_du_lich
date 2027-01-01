@@ -612,8 +612,18 @@ public static class SelfTest
               && System.Text.RegularExpressions.Regex.IsMatch(baNa, @"trưa (?:\*\*[^*]+\*\* \([^)]*xã Bà Nà\)|ăn tại chỗ)"), "bữa ăn gần nơi tham quan", string.Join("\n", buaAn));
         Check(TimQuan.QuanTrongCau(s, hoiBua.Quan!, string.Join("\n", buaAn)).Count == tenBua.Count, "quán trong lịch trình đều có link", string.Join("; ", tenBua));
         var haiNoi = Ctx("lịch trình 3 ngày Hà Nội Hạ Long có gợi ý quán ăn");
-        var sapBua = TimQuan.SapBua(hoiBua.Quan!, "Mở đầu:\n\n**Ngày 1: Biển**\n- Sáng: Sơn Trà (khoảng 2. giờ)\n- Chiều: Ngũ Hành Sơn; Chiều: Mỹ Khê\n- Trưa: ăn trưa ở **A**\n  - gần biển\n- Tối: Cầu Rồng\n- Tối: ăn tối ở **B**\n\n**Ngày 2**\n- Sáng: Bà Nà Hills\n- Sáng: ăn sáng ở **C**\n\nMẹo nhỏ.");
-        Check(System.Text.RegularExpressions.Regex.IsMatch(sapBua, @"^Mở đầu:\n\n\*\*Ngày 1: Biển\*\*\n- Sáng: ăn sáng ở \*\*[^\n]+\n- Sáng: Sơn Trà \(khoảng 2 giờ\)\n- Trưa: ăn trưa ở \*\*A\*\*\n  - gần biển\n- Chiều: Ngũ Hành Sơn; sau đó Mỹ Khê\n- Tối: Cầu Rồng\n- Tối: ăn tối ở \*\*B\*\*\n\n\*\*Ngày 2\*\*\n- Sáng: ăn sáng ở \*\*C\*\*\n- Sáng: Bà Nà Hills\n\nMẹo nhỏ\.$"), "bữa ăn đúng thứ tự, đủ bữa sáng", sapBua);
+        // Lịch trình mô hình viết: bữa ăn lấy đúng quán đã xếp, đúng thứ tự, mỗi buổi một dòng
+        string Khung(string x) => System.Text.RegularExpressions.Regex.Replace(TimQuan.SapLich(hoiBua.Quan!, x), @"ăn (sáng|trưa|tối) (?:ở \*\*[^\n]+|ngay tại nơi tham quan)", "<$1>");
+        foreach (var (ten, vao, raDung) in new[] {
+            ("bữa lặp, lộn thứ tự", "Mở đầu:\n\n**Ngày 1: Biển**\n- Sáng: Sơn Trà (khoảng 2. giờ)\n- Chiều: Ngũ Hành Sơn; Chiều: Mỹ Khê\n- Trưa: ăn trưa ở **A**\n  - gần biển\n- Tối: Cầu Rồng\n\n**Ngày 2**\n- Sáng: Bà Nà (khoảng 7 giờ)\n- Chiều: Bà Nà (khoảng 7 giờ)\n- Sáng: ăn sáng ở **C**\n\nMẹo nhỏ.",
+                "Mở đầu:\n\n**Ngày 1: Biển**\n- Sáng: <sáng>\n- Sáng: Sơn Trà (khoảng 2 giờ)\n- Trưa: <trưa>\n- Chiều: Ngũ Hành Sơn; sau đó Mỹ Khê\n- Tối: <tối>\n- Tối: Cầu Rồng\n\n**Ngày 2**\n- Sáng: <sáng>\n- Sáng: Bà Nà (khoảng 7 giờ)\n- Trưa: <trưa>\n- Chiều: tiếp tục ở Bà Nà\n- Tối: <tối>\n\nMẹo nhỏ."),
+            ("mục Bữa ăn riêng, bữa nằm trong dòng con", "- Ngày 1 (Trung tâm):\n  - **Sáng:** **A**\n  - **Tối:** B\n  - Bữa ăn:\n    - Sáng: ăn sáng ở **X**\n    - Tối: ăn tối ở **Y**\n- Ngày 2:\n  - Sáng: C\n    - Sáng: ăn sáng ở **Z**\n  - Chiều: D",
+                "- Ngày 1 (Trung tâm):\n  - **Sáng:** <sáng>\n  - **Sáng:** **A**\n  - **Trưa:** <trưa>\n  - **Tối:** <tối>\n  - **Tối:** B\n- Ngày 2:\n  - Sáng: <sáng>\n  - Sáng: C\n  - Trưa: <trưa>\n  - Chiều: D\n  - Tối: <tối>"),
+            ("cả ngày một dòng", "- Ngày 1: Sáng: A; Chiều: B\n- Ngày 2: Cả ngày: **C** (khoảng 7 giờ). Lưu ý đông.\n  - Trưa: ăn trưa tại chỗ\n  - Tối: ăn tối ở **K** và dạo quanh",
+                "- Ngày 1:\n  - Sáng: <sáng>\n  - Sáng: A\n  - Trưa: <trưa>\n  - Chiều: B\n  - Tối: <tối>\n- Ngày 2:\n  - Sáng: <sáng>\n  - Cả ngày: **C** (khoảng 7 giờ). Lưu ý đông.\n  - Trưa: <trưa>\n  - Tối: ăn tối ở **K** và dạo quanh".Replace("ăn tối ở **K** và dạo quanh", "<tối>")) })
+            Check(Khung(vao) == raDung, "sắp lịch: " + ten, Khung(vao));
+        Check(TimQuan.SapLich(null, "- Ngày 1 (Lạc Dương): Sáng: **A** (khoảng 2 giờ), **B**; Chiều: C; Tối: chợ đêm.\n- Ngày 2: nghỉ\n\nTối: lạnh.") == "- Ngày 1 (Lạc Dương):\n  - Sáng: **A** (khoảng 2 giờ), **B**\n  - Chiều: C\n  - Tối: chợ đêm.\n- Ngày 2: nghỉ\n\nTối: lạnh."
+              && TimQuan.SapLich(null, "Mỗi sáng: ăn phở.\n- Sáng: A\n- Tối: B") == "Mỗi sáng: ăn phở.\n- Sáng: A\n- Tối: B", "lịch một dòng tách thành từng buổi", "");
         Check(!Ctx("Lên lịch trình 3 ngày ở Đà Lạt").Contains("Bữa ăn:") && System.Text.RegularExpressions.Regex.Matches(haiNoi, "  - Bữa ăn: ").Count == 3 && haiNoi.Contains("Ngày 3 ở Hạ Long"), "bữa ăn chỉ thêm khi khách nhắc tới quán; lịch nhiều nơi", haiNoi);
         Check(Ctx("lịch trình 1 ngày ở Mỹ Đức").Contains("- Ngày 1: Cả ngày: Chùa Hương"), "lịch quanh một huyện không lặp tên khu vực", Ctx("lịch trình 1 ngày ở Mỹ Đức"));
         // Hỏi riêng một món: bỏ quán tham khảo không bán món đó; giá mất con số thì không đưa

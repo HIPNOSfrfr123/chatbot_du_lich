@@ -8,14 +8,14 @@ public static partial class TimQuan
 {
     private static readonly ConditionalWeakTable<YeuCau, List<QuanAn>> KhoBuaAn = new();
 
-    private static readonly ConditionalWeakTable<YeuCau, List<string>> KhoBuaSang = new();
+    private static readonly ConditionalWeakTable<YeuCau, List<(string Bua, string Cau)[]>> KhoBuaLich = new();
 
-    private static readonly Regex MonSang = new("^(?:phở|bún|bánh (?:mì|cuốn|canh|căn|bèo|bao|ướt)|xôi|cháo|hủ tiếu|mì quảng|miến|cao lầu)", Rx);
+    private static readonly Regex MonSang = new("^(?:phở|bún(?! đậu| chả(?! cá))|bánh (?:mì|cuốn|canh|căn|bèo|bao|ướt)|xôi|cháo|hủ tiếu|mì quảng|miến|cao lầu)", Rx);
     private static readonly Regex MonNhau = new("lẩu|nướng|nhậu|ốc|hải sản", Rx);
     private static readonly Regex MonVat = new("^(?:chè|kem|bánh tráng(?: nướng)?|bánh ngọt|ăn vặt|sữa chua)$", Rx);
     private static readonly Regex MonNuocNgoai = new("món (?:Nhật|Hàn|Thái|Hoa|Âu)", Rx);
     // Quán bán đồ uống, đồ ngọt, bia hoặc nằm trong khách sạn: không hợp bữa chính
-    private static readonly Regex KhongHopBua = new(@" (?:ca phe|cafe|caphe|coffee|kem|ice cream|gelato|tra sua|tra chanh|sinh to|che|sua chua|nuoc ep|an vat|bakery|banh kem|banh ngot|beer|bia|pub|bar|lounge|karaoke|hotel|khach san|homestay|resort|villa|hostel|hoi quan) ", Rx);
+    private static readonly Regex KhongHopBua = new(@" (?:ca phe|cafe|caphe|coffee|kem|ice cream|gelato|tra sua|tra chanh|sinh to|che|sua chua|nuoc ep|an vat|bakery|banh kem|banh ngot|beer|bia|pub|bar|lounge|karaoke|hotel|khach san|homestay|resort|villa|hostel|hoi quan|chao dinh duong) ", Rx);
 
     /// <summary>Hàm viết dòng "Bữa ăn" cho một ngày theo các nơi tham quan của ngày đó. Null khi khách không nhắc tới quán, hoặc chỉ hỏi riêng một món.</summary>
     public static Func<IReadOnlyList<(string Buoi, DiaDiem X)>, string>? XepBuaAn(TravelSnapshot s, YeuCau? y, DiemDen d, KhuHoi? khu = null)
@@ -28,7 +28,7 @@ public static partial class TimQuan
         var tinh = s.TinhThanhs.FirstOrDefault(x => x.DiemDenIds.Contains(d.Id))?.Ten;
         var dacTrung = s.MonAns.Where(x => x.DiemDenId == d.Id).Select(x => MonTheoTen(x.Ten, k => k.Hoi)?.Ten).OfType<string>().ToHashSet();
         var chon = KhoBuaAn.GetOrCreateValue(y);
-        var buaSang = KhoBuaSang.GetOrCreateValue(y);
+        var buaLich = KhoBuaLich.GetOrCreateValue(y);
         var soLan = new Dictionary<string, int>();
 
         // Điểm càng thấp càng hợp, tính theo km: gần, có địa chỉ rõ, bán món hợp bữa, món đặc trưng, chưa ăn ở bữa trước
@@ -69,53 +69,98 @@ public static partial class TimQuan
             // Ngày đi quá xa thì tối ăn ở đó, không quay về trung tâm
             var toi = Cua("Tối").FirstOrDefault() ?? noi.Select(x => x.X).TakeLast(1).FirstOrDefault(x => ToaDo(s, x) is { } t && Km(t.Lat, t.Lon, goc.Lat, goc.Lon) > 55);
             string[] bua = [.. y.TungBua ? [Bua("sáng", null, false)] : Array.Empty<string>(), Bua("trưa", trua, caNgay is not null), Bua("tối", toi, false)];
-            buaSang.Add(y.TungBua && bua[0].StartsWith("sáng **") ? "ăn sáng ở " + bua[0][5..] : "");
+            // Câu viết sẵn cho từng bữa, SapLich đưa vào câu trả lời
+            buaLich.Add([.. bua.Select(x => (Bua: x.Split(' ')[0], Con: x[(x.IndexOf(' ') + 1)..])).Select(x => (x.Bua, x.Con.StartsWith("**") ? $"ăn {x.Bua} ở {x.Con}"
+                : x.Con.StartsWith("ăn tại chỗ") ? $"ăn {x.Bua} ngay tại nơi tham quan" : $"ăn {x.Bua} ở quán gần đó, bạn bấm nút tìm quán ở cuối câu trả lời"))]);
             return "  - Bữa ăn: " + string.Join("; ", bua);
         };
     }
 
-    private static readonly Regex DongBuoi = new(@"^(?<thut>[ \t]*)[-*•] +(?<dam>\*\*)?(?:buổi |bữa |ăn )?(?<buoi>sáng|trưa|chiều|tối|cả ngày)(?![\p{L}])", Rx | RegexOptions.IgnoreCase);
-    private static readonly Regex DauNgay = new(@"^[\s#*•-]*ngày (?<so>\d+)(?!\d)", Rx | RegexOptions.IgnoreCase);
-    private static readonly Regex GioCut = new(@"(?<=\d)\. (?=giờ\b)", Rx | RegexOptions.IgnoreCase);
+    private const RegexOptions RxI = Rx | RegexOptions.IgnoreCase;
+    private static readonly Regex DongBuoi = new(@"^(?<thut>[ \t]*)[-*•] +(?<dam>\*\*)?(?:buổi |bữa |ăn )?(?<buoi>sáng|trưa|chiều|tối|cả ngày)(?![\p{L}])(?<dam2>:\*\*)?[:* ]*", RxI);
+    private static readonly Regex DongBuaAn = new(@"^(?:dùng |ăn |bữa )(?<bua>sáng|trưa|tối)(?![\p{L}])(?!.*(?:và dạo|sau đó|rồi ))|^(?:dùng bữa|ăn) (?:tại|ở|ngay) ", RxI);
+    private static readonly Regex DongTenBua = new(@"^\s*[-*•] +\**(?:các )?(?:bữa ăn|ăn uống)\**:?\**:?\s*$", RxI);
+    private static readonly Regex DauNgay = new(@"^[\s#*•-]*ngày (?<so>\d+)(?![\d/])", RxI);
+    private static readonly Regex BuoiGiuaDong = new(@"(?<=[:;.,)*] )\**(?<buoi>sáng|trưa|chiều|tối|cả ngày)\**:\**\s+", RxI);
+    private static readonly Regex GioCut = new(@"(?<=\d)\. (?=giờ\b)", RxI);
+    private static readonly Regex SoGio = new(@"\s*\([^()]*\d giờ[^()]*\)", RxI);
 
-    /// <summary>Sửa lịch trình mô hình viết: thêm bữa sáng bị bỏ sót khi khách xin quán từng bữa, xếp bữa ăn đúng thứ tự trong ngày.</summary>
-    public static string SapBua(YeuCau y, string reply)
+    /// <summary>Sửa lịch trình mô hình viết: mỗi buổi một dòng, bữa ăn lấy đúng quán đã xếp và đặt đúng thứ tự trong ngày. y null khi lịch không kèm quán.</summary>
+    public static string SapLich(YeuCau? y, string reply)
     {
-        if (!KhoBuaAn.TryGetValue(y, out _)) return reply;
-        var sang = KhoBuaSang.TryGetValue(y, out var l) ? l : [];
+        var bua = y is not null && KhoBuaLich.TryGetValue(y, out var l) ? l : [];
         var dong = reply.Split('\n').Select(x => GioCut.Replace(x, " ")).ToList();
-        // Từng đoạn là một ngày: đầu dòng "Ngày 1", hoặc cả câu trả lời khi lịch chỉ có một ngày
         var dau = Enumerable.Range(0, dong.Count).Where(i => DauNgay.IsMatch(dong[i])).ToList();
-        if (dau.Count == 0) dau.Add(0);
-        for (var k = dau.Count - 1; k >= 0; k--)
+        if (dau.Count == 0)
         {
-            var (tu, den) = (dau[k], k + 1 < dau.Count ? dau[k + 1] : dong.Count);
-            var so = DauNgay.Match(dong[tu]) is { Success: true } m ? int.Parse(m.Groups["so"].Value) : 1;
-            if (so < 1 || so > sang.Count || sang[so - 1].Length == 0) continue;
-            if (dong.GetRange(tu, den - tu).Any(x => Regex.IsMatch(x, @"(?:ăn|bữa) sáng", Rx | RegexOptions.IgnoreCase))) continue;
-            var dich = dong.FindIndex(tu, den - tu, x => DongBuoi.IsMatch(x));
-            if (dich < 0) continue;
-            var b = DongBuoi.Match(dong[dich]);
-            dong.Insert(dich, b.Groups["thut"].Value + (b.Groups["dam"].Success ? "- **Sáng**: " : "- Sáng: ") + sang[so - 1]);
+            // Lịch một ngày không ghi "Ngày 1"
+            if (bua.Count != 1 || dong.FindIndex(DongBuoi.IsMatch) is not (>= 0 and var i)) return string.Join("\n", dong);
+            return string.Join("\n", dong.Take(i).Concat(SapNgay(dong.Skip(i).ToList(), bua[0], 0)));
         }
-        var ra = new List<string>();
-        for (var i = 0; i < dong.Count;)
+        // Số ngày viết ra khác số ngày đã xếp: không biết bữa nào của ngày nào nên chỉ tách dòng
+        var khop = bua.Count == dau.Count && dau.Select((d, i) => int.Parse(DauNgay.Match(dong[d]).Groups["so"].Value) == i + 1).All(x => x);
+        var ra = dong.Take(dau[0]).ToList();
+        for (var k = 0; k < dau.Count; k++)
         {
-            if (DongBuoi.Match(dong[i]) is not { Success: true } m) { ra.Add(dong[i++]); continue; }
-            // Các buổi liền nhau cùng mức thụt, dòng con đi theo dòng cha
-            var thut = m.Groups["thut"].Length;
-            var muc = new List<(int Khoa, List<string> Dong)>();
-            while (i < dong.Count && DongBuoi.Match(dong[i]) is { Success: true } n && n.Groups["thut"].Length == thut)
+            var ngay = dong.GetRange(dau[k], (k + 1 < dau.Count ? dau[k + 1] : dong.Count) - dau[k]);
+            var thut = ngay[0].Length - ngay[0].TrimStart().Length + (Regex.IsMatch(ngay[0], @"^\s*[-*•] ") ? 2 : 0);
+            var cat = BuoiGiuaDong.Matches(ngay[0]);
+            if (cat.Count >= (khop ? 1 : 2))
             {
-                var nhom = new List<string> { dong[i++] };
-                while (i < dong.Count && dong[i].Trim().Length > 0 && dong[i].Length - dong[i].TrimStart().Length > thut) nhom.Add(dong[i++]);
-                var an = Regex.IsMatch(nhom[0][n.Length..], @"^[\s:*]*(?:ăn|bữa) sáng", Rx | RegexOptions.IgnoreCase) || Regex.IsMatch(n.Value, "(?:bữa|ăn) sáng", Rx | RegexOptions.IgnoreCase);
-                muc.Add((an ? 0 : n.Groups["buoi"].Value.ToLowerInvariant() switch { "trưa" => 2, "chiều" => 3, "tối" => 4, _ => 1 }, nhom));
+                var dauDong = ngay[0];
+                ngay[0] = dauDong[..cat[0].Index].TrimEnd();
+                ngay.InsertRange(1, cat.Select((m, i) => $"{new string(' ', thut)}- {char.ToUpper(m.Groups["buoi"].Value[0])}{m.Groups["buoi"].Value[1..].ToLowerInvariant()}: "
+                    + dauDong[(m.Index + m.Length)..(i + 1 < cat.Count ? cat[i + 1].Index : dauDong.Length)].Trim().TrimEnd(';', ',')));
             }
-            ra.AddRange(muc.OrderBy(x => x.Khoa).SelectMany(x => x.Dong));
+            ra.Add(ngay[0]);
+            ra.AddRange(SapNgay(ngay.Skip(1).ToList(), khop ? bua[k] : [], thut));
         }
-        return string.Join("\n", // "Chiều: A; Chiều: B" → "Chiều: A; sau đó B"
-            ra.Select(x => DongBuoi.Match(x) is { Success: true } m ? Regex.Replace(x, $@"; *{m.Groups["buoi"].Value}: ", "; sau đó ", Rx | RegexOptions.IgnoreCase) : x));
+        return string.Join("\n", ra);
+    }
+
+    private static List<string> SapNgay(List<string> dong, (string Bua, string Cau)[] bua, int thutChung)
+    {
+        string NoiDung(string x) => DongBuoi.Match(x) is { Success: true } m ? x[m.Length..] : x;
+        // Dòng chỉ nói bữa ăn được thay bằng quán đã xếp; dòng "ăn tối ở A và dạo phố" thì giữ nguyên
+        var (giu, boCon) = (new List<string>(), -1);
+        foreach (var x in dong)
+        {
+            var thut = x.Length - x.TrimStart().Length;
+            if (boCon >= 0 && x.Trim().Length > 0 && thut > boCon) continue;
+            boCon = -1;
+            if (bua.Length > 0 && DongTenBua.IsMatch(x)) continue;
+            if (bua.Length > 0 && DongBuoi.Match(x) is { Success: true } m)
+            {
+                var ten = (DongBuaAn.Match(NoiDung(x)) is { Success: true } a ? a.Groups["bua"].Success ? a.Groups["bua"].Value : m.Groups["buoi"].Value : Regex.IsMatch(m.Value, "(?:bữa|ăn) ", RxI) ? m.Groups["buoi"].Value : "").ToLowerInvariant();
+                if (bua.Any(b => b.Bua == ten)) { boCon = thut; continue; }
+            }
+            giu.Add(x);
+        }
+        var i = giu.FindIndex(DongBuoi.IsMatch);
+        if (i < 0)
+        {
+            if (bua.Length == 0 || dong.Count == giu.Count) return dong;
+            return [.. bua.Select(b => $"{new string(' ', thutChung)}- {char.ToUpper(b.Bua[0])}{b.Bua[1..]}: {b.Cau}"), .. giu];
+        }
+        var mau = DongBuoi.Match(giu[i]);
+        var (lui, ds, cuoi) = (mau.Groups["thut"].Length, new List<(double Khoa, List<string> Dong)>(), i);
+        while (cuoi < giu.Count && DongBuoi.Match(giu[cuoi]) is { Success: true } n && n.Groups["thut"].Length == lui)
+        {
+            var nhom = new List<string> { Regex.Replace(giu[cuoi++], $@"; *{n.Groups["buoi"].Value}: ", "; sau đó ", RxI) };
+            while (cuoi < giu.Count && giu[cuoi].Trim().Length > 0 && giu[cuoi].Length - giu[cuoi].TrimStart().Length > lui) nhom.Add(giu[cuoi++]);
+            // Nơi đi cả ngày được viết lại nguyên văn ở buổi sau: "Chiều: Bà Nà Hills (khoảng 7 giờ)"
+            if (ds.Any(x => SoGio.IsMatch(x.Dong[0]) && NoiDung(x.Dong[0]).Trim() == NoiDung(nhom[0]).Trim())) nhom[0] = nhom[0][..n.Length] + "tiếp tục ở " + SoGio.Replace(NoiDung(nhom[0]), "");
+            var buoi = n.Groups["buoi"].Value.ToLowerInvariant();
+            ds.Add((buoi switch { "trưa" => 2, "chiều" => 3, "tối" => 5, _ => 1 }, nhom));
+        }
+        foreach (var (b, cau) in bua)
+        {
+            if (ds.Any(x => Regex.IsMatch(NoiDung(x.Dong[0]), $"^(?:dùng |ăn |bữa ){b}", RxI))) continue;
+            var ten = char.ToUpper(b[0]) + b[1..];
+            var nhan = mau.Groups["dam2"].Success ? $"**{ten}:**" : mau.Groups["dam"].Success ? $"**{ten}**:" : ten + ":";
+            ds.Add((b switch { "sáng" => 0, "trưa" => 2.5, _ => 4 }, [$"{new string(' ', lui)}- {nhan} {cau}"]));
+        }
+        return [.. giu.Take(i), .. ds.OrderBy(x => x.Khoa).SelectMany(x => x.Dong), .. giu.Skip(cuoi)];
     }
 
     /// <summary>"Bán đảo Sơn Trà và chùa Linh Ứng" → "Bán đảo Sơn Trà".</summary>

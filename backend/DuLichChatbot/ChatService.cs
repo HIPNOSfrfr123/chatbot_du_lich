@@ -202,7 +202,8 @@ public sealed class ChatService
                     reply = FactCheck.BoGhiChuNoiBo(FactCheck.VietnameseCountries(FactCheck.FixUpdateDates(FactCheck.FixAddresses(reply, snapshot, items), items)));
                     if (answered && FactCheck.SaysNoData(reply) && TravelRetriever.Detect(snapshot, tra.Text, tra.Truoc, now) is { Destinations.Count: 0, CountriesFound.Count: 0, Region: null, Near: null, Provinces.Count: 0 })
                         answered = false;
-                    if (quan is not null) reply = TimQuan.InDam(snapshot, quan, TimQuan.SapBua(quan, reply));
+                    reply = TimQuan.SapLich(quan, reply);
+                    if (quan is not null) reply = TimQuan.InDam(snapshot, quan, reply);
                     if (!answered && FactCheck.SaysNoData(reply)) reply = FactCheck.OnlyKnownSuggestions(reply, tra.Text, snapshot, now.Month);
                 }
                 if (suCo is { ChiHoTro: true })
