@@ -465,7 +465,7 @@ function showWelcome() {
   hero.appendChild(document.getElementById('heroArt').content.cloneNode(true));
   const text = el('div', 'hero-text');
   text.appendChild(el('h1', null, 'Bạn định đi đâu?'));
-  text.appendChild(el('p', 'lead', 'Gợi ý điểm đến, món ăn, nơi ở và lịch trình theo ngày cho 235 điểm đến trong và ngoài nước.'));
+  text.appendChild(el('p', 'lead', 'Gợi ý từ 1.500 địa điểm và 959 món ăn tại 235 điểm đến trong và ngoài nước.'));
   hero.appendChild(text);
   w.appendChild(hero);
   w.appendChild(el('h2', 'ask-title', 'Thử một câu hỏi'));
