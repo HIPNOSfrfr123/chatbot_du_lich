@@ -213,6 +213,16 @@ h2, h3, p { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
 .links > a, .links > span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); text-decoration: none; font-size: .7813rem; background: var(--surface); transition: border-color var(--t-fast), color var(--t-fast); }
 .links > a:hover { border-color: var(--brand); color: var(--brand); }
+.links > [hidden] { display: none; }
+.links .ic { width: 15px; height: 15px; color: var(--brand); flex: none; }
+.links .more { padding: 4px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--brand); font-size: .7813rem; }
+.links .more:hover { background: var(--brand-soft); }
+/* Nút Google Maps: từng nơi dưới câu trả lời, đường đi ở cuối mỗi ngày */
+.maps { margin-top: 16px; }
+.msg-bot .maps p { margin: 0; font-size: .8125rem; color: var(--muted); }
+.msg-bot .route { display: inline-flex; align-items: center; gap: 7px; margin: 4px 18px 14px; font-size: .875rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+.msg-bot .route:hover { text-decoration: underline; }
+.route .ic { width: 18px; height: 18px; flex: none; }
 .links .lic { color: var(--muted); padding-left: 8px; border-left: 1px solid var(--line-2); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0 -8px; }
 .copy { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: .8125rem; transition: color var(--t-fast), background-color var(--t-fast); }
@@ -398,6 +408,8 @@ h2, h3, p { margin: 0; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .suggest { padding: 11px 12px; }
   .msg-bot .stops { padding: 2px 14px; }
+  .msg-bot .route { margin: 2px 14px 12px; min-height: 32px; }
+  .links > a, .links .more { min-height: 36px; }
   .msg-bot .day-title { padding: 10px 14px; }
   .msg-bot .stops > li { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
 }

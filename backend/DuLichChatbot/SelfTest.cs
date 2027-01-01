@@ -33,6 +33,7 @@ public static class SelfTest
         ParserTests(s, now);
         ContextTests(s, now);
         KhanCapTests(s, now);
+        GoogleMapsTests(s, now);
         ClientTests(s, now);
         Console.WriteLine($"Self-test: {_pass} đạt, {_fail} lỗi.");
         return _fail == 0 ? 0 : 1;
@@ -453,6 +454,23 @@ public static class SelfTest
             Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
             try { Directory.Delete(dir, true); } catch (IOException) { }
         }
+    }
+
+    // ---------- Nút Google Maps ----------
+    private static void GoogleMapsTests(TravelSnapshot s, DateTime now)
+    {
+        int Id(string ten) => s.DiemDens.First(d => d.Ten == ten).Id;
+        var dl = GoogleMaps.Nuts("- Sáng: **Ga Đà Lạt**, rồi **Hồ Xuân Hương**.\n- Tối: Chợ Đà Lạt và chợ đêm.\n\nNguồn: dữ liệu nhóm tự biên soạn (Langbiang).", s, [Id("Đà Lạt")]);
+        Check(string.Join("|", dl.Select(x => x.Label)) == "Ga Đà Lạt|Hồ Xuân Hương|Chợ Đà Lạt và chợ đêm", "nút Google Maps theo thứ tự trong câu, không lấy dòng nguồn", string.Join("|", dl.Select(x => x.Label)));
+        Check(dl[2].BanDo == "Chợ Đà Lạt, Đà Lạt, Việt Nam" && dl[2].Url.StartsWith("https://www.google.com/maps/search/?api=1&query=Ch%E1%BB%A3"), "ô tìm kiếm Google Maps", dl[2].Url);
+        Check(GoogleMaps.Nuts("Bạn đi ga đà lạtt và gà Đà Lạt", s, [Id("Đà Lạt")]).Count == 0, "khác dấu hoặc dính chữ thì không gắn nút");
+        Check(GoogleMaps.Nuts("Sáng: Thiền viện Trúc Lâm. Chiều: Hồ Tuyền Lâm.", s, [Id("Đà Lạt")]).Select(x => x.Label).SequenceEqual(["Thiền viện Trúc Lâm", "Hồ Tuyền Lâm"]), "tên gộp hai nơi được nhắc riêng thì mỗi nơi một nút");
+        Check(GoogleMaps.Nuts("Ga Đà Lạt", s, [Id("Huế")]).Count == 0, "chỉ gắn nơi thuộc điểm đến đang nói");
+        var bv = s.HoTros.First(h => h.Ten == "Severance Hospital");
+        Check(GoogleMaps.NutHoTro(bv, s).BanDo == "세브란스병원, Seoul, Hàn Quốc", "bệnh viện nước ngoài tìm bằng tên bản địa", GoogleMaps.NutHoTro(bv, s).BanDo);
+        // Lưu vào lịch sử rồi đọc lại vẫn là nút bản đồ; nguồn thường không có trường banDo
+        var json = System.Text.Json.JsonSerializer.Serialize(dl[0], new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+        Check(json.Contains("\"banDo\"") && System.Text.Json.JsonSerializer.Deserialize<SourceLink>(json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) == dl[0], "nút bản đồ lưu được vào lịch sử", json);
     }
 
     // ---------- Xuất ra file ----------

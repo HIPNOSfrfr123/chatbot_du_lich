@@ -58,7 +58,12 @@ public record UsageInfo(int PromptTokens, int CompletionTokens, decimal CostUsd,
     int SessionTokens, decimal SessionCostUsd, bool PriceConfigured, decimal? UsdToVnd);
 
 /// <summary>Một nguồn được ghi công trong câu trả lời (giao diện hiển thị thành link).</summary>
-public record SourceLink(string Label, string Url, string License, string LicenseUrl);
+public record SourceLink(string Label, string Url, string License, string LicenseUrl)
+{
+    /// <summary>Có giá trị: đây là nút Google Maps, nội dung là chữ đưa vào ô tìm kiếm (giao diện dùng để ghép đường đi trong ngày).</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? BanDo { get; init; }
+}
 
 public record ChatResponse(string Reply, string SessionToken, bool Answered, UsageInfo? Usage = null,
     IReadOnlyList<SourceLink>? Sources = null, NutXuat? Xuat = null, bool Loi = false);

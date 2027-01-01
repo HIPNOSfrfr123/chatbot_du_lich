@@ -1,5 +1,13 @@
 [
   {
+    "phienBan": "2.7.0",
+    "ngay": "2027-01-02",
+    "diemMoi": [
+      "Nút Google Maps cho từng địa điểm, quán ăn, khách sạn, bệnh viện được nhắc trong câu trả lời.",
+      "Lịch trình có đường đi trên Google Maps cho từng ngày."
+    ]
+  },
+  {
     "phienBan": "2.6.0",
     "ngay": "2027-01-02",
     "diemMoi": [

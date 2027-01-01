@@ -86,7 +86,7 @@ function costText(usd, u) {
 const num = n => Number(n).toLocaleString('vi-VN');
 
 // ---------- Liên kết nguồn: chỉ nhận http(s) tới đúng tên miền dự kiến ----------
-const SAFE_HOSTS = /^(?:[a-z]+\.)?wikivoyage\.org$|^creativecommons\.org$|^www\.openstreetmap\.org$|^www\.gov\.uk$|^www\.nationalarchives\.gov\.uk$/i;
+const SAFE_HOSTS = /^(?:[a-z]+\.)?wikivoyage\.org$|^creativecommons\.org$|^www\.openstreetmap\.org$|^www\.google\.com$|^www\.gov\.uk$|^www\.nationalarchives\.gov\.uk$/i;
 function safeUrl(u) {
   try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') && SAFE_HOSTS.test(x.hostname) ? x.href : null; }
   catch (_) { return null; }
@@ -96,6 +96,44 @@ function link(text, url, cls) {
   const a = el(href ? 'a' : 'span', cls, text);
   if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   return a;
+}
+// Google Maps: nút cho từng nơi và đường đi trong ngày. Chỉ là đường dẫn mở trang Google Maps, chatbot không lấy dữ liệu từ Google.
+const ICON_PIN = 'M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z';
+const ICON_ROUTE = 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7';
+const MAPS_SHOWN = 6;
+function mapLinks(places) {
+  const box = el('div', 'maps');
+  box.appendChild(el('p', null, 'Xem trên Google Maps (chỉ đường, giờ mở cửa, đánh giá)'));
+  const row = el('div', 'links');
+  places.forEach((s, i) => {
+    const chip = link(s.label, s.url);
+    chip.prepend(svgIcon(ICON_PIN, 'ic'));
+    chip.hidden = i >= MAPS_SHOWN;
+    row.appendChild(chip);
+  });
+  if (places.length > MAPS_SHOWN) {
+    const more = el('button', 'more', `Thêm ${places.length - MAPS_SHOWN} nơi`);
+    more.type = 'button';
+    more.addEventListener('click', () => { const first = row.children[MAPS_SHOWN]; for (const c of row.children) c.hidden = false; more.remove(); first.focus(); });
+    row.appendChild(more);
+  }
+  box.appendChild(row);
+  return box;
+}
+// Đường đi qua các nơi của một ngày, theo thứ tự trong lịch. Trình duyệt điện thoại chỉ nhận 3 điểm giữa nên lấy tối đa 5 nơi.
+function dayRoutes(body, places) {
+  const low = t => t.normalize('NFC').toLowerCase();
+  for (const sec of body.querySelectorAll('.day')) {
+    const t = low(sec.querySelector('.stops').textContent);
+    const stops = places.map(p => ({ q: p.banDo, at: t.indexOf(low(p.label)) })).filter(x => x.at >= 0).sort((a, b) => a.at - b.at).slice(0, 5).map(x => x.q);
+    if (stops.length < 2) continue;
+    const mid = stops.slice(1, -1);
+    const url = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(stops[0]) + '&destination=' + encodeURIComponent(stops[stops.length - 1]) +
+      (mid.length ? '&waypoints=' + encodeURIComponent(mid.join('|')) : '');
+    const a = link('Đường đi trên Google Maps', url, 'route');
+    a.prepend(svgIcon(ICON_ROUTE, 'ic'));
+    sec.appendChild(a);
+  }
 }
 function sourceLinks(sources) {
   const box = el('div', 'links');
@@ -513,10 +551,13 @@ function fillBot(box, data, animate = true, hoi = '') {
   const coNoiDung = !data.loi && !(xuat && xuat.lenh);
   if (coNoiDung) { turns.push({ hoi, dap: data.reply || '', nguon: data.sources || null }); showExportAll(); }
   const viTri = turns.length - 1 - (xuat ? xuat.lui : 0);
-  if (Array.isArray(data.sources) && data.sources.length) {
+  const links = Array.isArray(data.sources) ? data.sources : [];
+  const places = links.filter(s => s.banDo), credits = links.filter(s => !s.banDo);
+  if (places.length) { dayRoutes(body, places); extras.unshift(mapLinks(places)); }
+  if (credits.length) {
     let foot = extras.find(e => e.classList.contains('foot'));
     if (!foot) { foot = el('div', 'foot'); extras.push(foot); }
-    foot.appendChild(sourceLinks(data.sources));
+    foot.appendChild(sourceLinks(credits));
   }
   const actions = el('div', 'actions');
   if (!xuat || !xuat.lenh) actions.appendChild(copyButton(reply));

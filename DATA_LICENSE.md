@@ -98,6 +98,10 @@ Tọa độ trong bảng `toa_do_diem_den` là số gần đúng do nhóm điề
 - Chọn dữ liệu: mỗi điểm đến lấy các bệnh viện, trung tâm y tế gần nhất theo tọa độ (`khoang_cach_km`), ưu tiên bệnh viện đa khoa. Số điện thoại chưa đối chiếu được thì **để trống**. Địa chỉ ghi "gần đường ..." là tên đường tra ngược từ tọa độ bằng Nominatim (OpenStreetMap), chỉ để định vị. Trụ sở công an trong nước chỉ có ở một số điểm đến vì nhiều nơi đổi sau sáp nhập 2025; nơi chưa có thì chatbot hướng dẫn gọi 113.
 - Ghi công trong sản phẩm: `KhanCap.cs` thêm dòng "© các cộng tác viên OpenStreetMap (ODbL)" và đường dẫn bản đồ khi câu trả lời nhắc tên nơi trợ giúp.
 
+## Google Maps
+
+Nút Google Maps trong câu trả lời chỉ là đường dẫn công khai (Maps URLs, https://developers.google.com/maps/documentation/urls/get-started) chứa tên nơi cần tìm. Chatbot không gọi API, không lấy và không lưu dữ liệu của Google (giờ mở cửa, đánh giá, ảnh). Google Maps Platform (Places API...) không được dùng vì điều khoản cấm phân phối ứng dụng tại Việt Nam (https://cloud.google.com/maps-platform/terms/maps-prohibited-territories, xem ngày 02/01/2027).
+
 ## Phần mã nguồn
 
 Giấy phép CC BY-SA ở trên chỉ áp dụng cho phần dữ liệu phái sinh từ Wikivoyage. Mã nguồn (backend, script) là bài làm của nhóm. Phông chữ Be Vietnam Pro trong `backend/DuLichChatbot/wwwroot/fonts` của The Be Vietnam Pro Project Authors, giấy phép SIL Open Font License 1.1 (kèm file `OFL.txt`).
