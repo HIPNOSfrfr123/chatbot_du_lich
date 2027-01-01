@@ -612,6 +612,8 @@ public static class SelfTest
               && System.Text.RegularExpressions.Regex.IsMatch(baNa, @"trưa (?:\*\*[^*]+\*\* \([^)]*xã Bà Nà\)|ăn tại chỗ)"), "bữa ăn gần nơi tham quan", string.Join("\n", buaAn));
         Check(TimQuan.QuanTrongCau(s, hoiBua.Quan!, string.Join("\n", buaAn)).Count == tenBua.Count, "quán trong lịch trình đều có link", string.Join("; ", tenBua));
         var haiNoi = Ctx("lịch trình 3 ngày Hà Nội Hạ Long có gợi ý quán ăn");
+        var sapBua = TimQuan.SapBua(hoiBua.Quan!, "Mở đầu:\n\n**Ngày 1: Biển**\n- Sáng: Sơn Trà (khoảng 2. giờ)\n- Chiều: Ngũ Hành Sơn; Chiều: Mỹ Khê\n- Trưa: ăn trưa ở **A**\n  - gần biển\n- Tối: Cầu Rồng\n- Tối: ăn tối ở **B**\n\n**Ngày 2**\n- Sáng: Bà Nà Hills\n- Sáng: ăn sáng ở **C**\n\nMẹo nhỏ.");
+        Check(System.Text.RegularExpressions.Regex.IsMatch(sapBua, @"^Mở đầu:\n\n\*\*Ngày 1: Biển\*\*\n- Sáng: ăn sáng ở \*\*[^\n]+\n- Sáng: Sơn Trà \(khoảng 2 giờ\)\n- Trưa: ăn trưa ở \*\*A\*\*\n  - gần biển\n- Chiều: Ngũ Hành Sơn; sau đó Mỹ Khê\n- Tối: Cầu Rồng\n- Tối: ăn tối ở \*\*B\*\*\n\n\*\*Ngày 2\*\*\n- Sáng: ăn sáng ở \*\*C\*\*\n- Sáng: Bà Nà Hills\n\nMẹo nhỏ\.$"), "bữa ăn đúng thứ tự, đủ bữa sáng", sapBua);
         Check(!Ctx("Lên lịch trình 3 ngày ở Đà Lạt").Contains("Bữa ăn:") && System.Text.RegularExpressions.Regex.Matches(haiNoi, "  - Bữa ăn: ").Count == 3 && haiNoi.Contains("Ngày 3 ở Hạ Long"), "bữa ăn chỉ thêm khi khách nhắc tới quán; lịch nhiều nơi", haiNoi);
         Check(Ctx("lịch trình 1 ngày ở Mỹ Đức").Contains("- Ngày 1: Cả ngày: Chùa Hương"), "lịch quanh một huyện không lặp tên khu vực", Ctx("lịch trình 1 ngày ở Mỹ Đức"));
         // Hỏi riêng một món: bỏ quán tham khảo không bán món đó; giá mất con số thì không đưa
