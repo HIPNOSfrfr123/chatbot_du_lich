@@ -23,6 +23,8 @@ public static class KhanCap
         public string? NuocDaiDien { get; init; }
         /// <summary>Chỉ hỏi công an, không hỏi nơi khám.</summary>
         public bool ChiCongAn { get; init; }
+        /// <summary>Câu khách kể sự cố (câu này hoặc câu trước).</summary>
+        public string Ke { get; init; } = "";
         /// <summary>Hỏi tra cứu ("số cấp cứu ở Thái Lan"), không phải đang gặp nạn.</summary>
         public bool ChiHoi { get; init; }
         /// <summary>Khách nói tới việc tự làm hại mình: trả lời ấm áp, không liệt kê khô khan.</summary>
@@ -181,6 +183,7 @@ public static class KhanCap
         var day = DocCau(cau);
         var diChoi = ChuyenSangDiChoi(cau, now);
         var tuTruoc = false;
+        var keo = cau;
         var chiHoTro = true;
         if (day is not null)
             chiHoTro = day.NguyHiem || day.Loai == Loai.GiayTo || !diChoi;
@@ -190,7 +193,7 @@ public static class KhanCap
             if (CoKhongDau(norm, DaOn)) return null;
             foreach (var p in truoc.Take(3))
             {
-                if (DocCau(p) is { } cu) { day = cu; break; }
+                if (DocCau(p) is { } cu) { day = cu; keo = p; break; }
                 if (ChuyenSangDiChoi(p, now)) return null;   // đã sang chuyện khác
             }
             if (day is null) return null;
@@ -235,7 +238,7 @@ public static class KhanCap
         if (noi.Count > 1 && !det.Compare && det.Origin is null) noi = noi.Take(2).ToList();
         var quocGia = noi.Count > 0 ? noi[0].QuocGia : nuoc;
         if (daiDien is not null && noi.Count == 0) quocGia = nuoc == daiDien ? null : nuoc;
-        return new TinhHuong(day.Loai, day.NguyHiem, chiHoTro, tuTruoc, noi, tuCauTruoc, quocGia) { HoiCoQuanDaiDien = day.SuQuan, NuocDaiDien = daiDien, TuHai = day.TuHai, ChiCongAn = day.ChiCongAn, ChiHoi = day.ChiHoi };
+        return new TinhHuong(day.Loai, day.NguyHiem, chiHoTro, tuTruoc, noi, tuCauTruoc, quocGia) { HoiCoQuanDaiDien = day.SuQuan, NuocDaiDien = daiDien, TuHai = day.TuHai, ChiCongAn = day.ChiCongAn, ChiHoi = day.ChiHoi, Ke = TextUtil.Normalize(keo) };
     }
 
     // ---------- Ngữ cảnh cho mô hình ----------
@@ -329,6 +332,17 @@ public static class KhanCap
                 : "- Trả lời thẳng nơi cần đến, kèm địa chỉ và số gọi ở trên. Viết ngắn, dưới 120 từ.");
             if (ds.Any(h => h.KhoangCach is > 8)) sb.AppendLine("- Nơi nào ở trên ghi khoảng cách thì nói khoảng cách đó, để khách chọn nơi gần.");
             if (t.Loai == Loai.AnNinh && !t.ChiHoi) sb.AppendLine("- Mất ví, thẻ, điện thoại, tiền: theo thứ tự (1) nếu còn bị đe dọa thì đến chỗ đông người và gọi số ở trên; (2) gọi ngân hàng khóa thẻ, gọi nhà mạng khóa SIM; (3) trình báo công an, cảnh sát và xin giấy xác nhận; (4) hết tiền thì nhờ người nhà chuyển tiền, ở nước ngoài thì hỏi thêm cơ quan đại diện Việt Nam. Chỉ nói bước hợp với điều khách kể.");
+            bool Ke(params string[] k) => k.Any(x => TextUtil.HasPhrase(t.Ke, x));
+            // Sơ cứu theo Tổ chức Y tế Thế giới (who.int, tờ thông tin về bệnh dại và rắn cắn)
+            if (Ke("cho can", "meo can", "khi can", "doi can", "chuot can"))
+                sb.AppendLine("- Ngay câu đầu: rửa vết cắn bằng xà phòng dưới vòi nước chảy khoảng 15 phút, rồi đi khám ngay trong ngày để bác sĩ xem có cần tiêm phòng dại không, kể cả vết nhỏ.");
+            if (Ke("ran can"))
+                sb.AppendLine("- Dặn: tránh xa con rắn, nằm yên và giữ yên chỗ bị cắn, tháo nhẫn, vòng; không garô, không rạch, không hút vết cắn.");
+            if (Ke("ngat", "bat tinh", "hon me", "ngat xiu"))
+                sb.AppendLine("- Khách đã nói có người ngất: không liệt kê lại \"ngất\" như điều kiện để gọi. Dặn gọi số cấp cứu, bật loa ngoài, xem người đó còn thở không và làm theo hướng dẫn của tổng đài.");
+            if (Ke("lac con", "lac mat", "mat tich", "lac chau", "lac em"))
+                sb.AppendLine("- Dặn: báo ngay bảo vệ, lễ tân hoặc ban quản lý nơi đó để phát loa; một người ở lại chỗ lạc nhau; chuẩn bị ảnh và mô tả quần áo để đưa công an, cảnh sát." + (t.NuocNgoai ? "" : " Trẻ em bị lạc ở Việt Nam thì gọi thêm 111."));
+            sb.AppendLine("- Chỉ nêu số hợp với việc khách gặp, không liệt kê cả danh sách số" + (t.Loai == Loai.YTe ? "." : " (mất đồ thì không nhắc cứu hỏa, cứu nạn)."));
             if (t.TuHai) sb.AppendLine("- Khách nói tới việc không muốn sống hoặc tự làm hại mình: trước hết nói mình lo cho bạn, hỏi bạn có đang an toàn không; khuyên gọi số cấp cứu, nhắn ngay người thân và đừng ở một mình. Không giảng giải, không nhắc cách thức.");
             if (t.Loai == Loai.YTe) sb.AppendLine("- Không chẩn đoán bệnh, không khuyên thuốc hay cách chữa. Nói khi nào phải gọi cấp cứu: khó thở, đau ngực, ngất, co giật, chảy máu nhiều, sốt cao không hạ. Kết bằng tối đa một câu hỏi về triệu chứng; không hứa gọi điện hay liên hệ giúp khách.");
             if (t.NuocNgoai && ds.Any(h => h.TenBanDia is not null)) sb.AppendLine("- Kèm tên bản địa của nơi đó để khách đưa cho lái xe.");
@@ -386,6 +400,8 @@ public static class KhanCap
     {
         var norm = TextUtil.Normalize(reply);
         var ten = TextUtil.Normalize(Regex.Replace(h.Ten, @"\s*\(.*?\)", "")).Trim();
+        // "Tổng Lãnh sự quán Hoa Kỳ, số 4 Lê Duẩn": gọi tên khác nhưng đúng địa chỉ
+        if (h.DiaChi is { Length: > 7 } dc && !dc.StartsWith("gần ") && dc.Any(char.IsDigit) && TextUtil.HasPhrase(norm, TextUtil.Normalize(dc).Trim())) return true;
         return TextUtil.HasPhrase(norm, ten) || h.TenBanDia is not null && reply.Contains(h.TenBanDia, StringComparison.OrdinalIgnoreCase)
             || h.Loai == "benh_vien" && ten.StartsWith("benh vien ") && ten.Length > 15 && TextUtil.HasPhrase(norm, ten["benh vien ".Length..]);
     }

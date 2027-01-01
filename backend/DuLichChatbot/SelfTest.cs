@@ -397,6 +397,11 @@ public static class SelfTest
         Check(FactCheck.BoGhiChuNoiBo("Ghé **Thảo Cầm Viên** [giải trí; khu vực Quận 1; khoảng 2 giờ; hợp buổi sáng] - vườn thú.") == "Ghé **Thảo Cầm Viên** - vườn thú.", "bỏ ghi chú nội bộ trong ngoặc vuông");
         Check(SourceAttribution.BoDongNguon("Đến Bệnh viện A.\n\nNguồn: địa chỉ, bản đồ © các cộng tác viên OpenStreetMap (ODbL); lấy ngày 02/01/2027.") == "Đến Bệnh viện A.", "bỏ dòng nguồn mô hình chép lại");
         Check(FactCheck.SaysNoData("Dữ liệu của mình hiện chưa ghi nhận thông tin về Tashkent."), "nhận ra câu chưa ghi nhận thông tin");
+        Ctx(["bị chó cắn ở Sa Pa"], ["xà phòng"], ["không garô"]);
+        Ctx(["bị rắn cắn ở Sa Pa", "giờ sao"], ["không garô"], []);
+        Ctx(["lạc mất con ở Đà Nẵng"], ["gọi thêm 111", "phát loa"], []);
+        Ctx(["bạn tôi ngất rồi"], ["còn thở không"], []);
+        Check(KhanCap.GhiNguon("Lãnh sự quán Hoa Kỳ ở số 4 Lê Duẩn.", s, KhanCap.Doc(s, "lãnh sự quán Mỹ ở sài gòn", [], now)!).Text.Contains("Nguồn:"), "nhận ra cơ quan qua địa chỉ");
         Ctx(["bị cướp ở Mỹ"], ["911"], []);
         Ctx(["Dinh Độc Lập vé bao nhiêu"], ["CƠ SỞ THAM KHẢO"], [Giup]);
 
