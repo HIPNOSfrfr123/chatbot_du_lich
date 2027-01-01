@@ -15,8 +15,8 @@ ENV DB_PATH=du_lich.db \
     DOTNET_gcServer=0 \
     DOTNET_GCConserveMemory=5 \
     LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai \
-    LLM_MODEL=gemini-3.1-flash-lite \
-    LLM_FALLBACK_MODELS=gemini-3.5-flash-lite \
+    LLM_MODEL=gemini-3.5-flash-lite \
+    LLM_FALLBACK_MODELS=gemini-3.1-flash-lite \
     LLM_TEMPERATURE=0.4 \
     LLM_TIMEOUT_SECONDS=60
 USER $APP_UID

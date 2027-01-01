@@ -29,7 +29,8 @@ LƯU Ý
 - Câu hỏi được gửi tới Google Gemini, và Google có thể dùng nội dung đó để cải thiện sản phẩm. Đừng nhập thông tin cá nhân.
 - Giá và giờ mở cửa có thể đã thay đổi, hãy kiểm tra lại trước khi đi.
 
-Giấy phép dữ liệu: xem DATA_LICENSE.md.
+© 2026–2027 HIPNOSfrfr123 và nhóm phát triển Travelowkey. Vui lòng không sao chép hay phát hành lại khi chưa được đồng ý.
+Bản quyền: xem LICENSE.md. Nguồn và giấy phép dữ liệu: xem DATA_LICENSE.md.
 """
 
 
@@ -58,6 +59,7 @@ def main():
         shutil.copytree(Path(tam) / "wwwroot", dich / "wwwroot")
     (dich / "prompts").mkdir()
     shutil.copy2(GOC / "prompts/system_prompt_v4.md", dich / "prompts")
+    shutil.copy2(GOC / "LICENSE.md", dich)
     shutil.copy2(GOC / "DATA_LICENSE.md", dich)
     (dich / "HUONG-DAN.txt").write_bytes(b"\xef\xbb\xbf" + HUONG_DAN.replace("\n", "\r\n").encode())
 

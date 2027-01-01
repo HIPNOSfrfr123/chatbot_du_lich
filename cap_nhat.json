@@ -1,5 +1,13 @@
 [
   {
+    "phienBan": "2.4.1",
+    "ngay": "2027-01-02",
+    "diemMoi": [
+      "Trả lời bằng mô hình Gemini 3.5 Flash-Lite, tự chuyển sang 3.1 khi hết lượt.",
+      "Thêm thông báo bản quyền."
+    ]
+  },
+  {
     "phienBan": "2.4.0",
     "ngay": "2027-01-01",
     "diemMoi": [

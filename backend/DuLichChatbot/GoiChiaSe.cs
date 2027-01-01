@@ -22,7 +22,8 @@ public static class GoiChiaSe
 
     private const string TrangLayKey = "https://aistudio.google.com/apikey";
     private const string BaseUrl = "https://generativelanguage.googleapis.com/v1beta/openai";
-    private const string MoHinh = "gemini-3.1-flash-lite";
+    private const string MoHinh = "gemini-3.5-flash-lite";
+    private const string MoHinhDuPhong = "gemini-3.1-flash-lite";
 
     public static string ThuMuc => AppContext.BaseDirectory;
     /// <summary>Thư mục của người dùng, dùng chung cho mọi phiên bản. Không đổi tên thư mục này khi đổi tên chatbot, nếu không người dùng mất key và lịch sử. Máy không có thì dùng thư mục chương trình.</summary>
@@ -59,12 +60,15 @@ public static class GoiChiaSe
         }
 
         ChuyenTuBanCu();
+        // Bản 2.4.0 trở về trước ghi cả tên mô hình mặc định lúc đó vào file cấu hình; bỏ qua để người dùng cũ cũng chuyển sang mô hình mới
+        var moHinhTuDat = Environment.GetEnvironmentVariable("LLM_MODEL");
         DotEnv.Load(FileCauHinh);
+        if (string.IsNullOrWhiteSpace(moHinhTuDat) && Environment.GetEnvironmentVariable("LLM_MODEL") == MoHinhDuPhong) Environment.SetEnvironmentVariable("LLM_MODEL", null);
         MacDinh("DB_PATH", "du_lich.db");
         MacDinh("HISTORY_DB_PATH", FileLichSu);
         MacDinh("LLM_BASE_URL", BaseUrl);
         MacDinh("LLM_MODEL", MoHinh);
-        MacDinh("LLM_FALLBACK_MODELS", "gemini-3.5-flash-lite");
+        MacDinh("LLM_FALLBACK_MODELS", MoHinhDuPhong);
         MacDinh("LLM_TEMPERATURE", "0.4");
         MacDinh("LLM_TIMEOUT_SECONDS", "60");
         if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LLM_API_KEY")) && !await HoiKeyAsync()) return false;
@@ -118,7 +122,7 @@ public static class GoiChiaSe
         Directory.CreateDirectory(ThuMucRieng);
         File.WriteAllText(FileCauHinh,
             "# Cài đặt của Travelowkey. Xóa file này nếu muốn nhập lại key. Không gửi file này cho người khác.\n" +
-            $"LLM_API_KEY={key}\nLLM_MODEL={Environment.GetEnvironmentVariable("LLM_MODEL")}\n", new UTF8Encoding(false));
+            $"LLM_API_KEY={key}\n", new UTF8Encoding(false));
         Environment.SetEnvironmentVariable("LLM_API_KEY", key);
         Console.WriteLine($"Key dùng được, đã lưu tại {FileCauHinh}\n");
         return true;

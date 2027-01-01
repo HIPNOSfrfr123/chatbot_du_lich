@@ -44,7 +44,7 @@ copy .env.example .env
 notepad .env
 ```
 3. Điền `LLM_API_KEY` (key Gemini) và `LLM_MODEL` (đúng tên mô hình đang dùng), lưu lại. Có thể chép hai dòng này từ file `.env` của dự án cũ.
-4. Chạy `dotnet run`. Dòng đầu tiên phải là `DuLichChatbot v2.4.0 (2027-01-01) ...`. Mở http://localhost:5080.
+4. Chạy `dotnet run`. Dòng đầu tiên phải là `DuLichChatbot v2.4.1 (2027-01-02) ...`. Mở http://localhost:5080.
 
 ## Lịch sử trò chuyện
 

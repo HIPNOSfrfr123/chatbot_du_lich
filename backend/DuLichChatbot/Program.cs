@@ -257,5 +257,5 @@ return 0;
 /// <summary>Phiên bản mã. In ra khi khởi động để biết đang chạy đúng bản mới nhất.</summary>
 static class AppInfo
 {
-    public const string Version = "v2.4.0 (2027-01-01): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
+    public const string Version = "v2.4.1 (2027-01-02): 235 điểm đến, 1.500 địa điểm, 959 món ăn, đủ 34 tỉnh thành mới và 63 tỉnh thành cũ, 44 quốc gia và vùng lãnh thổ; prompt v4, hiểu vùng miền, nơi lân cận, câu hỏi nối tiếp";
 }
