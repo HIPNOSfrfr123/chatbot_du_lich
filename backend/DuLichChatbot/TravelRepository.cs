@@ -129,6 +129,7 @@ public sealed class SqliteTravelRepository : ITravelRepository
         return conn;
     }
 
+    private static double? Num(SqliteDataReader r, int i) => r.IsDBNull(i) ? null : r.GetDouble(i);
     private static string? Str(SqliteDataReader r, int i) => r.IsDBNull(i) ? null : r.GetString(i);
 
     private TravelSnapshot Load()
@@ -177,6 +178,12 @@ public sealed class SqliteTravelRepository : ITravelRepository
                     r.GetString(7), r.GetString(8), tinhDiemDen[r.GetInt32(0)].ToList())),
             VungKhiHaus = Optional("vung_khi_hau", "SELECT ten, khi_hau, thoi_diem FROM vung_khi_hau ORDER BY vung_id",
                 r => new VungKhiHau(r.GetString(0), r.GetString(1), r.GetString(2))),
+            SoKhanCaps = Optional("so_khan_cap", "SELECT quoc_gia, canh_sat, cap_cuu, cuu_hoa, canh_sat_du_lich, ghi_chu, ngay_kiem_tra, nguon_url FROM so_khan_cap",
+                r => new SoKhanCap(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), Str(r, 4), Str(r, 5), r.GetString(6), r.GetString(7))),
+            HoTros = Optional("co_so_ho_tro", "SELECT ho_tro_id, loai, diem_den_id, quoc_gia, nuoc_dai_dien, ten, ten_ban_dia, dia_chi, dien_thoai, website, vi_do, kinh_do, " +
+                "khoang_cach_km, ngay_kiem_tra, nguon_id, nguon_url FROM co_so_ho_tro ORDER BY ho_tro_id",
+                r => new HoTro(r.GetInt32(0), r.GetString(1), r.IsDBNull(2) ? null : r.GetInt32(2), r.GetString(3), Str(r, 4), r.GetString(5), Str(r, 6), Str(r, 7), Str(r, 8), Str(r, 9),
+                    Num(r, 10), Num(r, 11), Num(r, 12), r.GetString(13), r.GetInt32(14), r.GetString(15))),
             ToaDo = Optional("toa_do_diem_den", "SELECT diem_den_id, vi_do, kinh_do FROM toa_do_diem_den",
                 r => (Id: r.GetInt32(0), Lat: r.GetDouble(1), Lon: r.GetDouble(2))).ToDictionary(x => x.Id, x => (x.Lat, x.Lon)),
         };

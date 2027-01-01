@@ -30,6 +30,13 @@ public record VungKhiHau(string Ten, string KhiHau, string ThoiDiem);
 public record CoSo(int Id, int DiemDenId, string Loai, string Ten, string? KhuVuc, string? DiaChi, string? ChiDuong,
     string? DienThoai, string? GioMoCua, string? Gia, string? Website, string? MoTa, string? NgayCapNhat, string NguonUrl, int NguonId = 3);
 
+/// <summary>Số gọi khẩn cấp của một quốc gia.</summary>
+public record SoKhanCap(string QuocGia, string CanhSat, string CapCuu, string CuuHoa, string? CanhSatDuLich, string? GhiChu, string NgayKiemTra, string NguonUrl);
+
+/// <summary>Bệnh viện, công an, đại sứ quán, lãnh sự quán. NuocDaiDien chỉ có ở cơ quan đại diện. KhoangCach: km đường chim bay tới điểm đến.</summary>
+public record HoTro(int Id, string Loai, int? DiemDenId, string QuocGia, string? NuocDaiDien, string Ten, string? TenBanDia, string? DiaChi, string? DienThoai,
+    string? Website, double? ViDo, double? KinhDo, double? KhoangCach, string NgayKiemTra, int NguonId, string NguonUrl);
+
 public record TravelSnapshot(
     IReadOnlyList<DiemDen> DiemDens, IReadOnlyList<DiaDiem> DiaDiems, IReadOnlyList<MonAn> MonAns,
     IReadOnlyList<LuuTru> LuuTrus, IReadOnlyList<ThangDuLich> Thangs, IReadOnlyList<TenGoiKhac> TenGois,
@@ -37,6 +44,8 @@ public record TravelSnapshot(
 {
     public IReadOnlyList<TinhThanh> TinhThanhs { get; init; } = [];
     public IReadOnlyList<VungKhiHau> VungKhiHaus { get; init; } = [];
+    public IReadOnlyList<SoKhanCap> SoKhanCaps { get; init; } = [];
+    public IReadOnlyList<HoTro> HoTros { get; init; } = [];
     /// <summary>Tọa độ gần đúng của điểm đến trong nước (mã điểm đến → vĩ độ, kinh độ).</summary>
     public IReadOnlyDictionary<int, (double Lat, double Lon)> ToaDo { get; init; } = new Dictionary<int, (double, double)>();
 }

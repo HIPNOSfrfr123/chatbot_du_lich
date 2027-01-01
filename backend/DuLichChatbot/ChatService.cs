@@ -116,6 +116,7 @@ public sealed class ChatService
             var previousUser = state.History.Where(m => m.Role == "user").Select(m => m.Content).Reverse().Take(6).ToList();
             var snapshot = _repo.GetSnapshot();
             var context = TravelRetriever.Build(snapshot, text, previousUser, now, out var usedIds);
+            var suCo = Mode == AnswerMode.Full ? KhanCap.Doc(snapshot, text, previousUser, now) : null;
             var messages = new List<LlmMessage>(state.History.Count + 2)
             {
                 new("system", Mode == AnswerMode.Plain ? PlainPrompt : LoadPrompt() + "\n\n# DỮ LIỆU DU LỊCH\n" + (Mode == AnswerMode.Rag ? TravelRetriever.Bm25Only(snapshot, text) : context))
@@ -141,7 +142,8 @@ public sealed class ChatService
                 // Kiểm tra số liệu: giá, giờ, điện thoại phải có trong dữ liệu đã truy xuất và đúng địa điểm
                 var items = FactCheck.Items(snapshot, context, usedIds);
                 List<string> Problems(string t) => Mode != AnswerMode.Full ? [] :
-                    FactCheck.Find(t.Replace(NoInfoMarker, ""), context, items).Select(p => p.Message).Distinct().ToList();
+                    FactCheck.Find(t.Replace(NoInfoMarker, ""), context, items).Select(p => p.Message)
+                        .Concat(suCo is null ? [] : KhanCap.SoLa(t, context)).Distinct().ToList();
                 var problems = Problems(raw);
                 if (problems.Count > 0)
                 {
@@ -166,7 +168,8 @@ public sealed class ChatService
                         var kept = FactCheck.Strip(raw.Replace(NoInfoMarker, ""), context, items);
                         _log.LogWarning("Kiểm tra số liệu: lần viết lại vẫn sai ({Problems}), {Action}",
                             string.Join(", ", stillWrong), kept is null ? "chặn câu trả lời" : "bỏ riêng phần sai");
-                        raw = kept is null ? GuardReply + " " + NoInfoMarker : kept + "\n\n" + StrippedNote;
+                        if (suCo is { ChiHoTro: true }) raw = KhanCap.TraLoiSan(snapshot, suCo);   // số khẩn cấp sai thì dùng câu soạn sẵn
+                        else raw = kept is null ? GuardReply + " " + NoInfoMarker : kept + "\n\n" + StrippedNote;
                     }
                 }
 
@@ -182,14 +185,29 @@ public sealed class ChatService
                         answered = false;
                     if (!answered && FactCheck.SaysNoData(reply)) reply = FactCheck.OnlyKnownSuggestions(reply, text, snapshot, now.Month);
                 }
+                if (suCo is { ChiHoTro: true })
+                {
+                    (reply, sources) = KhanCap.GhiNguon(KhanCap.BoSung(reply, snapshot, suCo), snapshot, suCo);
+                    answered = true;
+                }
                 // Ghi nguồn Wikivoyage do code thêm (chỉ khi câu trả lời thật sự nói về điểm đến đó)
-                (reply, sources) = Mode != AnswerMode.Full ? (reply, []) : answered ? SourceAttribution.ApplyWithLinks(reply, snapshot, context, usedIds)
-                                            : SourceAttribution.ApplyWithLinks(reply, snapshot with { DiemDens = [], DiaDiems = [] }, context);
-                if (Mode == AnswerMode.Full && answered && TravelRetriever.Detect(snapshot, text, previousUser, now) is var hoi
-                    && (hoi.Destinations.Count > 0 || hoi.CountriesFound.Count > 0 || hoi.Months.Count > 0 || hoi.Tags.Count > 0
-                        || hoi.Region is not null || hoi.Near is not null)
-                    && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
-                    reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
+                else
+                {
+                    (reply, sources) = Mode != AnswerMode.Full ? (reply, []) : answered ? SourceAttribution.ApplyWithLinks(reply, snapshot, context, usedIds)
+                                                : SourceAttribution.ApplyWithLinks(reply, snapshot with { DiemDens = [], DiaDiems = [] }, context);
+                    if (Mode == AnswerMode.Full && answered && TravelRetriever.Detect(snapshot, text, previousUser, now) is var hoi
+                        && (hoi.Destinations.Count > 0 || hoi.CountriesFound.Count > 0 || hoi.Months.Count > 0 || hoi.Tags.Count > 0
+                            || hoi.Region is not null || hoi.Near is not null)
+                        && SourceAttribution.TuBienSoan(reply, snapshot, usedIds) is { } nguon)
+                        reply += (sources.Count > 0 ? "\n" : "\n\n") + nguon;
+                    if (suCo is not null)
+                    {
+                        // Trả lời chuyện du lịch nhưng có nhắc nơi khám: thêm bản đồ của nơi đó
+                        var (coNguon, them) = KhanCap.GhiNguon(reply, snapshot, suCo);
+                        reply = coNguon;
+                        sources = sources.Concat(them).ToList();
+                    }
+                }
                 _log.LogInformation("Phiên {Db}: LLM mất {Ms} ms, token vào={In}, ra={Out}, viết lại={Retry}, answered={Answered}",
                     state.DbId, timer.ElapsedMilliseconds, promptTokens, completionTokens, guardRetry, answered);
             }
@@ -199,6 +217,12 @@ public sealed class ChatService
                 reply = ex.StatusCode == 429 ? QuotaReply : FallbackReply;
                 answered = false;
                 llmOk = false;
+                if (suCo is { ChiHoTro: true })
+                {
+                    // Khách đang gặp nạn: không để trống tay vì lỗi mạng hay hết lượt gọi
+                    (reply, sources) = KhanCap.GhiNguon(KhanCap.TraLoiSan(snapshot, suCo), snapshot, suCo);
+                    answered = llmOk = true;
+                }
             }
 
             var cost = promptTokens * _settings.PriceInputPer1M / 1_000_000m +

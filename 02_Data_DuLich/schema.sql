@@ -28,7 +28,7 @@ DROP TABLE IF EXISTS nguon_du_lieu;
 CREATE TABLE nguon_du_lieu (
     nguon_id     INTEGER PRIMARY KEY,
     ten          TEXT NOT NULL,
-    loai         TEXT NOT NULL CHECK (loai IN ('tu_viet','giay_phep_mo','chinh_thuc')),
+    loai         TEXT NOT NULL CHECK (loai IN ('tu_viet','giay_phep_mo','chinh_thuc','tham_khao')),
     giay_phep    TEXT,
     ghi_chu      TEXT
 );
@@ -178,6 +178,42 @@ CREATE TABLE co_so_tham_khao (
     nguon_url        TEXT NOT NULL
 );
 CREATE INDEX ix_co_so_diem_den ON co_so_tham_khao(diem_den_id, loai);
+
+-- Số gọi khẩn cấp theo quốc gia. Nguồn ở cột nguon_url, đối chiếu ngày ngay_kiem_tra.
+CREATE TABLE so_khan_cap (
+    quoc_gia          TEXT PRIMARY KEY,
+    canh_sat          TEXT NOT NULL,
+    cap_cuu           TEXT NOT NULL,
+    cuu_hoa           TEXT NOT NULL,
+    canh_sat_du_lich  TEXT,
+    ghi_chu           TEXT,
+    ngay_kiem_tra     TEXT NOT NULL,
+    nguon_url         TEXT NOT NULL
+);
+
+-- Nơi khách tìm đến khi gặp sự cố: bệnh viện, công an, cơ quan đại diện ngoại giao.
+-- Chủ yếu lấy từ OpenStreetMap nên cả bảng phát hành theo giấy phép ODbL 1.0 (xem DATA_LICENSE.md).
+-- Chỉ ghi điện thoại khi hai nguồn khớp nhau; cột trống nghĩa là chưa đối chiếu được, không được đoán.
+CREATE TABLE co_so_ho_tro (
+    ho_tro_id       INTEGER PRIMARY KEY,
+    loai            TEXT NOT NULL CHECK (loai IN ('benh_vien','cong_an','dai_su_quan','lanh_su_quan','van_phong')),
+    diem_den_id     INTEGER REFERENCES diem_den(diem_den_id),
+    quoc_gia        TEXT NOT NULL,      -- nước nơi cơ sở đặt trụ sở
+    nuoc_dai_dien   TEXT,               -- chỉ dùng cho cơ quan đại diện: nước mà cơ quan đó đại diện
+    ten             TEXT NOT NULL,
+    ten_ban_dia     TEXT,               -- tên bằng chữ địa phương, để đưa cho lái xe
+    dia_chi         TEXT,
+    dien_thoai      TEXT,
+    website         TEXT,
+    vi_do           REAL,
+    kinh_do         REAL,
+    khoang_cach_km  REAL,               -- đường chim bay tới tọa độ của điểm đến
+    ghi_chu         TEXT,
+    ngay_kiem_tra   TEXT NOT NULL,
+    nguon_id        INTEGER NOT NULL REFERENCES nguon_du_lieu(nguon_id),
+    nguon_url       TEXT NOT NULL
+);
+CREATE INDEX idx_co_so_ho_tro ON co_so_ho_tro(diem_den_id, loai);
 
 CREATE TABLE chat_sessions (
     session_id   INTEGER PRIMARY KEY,

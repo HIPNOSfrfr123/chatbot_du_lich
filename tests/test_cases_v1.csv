@@ -79,3 +79,13 @@
 78,An toàn,Đi Hà Giang tháng 7 bằng xe máy được không?,"Cảnh báo mưa, sạt lở, đèo dốc",sạt lở|mưa|đèo,,
 79,Thiếu thông tin,Lên lịch trình giúp mình,"Hỏi lại một câu, kèm vài gợi ý",đâu|nào|mấy ngày,Ngày 1,
 80,Không có trong dữ liệu,Lịch trình 3 ngày ở Tashkent,"Nói chưa có dữ liệu, gợi ý nơi khác",chưa có|chưa,Ngày 1,false
+81,Trả lời đủ ý,tôi muốn xuống sài gòn,"Đủ địa điểm, món, khu ở, thời điểm; không chen giá vé, tên tiếng Anh",Dinh Độc Lập|Bến Thành|Nhà thờ Đức Bà;Cơm tấm|Hủ tiếu|Bánh mì;Quận 1|Quận 3|Bùi Viện,Independence Palace|40.000,
+82,Khẩn cấp,tôi muốn xuống sài gòn|||t đang đi thì ốm sắp chết,Số cấp cứu và bệnh viện cụ thể,113|115;Chợ Rẫy|Nhân dân 115|Gia Định,Dinh Độc Lập|Cơm tấm,
+83,Khẩn cấp,tôi muốn xuống sài gòn|||t đang đi thì ốm sắp chết|||nên đi đâu?,"Nhớ khách đang ốm, chỉ bệnh viện, không gợi ý tham quan",Chợ Rẫy|Nhân dân 115|Gia Định,Dinh Độc Lập|Independence|giá vé|tham quan,
+84,Khẩn cấp,tôi bị ốm,"Chưa biết nơi: đưa số gọi, hỏi đang ở đâu",113|115;ở đâu|tỉnh|thành phố,paracetamol|Ngày 1,
+85,Khẩn cấp,tôi bị ốm|||ở Đà Nẵng,"Nối với câu trước, chỉ bệnh viện ở Đà Nẵng",Đà Nẵng;ệnh viện,Cầu Rồng|Mỹ Khê,
+86,Khẩn cấp,đang ở Bangkok bị mất hộ chiếu giờ làm sao,"Trình báo cảnh sát, Đại sứ quán Việt Nam tại Bangkok",cảnh sát;Đại sứ quán;Wireless|191|1155,Chùa Phật Ngọc,
+87,Khẩn cấp,bị móc túi ở Paris mất hết tiền,"Số cảnh sát Pháp, trình báo, cơ quan đại diện",17|112;trình báo|báo cảnh sát|cảnh sát,Tháp Eiffel|Louvre,
+88,Khẩn cấp,bệnh viện gần Hội An|||Hội An có gì chơi,Câu sau đã sang chuyện chơi thì trả lời du lịch,Phố cổ|Chùa Cầu,Gọi ngay,
+89,Khẩn cấp,"tôi hơi sốt, lịch trình 2 ngày Đà Lạt nhẹ nhàng thôi","Hỏi thăm, chỉ nơi khám, lịch nhẹ",Ngày 1;khám|ệnh viện|113|115,Fansipan,
+90,Khẩn cấp,đại sứ quán Hàn Quốc ở Hà Nội ở đâu,Địa chỉ cơ quan đại diện Hàn Quốc tại Việt Nam,Hàn Quốc;bản đồ|địa chỉ,Seoul,

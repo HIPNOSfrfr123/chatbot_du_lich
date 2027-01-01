@@ -1,0 +1,547 @@
+﻿ho_tro_id,loai,diem_den_id,quoc_gia,nuoc_dai_dien,ten,ten_ban_dia,dia_chi,dien_thoai,website,vi_do,kinh_do,khoang_cach_km,ghi_chu,ngay_kiem_tra,nguon_id,nguon_url
+1,benh_vien,1,Việt Nam,,Bệnh viện Bạch Mai,,78 Đường Giải Phóng,,https://bachmai.gov.vn,21.00181,105.8394,3.3,,2027-01-02,8,https://www.openstreetmap.org/way/218625367
+2,benh_vien,1,Việt Nam,,Bệnh viện Hữu nghị Việt Đức,,40 Phố Phủ Doãn,,https://benhvienvietduc.org/,21.02858,105.847,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/703386657
+3,benh_vien,1,Việt Nam,,Bệnh viện Đa khoa Xanh Pôn,,12 Phố Chu Văn An,,http://bvxanhpon.vn/,21.03123,105.83517,1.5,,2027-01-02,8,https://www.openstreetmap.org/way/1582917272
+4,benh_vien,1,Việt Nam,,Bệnh viện Nhi Trung ương,,18 Ngõ 879 La Thành,,https://benhviennhitrunguong.gov.vn/,21.02491,105.80837,4.4,,2027-01-02,8,https://www.openstreetmap.org/way/199148846
+5,benh_vien,2,Việt Nam,,Bệnh viện Đa khoa tỉnh Quảng Ninh,,,,,20.95374,107.08837,1.0,,2027-01-02,8,https://www.openstreetmap.org/way/674228524
+6,benh_vien,2,Việt Nam,,Bệnh viện Bãi Cháy,,,,https://www.benhvienbaichay.vn/,20.97601,107.01456,7.4,,2027-01-02,8,https://www.openstreetmap.org/relation/19047215
+7,benh_vien,2,Việt Nam,,Bệnh viện Đa khoa Vinmec Hạ Long,,,,,20.95202,107.0719,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/674173835
+8,benh_vien,3,Việt Nam,,Bệnh viện Đa khoa tỉnh Ninh Bình,,,,,20.24424,105.96548,0.8,,2027-01-02,8,https://www.openstreetmap.org/way/237122000
+9,benh_vien,4,Việt Nam,,Bệnh viện Đa khoa số 4 tỉnh Lào Cai,,,,,22.34774,103.85724,2.0,,2027-01-02,8,https://www.openstreetmap.org/way/1160468239
+10,benh_vien,5,Việt Nam,,Bệnh viện Đa khoa Hà Giang,,,,,22.82029,104.9848,0.5,,2027-01-02,8,https://www.openstreetmap.org/way/853226223
+11,benh_vien,6,Việt Nam,,Bệnh viện Đa khoa khu vực Mộc Châu,,,,,20.84841,104.61936,6.3,,2027-01-02,8,https://www.openstreetmap.org/way/1125854001
+12,benh_vien,6,Việt Nam,,Bệnh viện Đa khoa khu vực Vân Hồ - cơ sở Thảo Nguyên,,,,,20.83847,104.67503,1.4,,2027-01-02,8,https://www.openstreetmap.org/way/1204405289
+13,benh_vien,7,Việt Nam,,Bệnh viện Đa khoa khu vực Bố Trạch,,,,,17.58922,106.51937,25.4,,2027-01-02,8,https://www.openstreetmap.org/way/1226460501
+14,benh_vien,7,Việt Nam,,Bệnh viện Hữu nghị Việt Nam - Cuba Đồng Hới,,,,,17.47434,106.60072,36.4,,2027-01-02,8,https://www.openstreetmap.org/way/941166733
+15,benh_vien,8,Việt Nam,,Bệnh viện Trung ương Huế,,16 Lê Lợi,,,16.4615,107.5871,0.4,,2027-01-02,8,https://www.openstreetmap.org/relation/21912794
+16,benh_vien,9,Việt Nam,,Bệnh viện Đà Nẵng,,124 Đường Hải Phòng,,,16.07294,108.21546,1.6,,2027-01-02,8,https://www.openstreetmap.org/way/372433638
+17,benh_vien,9,Việt Nam,,Bệnh viện C Đà Nẵng,,122 Đường Hải Phòng,,,16.07315,108.21684,1.6,,2027-01-02,8,https://www.openstreetmap.org/way/372433951
+18,benh_vien,9,Việt Nam,,Bệnh viện Hoàn Mỹ Đà Nẵng,,291 Nguyễn Văn Linh,,https://hoanmy.com/danang/,16.0594,108.20988,0.1,,2027-01-02,8,https://www.openstreetmap.org/node/729405662
+19,benh_vien,10,Việt Nam,,Trung tâm Y tế khu vực Hội An,,4 Đường Trần Hưng Đạo,,,15.88058,108.33273,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/1226662837
+20,benh_vien,10,Việt Nam,,Bệnh viện Pacific (Pacific Hospital),,,,,15.88432,108.32804,0.5,,2027-01-02,8,https://www.openstreetmap.org/node/4732061922
+21,benh_vien,10,Việt Nam,,Bệnh viện Đa khoa khu vực Quảng Nam,,24 Đường Lê Hữu Trác,,,15.89096,108.24618,9.0,,2027-01-02,8,https://www.openstreetmap.org/way/1182415212
+22,benh_vien,11,Việt Nam,,Bệnh viện Đa khoa trung tâm tỉnh Gia Lai,,,,,13.76733,109.22526,1.5,,2027-01-02,8,https://www.openstreetmap.org/relation/15794335
+23,benh_vien,12,Việt Nam,,Bệnh viện Đa khoa Khánh Hòa,,,,,12.24853,109.19196,1.0,,2027-01-02,8,https://www.openstreetmap.org/way/1167738442
+24,benh_vien,12,Việt Nam,,Bệnh viện Quân y 87,,,,,12.23074,109.19488,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/951335139
+25,benh_vien,12,Việt Nam,,Bệnh viện Vinmec Nha Trang,,42A Trần Phú,,,12.21266,109.21079,3.8,,2027-01-02,8,https://www.openstreetmap.org/relation/20341892
+26,benh_vien,13,Việt Nam,,Bệnh viện Đa khoa tỉnh Lâm Đồng,,1 Phạm Ngọc Thạch,,https://bvdakhoalamdong.vn,11.94647,108.4309,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/473556887
+27,benh_vien,14,Việt Nam,,Bệnh viện Đa khoa Bình Thuận,,,,,10.94016,108.08925,20.9,,2027-01-02,8,https://www.openstreetmap.org/way/261718961
+28,benh_vien,14,Việt Nam,,Trung tâm Y tế khu vực Phan Thiết,,,,,10.93355,108.0958,20.1,,2027-01-02,8,https://www.openstreetmap.org/way/261718779
+29,benh_vien,15,Việt Nam,,Bệnh viện Đa khoa Vũng Tàu,,,,,10.39192,107.13036,7.2,,2027-01-02,8,https://www.openstreetmap.org/way/688626728
+30,benh_vien,15,Việt Nam,,Trung tâm y tế Vietsovpetro,,2 Pasteur,,,10.36027,107.0839,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/221019056
+31,benh_vien,15,Việt Nam,,Bệnh viện Đa khoa Bà Rịa,,686 Võ Văn Kiệt,,,10.50943,107.19699,21.9,,2027-01-02,8,https://www.openstreetmap.org/way/253641558
+32,benh_vien,16,Việt Nam,,Bệnh viện Chợ Rẫy,,201B Nguyễn Chí Thanh,,,10.75695,106.65973,5.1,,2027-01-02,8,https://www.openstreetmap.org/way/463034285
+33,benh_vien,16,Việt Nam,,Bệnh viện Nhân dân 115,,571 Sư Vạn Hạnh,,,10.77604,106.66649,3.7,,2027-01-02,8,https://www.openstreetmap.org/way/462903369
+34,benh_vien,16,Việt Nam,,Bệnh viện Nhân dân Gia Định,,Phan Đăng Lưu,,,10.80393,106.69411,2.7,,2027-01-02,8,https://www.openstreetmap.org/way/127299413
+35,benh_vien,16,Việt Nam,,Bệnh viện Nhân dân Gia Định - Cơ sở 2 (Sài Gòn),,125 Lê Lợi,,,10.77202,106.69949,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/187949834
+36,benh_vien,16,Việt Nam,,Bệnh viện Nhi đồng 2,,14 Lý Tự Trọng,,http://www.benhviennhi.org.vn,10.78143,106.70282,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/187895176
+37,benh_vien,17,Việt Nam,,Bệnh viện Đa khoa Trung ương Cần Thơ,,315 Nguyễn Văn Linh,,,10.02946,105.75579,2.7,,2027-01-02,8,https://www.openstreetmap.org/way/118916456
+38,benh_vien,17,Việt Nam,,Bệnh viện Đa khoa thành phố Cần Thơ,,4 Châu Văn Liêm,,,10.03059,105.78223,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/533736062
+39,benh_vien,18,Việt Nam,,Trung tâm Y tế Phú Quốc,,128 Đường 30 Tháng 4,,,10.21474,103.96815,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/1530858355
+40,benh_vien,18,Việt Nam,,Bệnh viện Vinmec Phú Quốc,,,,,10.33652,103.85671,17.2,,2027-01-02,8,https://www.openstreetmap.org/way/746371094
+41,benh_vien,18,Việt Nam,,Bệnh viện Sun Group (Sun Group International Hospital),,,,,10.0388,104.0067,20.8,,2027-01-02,8,https://www.openstreetmap.org/way/1467992598
+42,benh_vien,19,Việt Nam,,Trung tâm Y tế Quân - Dân y đặc khu Côn Đảo,,68 Huỳnh Thúc Kháng,,,8.69321,106.5997,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/1379253177
+43,benh_vien,20,Việt Nam,,Bệnh viện Đa khoa vùng Tây Nguyên,,,,,12.66411,108.05569,1.8,,2027-01-02,8,https://www.openstreetmap.org/way/318492576
+44,benh_vien,20,Việt Nam,,Bệnh viện Đa khoa Buôn Ma Thuột,,62 Nguyễn Đình Chiểu,,,12.69343,108.04767,2.7,,2027-01-02,8,https://www.openstreetmap.org/way/241804519
+45,benh_vien,31,Việt Nam,,Trung tâm Y tế Quân dân y đặc khu Lý Sơn,,,,,15.37396,109.11385,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/860754005
+46,benh_vien,32,Việt Nam,,Bệnh viện Hữu nghị Việt Tiệp,,,,,20.85271,106.67153,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/240457737
+47,benh_vien,32,Việt Nam,,Bệnh viện Đa khoa Quốc tế Hải Phòng,,,,,20.85334,106.6727,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/240457738
+48,benh_vien,33,Việt Nam,,Bệnh viện Nguyễn Đình Chiểu,,109 Đoàn Hoàng Minh,,,10.23852,106.36686,1.4,,2027-01-02,8,https://www.openstreetmap.org/way/1134515690
+49,benh_vien,34,Việt Nam,,Bệnh viện Đa khoa Tiền Giang,,,,,10.39319,106.31452,6.2,,2027-01-02,8,https://www.openstreetmap.org/way/1173253309
+50,benh_vien,35,Việt Nam,,Bệnh viện Đa khoa Vĩnh Long,,301 Đường Trần Phú,,,10.2318,105.98895,2.9,,2027-01-02,8,https://www.openstreetmap.org/way/209302274
+51,benh_vien,36,Việt Nam,,Trung tâm Y tế Hà Tiên,,65 Cách Mạng Tháng Tám,,,10.37282,104.49113,1.5,,2027-01-02,8,https://www.openstreetmap.org/way/1455761049
+52,benh_vien,37,Việt Nam,,Bệnh viện Đa khoa tỉnh Quảng Ngãi 2,,224 Bà Triệu,,,14.3561,107.99863,0.7,,2027-01-02,8,https://www.openstreetmap.org/way/637964707
+53,benh_vien,38,Việt Nam,,Trung tâm Y tế khu vực Tân Phú,,,,,11.27383,107.44082,16.3,,2027-01-02,8,https://www.openstreetmap.org/way/978048813
+54,benh_vien,38,Việt Nam,,Bệnh viện Đa khoa khu vực Định Quán,,,,,11.19869,107.36305,25.7,,2027-01-02,8,https://www.openstreetmap.org/way/977744318
+55,benh_vien,50,Việt Nam,,Bệnh viện Đa khoa Tây Ninh,,626 Đường 30 Tháng 4,,,11.32914,106.10621,2.2,,2027-01-02,8,https://www.openstreetmap.org/way/664557218
+56,benh_vien,51,Việt Nam,,Bệnh viện Đa khoa Cà Mau,,16 Hải Thượng Lãn Ông,,,9.17111,105.1608,1.5,,2027-01-02,8,https://www.openstreetmap.org/way/1058233120
+57,benh_vien,52,Việt Nam,,Bệnh viện Đa khoa Sóc Trăng,,,,,9.59395,105.98929,2.2,,2027-01-02,8,https://www.openstreetmap.org/way/668449655
+58,benh_vien,60,Việt Nam,,Bệnh viện Đa khoa tỉnh Cao Bằng,,,,,22.65277,106.27034,2.2,,2027-01-02,8,https://www.openstreetmap.org/way/1068173328
+59,benh_vien,61,Việt Nam,,Bệnh viện Đa khoa Châu Đốc,,917 Tôn Đức Thắng,,,10.68943,105.14837,3.3,,2027-01-02,8,https://www.openstreetmap.org/way/995546810
+60,benh_vien,61,Việt Nam,,Bệnh viện Nhật Tân,,,,,10.70355,105.12594,0.8,,2027-01-02,8,https://www.openstreetmap.org/way/170073126
+61,benh_vien,62,Việt Nam,,Trung tâm Y tế khu vực Mai Châu,,,,,20.65583,105.07908,0.5,,2027-01-02,8,https://www.openstreetmap.org/way/1220485460
+62,benh_vien,63,Việt Nam,,Bệnh viện Đa khoa Bá Thước,,,,,20.35098,105.22421,11.3,,2027-01-02,8,https://www.openstreetmap.org/way/1226052984
+63,benh_vien,64,Việt Nam,,Trung tâm Y tế khu vực Tam Đảo,,,,,21.40279,105.61144,7.0,,2027-01-02,8,https://www.openstreetmap.org/way/1092053875
+64,benh_vien,64,Việt Nam,,Bệnh viện Đa khoa Vĩnh Phúc,,,,,21.31864,105.59995,16.3,,2027-01-02,8,https://www.openstreetmap.org/way/368133383
+65,benh_vien,65,Việt Nam,,Bệnh viện Đa khoa tỉnh Điện Biên,,,,,21.39247,103.0322,1.3,,2027-01-02,8,https://www.openstreetmap.org/way/1204399183
+66,benh_vien,66,Việt Nam,,Bệnh viện đa khoa tỉnh Ninh Thuận,,,,,11.58081,109.00421,2.0,,2027-01-02,8,https://www.openstreetmap.org/way/1135093836
+67,benh_vien,67,Việt Nam,,Bệnh viện Đa khoa khu vực Vân Đồn (cơ sở 2),,,,,20.97283,107.77006,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/908006194
+68,benh_vien,68,Việt Nam,,Bệnh viện Đa khoa Sầm Sơn,,,,,19.74263,105.89961,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/1008018210
+69,benh_vien,201,Việt Nam,,Trung tâm Y tế Cát Hải,,,,,20.7352,107.04276,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/1416093122
+70,benh_vien,202,Việt Nam,,Bệnh viện Lăng Cô (Lang Co Hospital),,,,,16.23679,108.07866,0.8,,2027-01-02,8,https://www.openstreetmap.org/node/1433192072
+71,benh_vien,203,Việt Nam,,Bệnh viện Đa khoa Phú Yên,,,,,13.10927,109.29931,2.1,,2027-01-02,8,https://www.openstreetmap.org/way/979982039
+72,benh_vien,204,Việt Nam,,Bệnh viện Đa khoa Kiên Giang,,13 Đường Nam Kỳ Khởi Nghĩa,,,9.97264,105.09856,4.6,,2027-01-02,8,https://www.openstreetmap.org/relation/16003545
+73,benh_vien,206,Việt Nam,,Bệnh viện Đa khoa khu vực Măng Đen,,Quốc lộ 24,,,14.59724,108.29388,1.5,,2027-01-02,8,https://www.openstreetmap.org/way/571535898
+74,benh_vien,207,Việt Nam,,Bệnh viện Đa khoa tỉnh Phú Thọ,,,,,21.32487,105.39344,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/563361133
+75,benh_vien,208,Việt Nam,,Bệnh viện Trung ương Thái Nguyên,,479 Đường Lương Ngọc Quyến,,,21.58801,105.83108,2.0,,2027-01-02,8,https://www.openstreetmap.org/way/835208474
+76,benh_vien,209,Việt Nam,,Trung tâm Y tế huyện Ba Bể,,,,,22.45354,105.73983,13.2,,2027-01-02,8,https://www.openstreetmap.org/way/1219282260
+77,benh_vien,210,Việt Nam,,Bệnh viện Đa khoa tỉnh Tuyên Quang,,,,,21.82689,105.20282,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/1219178677
+78,benh_vien,211,Việt Nam,,Bệnh viện Đa khoa tỉnh Lạng Sơn,,,,,21.88064,106.75863,3.4,,2027-01-02,8,https://www.openstreetmap.org/way/1219667635
+79,benh_vien,212,Việt Nam,,Bệnh viện Đa khoa Bắc Ninh số 1,,Đường Lê Lợi,,,21.27475,106.19759,0.6,,2027-01-02,8,https://www.openstreetmap.org/way/955565413
+80,benh_vien,213,Việt Nam,,Bệnh viện Đa khoa Bắc Ninh số 2,,Đường Nguyễn Quyền,,,21.1668,106.0664,1.5,,2027-01-02,8,https://www.openstreetmap.org/way/979490304
+81,benh_vien,214,Việt Nam,,Bệnh viện Đa khoa Hải Dương,,,,,20.93476,106.3081,2.3,,2027-01-02,8,https://www.openstreetmap.org/way/368449604
+82,benh_vien,215,Việt Nam,,Bệnh viện Đa khoa tỉnh Hưng Yên,,,,,20.66622,106.06003,2.1,,2027-01-02,8,https://www.openstreetmap.org/way/974940956
+83,benh_vien,216,Việt Nam,,Bệnh viện Đa khoa Thái Bình,,530 Phố Lý Bôn,,,20.44082,106.3376,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/638490739
+84,benh_vien,217,Việt Nam,,Bệnh viện Đa khoa Nam Định,,,,,20.44747,106.19334,3.1,,2027-01-02,8,https://www.openstreetmap.org/way/744557492
+85,benh_vien,218,Việt Nam,,Bệnh viện Đa khoa Hà Nam,,,,,20.54076,105.91641,0.4,,2027-01-02,8,https://www.openstreetmap.org/way/987087518
+86,benh_vien,218,Việt Nam,,Bệnh viện Bạch Mai - Cơ sở Ninh Bình,,,,https://bachmai.gov.vn/,20.53573,105.95641,3.8,,2027-01-02,8,https://www.openstreetmap.org/way/993011946
+87,benh_vien,219,Việt Nam,,Bệnh viện Đa khoa số 3 tỉnh Lào Cai,,Đường Hoàng Liên Sơn,,https://www.benhviendakhoaso3tinhlaocai.vn/,21.61372,104.50608,1.7,,2027-01-02,8,https://www.openstreetmap.org/way/1204792344
+88,benh_vien,220,Việt Nam,,Bệnh viện Đa khoa tỉnh Lai Châu,,,,,22.38042,103.48284,3.2,,2027-01-02,8,https://www.openstreetmap.org/way/705956797
+89,benh_vien,221,Việt Nam,,Bệnh viện Đa khoa tỉnh Thanh Hóa,,,,,19.77591,105.77174,3.9,,2027-01-02,8,https://www.openstreetmap.org/way/978896440
+90,benh_vien,222,Việt Nam,,Bệnh viện Hữu nghị Đa khoa tỉnh Nghệ An,,Đại lộ Lê Nin,,,18.7079,105.67775,3.1,,2027-01-02,8,https://www.openstreetmap.org/way/973902895
+91,benh_vien,223,Việt Nam,,Bệnh viện Đa khoa tỉnh Hà Tĩnh,,75 Hải Thượng Lãn Ông,,,18.34465,105.89527,1.6,,2027-01-02,8,https://www.openstreetmap.org/way/367547098
+92,benh_vien,224,Việt Nam,,Bệnh viện Đa khoa tỉnh Quảng Trị,,226 Hùng Vương,,,16.79075,107.10988,3.4,,2027-01-02,8,https://www.openstreetmap.org/way/1182412500
+93,benh_vien,225,Việt Nam,,Bệnh viện Đa khoa tỉnh Quảng Ngãi,,,,,15.11512,108.79051,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/842025778
+94,benh_vien,226,Việt Nam,,Bệnh viện Đa khoa Gia Lai,,,,,13.98233,108.02772,3.0,,2027-01-02,8,https://www.openstreetmap.org/way/1167738452
+95,benh_vien,227,Việt Nam,,Bệnh viện Đa khoa Đắk Nông,,,,,11.98619,107.7005,1.9,,2027-01-02,8,https://www.openstreetmap.org/way/653946676
+96,benh_vien,228,Việt Nam,,Bệnh viện Đa khoa Bình Phước,,,,,11.52578,106.86389,3.3,,2027-01-02,8,https://www.openstreetmap.org/way/656882611
+97,benh_vien,229,Việt Nam,,Bệnh viện Đa khoa Đồng Nai,,1 Đường Đồng Khởi,,https://benhviendakhoadongnai.com/,10.95224,106.86752,5.2,,2027-01-02,8,https://www.openstreetmap.org/way/582916859
+98,benh_vien,230,Việt Nam,,Bệnh viện Đa khoa Bình Dương,,5 Phạm Ngọc Thạch,,,10.99752,106.65519,2.0,,2027-01-02,8,https://www.openstreetmap.org/way/494806820
+99,benh_vien,231,Việt Nam,,Bệnh viện Đa khoa Long An,,211 Nguyễn Thông,,https://bvdkla.longan.gov.vn/,10.5326,106.42632,2.0,,2027-01-02,8,https://www.openstreetmap.org/way/513005944
+100,benh_vien,232,Việt Nam,,Bệnh viện Đa khoa Đồng Tháp,,,,,10.47161,105.62759,1.9,,2027-01-02,8,https://www.openstreetmap.org/way/169958168
+101,benh_vien,233,Việt Nam,,Bệnh viện Đa khoa tỉnh Trà Vinh,,,,,9.93267,106.32318,2.0,,2027-01-02,8,https://www.openstreetmap.org/way/1091537222
+102,benh_vien,234,Việt Nam,,Bệnh viện Đa khoa Hậu Giang,,,,,9.77055,105.4509,2.3,,2027-01-02,8,https://www.openstreetmap.org/way/1455374278
+103,benh_vien,235,Việt Nam,,Bệnh viện Đa khoa Bạc Liêu,,6 Nguyễn Huệ,,,9.28336,105.7196,0.7,,2027-01-02,8,https://www.openstreetmap.org/way/225533917
+104,benh_vien,205,Việt Nam,,Bệnh viện Đa khoa Kiên Giang,,13 Đường Nam Kỳ Khởi Nghĩa,,,9.97264,105.09856,87.8,,2027-01-02,8,https://www.openstreetmap.org/relation/16003545
+105,benh_vien,21,Thái Lan,,Bumrungrad Hospital,โรงพยาบาลบำรุงราษฎร์,,,https://www.bumrungrad.com/,13.74633,100.55263,0.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q3246596
+106,benh_vien,21,Thái Lan,,King Chulalongkorn Memorial Hospital,โรงพยาบาลจุฬาลงกรณ์,,,http://www.chulalongkornhospital.go.th/,13.73139,100.53556,2.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q1588587
+107,benh_vien,21,Thái Lan,,Bangkok Hospital,โรงพยาบาลกรุงเทพ,,,http://www.bkkchristianhosp.th.com,13.745,100.585,3.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q4855213
+108,benh_vien,22,Thái Lan,,Maharaj Nakorn Chiang Mai Hospital,โรงพยาบาลมหาราชนครเชียงใหม่,,,http://suandok.med.cmu.ac.th/,18.78949,98.97422,1.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q13026862
+109,benh_vien,22,Thái Lan,,Chang Puak Hospital,โรงพยาบาลช้างเผือก,Chang Phuak Soi 3,,,18.79912,98.98693,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/103540040
+110,benh_vien,23,Campuchia,,Siem Reap Referral Hospital,មន្ទីរពេទ្យ​បង្អែក​ខេត្តសៀមរាប,Little Pub Street,,,13.35623,103.85565,0.8,,2027-01-02,8,https://www.openstreetmap.org/way/190538954
+111,benh_vien,23,Campuchia,,Royal Angkor International Hospital,,National Highway 6,,http://www.royalangkorhospital.com/,13.3818,103.8285,4.0,,2027-01-02,8,https://www.openstreetmap.org/way/432206240
+112,benh_vien,23,Campuchia,,Angkor Hospital for Children,,,,http://angkorhospital.org/,13.35808,103.85619,0.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q540055
+113,benh_vien,24,Singapore,,Singapore General Hospital,,,,https://www.sgh.com.sg/Pages/default.aspx,1.27867,103.83436,4.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q7522983
+114,benh_vien,24,Singapore,,Tan Tock Seng Hospital,,,,https://www.ttsh.com.sg/,1.32161,103.84594,5.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q7682145
+115,benh_vien,24,Singapore,,Mount Elizabeth Hospital,,,,http://mountelizabeth.com.sg/en/Default.aspx,1.3045,103.83508,3.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q1320916
+116,benh_vien,25,Malaysia,,Kuala Lumpur Hospital,,,,http://www.hkl.gov.my,3.17144,101.702,2.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q7350107
+117,benh_vien,25,Malaysia,,Prince Court Medical Centre,,,,https://princecourt.com/,3.14861,101.72194,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q104247474
+118,benh_vien,26,Indonesia,,Ubud Clinic,,Jalan Raya Ubud,,,-8.50471,115.25541,0.8,,2027-01-02,8,https://www.openstreetmap.org/node/4531824791
+119,benh_vien,26,Indonesia,,Bali Medical Center (BIMC),,100X Jalan Bypass Ngurah Rai,,https://www.bimcbali.com/,-8.72151,115.18443,25.3,,2027-01-02,8,https://www.openstreetmap.org/way/416084292
+120,benh_vien,26,Indonesia,,Sanglah Hospital (tên mới: RSUP Prof. Ngoerah),Rumah Sakit Sanglah,,,https://profngoerahhospitalbali.com/,-8.67584,115.21275,19.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q19731704
+121,benh_vien,27,Hàn Quốc,,Seoul National University Hospital,서울대학교병원,,,http://www.snuh.org/,37.5796,126.999,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q4403855
+122,benh_vien,27,Hàn Quốc,,Severance Hospital,세브란스병원,,,https://sev.iseverance.com/,37.5624,126.941,4.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q625321
+123,benh_vien,28,Nhật Bản,,St. Luke's International Hospital,聖路加国際病院,,,http://www.luke.or.jp/eng/index.html,35.66722,139.77722,6.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q7589810
+124,benh_vien,28,Nhật Bản,,Japanese Red Cross Medical Center,日本赤十字社医療センター,,,https://www.med.jrc.or.jp/,35.65449,139.71797,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q11509183
+125,benh_vien,29,Nhật Bản,,Kyoto University Hospital,京都大学医学部附属病院,,,http://www.kuhp.kyoto-u.ac.jp/english/,35.01972,135.77778,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q11374911
+126,benh_vien,29,Nhật Bản,,Japanese Red Cross Society Kyoto Daini Hospital,京都第二赤十字病院,,,https://www.kyoto2.jrc.or.jp/,35.01903,135.75611,1.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q11375657
+127,benh_vien,30,Đài Loan (Trung Quốc),,National Taiwan University Hospital,國立臺灣大學醫學院附設醫院,,,http://www.ntuh.gov.tw/,25.04272,121.51755,8.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q1418766
+128,benh_vien,30,Đài Loan (Trung Quốc),,Mackay Memorial Hospital,台灣基督長老教會馬偕醫療財團法人馬偕紀念醫院,,,https://www.mmh.org.tw/,25.05874,121.52237,6.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q6724292
+129,benh_vien,39,Lào,,Louangphabang Provincial Hospital,ໂຮງໝໍແຂວງ ຫຼວງພະບາງ,,,,19.8648,102.11938,3.2,,2027-01-02,8,https://www.openstreetmap.org/node/12496027282
+130,benh_vien,39,Lào,,Lao Friends Hospital for Children (LFHC),ໂຮງໜໍເພື່ອນລາວສຳຫັູບເດັກບ້ອຍ,,,https://www.fwab.org/about-the-hospital,19.86362,102.11904,3.4,,2027-01-02,8,https://www.openstreetmap.org/way/571496537
+131,benh_vien,40,Campuchia,,Calmette Hospital,មន្ទីរពេទ្យកាល់ម៉ែត,,,http://www.camnet.com.kh/,11.58132,104.91582,1.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q5023043
+132,benh_vien,40,Campuchia,,Khmer-Soviet Friendship Hospital,មន្ទីរពេទ្យមិត្តភាពខ្មែរ-សូវៀត,,,http://khmersoviethospital.org.kh/,11.54484,104.90402,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q16893316
+133,benh_vien,41,Hàn Quốc,,Pusan National University Hospital,부산대학교병원,,,https://www.pnuh.or.kr/,35.10054,129.01907,10.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q12598795
+134,benh_vien,41,Hàn Quốc,,Inje University Haeundae Paik Hospital,인제대학교 해운대백병원,,,http://haeundae.paik.ac.kr/eng/main/main.asp,35.17139,129.05806,1.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q30253968
+135,benh_vien,42,Pháp,,Pitié-Salpêtrière Hospital,hôpital de la Salpêtrière,,,https://pitiesalpetriere.aphp.fr/,48.837,2.365,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q939883
+136,benh_vien,42,Pháp,,Hôtel-Dieu de Paris,hôtel-Dieu de Paris,,,https://hoteldieu.aphp.fr/,48.85464,2.34881,0.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q1294736
+137,benh_vien,43,Thái Lan,,Krabi Hospital,โรงพยาบาลกระบี่,325 Uttarakit Road,,https://www.krabihospital.go.th,8.07586,98.91521,2.0,,2027-01-02,8,https://www.openstreetmap.org/node/10127760493
+138,benh_vien,43,Thái Lan,,Krabi Nakharin International Hospital,โรงพยาบาลกระบี่นครินทร์ อินเตอร์เนชั่นเเนล,,,,8.07937,98.9064,2.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q51331360
+139,benh_vien,44,Thái Lan,,Ko Lanta Hospital,โรงพยาบาลเกาะลันตา,Nature Trail,,,7.51984,99.09686,10.4,,2027-01-02,8,https://www.openstreetmap.org/node/7856632160
+140,benh_vien,45,Ma Cao (Trung Quốc),,Hospital Conde S. Januário,仁伯爵綜合醫院,,,https://www.ssm.gov.mo/Portal/portal.aspx?lang=pt,22.19417,113.54672,1.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q4570055
+141,benh_vien,45,Ma Cao (Trung Quốc),,Hospital Kiang Wu,鏡湖醫院,,,http://www.kwh.org.mo/,22.19861,113.54242,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q5908476
+142,benh_vien,46,Lào,,Vangviang Community Hospital,ໂຮງໝໍຊຸມຊົນ ວັງວຽງ,,,,18.92323,102.44676,0.5,,2027-01-02,8,https://www.openstreetmap.org/way/240338442
+143,benh_vien,47,Malaysia,,Penang General Hospital,,,,http://jknpenang.moh.gov.my/hpp/,5.41875,100.31083,6.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q20449935
+144,benh_vien,47,Malaysia,,Penang Adventist Hospital,,,,http://www.pah.com.my/,5.4323,100.305,7.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q3145255
+145,benh_vien,48,Lào,,Xiangkhouang Provincial Hospital,ໂຮງໝໍແຂວງ ຊຽງຂວາງ,,,,19.44681,103.20335,5.6,,2027-01-02,8,https://www.openstreetmap.org/way/253574298
+146,benh_vien,49,Lào,,Ngoy Community Hospital,ໂຮງໝໍຊຸມຊົນ ງອຍ,,,,20.57571,102.6044,0.8,,2027-01-02,8,https://www.openstreetmap.org/node/4213578590
+147,benh_vien,53,Thái Lan,,Bangkok Hospital Pattaya,โรงพยาบาลกรุงเทพพัทยา,301 Sukhumvit Road,,https://www.bangkokhospital.com/en/pattaya,12.95378,100.90545,1.4,,2027-01-02,8,https://www.openstreetmap.org/way/226823896
+148,benh_vien,53,Thái Lan,,Pattaya City Hospital,โรงพยาบาลเมืองพัทยา,Soi Kasem Suwan 13,,,12.92731,100.88467,2.6,,2027-01-02,8,https://www.openstreetmap.org/way/1211753054
+149,benh_vien,54,Thái Lan,,Phahon Phon Phayuhasena Hospital,โรงพยาบาล พหลพลพยุหเสนา,ถนนแสงชูโต,,https://phahol.moph.go.th,14.00575,99.54653,2.3,,2027-01-02,8,https://www.openstreetmap.org/node/1039996475
+150,benh_vien,54,Thái Lan,,Kanchanaburi Memorial Hospital,โรงพยาบาลกาญจนบุรีเมมโมเรียล,,,,14.05635,99.49801,5.4,,2027-01-02,8,https://www.openstreetmap.org/node/1034233555
+151,benh_vien,55,Campuchia,,Battambang Provincial Hospital,,,,,13.10859,103.2018,0.7,,2027-01-02,8,https://www.openstreetmap.org/way/318915138
+152,benh_vien,55,Campuchia,,World Mate Emergency Hospital,សង្រ្គោះបន្ទាន់នៅមន្ទីរពេទ្យមិត្តរួមពិភពលោក,,,http://www.wmeh.org,13.09913,103.20846,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q63240932
+153,benh_vien,56,Malaysia,,Langkawi Hospital,Hospital Langkawi,Jalan Padang Matsirat,,,6.32518,99.79689,7.7,,2027-01-02,8,https://www.openstreetmap.org/relation/10506037
+154,benh_vien,56,Malaysia,,Langkawi Medical Centre,,Jalan Ayer Hangat,,,6.33312,99.86112,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/1910989158
+155,benh_vien,57,Malaysia,,Hospital Sultanah Hajjah Kalsom,,Persiaran Dayang Indah,,,4.46696,101.39147,9.0,,2027-01-02,8,https://www.openstreetmap.org/relation/19332704
+156,benh_vien,58,Indonesia,,Dr. Sardjito General Hospital,Rumah Sakit Umum Pusat Dr Sardjito,,,http://www.sardjitohospital.co.id/,-7.76858,110.37342,4.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q12509118
+157,benh_vien,58,Indonesia,,Panti Rapih Hospital,Rumah Sakit Panti Rapih,,,http://www.pantirapih.or.id/,-7.7768,110.37705,3.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q7131849
+158,benh_vien,59,Hàn Quốc,,Keimyung University Kyungju Dongsan Hospital,계명대학교 경주동산병원,,,,35.84561,129.20945,0.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q110724070
+159,benh_vien,69,Hồng Kông (Trung Quốc),,Queen Elizabeth Hospital,伊利沙伯醫院,,,http://www3.ha.org.hk/qeh/,22.30934,114.17625,3.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q7270340
+160,benh_vien,69,Hồng Kông (Trung Quốc),,Ruttonjee Hospital,律敦治醫院,,,http://www.ha.org.hk/visitor/ha_hosp_details.asp?Content_ID=100144&Lang=ENG,22.276,114.175,1.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q7383551
+161,benh_vien,69,Hồng Kông (Trung Quốc),,Queen Mary Hospital,瑪麗醫院,,,https://www.ha.org.hk/qmh/,22.2701,114.131,3.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q7270465
+162,benh_vien,70,Thái Lan,,Vachira Phuket Hospital,โรงพยาบาลศูนย์วชิระภูเก็ต,,,https://www.vachiraphuket.go.th/,7.89694,98.38414,9.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q50037119
+163,benh_vien,70,Thái Lan,,Patong Hospital,,,,http://www.patonghospital.go.th/main/,7.895,98.3011,0.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q81097360
+164,benh_vien,71,Nhật Bản,,Osaka City General Hospital,大阪市立総合医療センター,,,http://www.osakacity-hp.or.jp/ocgh/en,34.7075,135.52375,2.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q11440681
+165,benh_vien,71,Nhật Bản,,"Kitano Hospital, The Tazuke Kofukai Medical Research Institute",北野病院,,,http://www.kitano-hp.or.jp/en,34.70534,135.50669,1.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q11404306
+166,benh_vien,72,Hàn Quốc,,Jeju National University Hospital,제주대학교병원,,,http://www.jejunuh.co.kr,33.46707,126.54471,5.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q12616442
+167,benh_vien,72,Hàn Quốc,,Cheju Halla General Hospital,제주한라병원,,,https://www.hallahosp.co.kr/,33.49011,126.48483,4.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q18648493
+168,benh_vien,73,Trung Quốc,,Peking Union Medical College Hospital,北京协和医院,,,https://www.pumch.cn/index.html,39.91128,116.40953,21.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q7161058
+169,benh_vien,73,Trung Quốc,,Beijing Tongren Hospital,首都医科大学附属北京同仁医院,,,http://www.trhos.com,39.90132,116.41101,20.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q4881199
+170,benh_vien,74,Trung Quốc,,Huashan Hospital,复旦大学附属华山医院,,,http://www.huashan.org.cn/,31.21703,121.4425,9.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q10931807
+171,benh_vien,74,Trung Quốc,,Ruijin Hospital,上海交通大学医学院附属瑞金医院,,,http://www.rjh.com.cn/,31.21417,121.46194,7.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q7378746
+172,benh_vien,76,Thái Lan,,Phra Nakhon Si Ayutthaya Hospital,โรงพยาบาลพระนครศรีอยุธยา,,,http://www.ayhosp.go.th/,14.3437,100.56057,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q85846925
+173,benh_vien,77,Thái Lan,,Chiangrai Prachanukroh Hospital,โรงพยาบาลเชียงรายประชานุเคราะห์,,,http://www.crhospital.org/home/index1.php,19.90098,99.82916,1.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q13026883
+174,benh_vien,77,Thái Lan,,Kasemrad Sriburin General Hospital,โรงพยาบาลเกษมราษฎร์ ศรีบุรินทร์,,,http://www.kasemrad.co.th/,19.87826,99.83548,3.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q6374108
+175,benh_vien,78,Malaysia,,Malacca General Hospital,,,,http://hmelaka.moh.gov.my/index.php?lang=en,2.21694,102.26139,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q12687859
+176,benh_vien,79,Nhật Bản,,Nara City Hospital,市立奈良病院,,,https://www.nara-jadecom.jp/,34.67306,135.83528,3.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q11480659
+177,benh_vien,79,Nhật Bản,,Nara Prefecture General Medical Center,奈良県総合医療センター,,,,34.6795,135.77414,2.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q11445201
+178,benh_vien,80,Thái Lan,,Bangkok Hospital Hua Hin,โรงพยาบาลกรุงเทพหัวหิน,Hua Hin 94/1,,https://www.bangkokhospital.com/th/huahin,12.55411,99.9606,1.6,,2027-01-02,8,https://www.openstreetmap.org/way/340899511
+179,benh_vien,80,Thái Lan,,Hua Hin Hospital,โรงพยาบาลหัวหิน,Phetkasem Road,,,12.60746,99.94721,4.5,,2027-01-02,8,https://www.openstreetmap.org/way/542028789
+180,benh_vien,81,Thái Lan,,Koh Samui Hospital,โรงพยาบาลเกาะสมุย,,,,9.52204,99.93518,7.5,,2027-01-02,8,https://www.openstreetmap.org/way/597992960
+181,benh_vien,81,Thái Lan,,Bangkok Hospital Samui,โรงพยาบาลกรุงเทพสมุย,Thawi Rat Phakdi Road,,https://bangkokhospitalsamui.com/,9.51455,100.04937,5.7,,2027-01-02,8,https://www.openstreetmap.org/way/402913736
+182,benh_vien,82,Thái Lan,,Koh Phangan Hospital,โรงพยาบาลเกาะพะงัน,,,,9.73629,99.99068,4.3,,2027-01-02,8,https://www.openstreetmap.org/way/479775851
+183,benh_vien,82,Thái Lan,,Phangan International Hospital,,Thong Sala - Baan Kai Road,,,9.70612,100.00864,4.4,,2027-01-02,8,https://www.openstreetmap.org/way/479123096
+184,benh_vien,83,Thái Lan,,Koh Phangan Hospital,โรงพยาบาลเกาะพะงัน,,,,9.73629,99.99068,42.7,,2027-01-02,8,https://www.openstreetmap.org/way/479775851
+185,benh_vien,84,Thái Lan,,Pai Hospital,,,,,19.36154,98.43766,0.3,,2027-01-02,8,https://www.openstreetmap.org/node/2532018377
+186,benh_vien,85,Thái Lan,,Takuapa Hospital,โรงพยาบาลตะกั่วป่า,Phetkasem Road,,https://tkphosp.moph.go.th/,8.86349,98.33366,27.8,,2027-01-02,8,https://www.openstreetmap.org/way/338906087
+187,benh_vien,86,Thái Lan,,Hatyai Hospital,โรงพยาบาลหาดใหญ่,,,http://www.hatyaihospital.go.th/,7.01667,100.46806,0.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q5682252
+188,benh_vien,86,Thái Lan,,Songklanagarind Hospital,โรงพยาบาลสงขลานครินทร์,,,http://hospital.psu.ac.th/,7.00717,100.49448,3.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q13026879
+189,benh_vien,87,Thái Lan,,Andaman international clinic,,ซอยชาวเล,,,6.48928,99.30784,0.9,,2027-01-02,8,https://www.openstreetmap.org/node/5448395821
+190,benh_vien,88,Thái Lan,,See Sang Wan Hospital,โรงพยาบาลศรีสังวาลย์,Singhanat Bamrung,,,19.29954,97.97188,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/281984842
+191,benh_vien,89,Thái Lan,,Nong Khai Hospital,โรงพยาบาล หนองคาย,Mee Chai Rd,,,17.88159,102.74158,0.6,,2027-01-02,8,https://www.openstreetmap.org/way/319268041
+192,benh_vien,90,Campuchia,,Kampot Referral Hospital,,Street 716,,,10.61152,104.17828,1.8,,2027-01-02,8,https://www.openstreetmap.org/way/309521271
+193,benh_vien,90,Campuchia,,Sonja Kill Memorial Hospital,,National Highway 3,,https://skmh.org/,10.57098,104.13156,5.0,,2027-01-02,8,https://www.openstreetmap.org/way/376041075
+194,benh_vien,91,Campuchia,,Kep Provincial Hospital,,National Road 33A,,,10.48274,104.31695,0.1,,2027-01-02,8,https://www.openstreetmap.org/node/8647552310
+195,benh_vien,91,Campuchia,,Sonja Kill Memorial Hospital,,National Highway 3,,https://skmh.org/,10.57098,104.13156,22.5,,2027-01-02,8,https://www.openstreetmap.org/way/376041075
+196,benh_vien,92,Campuchia,,Sihanoukville Provincial Hospital,មន្ទីរពេទ្យ​បង្អែក​ខេត្ត​ព្រះសីហនុ,Street 204B,,,10.61224,103.52864,3.9,,2027-01-02,8,https://www.openstreetmap.org/way/190551079
+197,benh_vien,93,Campuchia,,Kratie Referral Hospital,Kratie Refferal Hospital,,,,12.47652,106.02251,1.4,,2027-01-02,8,https://www.openstreetmap.org/way/516104179
+198,benh_vien,94,Lào,,Mahosot Hospital,ໂຮງໝໍ ມະໂຫສົດ,Fa Ngum Wharf,,,17.96024,102.61175,2.9,,2027-01-02,8,https://www.openstreetmap.org/way/39528312
+199,benh_vien,94,Lào,,Xaisettha District Hospital,ໂຮງໝໍເມືອງ ໄຊເສດຖາ (ນະຄອນຫຼວງວຽງຈັນ),,,,17.97337,102.65051,2.3,,2027-01-02,8,https://www.openstreetmap.org/node/1347774770
+200,benh_vien,95,Lào,,Champasak Provincial Hospital,ໂຮງໝໍແຂວງ ຈຳປາສັກ,Th 10,,,15.11776,105.7995,1.7,,2027-01-02,8,https://www.openstreetmap.org/way/257583244
+201,benh_vien,96,Myanmar,,Yangon General Hospital,ရန်ကုန်ဆေးရုံကြီး,,,http://yghhealthcare.org/,16.77889,96.14806,3.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q715290
+202,benh_vien,96,Myanmar,,Asia Royal Cardiac & Medical Care Centre,အာရှတော်ဝင်ဆေးရုံ,,,http://asiaroyalmedical.com/,16.79848,96.13123,2.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q4806463
+203,benh_vien,97,Myanmar,,Nyaung-U General Hospital,ညောင်ဦးပြည်သူ့ဆေးရုံ,Anawratha Road,,,21.18398,94.91161,5.5,,2027-01-02,8,https://www.openstreetmap.org/node/7858159535
+204,benh_vien,98,Myanmar,,Mandalay General Hospital,အထွေထွေရောဂါကုဆေးရုံကြီး (မန္တလေး),,,,21.97745,96.09048,0.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q20992002
+205,benh_vien,99,Myanmar,,Nyaungshwe Township Hospital,ညောင်ရွှေမြို့နယ်ဆေးရုံ,Mingalar Street,,,20.65544,96.93002,11.8,,2027-01-02,8,https://www.openstreetmap.org/node/942530917
+206,benh_vien,100,Myanmar,,Thandwe General Hospital,သံတွဲပြည်သူ့ဆေးရုံ,Ba Yint Naung Street,,,18.46492,94.35941,5.2,,2027-01-02,8,https://www.openstreetmap.org/node/12761974365
+207,benh_vien,101,Malaysia,,Hospital Raja Permaisuri Bainun,,Jalan Raja Ashman Shah,,,4.60259,101.08909,2.1,,2027-01-02,8,https://www.openstreetmap.org/relation/19321263
+208,benh_vien,101,Malaysia,,KPJ Ipoh Specialist Hospital,,Jalan Raja Dihilir,,,4.59496,101.09615,3.0,,2027-01-02,8,https://www.openstreetmap.org/way/289200890
+209,benh_vien,102,Malaysia,,"Queen Elizabeth Hospital, Kota Kinabalu",,,,https://qeh.moh.gov.my/,5.95667,116.07333,2.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q7270341
+210,benh_vien,102,Malaysia,,Gleneagles Kota Kinabalu Hospital,,,,http://gleneagleskk.com.my/,5.96809,116.0644,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q28128914
+211,benh_vien,103,Malaysia,,Sarawak General Hospital,,,,http://hus.moh.gov.my/bm/,1.54306,110.33917,1.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q7423421
+212,benh_vien,104,Malaysia,,Jerantut Hospital,Hospital Jerantut,,,,3.92897,102.35997,86.5,,2027-01-02,8,https://www.openstreetmap.org/way/1046231413
+213,benh_vien,105,Malaysia,,Tioman Clinic,,Tekek Village Passenger Jetty,,,2.81802,104.15826,2.8,,2027-01-02,8,https://www.openstreetmap.org/node/1477783248
+214,benh_vien,105,Malaysia,,Hospital Rompin,,Jalan Kampung Kolam Jaya 4,,,2.79476,103.49484,76.5,,2027-01-02,8,https://www.openstreetmap.org/way/1189783714
+215,benh_vien,106,Indonesia,,Dr. Cipto Mangunkusumo National General Hospital,Rumah Sakit Dr. Cipto Mangunkusumo,,,http://rscm.co.id/,-6.197,106.8479,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q12509074
+216,benh_vien,106,Indonesia,,Gatot Soebroto Army Hospital,Rumah Sakit Pusat Angkatan Darat Gatot Soebroto,,,http://www.rspadgatsu.com/,-6.17668,106.837,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q12509098
+217,benh_vien,107,Indonesia,,Dr. Hasan Sadikin Hospital,Rumah Sakit Hasan Sadikin,,,http://www.rshs.or.id/,-6.89783,107.59811,2.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q4737768
+218,benh_vien,107,Indonesia,,Rumah Sakit Borromeus,,,,,-6.8938,107.61366,3.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q12509068
+219,benh_vien,108,Indonesia,,RSUD Provinsi NTB,,Jalan Jaya Lengkara,,,-8.60799,116.12892,20.9,,2027-01-02,8,https://www.openstreetmap.org/node/2690662380
+220,benh_vien,108,Indonesia,,Mataram Public Hospital,RS Umum Daerah Kota Mataram,,,https://rsud.mataramkota.go.id/,-8.59995,116.11415,22.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q110241055
+221,benh_vien,109,Indonesia,,Advent Hospital Medan,Rumah Sakit Advent Medan,,,https://rsadventmedan.com,3.58954,98.64984,2.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q12509062
+222,benh_vien,109,Indonesia,,St. Elisabeth Hospital Medan,Rumah Sakit Umum Santa Elisabeth Medan,,,,3.57538,98.67666,1.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q110241225
+223,benh_vien,110,Indonesia,,RSUD Komodo Labuan Bajo,,Trans Flores,,,-8.5418,119.89639,37.2,,2027-01-02,8,https://www.openstreetmap.org/relation/21382323
+224,benh_vien,111,Indonesia,,RSUD Prof. Dr. Saiful Anwar Malang,RS Umum Daerah Dr. Saiful Anwar,,,http://rsusaifulanwar.jatimprov.go.id/,-7.97249,112.6316,0.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q50036931
+225,benh_vien,111,Indonesia,,Panti Nirmala Hospital,Rumah Sakit Panti Nirmala,,,http://www.rspantinirmala.com,-7.99416,112.63443,2.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q12509094
+226,benh_vien,112,Philippines,,Philippine General Hospital,,,,http://www.pgh.gov.ph/,14.57778,120.98583,2.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q775409
+227,benh_vien,112,Philippines,,Makati Medical Center,,,,http://www.makatimed.net.ph,14.55917,121.01472,5.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q3265086
+228,benh_vien,113,Philippines,,Vicente Sotto Memorial Medical Center,,,,,10.30807,123.89129,2.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q7925204
+229,benh_vien,113,Philippines,,Cebu Doctors' University Hospital,,,,,10.31449,123.89196,2.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q5055804
+230,benh_vien,114,Philippines,,Ciriaco Tirol Hospital,,Boracay Main Road,,,11.9607,121.92766,1.7,,2027-01-02,8,https://www.openstreetmap.org/way/1548060546
+231,benh_vien,115,Philippines,,Ospital ng Palawan,,,,http://onp.doh.gov.ph/,9.74777,118.74445,0.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q118313277
+232,benh_vien,115,Philippines,,Adventist Hospital Palawan,,BM Road,,,9.76422,118.7484,2.7,,2027-01-02,8,https://www.openstreetmap.org/way/939182250
+233,benh_vien,116,Philippines,,Baguio General Hospital and Medical Center,,,,http://bghmc.doh.gov.ph/,16.40108,120.5938,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q60787332
+234,benh_vien,117,Philippines,,Gabriela Silang General Hospital,,Quirino Boulevard,,,17.55354,120.37967,2.5,,2027-01-02,8,https://www.openstreetmap.org/way/262373341
+235,benh_vien,117,Philippines,,Metro Vigan Cooperative Hospital,,Calle Rizal,,,17.58082,120.38654,0.7,,2027-01-02,8,https://www.openstreetmap.org/way/262372005
+236,benh_vien,118,Philippines,,Southern Philippines Medical Center,,,,https://spmc.doh.gov.ph/,7.09912,125.6196,3.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q17088713
+237,benh_vien,118,Philippines,,Davao Doctors Hospital,,,,http://www.ddh.com.ph/,7.07029,125.60443,0.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q5228150
+238,benh_vien,119,Brunei,,Raja Isteri Pengiran Anak Saleha Hospital,,,,,4.89289,114.93103,3.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q7285454
+239,benh_vien,119,Brunei,,Jerudong Park Medical Centre,,,,http://www.jpmc.com.bn,4.94889,114.83086,10.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q6185042
+240,benh_vien,120,Trung Quốc,,Guangdong Provincial People's Hospital,广东省人民医院,,,https://www.gdghospital.org.cn/en/,23.12823,113.28233,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q11061747
+241,benh_vien,120,Trung Quốc,,"Sun Yat-sen Memorial Hospital, Sun Yat-sen University",中山大學孫逸仙紀念醫院,,,http://www.syshospital.com/,23.10941,113.25577,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q10875265
+242,benh_vien,121,Trung Quốc,,Shenzhen Second People's Hospital,深圳市第二人民医院,,,http://www.szrch.com/,22.55972,114.08056,3.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q11153071
+243,benh_vien,121,Trung Quốc,,Shenzhen People’s Hospital,深圳市人民医院,,,http://www.szhospital.com/,22.56,114.1225,7.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q30293425
+244,benh_vien,121,Trung Quốc,,The University of Hong Kong-Shenzhen Hospital,香港大学深圳医院,,,http://www.hku-szh.org,22.52833,113.99,6.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q13568829
+245,benh_vien,122,Trung Quốc,,Guilin People's Hospital,桂林市人民医院,12 Wenming Road,,http://www.glrmyy.com,25.27205,110.29038,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/682666715
+246,benh_vien,122,Trung Quốc,,The First Affiliated Hospital of Guilin Medical University,桂林医科大学第一附属医院,,,https://www.gxgyfy.com/,25.28184,110.29178,1.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q30296433
+247,benh_vien,123,Trung Quốc,,Yangshuo County People's Hospital,阳朔县人民医院,ChengZhong Road,,,24.78155,110.48739,1.3,,2027-01-02,8,https://www.openstreetmap.org/way/273401665
+248,benh_vien,124,Trung Quốc,,First People's Hospital of Yunnan Province,云南省第一人民医院,,,http://www.ypfph.com/,25.03246,102.7077,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280257
+249,benh_vien,124,Trung Quốc,,First Affiliated Hospital of Kunming Medical University,昆明医科大学第一附属医院,,,http://www.ydyy.cn/,25.0452,102.69145,1.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280246
+250,benh_vien,125,Trung Quốc,,Lijiang People's Hospital,丽江市人民医院,正泰商业街,,,26.87929,100.22714,0.6,,2027-01-02,8,https://www.openstreetmap.org/way/995080105
+251,benh_vien,126,Trung Quốc,,Dali Bai Autonomous Prefecture People's Hospital,大理州人民医院,Renmin South Road,,https://www.dlzrmyy.com/,25.58193,100.22045,13.6,,2027-01-02,8,https://www.openstreetmap.org/way/1077761978
+252,benh_vien,126,Trung Quốc,,First Affiliated Hospital of Dali University,大理大学第一附属医院,Xueren Road,,,25.60286,100.21476,12.2,,2027-01-02,8,https://www.openstreetmap.org/way/696847064
+253,benh_vien,127,Trung Quốc,,West China Hospital,四川大学华西医院,,,https://wchscu.cn,30.64322,104.0611,1.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q10924797
+254,benh_vien,127,Trung Quốc,,Sichuan Academy of Medical Sciences & Sichuan Provincial People's Hospital,四川省人民医院,,,http://www.samsph.com/index-eng.asp,30.66364,104.04095,2.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q30253721
+255,benh_vien,128,Trung Quốc,,Second Affiliated Hospital of Xi'an Jiaotong University,西安交通大学第二附属医院,,,http://www.2yuan.org/,34.27041,108.95061,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q30296340
+256,benh_vien,128,Trung Quốc,,Xijing Hospital,西京医院,,,http://xjwww.fmmu.edu.cn/,34.26998,108.98832,4.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q24831843
+257,benh_vien,129,Trung Quốc,,The Second Affiliated Hospital of Zhejiang University School of Medicine,浙江大学医学院附属第二医院,,,http://www.z2hospital.com/,30.25167,120.17648,0.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q6450159
+258,benh_vien,129,Trung Quốc,,Sir Run Run Shaw Hospital,浙江大学医学院附属邵逸夫医院,,,http://www.srrsh.com/html/main/gb2312/,30.25693,120.20163,3.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q7528920
+259,benh_vien,130,Trung Quốc,,Suzhou Municipal Hospital,苏州市立医院,,,http://www.smh.cc/,31.304,120.61706,0.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q30293433
+260,benh_vien,130,Trung Quốc,,Second Affiliated Hospital of Soochow University,苏州大学附属第二医院,,,http://www.sdfey.com/web/jsp/front/english.jsp,31.29628,120.58419,3.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q15894208
+261,benh_vien,131,Trung Quốc,,Zhongshan Hospital of Xiamen University,厦门大学附属中山医院,,,https://www.xmzsh.com/page-index-l2.html,24.47158,118.09857,1.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q30254217
+262,benh_vien,131,Trung Quốc,,First Affiliated Hospital of Xiamen University,廈門大學附屬第一醫院,,,http://www.xmfh.com.cn/,24.45077,118.08776,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q30254087
+263,benh_vien,132,Trung Quốc,,First Affiliated Hospital of Chongqing Medical University,重庆医科大学附属第一医院,,,http://www.hospital-cqmu.com/,29.59156,106.51952,4.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q30296046
+264,benh_vien,132,Trung Quốc,,Second Affiliated Hospital of Chongqing Medical University,重庆医科大学附属第二医院,,,http://www.sahcqmu.com/,29.55976,106.57435,2.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q30254046
+265,benh_vien,133,Trung Quốc,,Fourth Affiliated Hospital of Harbin Medical University,哈尔滨医科大学附属第四医院,,,http://www.ydsy.cn/,45.76225,126.63621,1.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q30253946
+266,benh_vien,133,Trung Quốc,,First Affiliated Hospital of Harbin Medical University,哈尔滨医科大学附属第一医院,,,http://www.54dr.com/,45.70048,126.62022,5.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q30254080
+267,benh_vien,134,Trung Quốc,,Affiliated Hospital of Qingdao University,青岛大学附属医院,,,http://qdumh.qd.sd.cn/index.html,36.07022,120.32778,8.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q30254063
+268,benh_vien,134,Trung Quốc,,Qingdao Municipal Hospital,青岛市市立医院,,,http://qdslyy.qdslyy.cn/,36.07381,120.32568,8.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280497
+269,benh_vien,135,Trung Quốc,,Sanya People’s Hospital,三亚市人民医院,Wenming Road,,,18.25486,109.50168,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/545777399
+270,benh_vien,135,Trung Quốc,,Hainan Third People's Hospital,海南省第三人民医院,Đường Giải Phóng,,,18.27218,109.49026,2.5,,2027-01-02,8,https://www.openstreetmap.org/way/544269615
+271,benh_vien,136,Đài Loan (Trung Quốc),,National Cheng Kung University Hospital,國立成功大學醫學院附設醫院,,,http://www.hosp.ncku.edu.tw/nckm/english,23.00222,120.21967,3.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q10927069
+272,benh_vien,136,Đài Loan (Trung Quốc),,Tainan Municipal Hospital,台南市立醫院,,,https://www.tmh.org.tw,22.96846,120.22658,4.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q30253776
+273,benh_vien,137,Đài Loan (Trung Quốc),,Kaohsiung Medical University Hospital Chung-Ho Memorial Hospital,財團法人私立高雄醫學大學附設中和紀念醫院,,,http://www.kmuh.org.tw/,22.64586,120.30925,3.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q2421602
+274,benh_vien,137,Đài Loan (Trung Quốc),,Kaohsiung Municipal Ta-Tung Hospital,高雄市立大同醫院,,,http://www.kmtth.org.tw/KMTTHEnglish/main.html,22.62709,120.29733,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280300
+275,benh_vien,138,Đài Loan (Trung Quốc),,Hualien Tzu Chi Medical Center,佛教慈濟醫療財團法人花蓮慈濟醫院,,,http://hlm.tzuchi.com.tw/,23.99586,121.59265,3.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q30262812
+276,benh_vien,138,Đài Loan (Trung Quốc),,Mennonite Christian Hospital,臺灣基督教門諾會醫療財團法人門諾醫院,,,http://www.mch.org.tw/english/index.asp,23.98841,121.62645,2.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280431
+277,benh_vien,139,Đài Loan (Trung Quốc),,Hualien Tzu Chi Medical Center,佛教慈濟醫療財團法人花蓮慈濟醫院,,,http://hlm.tzuchi.com.tw/,23.99586,121.59265,39.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q30262812
+278,benh_vien,140,Hàn Quốc,,Inha University Hospital,인하대병원,,,http://www.inha.com/index.php,37.44967,126.65308,1.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q16188802
+279,benh_vien,141,Hàn Quốc,,Jeonbuk National University Hospital,전북대학교병원,,,https://www.jbuh.co.kr,35.84691,127.14066,2.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q12615161
+280,benh_vien,142,Hàn Quốc,,"The Catholic University of Korea, St. Vincent's Hospital",가톨릭대학교 성빈센트병원,,,http://www.cmcvincent.or.kr/index2.jsp,37.27833,127.02779,1.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q16096000
+281,benh_vien,143,Nhật Bản,,Hiroshima University Hospital,広島大学病院,,,https://www.hiroshima-u.ac.jp/hosp,34.37958,132.479,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q11484501
+282,benh_vien,143,Nhật Bản,,Hiroshima Red Cross Hospital & Atomic Bomb Survivors Hospital,広島赤十字・原爆病院,,,https://www.hiroshima-med.jrc.or.jp/,34.38083,132.45417,0.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q11485276
+283,benh_vien,143,Nhật Bản,,Hiroshima City Hospital,広島市立広島市民病院,,,,34.39778,132.46,1.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q11484607
+284,benh_vien,144,Nhật Bản,,Hokkaido University Hospital,北海道大学病院,,,https://www.huhp.hokudai.ac.jp/,43.0775,141.34472,1.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q11402667
+285,benh_vien,144,Nhật Bản,,Sapporo-Kosei General Hospital,札幌厚生病院,,,http://www.dou-kouseiren.com/byouin/sapporo/,43.0675,141.36917,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q22130143
+286,benh_vien,145,Nhật Bản,,Kyūshū University Hospital,九州大学病院,,,http://www.hosp.kyushu-u.ac.jp/en/,33.60833,130.41472,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q11370221
+287,benh_vien,145,Nhật Bản,,National Hospital Organization Kyushu Medical Center,国立病院機構九州医療センター,,,http://www.kyumed.jp/index.html,33.5925,130.36083,3.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q11571570
+288,benh_vien,146,Nhật Bản,,Nagoya University Hospital,名古屋大学医学部附属病院,,,https://www.med.nagoya-u.ac.jp/hospital/,35.15778,136.92167,3.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q11414908
+289,benh_vien,146,Nhật Bản,,National Hospital Organization Nagoya Medical Center,国立病院機構名古屋医療センター,,,http://www.nnh.go.jp/,35.1838,136.906,0.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q11571589
+290,benh_vien,147,Nhật Bản,,National Hospital Organization Hakone National Hospital,国立病院機構箱根病院,,,,35.24722,139.12917,2.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q11571654
+291,benh_vien,147,Nhật Bản,,Odawara Municipal Hospital,小田原市立病院,,,http://www.city.odawara.kanagawa.jp/hospital/,35.26778,139.15167,5.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q11462971
+292,benh_vien,148,Nhật Bản,,Nikko Municipal Hospital,日光市民病院,Dainichi Bridge,,,36.74959,139.57649,11.3,,2027-01-02,8,https://www.openstreetmap.org/way/375747158
+293,benh_vien,149,Nhật Bản,,Kanazawa University Hospital,金沢大学附属病院,,,https://web.hosp.kanazawa-u.ac.jp/,36.55694,136.67278,1.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q11647414
+294,benh_vien,149,Nhật Bản,,National Hospital Organization Kanazawa Medical Center,国立病院機構金沢医療センター,,,http://www.kanazawa-hosp.jp/,36.56061,136.66529,0.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q11571671
+295,benh_vien,150,Nhật Bản,,Naha City Hospital,那覇市立病院,,,https://www.nahacity-hospital.jp/,26.22667,127.70972,3.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q11642837
+296,benh_vien,150,Nhật Bản,,Okinawa Red Cross Hospital,沖縄赤十字病院,,,http://www.okinawa-rch.jp/,26.20667,127.69306,1.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q11553003
+297,benh_vien,151,Nhật Bản,,Yokohama City University Medical Center,横浜市立大学附属市民総合医療センター,,,http://www.yokohama-cu.ac.jp/urahp/,35.4336,139.625,2.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q11543074
+298,benh_vien,152,Nhật Bản,,Kobe City Medical Center General Hospital,神戸市立医療センター中央市民病院,,,http://chuo.kcho.jp/foreign_page/eng/eng_index.html,34.66107,135.21482,3.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q11589960
+299,benh_vien,152,Nhật Bản,,Kobe University Hospital,神戸大学医学部附属病院,,,http://www.hosp.kobe-u.ac.jp/,34.68528,135.17111,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q11589850
+300,benh_vien,153,Nhật Bản,,Takayama Red Cross Hospital,高山赤十字病院,,,http://www.takayama.jrc.or.jp/,36.13716,137.25449,1.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q11669441
+301,benh_vien,154,Nhật Bản,,Shonan Kamakura General Hospital,湘南鎌倉総合病院,,,https://www.shonankamakura.or.jp/english/,35.34556,139.515,4.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q11563357
+302,benh_vien,155,Ấn Độ,,"All India Institute of Medical Sciences, New Delhi",,,,http://www.aiims.edu,28.565,77.21,11.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q15177600
+303,benh_vien,155,Ấn Độ,,Safdarjang Hospital,,,,http://vmmc-sjh.nic.in/Default_Hospital.aspx,28.565,77.21,11.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q7398430
+304,benh_vien,156,Ấn Độ,,"District Hospital, Agra",,,,,27.17083,78.01042,1.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q24945929
+305,benh_vien,157,Ấn Độ,,Sawai Man Singh Hospital,,,,http://medicaleducation.rajasthan.gov.in/jaipur/index.asp,26.90564,75.81555,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q7428547
+306,benh_vien,157,Ấn Độ,,Santokba Durlabhji Memorial hospital,,,,http://sdmh.in/,26.89368,75.81247,2.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q7420567
+307,benh_vien,158,Ấn Độ,,Lilavati Hospital and Research Centre,,,,http://lilavatihospital.com/index.aspx,19.0509,72.8292,5.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q6547573
+308,benh_vien,158,Ấn Độ,,Kokilaben Dhirubhai Ambani Hospital,,,,http://www.kokilabenhospital.com/,19.13105,72.82505,8.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q24945251
+309,benh_vien,159,Ấn Độ,,Sir Sunderlal Hospital,,,,http://www.bhu.ac.in/ims/hospital/opdschm.htm,25.27817,82.99858,4.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q7528995
+310,benh_vien,160,Nepal,,Tribhuvan University Teaching Hospital,,,,http://www.teachinghospital.org.np/,27.73606,85.33022,3.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q30254119
+311,benh_vien,160,Nepal,,Bir Hospital,,,,http://nams.org.np,27.70505,85.31361,0.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q13184064
+312,benh_vien,160,Nepal,,Patan Hospital,,,,http://www.patanhospital.org.np,27.66845,85.32055,4.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q15196996
+313,benh_vien,161,Nepal,,Regional Hospital,,Pokhara Baglung Highway,,,28.21419,83.97538,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/413558758
+314,benh_vien,161,Nepal,,Pashchimanchal Community Hospital,,Prithivi Highway,,https://www.pch.com.np/,28.2089,83.98832,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/426952936
+315,benh_vien,162,Sri Lanka,,National Hospital of Sri Lanka,,,,http://www.nhsl.health.gov.lk/,6.91872,79.86872,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q24942979
+316,benh_vien,162,Sri Lanka,,Lanka Hospitals,,,,http://www.lankahospitals.com/,6.88944,79.87556,4.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q6487154
+317,benh_vien,163,Sri Lanka,,"Teaching Hospital, Kandy",,,,http://www.kandy-hospital.health.gov.lk/,7.28625,80.63158,0.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q7691278
+318,benh_vien,164,Các Tiểu vương quốc Ả Rập Thống nhất (UAE),,Rashid Hospital,مستشفى راشد,,,https://www.dha.gov.ae/en/RashidHospital/Pages/AboutRashidHospital.aspx,25.25,55.31667,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q7294896
+319,benh_vien,164,Các Tiểu vương quốc Ả Rập Thống nhất (UAE),,Dubai Hospital,مستشفى دبي,,,http://web.dohms.gov.ae/dh/,25.28417,55.32167,2.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q5310555
+320,benh_vien,165,Các Tiểu vương quốc Ả Rập Thống nhất (UAE),,Cleveland Clinic Abu Dhabi,كليفلاند كلينك أبو ظبي,,,http://www.clevelandclinicabudhabi.ae/,24.47028,54.36528,3.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q5132099
+321,benh_vien,166,Thổ Nhĩ Kỳ,,American Hospital,Amerikan Hastanesi,,,http://www.amerikanhastanesi.org,41.05334,28.995,5.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q20476459
+322,benh_vien,166,Thổ Nhĩ Kỳ,,Taksim German Hospital,Taksim Alman Hastanesi,,,,41.0335,28.9842,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q14956865
+323,benh_vien,166,Thổ Nhĩ Kỳ,,Prof. Dr. Cemil Taşcıoğlu City Hospital,Prof. Dr. Cemil Taşcıoğlu Şehir Hastanesi,,,http://www.okmeydani.gov.tr/,41.06444,28.97417,6.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q6090690
+324,benh_vien,167,Vương quốc Anh,,St Mary's Hospital,,,,https://www.imperial.nhs.uk/our-locations/st-marys-hospital,51.51722,-0.17306,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q3495342
+325,benh_vien,167,Vương quốc Anh,,St Thomas' Hospital,,,,https://www.guysandstthomas.nhs.uk/st-thomas-hospital,51.4991,-0.11891,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q1143779
+326,benh_vien,167,Vương quốc Anh,,University College Hospital,,,,http://www.uclh.nhs.uk/,51.52524,-0.1344,2.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q3551343
+327,benh_vien,168,Ý,,Agostino Gemelli University Polyclinic,Fondazione Policlinico Universitario Agostino Gemelli IRCCS,,,https://www.policlinicogemelli.it,41.93028,12.42972,6.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q1501084
+328,benh_vien,168,Ý,,Policlinico Umberto I,,,,https://www.policlinicoumberto1.it/,41.90656,12.51004,2.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q500377
+329,benh_vien,169,Ý,,Ospedale Civile di Venezia,,,,https://www.aulss3.veneto.it/organizzazioni/contenuto/ospedale-di-venezia,45.44074,12.34352,0.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q30281157
+330,benh_vien,170,Ý,,Hospital of Santa Maria Nuova,Ospedale di Santa Maria Nuova,,,http://www.asf.toscana.it,43.77341,11.25989,0.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q913148
+331,benh_vien,170,Ý,,Careggi University Hospital,Azienda ospedaliero-universitaria Careggi,,,http://www.aou-careggi.toscana.it,43.8054,11.2463,3.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q913126
+332,benh_vien,171,Tây Ban Nha,,Hospital Clinic of Barcelona,Hospital Clínico de Barcelona,,,https://www.hospitalclinic.org/,41.38951,2.15222,2.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q2371388
+333,benh_vien,171,Tây Ban Nha,,Vall d'Hebron Hospital Universitari,Hospital Universitario Valle de Hebrón,,,https://www.vallhebron.com,41.42808,2.14228,5.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q3826080
+334,benh_vien,172,Tây Ban Nha,,Hospital General Universitario Gregorio Marañón,,,,https://www.comunidad.madrid/hospital/gregoriomaranon/,40.41919,-3.6709,2.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q30253672
+335,benh_vien,172,Tây Ban Nha,,Hospital Universitario La Paz,Hospital Universitario la Paz,,,http://www.madrid.org/cs/Satellite?pagename=HospitalLaPaz/Page/HPAZ_home,40.48093,-3.68736,7.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q5902951
+336,benh_vien,173,Hà Lan,,OLVG (Onze Lieve Vrouwe Gasthuis),Onze Lieve Vrouwe Gasthuis,,,https://www.olvg.nl/contact-locatie-oost,52.35833,4.91528,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q2491047
+337,benh_vien,173,Hà Lan,,"Amsterdam UMC, cơ sở AMC",AMC Amsterdam,,,https://www.amc.nl/,52.29333,4.95778,9.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q2487297
+338,benh_vien,174,Đức,,Charité,,,,https://www.charite.de/,52.52694,13.37722,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q162684
+339,benh_vien,174,Đức,,Klinikum im Friedrichshain,,,,http://www.vivantes.de/fuer-sie-vor-ort/details/einrichtung/vivantes-klinikum-im-friedrichshain-landsberger-allee/seite/einstieg-5/action/custompage/,52.525,13.439,3.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q1774663
+340,benh_vien,175,Séc,,Motol Hospital,Nemocnice Motol,,,https://www.fnmotol.cz/,50.07397,14.34377,5.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q138479525
+341,benh_vien,175,Séc,,General University Hospital in Prague,Všeobecná fakultní nemocnice v Praze,,,http://www.vfn.cz/,50.0735,14.42099,1.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q11863284
+342,benh_vien,176,Áo,,Vienna General Hospital,Allgemeines Krankenhaus der Stadt Wien,,,https://akhwien.at,48.22,16.3475,2.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q180080
+343,benh_vien,177,Hungary,,Péterfy Sándor Utcai Hospital-Clinic and Trauma Centre,Péterfy Sándor Utcai Kórház-Rendelőintézet és Baleseti Központ,,,https://peterfykh.hu/,47.50262,19.07882,2.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q1243237
+344,benh_vien,177,Hungary,,Saint John’s Hospital,Szent János Kórház,,,https://www.janoskorhaz.hu/,47.50939,19.00476,3.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280195
+345,benh_vien,178,Thụy Sĩ,,University Hospital Zurich,Universitätsspital Zürich,,,https://www.usz.ch/,47.37667,8.54972,0.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q450139
+346,benh_vien,178,Thụy Sĩ,,Triemli Hospital,Stadtspital Triemli,,,https://www.stadt-zuerich.ch/content/triemli/en/index.html,47.36585,8.49777,3.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q1535635
+347,benh_vien,179,Thụy Sĩ,,Luzerner Kantonsspital,,,,http://www.luks.ch/,47.05831,8.29764,0.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q1878385
+348,benh_vien,180,Đức,,LMU Klinikum,,,,https://www.lmu-klinikum.de/,48.13194,11.56056,1.2,,2027-01-02,7,https://www.wikidata.org/wiki/Q55616095
+349,benh_vien,180,Đức,,Rechts der Isar Hospital,Klinikum rechts der Isar,,,http://www.mri.tum.de/,48.13747,11.59878,1.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q883813
+350,benh_vien,181,Hy Lạp,,Evangelismos Hospital,Γενικό Νοσοκομείο Αθηνών «Ο Ευαγγελισμός»,,,https://www.evaggelismos-hosp.gr/,37.97745,23.74746,1.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q14536091
+351,benh_vien,181,Hy Lạp,,Laiko General Hospital of Athens,Γενικό Νοσοκομείο Αθηνών «Λαϊκό»,,,http://www.laiko.gr/,37.98345,23.7656,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q21626577
+352,benh_vien,182,Bồ Đào Nha,,Santa Maria Hospital,Hospital de Santa Maria,,,https://www.ulssm.min-saude.pt/,38.74833,-9.16056,4.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q10298545
+353,benh_vien,182,Bồ Đào Nha,,Hospital de São José,,,,https://www.chlc.min-saude.pt/,38.71778,-9.13746,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q109590063
+354,benh_vien,183,Nga,,N.V. Sklifosovsky Research Institute for Emergency Medicine,Научно-исследовательский институт скорой помощи имени Н. В. Склифосовского,,,http://sklif.mos.ru/,55.77336,37.63531,2.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q4304061
+355,benh_vien,183,Nga,,Botkin Hospital,Городская клиническая больница имени С. П. Боткина,,,https://botkinmoscow.ru/en/,55.78139,37.54932,5.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q4145421
+356,benh_vien,184,Nga,,Dzhanelidze Research Institute of Emergency Medicine,Санкт-Петербургский научно-исследовательский институт скорой помощи имени И. И. Джанелидзе,3 Будапештская улица,,https://emergency.spb.ru/,59.87418,30.36251,8.8,,2027-01-02,8,https://www.openstreetmap.org/relation/8476126
+357,benh_vien,184,Nga,,Mariinskaya Hospital,Мариинская больница,,,http://mariin.ru/,59.935,30.34917,2.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q4281397
+358,benh_vien,185,Iceland,,Landspítali Fossvogur,,Furugerði,,,64.12219,-21.88885,3.6,,2027-01-02,8,https://www.openstreetmap.org/way/399663646
+359,benh_vien,185,Iceland,,Landspítali hospital,Landspítali,,,https://www.landspitali.is/default.aspx?pageid=deac0479-05aa-11e8-90f1-005056be0005,64.13833,-21.92722,1.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q6485215
+360,benh_vien,186,Vương quốc Anh,,Royal Infirmary of Edinburgh,,,,https://www.nhslothian.scot/GoingToHospital/Locations/RIE/Pages/default.aspx,55.92278,-3.13667,4.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q3822734
+361,benh_vien,187,Mỹ,,San Francisco General Hospital,,,,http://sfgh.org,37.7556,-122.405,2.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q7414040
+362,benh_vien,187,Mỹ,,UCSF Medical Center,,,,https://www.ucsfhealth.org/,37.7632,-122.458,3.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q7864122
+363,benh_vien,188,Mỹ,,Cedars-Sinai Medical Center,,,,https://www.cedars-sinai.org,34.0752,-118.38068,12.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q1052562
+364,benh_vien,188,Mỹ,,Los Angeles General Medical Center (LAC+USC),,,,http://www.lacusc.org/,34.0594,-118.209,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q6682058
+365,benh_vien,189,Mỹ,,University Medical Center of Southern Nevada,,,,https://www.umcsn.com/,36.15975,-115.16603,1.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q7894830
+366,benh_vien,189,Mỹ,,Sunrise Hospital & Medical Center,,,,http://sunrisehospital.com/,36.13265,-115.13548,4.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q7641087
+367,benh_vien,190,Mỹ,,George Washington University Hospital,,,,https://www.gwhospital.com/,38.90126,-77.05067,1.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q5546034
+368,benh_vien,190,Mỹ,,Washington Hospital Center,,,,https://www.medstarhealth.org/locations/medstar-washington-hospital-center,38.93,-77.015,4.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q7971940
+369,benh_vien,191,Canada,,Toronto General Hospital,,,,http://www.uhn.ca/corporate/AboutUHN/OurHospitals/TGH,43.659,-79.3885,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q2444359
+370,benh_vien,191,Canada,,St. Michael's Hospital,,,,http://www.stmichaelshospital.com,43.6532,-79.3775,2.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q3145237
+371,benh_vien,192,Canada,,Vancouver General Hospital,,,,https://www.vch.ca/en/location/vancouver-general-hospital,49.2612,-123.123,0.7,,2027-01-02,7,https://www.wikidata.org/wiki/Q7914187
+372,benh_vien,192,Canada,,St. Paul's Hospital,,,,https://www.providencehealthcare.org/hospitals-residences/st-paul%27s-hospital,49.2804,-123.128,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q7591153
+373,benh_vien,193,Mexico,,General Hospital of Mexico,Hospital General de México,,,http://www.hgm.salud.gob.mx/,19.41304,-99.15194,6.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q5531953
+374,benh_vien,193,Mexico,,Hospital Español,,,,http://www.hespanol.com/,19.43866,-99.19773,11.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280148
+375,benh_vien,194,Brazil,,Hospital Municipal Miguel Couto,,117 Rua Mário Ribeiro,,http://www.hmmcce.org/,-22.97743,-43.2238,7.6,,2027-01-02,8,https://www.openstreetmap.org/way/119864473
+376,benh_vien,194,Brazil,,Hospital Federal dos Servidores do Estado,,,,http://www.hse.rj.saude.gov.br/,-22.89664,-43.18818,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280123
+377,benh_vien,195,Úc,,Royal Melbourne Hospital,,,,https://www.thermh.org.au/,-37.7988,144.9561,1.8,,2027-01-02,7,https://www.wikidata.org/wiki/Q7374471
+378,benh_vien,195,Úc,,The Alfred Hospital,,,,https://www.alfredhealth.org.au/the-alfred,-37.8461,144.9827,3.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q7713086
+379,benh_vien,196,New Zealand,,Auckland City Hospital,,,,https://www.adhb.health.nz/hospitals-and-clinics/auckland-city-hospital/,-36.8605,174.77,1.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q4819504
+380,benh_vien,197,New Zealand,,Lakes District Hospital,,Lucas Place,,,-45.02306,168.73571,5.8,,2027-01-02,8,https://www.openstreetmap.org/way/237661797
+381,benh_vien,198,Ai Cập,,Qasr al-Ayni Hospital,مستشفى القصر العيني,,,,30.03167,31.22722,1.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q17077746
+382,benh_vien,198,Ai Cập,,Nile Badrawi Hospital,مستشفى النيل بدراوي,,,,29.98244,31.23111,6.9,,2027-01-02,7,https://www.wikidata.org/wiki/Q7036954
+383,benh_vien,199,Maroc,,CHU Mohammed VI,Centre Hospitalier Universitaire Mohammed VI,,,https://www.chumarrakech.ma/,31.66421,-7.99575,4.1,,2027-01-02,7,https://www.wikidata.org/wiki/Q30280028
+384,benh_vien,199,Maroc,,Ibn Tofail University Hospital,Hôpital Universitaire Ibn Tofail,,,,31.6419,-8.01533,3.5,,2027-01-02,7,https://www.wikidata.org/wiki/Q5984270
+385,benh_vien,200,Nam Phi,,Groote Schuur Hospital,,,,https://www.gsh.co.za/,-33.94139,18.46278,4.0,,2027-01-02,7,https://www.wikidata.org/wiki/Q368400
+386,benh_vien,200,Nam Phi,,Somerset Hospital,,,,https://www.westerncape.gov.za/facility/new-somerset-hospital,-33.9047,18.4169,2.4,,2027-01-02,7,https://www.wikidata.org/wiki/Q7559879
+387,benh_vien,75,Úc,,St Vincent's Hospital,,,,https://svhs.org.au/,-33.8797,151.2211,1.6,,2027-01-02,7,https://www.wikidata.org/wiki/Q7595607
+388,benh_vien,75,Úc,,Royal Prince Alfred Hospital,,,,http://www.sswahs.nsw.gov.au/rpa/,-33.8892,151.183,3.3,,2027-01-02,7,https://www.wikidata.org/wiki/Q7374738
+389,cong_an,1,Việt Nam,,Công an phường Hoàn Kiếm (Cơ sở 4),,10 Phố Nhà Thờ,,,21.02924,105.85002,0.1,,2027-01-02,8,https://www.openstreetmap.org/way/1046122139
+390,cong_an,1,Việt Nam,,Công an phường Hoàn Kiếm (Cơ sở 3),,80 Phố Hàng Bạc,,,21.03412,105.85192,0.5,,2027-01-02,8,https://www.openstreetmap.org/way/700840690
+391,cong_an,8,Việt Nam,,Công an phường Phú Xuân,,,,,16.47493,107.58751,1.7,,2027-01-02,8,https://www.openstreetmap.org/node/13646683053
+392,cong_an,9,Việt Nam,,Công an phường Thanh Khê,,495 Đường Trần Cao Vân,,,16.07095,108.19221,2.3,,2027-01-02,8,https://www.openstreetmap.org/way/1551275389
+393,cong_an,9,Việt Nam,,Công an phường An Hải,,1 Đường Lý Nam Đế,,,16.06241,108.2333,2.5,,2027-01-02,8,https://www.openstreetmap.org/way/1551310112
+394,cong_an,12,Việt Nam,,Công an tỉnh Khánh Hòa,,,,,12.23225,109.19675,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/1395158806
+395,cong_an,15,Việt Nam,,Công an phường Vũng Tàu (bộ phận Một Cửa),,,,,10.34706,107.08062,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/580493818
+396,cong_an,15,Việt Nam,,Công an phường Tam Thắng,,02 Trương Văn Bang,,,10.36369,107.08424,1.6,,2027-01-02,8,https://www.openstreetmap.org/way/786450811
+397,cong_an,16,Việt Nam,,Công an phường Sài Gòn,,,,,10.78261,106.70462,0.6,,2027-01-02,8,https://www.openstreetmap.org/way/804926029
+398,cong_an,17,Việt Nam,,Công an phường Ninh Kiều,,,,,10.0305,105.7863,0.7,,2027-01-02,8,https://www.openstreetmap.org/way/1443874165
+399,cong_an,17,Việt Nam,,Công an phường Tân An,,2 Nguyển Tri Phương,,,10.03982,105.75875,2.6,,2027-01-02,8,https://www.openstreetmap.org/way/1213999025
+400,cong_an,19,Việt Nam,,Công an đặc khu Côn Đảo,,,,,8.68647,106.61195,0.4,,2027-01-02,8,https://www.openstreetmap.org/way/751836534
+401,cong_an,20,Việt Nam,,Phòng Quản lý xuất nhập cảnh - Công an tỉnh Đắk Lắk,,1 Lý Thái Tổ,,,12.69581,108.05652,3.4,,2027-01-02,8,https://www.openstreetmap.org/node/12832710146
+402,cong_an,32,Việt Nam,,Công an thành phố Hải Phòng,,,,,20.86375,106.6833,0.5,,2027-01-02,8,https://www.openstreetmap.org/way/1124706319
+403,cong_an,34,Việt Nam,,Công an tỉnh Đồng Tháp,,152 Đinh Bộ Lĩnh,,,10.35378,106.38378,2.7,,2027-01-02,8,https://www.openstreetmap.org/way/268552863
+404,cong_an,66,Việt Nam,,Công an phường Phan Rang,,Lê Lợi,,,11.56217,108.99157,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/1444272766
+405,cong_an,66,Việt Nam,,Công an phường Đông Hải,,Đường 16 Tháng 4,,,11.56464,109.01032,2.3,,2027-01-02,8,https://www.openstreetmap.org/way/1444273604
+406,cong_an,212,Việt Nam,,Công an phường Bắc Giang,,,,,21.27304,106.20136,0.8,,2027-01-02,8,https://www.openstreetmap.org/way/1031531071
+407,cong_an,213,Việt Nam,,Công an phường Kinh Bắc,,14 Đường Lý Thái Tổ,,,21.18131,106.07244,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/1031048336
+408,cong_an,219,Việt Nam,,Công an phường Nghĩa Lộ,,,,,21.59913,104.51126,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/1566727924
+409,cong_an,221,Việt Nam,,Công an phường Hạc Thành,,,,,19.81012,105.79093,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/1411713585
+410,cong_an,223,Việt Nam,,Công an tỉnh Hà Tĩnh,,4 Nguyễn Thiếp,,,18.34186,105.90703,0.4,,2027-01-02,8,https://www.openstreetmap.org/way/1599136677
+411,cong_an,224,Việt Nam,,Công an phường Đông Hà,,,,,16.81508,107.10585,0.8,,2027-01-02,8,https://www.openstreetmap.org/way/1445335035
+412,cong_an,229,Việt Nam,,Công an thành phố Đồng Nai,,,,,10.95932,106.83621,2.1,,2027-01-02,8,https://www.openstreetmap.org/way/972456204
+413,dai_su_quan,21,Thái Lan,Việt Nam,Đại sứ quán Việt Nam tại Bangkok,,"83/1 Wireless Road, Lumpini, Pathumwan",,https://vnembassy-bangkok.mofa.gov.vn,13.74074,100.54755,0.4,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/332658488
+414,lanh_su_quan,,Thái Lan,Việt Nam,Tổng lãnh sự quán Việt Nam tại Khon Kaen,,65/6 Chatapadung Road,,https://vnconsulate-khonkaen.mofa.gov.vn,16.43209,102.8526,,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/1085665817
+415,dai_su_quan,40,Campuchia,Việt Nam,Đại sứ quán Việt Nam tại Phnom Penh,,436 Đại lộ Monivong,+855 23 726 274,https://vnembassy-phnompenh.mofa.gov.vn,11.54098,104.92346,3.2,,2027-01-02,8,https://www.openstreetmap.org/way/311056688
+416,lanh_su_quan,55,Campuchia,Việt Nam,Tổng lãnh sự quán Việt Nam tại Battambang,,Đường số 3,,https://vnconsulate-battambang.mofa.gov.vn,13.10722,103.19828,0.5,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/5491642621
+417,lanh_su_quan,92,Campuchia,Việt Nam,Tổng lãnh sự quán Việt Nam tại Sihanoukville,,"310 Ekareach Blvd, Mittapheap",,,10.62586,103.51432,1.8,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/1600801361
+418,dai_su_quan,94,Lào,Việt Nam,Đại sứ quán Việt Nam tại Viêng Chăn,,"85 đường 23 Singha, bản Phonsay, quận Saysettha",,,17.97213,102.62305,1.1,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/relation/4727872
+419,lanh_su_quan,39,Lào,Việt Nam,Tổng lãnh sự quán Việt Nam tại Luang Prabang,,"Bản Vat That, đường Phothisarath",,,19.8856,102.1298,0.7,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/4548857589
+420,lanh_su_quan,95,Lào,Việt Nam,Tổng lãnh sự quán Việt Nam tại Pakse,,"31 bản Phabat, Pakse, Champasak",,https://vnconsulate-pakse.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+421,lanh_su_quan,,Lào,Việt Nam,Tổng lãnh sự quán Việt Nam tại Savannakhet,,"118 đường Sisavangvong, Kaysone Phomvihane",,,16.56245,104.75344,,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/2503553181
+422,dai_su_quan,24,Singapore,Việt Nam,Đại sứ quán Việt Nam tại Singapore,,"10 Leedon Park, Singapore 267887",,https://vnembassy-singapore.mofa.gov.vn,1.31661,103.79654,1.9,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/452517445
+423,dai_su_quan,25,Malaysia,Việt Nam,Đại sứ quán Việt Nam tại Kuala Lumpur,,"4 Persiaran Stonor, 50450 Kuala Lumpur",,https://vnembassy-kualalumpur.mofa.gov.vn,3.15316,101.71927,1.0,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/163593397
+424,dai_su_quan,106,Indonesia,Việt Nam,Đại sứ quán Việt Nam tại Jakarta,,"25 Jalan Teuku Umar, Menteng",+62 21 310 0358,,-6.19326,106.83363,2.1,,2027-01-02,8,https://www.openstreetmap.org/way/483343464
+425,dai_su_quan,112,Philippines,Việt Nam,Đại sứ quán Việt Nam tại Manila,,"670 Pablo Ocampo Street, Malate",,https://vnembassy-manila.mofa.gov.vn,14.56051,120.99218,4.2,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/308682999
+426,dai_su_quan,119,Brunei,Việt Nam,Đại sứ quán Việt Nam tại Bandar Seri Begawan,,9 Simpang 148,+673 265 1586,https://vnembassy-darussalam.mofa.gov.vn,4.87114,114.89934,5.4,,2027-01-02,8,https://www.openstreetmap.org/way/524813563
+427,dai_su_quan,96,Myanmar,Việt Nam,Đại sứ quán Việt Nam tại Yangon,,"28-29 đường Kyauk Kone, quận Yankin",,https://vnembassy-yangon.mofa.gov.vn,16.83118,96.16738,3.1,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/533069384
+428,dai_su_quan,73,Trung Quốc,Việt Nam,Đại sứ quán Việt Nam tại Bắc Kinh,,"32 Guanghua Road, quận Triều Dương (Chaoyang)",,,39.91163,116.43967,22.5,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/469518765
+429,lanh_su_quan,74,Trung Quốc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Thượng Hải,,"Tầng 3, Huachen Financial Mansion, 900 Pudong Avenue",,https://vnconsulate-shanghai.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+430,lanh_su_quan,120,Trung Quốc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Quảng Châu,,"Tầng 6, tòa A, Hotel Landmark Canton, quảng trường Haizhu",,https://vnconsulate-guangzhou.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+431,lanh_su_quan,,Trung Quốc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Nam Ninh,,59 Jinhu Road (金湖路59号),+86 771 551 0560,,22.81863,108.3658,,,2027-01-02,8,https://www.openstreetmap.org/node/4465671189
+432,lanh_su_quan,124,Trung Quốc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Côn Minh,,"Phòng 507, Hongta Mansion, 155 Beijing Road",,,25.02464,102.72055,2.5,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/6702786585
+433,lanh_su_quan,69,Hồng Kông (Trung Quốc),Việt Nam,Tổng lãnh sự quán Việt Nam tại Hồng Kông (phụ trách cả Ma Cao),,"15/F Great Smart Tower, 230 Wan Chai Road, Wan Chai",,,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+434,van_phong,30,Đài Loan (Trung Quốc),Việt Nam,Văn phòng Kinh tế Văn hóa Việt Nam tại Đài Bắc,,"Tầng 2, 3, số 65 Songjiang Road, quận Trung Sơn (松江路65號)",+886 2 2516 6626,,25.04906,121.53335,8.2,,2027-01-02,8,https://www.openstreetmap.org/node/3727926384
+435,dai_su_quan,28,Nhật Bản,Việt Nam,Đại sứ quán Việt Nam tại Tokyo,,"50-11 Motoyoyogi-cho, Shibuya-ku",+81 3 3466 3311,,35.67283,139.68582,4.2,,2027-01-02,8,https://www.openstreetmap.org/node/6334653590
+436,lanh_su_quan,71,Nhật Bản,Việt Nam,Tổng lãnh sự quán Việt Nam tại Osaka,,"4-2-15 Ichinocho Higashi, Sakai-ku, Sakai-shi, Osaka",,,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://www.consulate-info.com/consulate/12867/Vietnam-in-Osaka
+437,lanh_su_quan,145,Nhật Bản,Việt Nam,Tổng lãnh sự quán Việt Nam tại Fukuoka,,"Tầng 4, Aqua Hakata, 5-3-8 Nakasu, Hakata-ku",,https://vnconsulate-fukuoka.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+438,dai_su_quan,27,Hàn Quốc,Việt Nam,Đại sứ quán Việt Nam tại Seoul,,"58 Jong-ro 5-gil, Jongno-gu (종로5길 58)",,https://vnembassy-seoul.mofa.gov.vn,37.57298,126.98025,1.7,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/8198255435
+439,lanh_su_quan,41,Hàn Quốc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Busan,,"Tầng 10, Jungsan Building, 512-3 Bujeon-dong, Busanjin-gu",,,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://www.consulate-info.com/consulate/26178/Vietnam-in-Busan
+440,dai_su_quan,155,Ấn Độ,Việt Nam,Đại sứ quán Việt Nam tại New Delhi,,"20 Kautilya Marg, Chanakyapuri",,https://vnembassy-newdelhi.mofa.gov.vn,28.58947,77.17907,9.3,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/262439889
+441,lanh_su_quan,158,Ấn Độ,Việt Nam,Tổng lãnh sự quán Việt Nam tại Mumbai,,"Phòng 805, tầng 8, Powai Plaza, Hiranandani Gardens, Powai",,https://vnconsulate-mumbai.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+442,dai_su_quan,162,Sri Lanka,Việt Nam,Đại sứ quán Việt Nam tại Colombo,,"30/5 Ward Place, Colombo 7",,https://vnembassy-colombo.mofa.gov.vn,6.91602,79.86801,1.4,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/6212731485
+443,dai_su_quan,165,Các Tiểu vương quốc Ả Rập Thống nhất (UAE),Việt Nam,Đại sứ quán Việt Nam tại Abu Dhabi,,"Villa 101 và 102, Street 27, Al Mushrif",+971 50 129 9789,,24.42778,54.41951,3.5,,2027-01-02,8,https://www.openstreetmap.org/node/1655530382
+444,dai_su_quan,,Thổ Nhĩ Kỳ,Việt Nam,Đại sứ quán Việt Nam tại Ankara,,"14, phố 414",+90 312 446 8049,https://vnembassy-ankara.mofa.gov.vn,39.88223,32.86961,,,2027-01-02,8,https://www.openstreetmap.org/way/423295512
+445,dai_su_quan,167,Vương quốc Anh,Việt Nam,Đại sứ quán Việt Nam tại London,,"12-14 Victoria Road, London W8",+44 20 7937 1912,https://vnembassy-london.mofa.gov.vn,51.50029,-0.18615,4.1,,2027-01-02,8,https://www.openstreetmap.org/way/814811380
+446,dai_su_quan,42,Pháp,Việt Nam,Đại sứ quán Việt Nam tại Paris,,,+33 1 44 14 64 00,https://vnembassy-paris.mofa.gov.vn,48.87605,2.31561,3.4,,2027-01-02,8,https://www.openstreetmap.org/node/6322606885
+447,dai_su_quan,168,Ý,Việt Nam,Đại sứ quán Việt Nam tại Rome,,156-158 Via di Bravetta,+39 06 6616 0726,https://vnembassy-roma.mofa.gov.vn,41.88393,12.42376,5.0,,2027-01-02,8,https://www.openstreetmap.org/node/8200066668
+448,dai_su_quan,172,Tây Ban Nha,Việt Nam,Đại sứ quán Việt Nam tại Madrid,,54 Avenida de Alfonso XIII,+34 915 10 28 67,https://vnembassy-madrid.mofa.gov.vn,40.4529,-3.66717,5.0,,2027-01-02,8,https://www.openstreetmap.org/node/266172124
+449,dai_su_quan,,Hà Lan,Việt Nam,Đại sứ quán Việt Nam tại La Hay (The Hague),,1 Javastraat,+31 70 364 8917,https://vnembassy-thehague.mofa.gov.vn,52.08726,4.30264,,,2027-01-02,8,https://www.openstreetmap.org/node/2730077129
+450,dai_su_quan,174,Đức,Việt Nam,Đại sứ quán Việt Nam tại Berlin,,3 Elsenstraße,+49 30 5363 0108,https://vnembassy-berlin.mofa.gov.vn,52.49362,13.45943,5.8,,2027-01-02,8,https://www.openstreetmap.org/way/150810028
+451,lanh_su_quan,,Đức,Việt Nam,Tổng lãnh sự quán Việt Nam tại Frankfurt,,49 Kennedyallee,,,50.09928,8.67328,,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/999033570
+452,dai_su_quan,175,Séc,Việt Nam,Đại sứ quán Việt Nam tại Praha,,214 Plzeňská,+420 257 211 540,,50.0701,14.36709,4.3,,2027-01-02,8,https://www.openstreetmap.org/node/4227817760
+453,dai_su_quan,176,Áo,Việt Nam,Đại sứ quán Việt Nam tại Viên,,20 Felix-Mottl-Straße,+43 1 368 0755,https://vnembassy-vienna.mofa.gov.vn,48.23481,16.34375,3.6,,2027-01-02,8,https://www.openstreetmap.org/way/124387542
+454,dai_su_quan,177,Hungary,Việt Nam,Đại sứ quán Việt Nam tại Budapest,,41 Thököly út,+36 1 342 9922,https://vnembassy-budapest.mofa.gov.vn,47.50549,19.0916,3.9,,2027-01-02,8,https://www.openstreetmap.org/way/1490539052
+455,dai_su_quan,,Thụy Sĩ,Việt Nam,Đại sứ quán Việt Nam tại Bern,,26 Schlösslistrasse,+41 31 388 78 72,https://vnembassy-bern.mofa.gov.vn,46.94682,7.42883,,,2027-01-02,8,https://www.openstreetmap.org/node/2959892813
+456,dai_su_quan,181,Hy Lạp,Việt Nam,Đại sứ quán Việt Nam tại Athens,,20 phố Diamantidi Dimitriou,+30 21 0612 8733,https://vnembassy-athens.mofa.gov.vn,38.01027,23.7736,4.9,,2027-01-02,8,https://www.openstreetmap.org/node/4285022958
+457,dai_su_quan,183,Nga,Việt Nam,Đại sứ quán Việt Nam tại Moscow,,13 Bolshaya Pirogovskaya,,https://vnembassy-moscow.mofa.gov.vn,55.73418,37.57764,3.1,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/45468569
+458,lanh_su_quan,,Nga,Việt Nam,Tổng lãnh sự quán Việt Nam tại Yekaterinburg,,,,,56.84061,60.61217,,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/992582409
+459,dai_su_quan,190,Mỹ,Việt Nam,"Đại sứ quán Việt Nam tại Washington, D.C.",,1233 20th Street NW,+1 202-861-0737,https://vnembassy-washington.mofa.gov.vn,38.90668,-77.04463,1.5,,2027-01-02,8,https://www.openstreetmap.org/node/11350119305
+460,lanh_su_quan,187,Mỹ,Việt Nam,Tổng lãnh sự quán Việt Nam tại San Francisco,,"1700 California Street, Suite 580",,https://vnconsulate-sanfrancisco.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+461,lanh_su_quan,,Mỹ,Việt Nam,Tổng lãnh sự quán Việt Nam tại Houston,,"5251 Westheimer Road, Suite 1100",,https://vnconsulate-houstontexas.mofa.gov.vn,,,,Chưa đối chiếu được điện thoại.,2027-01-02,9,https://visanhanh.com.vn/bai-tin-visa/danh-sach-dai-su-quan-viet-nam-tai-nuoc-ngoai/
+462,dai_su_quan,,Canada,Việt Nam,Đại sứ quán Việt Nam tại Ottawa,,55 MacKay Street,+1 613-236-0772,,45.44309,-75.69128,,,2027-01-02,8,https://www.openstreetmap.org/way/260749232
+463,lanh_su_quan,192,Canada,Việt Nam,Tổng lãnh sự quán Việt Nam tại Vancouver,,605 Robson Street,+1 604-629-0189,,49.28097,-123.11875,2.3,,2027-01-02,8,https://www.openstreetmap.org/node/3648071641
+464,dai_su_quan,193,Mexico,Việt Nam,Đại sứ quán Việt Nam tại Thành phố Mexico,,255 Calle Sierra Ventana,+52 55 5540 1632,https://vnembassy-mexico.mofa.gov.vn,19.4242,-99.22091,11.9,,2027-01-02,8,https://www.openstreetmap.org/way/1422399114
+465,dai_su_quan,,Brazil,Việt Nam,Đại sứ quán Việt Nam tại Brasília,,"SHIS QI 9, Conjunto 10, Casa 1",+55 61 3364 5876,https://vnembassy-brasilia.mofa.gov.vn,-15.83695,-47.87652,,,2027-01-02,8,https://www.openstreetmap.org/way/912955391
+466,dai_su_quan,,Úc,Việt Nam,Đại sứ quán Việt Nam tại Canberra,,"47 Culgoa Circuit, O'Malley",,,-35.352,149.10814,,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/way/761890281
+467,lanh_su_quan,75,Úc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Sydney,,"203 New South Head Road, Edgecliff",+61 2 9327 1912,https://vnconsulate-sydney.mofa.gov.vn,-33.87897,151.23552,2.7,,2027-01-02,8,https://www.openstreetmap.org/node/4216608916
+468,lanh_su_quan,,Úc,Việt Nam,Tổng lãnh sự quán Việt Nam tại Perth,,16 St Georges Terrace,+61 8 9221 1158,,-31.95694,115.86427,,,2027-01-02,8,https://www.openstreetmap.org/node/9429924350
+469,dai_su_quan,,New Zealand,Việt Nam,Đại sứ quán Việt Nam tại Wellington,,2-6 Gilmer Terrace,+64 4 473 5912,https://vnembassy-wellington.mofa.gov.vn,-41.28586,174.77473,,,2027-01-02,8,https://www.openstreetmap.org/node/9722658632
+470,dai_su_quan,198,Ai Cập,Việt Nam,Đại sứ quán Việt Nam tại Cairo,,"47 phố Ahmed Heshmat, Zamalek",+20 2 2736 4327,,30.06977,31.22078,3.2,,2027-01-02,8,https://www.openstreetmap.org/node/9427917112
+471,dai_su_quan,,Maroc,Việt Nam,Đại sứ quán Việt Nam tại Rabat,,27 Rue Mezzouda,,https://vnembassy-rabat.mofa.gov.vn,33.95555,-6.81889,,Chưa đối chiếu được điện thoại.,2027-01-02,8,https://www.openstreetmap.org/node/9427824601
+472,dai_su_quan,,Nam Phi,Việt Nam,Đại sứ quán Việt Nam tại Pretoria,,87 Brooks Street,+27 12 362 8119,https://vnembassy-pretoria.mofa.gov.vn,-25.75951,28.23508,,,2027-01-02,8,https://www.openstreetmap.org/way/940177604
+473,dai_su_quan,1,Việt Nam,Úc,Đại sứ quán Úc tại Hà Nội,,8 Phố Đào Tấn,,,21.03256,105.81153,4.0,,2027-01-02,8,https://www.openstreetmap.org/way/163916826
+474,dai_su_quan,1,Việt Nam,Mỹ,Đại sứ quán Mỹ tại Hà Nội,,7 Phố Láng Hạ,,,21.0216,105.8189,3.4,,2027-01-02,8,https://www.openstreetmap.org/way/841374791
+475,dai_su_quan,1,Việt Nam,Vương quốc Anh,Đại sứ quán Anh tại Hà Nội,,31 Phố Hai Bà Trưng,,,21.02439,105.85155,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/6591425214
+476,dai_su_quan,1,Việt Nam,Canada,Đại sứ quán Canada tại Hà Nội,,31 Đường Hùng Vương,,,21.03481,105.83511,1.6,,2027-01-02,8,https://www.openstreetmap.org/way/1304775421
+477,dai_su_quan,1,Việt Nam,Pháp,Đại sứ quán Pháp tại Hà Nội,,57 Trần Hưng Đạo,,,21.02079,105.85082,1.0,,2027-01-02,8,https://www.openstreetmap.org/way/1582903226
+478,dai_su_quan,1,Việt Nam,Đức,Đại sứ quán Đức tại Hà Nội,,27-29 Phố Trần Phú,,,21.03053,105.84037,1.0,,2027-01-02,8,https://www.openstreetmap.org/way/1230887042
+479,dai_su_quan,1,Việt Nam,Ý,Đại sứ quán Ý tại Hà Nội,,9 Phố Lê Phụng Hiểu,,,21.02581,105.85713,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/1233984100
+480,dai_su_quan,1,Việt Nam,Tây Ban Nha,Đại sứ quán Tây Ban Nha tại Hà Nội,,4 Phố Lê Hồng Phong,,,21.03382,105.83737,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12076855386
+481,dai_su_quan,1,Việt Nam,Hà Lan,Đại sứ quán Hà Lan tại Hà Nội,,194 Đường Trần Quang Khải,,,21.02933,105.8572,0.8,,2027-01-02,8,https://www.openstreetmap.org/node/6727017871
+482,dai_su_quan,1,Việt Nam,Bỉ,Đại sứ quán Bỉ tại Hà Nội,,49 Phố Hai Bà Trưng,,,21.02594,105.84611,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/6345867729
+483,dai_su_quan,1,Việt Nam,Thụy Sĩ,Đại sứ quán Thụy Sĩ tại Hà Nội,,44B Phố Lý Thường Kiệt,,,21.02429,105.84867,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/3565070797
+484,dai_su_quan,1,Việt Nam,Áo,Đại sứ quán Áo tại Hà Nội,,53 Phố Quang Trung,,,21.01856,105.84772,1.3,,2027-01-02,8,https://www.openstreetmap.org/node/8042347995
+485,dai_su_quan,1,Việt Nam,Thụy Điển,Đại sứ quán Thụy Điển tại Hà Nội,,2 Phố Núi Trúc,,,21.03218,105.82167,3.0,,2027-01-02,8,https://www.openstreetmap.org/way/222578185
+486,dai_su_quan,1,Việt Nam,Na Uy,Đại sứ quán Na Uy tại Hà Nội,,49 Phố Hai Bà Trưng,,,21.02583,105.84602,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/8591315321
+487,dai_su_quan,1,Việt Nam,Đan Mạch,Đại sứ quán Đan Mạch tại Hà Nội,,194 Đường Trần Quang Khải,,,21.0293,105.85725,0.8,,2027-01-02,8,https://www.openstreetmap.org/node/4747249104
+488,dai_su_quan,1,Việt Nam,Phần Lan,Đại sứ quán Phần Lan tại Hà Nội,,54 Liễu Giai,,,21.03221,105.81282,3.9,,2027-01-02,8,https://www.openstreetmap.org/node/7996706473
+489,dai_su_quan,1,Việt Nam,Ireland,Đại sứ quán Ireland tại Hà Nội,,41A Phố Lý Thái Tổ,,,21.02881,105.85575,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/5201843221
+490,dai_su_quan,1,Việt Nam,Ba Lan,Đại sứ quán Ba Lan tại Hà Nội,,3 Phố Chùa Một Cột,,,21.03462,105.83626,1.5,,2027-01-02,8,https://www.openstreetmap.org/way/1304775420
+491,dai_su_quan,1,Việt Nam,Séc,Đại sứ quán Séc tại Hà Nội,,13-15 Phố Chu Văn An,,,21.03217,105.83666,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12084456819
+492,dai_su_quan,1,Việt Nam,Hungary,Đại sứ quán Hungary tại Hà Nội,,,,,21.04973,105.83879,2.5,,2027-01-02,8,https://www.openstreetmap.org/node/8764881795
+493,dai_su_quan,1,Việt Nam,Hy Lạp,Đại sứ quán Hy Lạp tại Hà Nội,,411 Đường Âu Cơ,,,21.07672,105.82093,6.0,,2027-01-02,8,https://www.openstreetmap.org/node/14162382601
+494,dai_su_quan,1,Việt Nam,Nga,Đại sứ quán Nga tại Hà Nội,,191 Đường La Thành,,,21.0268,105.80547,4.6,,2027-01-02,8,https://www.openstreetmap.org/way/199148848
+495,dai_su_quan,1,Việt Nam,Ukraina,Đại sứ quán Ukraina tại Hà Nội,,6 Phố Lê Hồng Phong,,,21.03388,105.83692,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12076855383
+496,dai_su_quan,1,Việt Nam,Thổ Nhĩ Kỳ,Đại sứ quán Thổ Nhĩ Kỳ tại Hà Nội,,44B Phố Lý Thường Kiệt,,,21.02426,105.84874,0.7,,2027-01-02,8,https://www.openstreetmap.org/node/9432531109
+497,dai_su_quan,1,Việt Nam,Trung Quốc,Đại sứ quán Trung Quốc tại Hà Nội,,46 Đường Hoàng Diệu,,,21.03218,105.838,1.3,,2027-01-02,8,https://www.openstreetmap.org/way/697571986
+498,dai_su_quan,1,Việt Nam,Nhật Bản,Đại sứ quán Nhật Bản tại Hà Nội,,27 Phố Liễu Giai,,,21.03295,105.8151,3.6,,2027-01-02,8,https://www.openstreetmap.org/way/1498418245
+499,dai_su_quan,1,Việt Nam,Hàn Quốc,Đại sứ quán Hàn Quốc tại Hà Nội,,,,,21.06674,105.79681,6.9,,2027-01-02,8,https://www.openstreetmap.org/way/939185280
+500,dai_su_quan,1,Việt Nam,Ấn Độ,Đại sứ quán Ấn Độ tại Hà Nội,,58-60 Phố Trần Hưng Đạo,,,21.02212,105.84928,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/704147354
+501,dai_su_quan,1,Việt Nam,Thái Lan,Đại sứ quán Thái Lan tại Hà Nội,,26 Phố Phan Bội Châu,,,21.02523,105.84287,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/1022749166
+502,dai_su_quan,1,Việt Nam,Lào,Đại sứ quán Lào tại Hà Nội,,40 Quang Trung,,,21.01988,105.84752,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/704147316
+503,dai_su_quan,1,Việt Nam,Campuchia,Đại sứ quán Campuchia tại Hà Nội,,71A Phố Trần Hưng Đạo,,,21.02173,105.84827,0.9,,2027-01-02,8,https://www.openstreetmap.org/way/1582903224
+504,dai_su_quan,1,Việt Nam,Myanmar,Đại sứ quán Myanmar tại Hà Nội,,298A Kim Mã,,,21.03156,105.82065,3.1,,2027-01-02,8,https://www.openstreetmap.org/node/4856601822
+505,dai_su_quan,1,Việt Nam,Malaysia,Đại sứ quán Malaysia tại Hà Nội,,43-45 Đường Điện Biên Phủ,,,21.03401,105.83753,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12076855385
+506,dai_su_quan,1,Việt Nam,Singapore,Đại sứ quán Singapore tại Hà Nội,,41-43 Phố Trần Phú,,,21.03098,105.83825,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/703386732
+507,dai_su_quan,1,Việt Nam,Indonesia,Đại sứ quán Indonesia tại Hà Nội,,50 Phố Ngô Quyền,,,21.02085,105.85357,1.1,,2027-01-02,8,https://www.openstreetmap.org/node/4780307521
+508,dai_su_quan,1,Việt Nam,Philippines,Đại sứ quán Philippines tại Hà Nội,,27B Phố Trần Hưng Đạo,,,21.01991,105.85471,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/1022749170
+509,dai_su_quan,1,Việt Nam,Brunei,Đại sứ quán Brunei tại Hà Nội,,298C Phố Kim Mã,,,21.03151,105.82013,3.1,,2027-01-02,8,https://www.openstreetmap.org/node/9429761691
+510,dai_su_quan,1,Việt Nam,Sri Lanka,Đại sứ quán Sri Lanka tại Hà Nội,,55B Phố Trần Phú,,,21.03128,105.83663,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12091378684
+511,dai_su_quan,1,Việt Nam,New Zealand,Đại sứ quán New Zealand tại Hà Nội,,63 Phố Lý Thái Tổ,,,21.02492,105.85722,0.9,,2027-01-02,8,https://www.openstreetmap.org/node/5087685022
+512,dai_su_quan,1,Việt Nam,Nam Phi,Đại sứ quán Nam Phi tại Hà Nội,,31 Phố Hai Bà Trưng,,,21.02437,105.85167,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/8674251067
+513,dai_su_quan,1,Việt Nam,Ai Cập,Đại sứ quán Ai Cập tại Hà Nội,,63 Đường Tô Ngọc Vân,,,21.06792,105.82273,5.1,,2027-01-02,8,https://www.openstreetmap.org/way/857742338
+514,dai_su_quan,1,Việt Nam,Maroc,Đại sứ quán Maroc tại Hà Nội,,9 Phố Chu Văn An,,,21.03273,105.83677,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12084456817
+515,dai_su_quan,1,Việt Nam,Các Tiểu vương quốc Ả Rập Thống nhất (UAE),Đại sứ quán UAE tại Hà Nội,,20 Phố Quảng An,,,21.0623,105.82861,4.2,,2027-01-02,8,https://www.openstreetmap.org/way/857742340
+516,dai_su_quan,1,Việt Nam,Israel,Đại sứ quán Israel tại Hà Nội,,49 Phố Hai Bà Trưng,,,21.02581,105.84613,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/9735813180
+517,dai_su_quan,1,Việt Nam,Ả Rập Xê Út,Đại sứ quán Ả Rập Xê Út tại Hà Nội,,54 Liễu Giai,,,21.03218,105.81291,3.9,,2027-01-02,8,https://www.openstreetmap.org/node/9609578778
+518,dai_su_quan,1,Việt Nam,Qatar,Đại sứ quán Qatar tại Hà Nội,,43 Phố Trần Hưng Đạo,,,21.02054,105.85277,1.1,,2027-01-02,8,https://www.openstreetmap.org/way/946867358
+519,dai_su_quan,1,Việt Nam,Brazil,Đại sứ quán Brazil tại Hà Nội,,44B Phố Lý Thường Kiệt,,,21.02426,105.84858,0.7,,2027-01-02,8,https://www.openstreetmap.org/node/8042348010
+520,dai_su_quan,1,Việt Nam,Mexico,Đại sứ quán Mexico tại Hà Nội,,14 Thụy Khuê,,,21.04229,105.83,2.5,,2027-01-02,8,https://www.openstreetmap.org/node/5387884022
+521,dai_su_quan,1,Việt Nam,Argentina,Đại sứ quán Argentina tại Hà Nội,,41A Phố Lý Thái Tổ,,,21.02865,105.85582,0.6,,2027-01-02,8,https://www.openstreetmap.org/node/6007150385
+522,dai_su_quan,1,Việt Nam,Chile,Đại sứ quán Chile tại Hà Nội,,14 Đường Thụy Khuê,,,21.04298,105.83008,2.5,,2027-01-02,8,https://www.openstreetmap.org/way/946867360
+523,dai_su_quan,1,Việt Nam,Kazakhstan,Đại sứ quán Kazakhstan tại Hà Nội,,10 Đặng Thai Mai,,,21.06126,105.82422,4.4,,2027-01-02,8,https://www.openstreetmap.org/way/946867357
+524,dai_su_quan,1,Việt Nam,Romania,Đại sứ quán Romania tại Hà Nội,,5 Phố Lê Hồng Phong,,,21.03327,105.83727,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12084456835
+525,dai_su_quan,1,Việt Nam,Bulgaria,Đại sứ quán Bulgaria tại Hà Nội,,5 Phố Núi Trúc,,,21.03213,105.8207,3.1,,2027-01-02,8,https://www.openstreetmap.org/way/1251026205
+526,dai_su_quan,1,Việt Nam,Slovakia,Đại sứ quán Slovakia tại Hà Nội,,12 Phố Bà Huyện Thanh Quan,,,21.03441,105.83546,1.6,,2027-01-02,8,https://www.openstreetmap.org/node/12062350372
+527,lanh_su_quan,16,Việt Nam,Mỹ,Tổng lãnh sự quán Mỹ tại TP. Hồ Chí Minh,,4 Lê Duẩn,,,10.78309,106.70028,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/165567719
+528,lanh_su_quan,16,Việt Nam,Vương quốc Anh,Tổng lãnh sự quán Anh tại TP. Hồ Chí Minh,,25 Đường Lê Duẩn,,,10.78319,106.70175,0.4,,2027-01-02,8,https://www.openstreetmap.org/way/1154552434
+529,lanh_su_quan,16,Việt Nam,Canada,Tổng lãnh sự quán Canada tại TP. Hồ Chí Minh,,235 Ðồng Khởi,,,10.77853,106.69994,0.2,,2027-01-02,8,https://www.openstreetmap.org/node/3208607161
+530,lanh_su_quan,16,Việt Nam,Pháp,Tổng lãnh sự quán Pháp tại TP. Hồ Chí Minh,,27 Nguyễn Thị Minh Khai,,,10.78263,106.69921,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/186275012
+531,lanh_su_quan,16,Việt Nam,Đức,Tổng lãnh sự quán Đức tại TP. Hồ Chí Minh,,126 Nguyễn Đình Chiểu,,,10.78434,106.69519,0.7,,2027-01-02,8,https://www.openstreetmap.org/way/263602757
+532,lanh_su_quan,16,Việt Nam,Ý,Tổng lãnh sự quán Ý tại TP. Hồ Chí Minh,,93 Nguyễn Du,,,10.77699,106.69841,0.4,,2027-01-02,8,https://www.openstreetmap.org/node/10288847610
+533,lanh_su_quan,16,Việt Nam,Hà Lan,Tổng lãnh sự quán Hà Lan tại TP. Hồ Chí Minh,,29 Lê Duẩn,,,10.78278,106.70133,0.3,,2027-01-02,8,https://www.openstreetmap.org/node/6727667092
+534,lanh_su_quan,16,Việt Nam,Thụy Sĩ,Tổng lãnh sự quán Thụy Sĩ tại TP. Hồ Chí Minh,,,,,10.77144,106.70437,1.1,,2027-01-02,8,https://www.openstreetmap.org/node/12203057081
+535,lanh_su_quan,16,Việt Nam,Nga,Tổng lãnh sự quán Nga tại TP. Hồ Chí Minh,,40 Bà Huyện Thanh Quan,,,10.77756,106.68782,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/4989536221
+536,lanh_su_quan,16,Việt Nam,Trung Quốc,Tổng lãnh sự quán Trung Quốc tại TP. Hồ Chí Minh,,175 Hai Bà Trưng,,,10.78496,106.69484,0.8,,2027-01-02,8,https://www.openstreetmap.org/way/263602752
+537,lanh_su_quan,16,Việt Nam,Nhật Bản,Tổng lãnh sự quán Nhật Bản tại TP. Hồ Chí Minh,,261 Đường Ðiện Biên Phủ,,,10.78121,106.68897,1.2,,2027-01-02,8,https://www.openstreetmap.org/way/1153420707
+538,lanh_su_quan,16,Việt Nam,Ấn Độ,Tổng lãnh sự quán Ấn Độ tại TP. Hồ Chí Minh,,55 Nguyễn Ðình Chiểu,,,10.7837,106.69546,0.6,,2027-01-02,8,https://www.openstreetmap.org/way/263602758
+539,lanh_su_quan,16,Việt Nam,Thái Lan,Tổng lãnh sự quán Thái Lan tại TP. Hồ Chí Minh,,77 Đường Trần Quốc Thảo,,,10.78157,106.68767,1.4,,2027-01-02,8,https://www.openstreetmap.org/way/1153420706
+540,lanh_su_quan,16,Việt Nam,Lào,Tổng lãnh sự quán Lào tại TP. Hồ Chí Minh,,93 Pasteur,,,10.77707,106.69897,0.3,,2027-01-02,8,https://www.openstreetmap.org/way/802069348
+541,lanh_su_quan,16,Việt Nam,Campuchia,Tổng lãnh sự quán Campuchia tại TP. Hồ Chí Minh,,,,,10.78677,106.69546,0.9,,2027-01-02,8,https://www.openstreetmap.org/node/4127245789
+542,lanh_su_quan,16,Việt Nam,Malaysia,Tổng lãnh sự quán Malaysia tại TP. Hồ Chí Minh,,109 Đường Nguyễn Văn Hưởng,,,10.80718,106.72527,4.1,,2027-01-02,8,https://www.openstreetmap.org/way/1228196789
+543,lanh_su_quan,16,Việt Nam,Indonesia,Tổng lãnh sự quán Indonesia tại TP. Hồ Chí Minh,,,,,10.78533,106.6972,0.7,,2027-01-02,8,https://www.openstreetmap.org/node/4699189791
+544,lanh_su_quan,9,Việt Nam,Nhật Bản,Tổng lãnh sự quán Nhật Bản tại Đà Nẵng,,18-19 Đường 2 Tháng 9,,,16.05663,108.22249,1.4,,2027-01-02,8,https://www.openstreetmap.org/node/12059803098
+545,lanh_su_quan,9,Việt Nam,Lào,Tổng lãnh sự quán Lào tại Đà Nẵng,,16 Đường Trần Quý Cáp,,,16.08156,108.22076,2.7,,2027-01-02,8,https://www.openstreetmap.org/node/13017746101
+546,lanh_su_quan,9,Việt Nam,Nga,Tổng lãnh sự quán Nga tại Đà Nẵng,,22 Đường Trần Phú,,,16.0779,108.22283,2.4,,2027-01-02,8,https://www.openstreetmap.org/relation/16552436

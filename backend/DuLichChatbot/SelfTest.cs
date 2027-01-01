@@ -32,6 +32,7 @@ public static class SelfTest
         ThucNghiemTests(s);
         ParserTests(s, now);
         ContextTests(s, now);
+        KhanCapTests(s, now);
         ClientTests(s, now);
         Console.WriteLine($"Self-test: {_pass} đạt, {_fail} lỗi.");
         return _fail == 0 ? 0 : 1;
@@ -337,6 +338,101 @@ public static class SelfTest
         { if (Started.TryGetValue(sessionId, out var t) && t == startedAt) Log.RemoveAll(x => x.Session == sessionId); }
         public void LogUsage(long sessionId, DateTime now, string model, int promptTokens, int completionTokens, decimal costUsd, bool guardRetry) { }
         public UsageSummary GetUsageSummary(DateTime now) => new(0, 0, 0, 0, 0, 0);
+    }
+
+    // ---------- Khách ốm, gặp nạn, mất giấy tờ ----------
+    private static void KhanCapTests(TravelSnapshot s, DateTime now)
+    {
+        Check(s.SoKhanCaps.Count >= 44, "có số khẩn cấp các nước");
+        foreach (var nuoc in s.DiemDens.Select(d => d.QuocGia).Distinct()) Check(s.SoKhanCaps.Any(x => x.QuocGia == nuoc), "số khẩn cấp " + nuoc);
+        foreach (var d in s.DiemDens) Check(s.HoTros.Any(h => h.Loai == "benh_vien" && h.DiemDenId == d.Id), "có bệnh viện: " + d.Ten);
+
+        // Câu đơn: loại tình huống. ! = nguy hiểm, + = chỉ kèm vào câu trả lời du lịch. null: không phải tình huống cần giúp.
+        foreach (var (cau, mong) in new (string, string?)[]
+        {
+            ("t đang đi thì ốm sắp chết", "YTe!"), ("toi bi om o da nang", "YTe"), ("bị sốt cao ở Huế", "YTe"), ("con tôi co giật", "YTe!"), ("bạn tôi bị tai nạn xe ở Đà Lạt", "YTe!"), ("dau bung qua", "YTe"),
+            ("bệnh viện gần Hội An", "YTe"), ("nhà thuốc ở Sa Pa", "YTe"), ("bị rắn cắn", "YTe!"), ("kho tho qua", "YTe!"), ("tôi không muốn sống nữa", "YTe!"),
+            ("mất hộ chiếu ở Bangkok", "GiayTo"), ("mat passport o nhat", "GiayTo"), ("bị móc túi ở Paris", "AnNinh"), ("tôi bị lạc ở Tokyo", "AnNinh"), ("mất ví rồi", "AnNinh"),
+            ("đại sứ quán Việt Nam ở Hàn Quốc", "HoiThongTin"), ("đồn công an ở Hà Nội", "HoiThongTin"), ("số khẩn cấp ở Pháp", "HoiThongTin"),
+            ("tôi hơi sốt, có chỗ nào chơi nhẹ nhàng ở Đà Lạt không", "YTe+"),
+            ("tôi muốn xuống sài gòn", null), ("nên đi đâu?", null), ("Đà Lạt có gì chơi", null), ("đau đầu không biết chọn Huế hay Hội An", null), ("đói sắp chết, ăn gì ở Huế", null), ("ốc ở Sài Gòn ăn đâu ngon", null),
+            ("đi biển cho khỏi bị say nắng", null), ("Hà Nội có hay bị móc túi không", null), ("cho tôi ôm trọn cảnh Sa Pa", null), ("bun dau mam tom o dau ngon", null), ("nước sốt phở", null), ("đi từ từ thôi cũng được", null),
+            ("đi đâu đầu năm", null), ("nóng muốn chết, đi đâu cho mát", null), ("bảo tàng công an ở Hà Nội", null), ("lịch trình 3 ngày ở Huế", null), ("quán nào ngon ở Đà Nẵng", null), ("mất bao lâu từ Hà Nội đi Sa Pa", null),
+        })
+        {
+            var t = KhanCap.Doc(s, cau, [], now);
+            var co = t is null ? null : t.Loai + (t.NguyHiem ? "!" : "") + (t.ChiHoTro ? "" : "+");
+            Check(co == mong, $"tình huống \"{cau}\"", $"cần {mong ?? "không"}, được {co ?? "không"}");
+        }
+
+        // Nhiều lượt: (các câu, câu cuối phải có, câu cuối không được có)
+        string Cuoi(params string[] luot) => TravelRetriever.Build(s, luot[^1], luot[..^1].Reverse().ToList(), now, out _);
+        void Ctx(string[] luot, string[] co, string[] khong)
+        {
+            var c = Cuoi(luot);
+            foreach (var x in co) Check(c.Contains(x), $"{string.Join(" → ", luot)}: có \"{x}\"", c.Length > 600 ? c[..600] : c);
+            foreach (var x in khong) Check(!c.Contains(x), $"{string.Join(" → ", luot)}: không có \"{x}\"");
+        }
+        const string Giup = "KHÁCH CẦN TRỢ GIÚP";
+        string[] anh = ["tôi muốn xuống sài gòn", "t đang đi thì ốm sắp chết", "nên đi đâu?"];
+        Ctx(anh[..1], ["Khách mới chỉ nói muốn đi TP. Hồ Chí Minh", "Dinh Độc Lập", "Cơm tấm", "Khu vực lưu trú"], [Giup, "Independence Palace", "40.000", "40,000"]);
+        Ctx(anh[..2], [Giup, "113 hoặc 115", "Bệnh viện Chợ Rẫy", "201B Nguyễn Chí Thanh"], ["Dinh Độc Lập", "Cơm tấm"]);
+        Ctx(anh, [Giup, "113 hoặc 115", "Bệnh viện Chợ Rẫy", "nêu ở câu trước"], ["Dinh Độc Lập", "Independence"]);
+        Ctx([.. anh, "đỡ rồi, giờ đi chơi đâu ở Sài Gòn"], ["Dinh Độc Lập"], [Giup]);
+        Ctx(["tôi bị sốt ở Đà Lạt", "lịch trình 2 ngày nhẹ nhàng"], [Giup, "Khách vẫn đang hỏi chuyện du lịch", "Hồ Xuân Hương"], []);
+        Ctx(["bệnh viện ở Huế", "Huế có gì chơi"], ["Đại Nội"], [Giup]);
+        Ctx(["tôi bị ốm"], [Giup, "chưa biết", "113 hoặc 115"], ["### Bệnh viện"]);
+        Ctx(["tôi bị ốm", "ở Đà Nẵng"], [Giup, "### Bệnh viện", "Nơi: Đà Nẵng"], []);
+        Ctx(["mất hộ chiếu ở Bangkok"], [Giup, "191", "Đại sứ quán Việt Nam tại Bangkok", KhanCap.BaoHoCongDan, "Bước 1"], ["### Bệnh viện"]);
+        Ctx(["tôi đang ở Tokyo", "mất hộ chiếu rồi"], ["Nhật Bản", "110", "Đại sứ quán Việt Nam tại Tokyo"], []);
+        Ctx(["đại sứ quán Hàn Quốc ở Hà Nội"], ["Cơ quan đại diện của Hàn Quốc tại Việt Nam"], ["Cơ quan đại diện Việt Nam ở"]);
+        Ctx(["đại sứ quán Việt Nam ở Hàn Quốc"], ["Cơ quan đại diện Việt Nam ở Hàn Quốc"], ["Cơ quan đại diện của"]);
+        Ctx(["đồn công an ở Hà Nội"], ["### Công an", "113"], ["### Bệnh viện"]);
+        Ctx(["bị cướp ở Mỹ"], ["911"], []);
+        Ctx(["Dinh Độc Lập vé bao nhiêu"], ["CƠ SỞ THAM KHẢO"], [Giup]);
+
+        // Sau khi mô hình trả lời
+        var tt = KhanCap.Doc(s, anh[2], [anh[1], anh[0]], now)!;
+        var ctx = Cuoi(anh);
+        Check(KhanCap.BoSung("Bạn bình tĩnh nhé.", s, tt) is var bs && bs.StartsWith("**Gọi ngay 113 hoặc 115**") && bs.Contains("Chợ Rẫy"), "thiếu số và nơi khám thì bổ sung", bs);
+        Check(KhanCap.BoSung("Gọi 115 ngay, đến Bệnh viện Chợ Rẫy.", s, tt) == "Gọi 115 ngay, đến Bệnh viện Chợ Rẫy.", "đủ ý thì giữ nguyên");
+        Check(KhanCap.SoLa("Gọi 115 hoặc 113 ngay.", ctx).Count == 0, "số có trong dữ liệu");
+        Check(KhanCap.SoLa("Hãy gọi 911 ngay.", ctx).Count == 1, "số lạ bị phát hiện");
+        Check(KhanCap.TraLoiSan(s, tt) is var san && san.Contains("113 hoặc 115") && san.Contains("Chợ Rẫy"), "câu soạn sẵn đủ số và nơi khám", san);
+        var (coNguon, lk) = KhanCap.GhiNguon("Gọi 115 ngay, đến Bệnh viện Chợ Rẫy.", s, tt);
+        Check(coNguon.Contains("OpenStreetMap") && lk.Any(l => l.Label.Contains("Chợ Rẫy")), "ghi nguồn bản đồ", coNguon);
+        Check(lk.All(l => l.Url.StartsWith("https://")), "liên kết nguồn là https");
+        // CSDL cũ chưa có hai bảng mới vẫn chạy
+        var cu = s with { SoKhanCaps = [], HoTros = [] };
+        Check(KhanCap.Doc(cu, anh[1], [], now) is null && !TravelRetriever.Build(cu, anh[1], [], now, out _).Contains(Giup), "CSDL cũ không có dữ liệu khẩn cấp");
+
+        // Hết lượt gọi mô hình khi khách gặp nạn: vẫn có số và nơi khám
+        var llm = new FakeLlm { Before = () => throw new LlmException("hết lượt", 429) };
+        var hong = QuaDichVu(s, llm, now, "chet");
+        Check(hong.Answered && hong.Reply.Contains("113 hoặc 115") && hong.Reply.Contains("Chợ Rẫy"), "mất mô hình lúc khách gặp nạn vẫn trả lời", hong.Reply);
+        var that = QuaDichVu(s, new FakeLlm { Reply = "Bạn bình tĩnh, gọi 999 ngay nhé." }, now, "chet");
+        Check(!that.Reply.Contains("999") && that.Reply.Contains("113 hoặc 115"), "mô hình bịa số khẩn cấp thì dùng câu soạn sẵn", that.Reply);
+        var choi = QuaDichVu(s, new FakeLlm { Before = () => throw new LlmException("hết lượt", 429) }, now, "choi");
+        Check(!choi.Answered, "mất mô hình ở câu du lịch thì vẫn báo lỗi như cũ", choi.Reply);
+    }
+
+    private static ChatResponse QuaDichVu(TravelSnapshot s, FakeLlm llm, DateTime now, string kieu)
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "dulich_test_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var prompt = Path.Combine(dir, "prompt.md");
+            File.WriteAllText(prompt, "Trợ lý du lịch.");
+            var chat = new ChatService(new FakeRepo(s), llm, new AppSettings("x", "http://localhost", "gia-lap", 0.4, 100, 10, "max_tokens", true, null, "", prompt, 500, 10, null, false, 0, 0, null), () => now,
+                Microsoft.Extensions.Logging.Abstractions.NullLogger<ChatService>.Instance, new ChatHistory(Path.Combine(dir, "ls.db")));
+            return chat.HandleAsync(kieu == "chet" ? "ở sài gòn t ốm sắp chết" : "Đà Lạt có gì chơi", null, CancellationToken.None, "a").GetAwaiter().GetResult();
+        }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            try { Directory.Delete(dir, true); } catch (IOException) { }
+        }
     }
 
     // ---------- Xuất ra file ----------

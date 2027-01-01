@@ -1,6 +1,6 @@
 # Nguồn dữ liệu và giấy phép
 
-CSDL `02_Data_DuLich/du_lich.db` có sáu nguồn, ghi trong bảng `nguon_du_lieu` và cột `nguon_id` của từng dòng (từ tháng 12/2026 bảng `dia_diem` cũng có `nguon_id`, `nguon_url` riêng cho từng địa điểm).
+CSDL `02_Data_DuLich/du_lich.db` có chín nguồn, ghi trong bảng `nguon_du_lieu` và cột `nguon_id` của từng dòng (từ tháng 12/2026 bảng `dia_diem` cũng có `nguon_id`, `nguon_url` riêng cho từng địa điểm).
 
 ## 1. Nhóm đồ án tự biên soạn (nguon_id = 1)
 
@@ -87,6 +87,16 @@ Ba điểm đến đợt 3 (Hua Hin, Ko Lipe, Ngapali, 12 địa điểm tham qu
 242 địa điểm, 61 món ăn, đặc điểm của 34 tỉnh, thành sau sáp nhập ngày 01/07/2025 và khí hậu 7 vùng được tổng hợp, viết lại từ file Word "Cẩm nang du lịch 34 tỉnh thành Việt Nam" do nhóm cung cấp. File không ghi nguồn cho từng mục; nhóm đồ án xác nhận nội dung ngày 01/01/2027. Nhóm không chép giá vé, giờ mở cửa. Trước khi công bố rộng hơn phạm vi đồ án, cần xác định tác giả và quyền sử dụng của file này.
 
 Tọa độ trong bảng `toa_do_diem_den` là số gần đúng do nhóm điền, chỉ dùng để tìm nơi lân cận (khoảng cách đường chim bay).
+
+## 7, 8, 9. Nơi trợ giúp khẩn cấp (bảng `so_khan_cap`, `co_so_ho_tro`), lấy ngày 02/01/2027
+
+- **Số khẩn cấp 44 quốc gia, vùng lãnh thổ** (`so_khan_cap`): GOV.UK foreign travel advice, mục "Getting help" của từng nước, giấy phép Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains public sector information licensed under the Open Government Licence v3.0. Việt Nam: từ 01/11/2026 cấp cứu y tế cũng tiếp nhận qua 113, 115 vẫn hoạt động (Thông tư 42/2026/TT-BYT, theo báo chí trong nước).
+- **Wikidata, CC0 1.0** (`nguon_id = 7`): một phần bệnh viện và cơ quan đại diện (tên, tọa độ).
+- **OpenStreetMap, ODbL 1.0** (`nguon_id = 8`): bệnh viện, công an, cơ quan đại diện nước ngoài, địa chỉ. © các cộng tác viên OpenStreetMap, https://www.openstreetmap.org/copyright. Bảng `co_so_ho_tro` là cơ sở dữ liệu phái sinh, **cả bảng phát hành theo ODbL 1.0** (https://opendatacommons.org/licenses/odbl/1-0/).
+- **Danh bạ cơ quan đại diện** (`nguon_id = 9`, loại `tham_khao`): chỉ dùng địa chỉ, trang web (dữ kiện), không chép nội dung; đường dẫn ở cột `nguon_url`.
+- Số bảo hộ công dân +84 981 84 84 84, +84 965 41 11 18: của Cục Lãnh sự, Bộ Ngoại giao, theo thông tin báo chí dẫn lại.
+- Chọn dữ liệu: mỗi điểm đến lấy các bệnh viện, trung tâm y tế gần nhất theo tọa độ (`khoang_cach_km`), ưu tiên bệnh viện đa khoa. Số điện thoại chưa đối chiếu được thì **để trống**. Trụ sở công an trong nước chỉ có ở một số điểm đến vì nhiều nơi đổi sau sáp nhập 2025; nơi chưa có thì chatbot hướng dẫn gọi 113.
+- Ghi công trong sản phẩm: `KhanCap.cs` thêm dòng "© các cộng tác viên OpenStreetMap (ODbL)" và đường dẫn bản đồ khi câu trả lời nhắc tên nơi trợ giúp.
 
 ## Phần mã nguồn
 

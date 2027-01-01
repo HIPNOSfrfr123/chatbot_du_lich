@@ -343,6 +343,9 @@ public static class TravelRetriever
                                        || asks && (Named(t.Ten) || t.GomTinhCu.Any(Named) || dest.Any(d => t.DiemDenIds.Contains(d.Id)))).Take(4).ToList();
     }
 
+    /// <summary>"Tôi muốn xuống Sài Gòn": chỉ nêu một nơi, chưa hỏi ý nào.</summary>
+    private static bool ChiNeuNoi(Detected det) => det is { Destinations.Count: 1, Intents.Count: 0, Months.Count: 0, Tags.Count: 0, Places.Count: 0, FromPrevious: false, Near: null, Compare: false };
+
     private static TinhThanh? ProvinceOf(TravelSnapshot s, int diemDenId) => s.TinhThanhs.FirstOrDefault(t => t.DiemDenIds.Contains(diemDenId));
 
     private static string ProvinceText(TinhThanh t) => (t.LaThanhPho ? "thành phố " : "tỉnh ") + t.Ten +
@@ -396,6 +399,16 @@ public static class TravelRetriever
     public static string Build(TravelSnapshot s, string question, IReadOnlyList<string> previousUserMessages, DateTime now,
         out IReadOnlyList<int> usedDestinationIds)
     {
+        // Khách ốm, gặp nạn, mất giấy tờ: chỉ đưa nơi trợ giúp; đang hỏi chuyện du lịch thì kèm thêm vào cuối
+        var suCo = KhanCap.Doc(s, question, previousUserMessages, now);
+        if (suCo is { ChiHoTro: true }) { usedDestinationIds = []; return KhanCap.NguCanh(s, suCo, now); }
+        var dl = BuildDuLich(s, question, previousUserMessages, now, out usedDestinationIds);
+        return suCo is null ? dl : dl + "\n\n" + KhanCap.NguCanh(s, suCo, now);
+    }
+
+    private static string BuildDuLich(TravelSnapshot s, string question, IReadOnlyList<string> previousUserMessages, DateTime now,
+        out IReadOnlyList<int> usedDestinationIds)
+    {
         var det = Detect(s, question, previousUserMessages, now);
         var norm = TextUtil.Normalize(question);
         var sb = new StringBuilder();
@@ -415,6 +428,9 @@ public static class TravelRetriever
                       + (det.Compare ? "; khách đang so sánh các nơi" : "") + ".");
         if (det.Khach.Text() is { } hoSo) sb.AppendLine($"Khách đã cho biết (cả cuộc trò chuyện): {hoSo}.");
         if (det.DaysAsked > QuestionParser.MaxDays) sb.AppendLine($"Khách muốn đi {det.DaysAsked} ngày; hệ thống chỉ xếp lịch tối đa {QuestionParser.MaxDays} ngày.");
+        if (ChiNeuNoi(det))
+            sb.AppendLine($"Khách mới chỉ nói muốn đi {det.Destinations[0].Ten}: trả lời đủ ý để khách hình dung được chuyến đi, gồm 3 đến 5 địa điểm nổi bật (mỗi nơi một dòng, nói có gì hay), " +
+                          "2 đến 3 món nên thử, khu nên ở, thời điểm đẹp và số ngày gợi ý; kết bằng một câu hỏi về số ngày hoặc người đi cùng để lên lịch. Không nêu giá.");
         sb.AppendLine();
         AppendProvinces(sb, s, det, norm);
 
@@ -452,7 +468,7 @@ public static class TravelRetriever
             foreach (var d in dests)
             {
                 AppendDestination(sb, s, d, det, compact: dests.Count > 1);
-                if (dests.Count <= 2) AppendCoSo(sb, s, d, det, norm);
+                if (dests.Count <= 2 && !ChiNeuNoi(det)) AppendCoSo(sb, s, d, det, norm);
             }
             if (det.Destinations.Count is > 0 and <= 2) recommended.AddRange(AppendAlternatives(sb, s, det, dests));
             if (det.Intents.Contains("lich_trinh") && !det.Compare && dests.Count is > 1 and <= 4)
@@ -735,6 +751,25 @@ public static class TravelRetriever
         ("lang tu duc", "tomb of tu duc"), ("lang minh mang", "tomb of minh mang"), ("chua cau", "japanese covered bridge"), ("thanh dia my son", "my son sanctuary"),
         ("ngu hanh son", "marble mountains"), ("bao tang cham", "cham museum"), ("thap ba", "po nagar"), ("nui fansipan", "fansipan cable car"), ("nha hat lon", "opera house"),
     };
+    // Tên tiếng Việt đúng dấu của các mục Wikivoyage ghi bằng tiếng Anh
+    private static readonly (string En, string Ten)[] TenVietTheoAnh =
+    {
+        ("independence palace", "Dinh Độc Lập"), ("reunification palace", "Dinh Độc Lập"), ("notre dame cathedral", "Nhà thờ Đức Bà"), ("war remnants museum", "Bảo tàng Chứng tích Chiến tranh"),
+        ("central post office", "Bưu điện Trung tâm"), ("temple of literature", "Văn Miếu"), ("ho chi minh mausoleum", "Lăng Bác"), ("imperial citadel", "Hoàng thành"), ("imperial city", "Đại Nội"),
+        ("one pillar pagoda", "Chùa Một Cột"), ("hoa lo prison", "Nhà tù Hỏa Lò"), ("museum of ethnology", "Bảo tàng Dân tộc học"), ("ben thanh market", "Chợ Bến Thành"), ("cu chi tunnels", "Địa đạo Củ Chi"),
+        ("thien mu pagoda", "Chùa Thiên Mụ"), ("japanese covered bridge", "Chùa Cầu"), ("my son sanctuary", "Thánh địa Mỹ Sơn"), ("marble mountains", "Ngũ Hành Sơn"), ("cham museum", "Bảo tàng Chăm"), ("opera house", "Nhà hát lớn"),
+        ("perfume pagoda", "Chùa Hương"), ("dragon bridge", "Cầu Rồng"), ("golden bridge", "Cầu Vàng"),
+    };
+
+    private static (string Ten, string Khoa)? TenViet(string ten)
+    {
+        var n = TextUtil.Normalize(ten);
+        // Nhà hát Opera ở nước ngoài, nhà thờ Đức Bà Paris có tên riêng trong dữ liệu: chỉ đổi khi tên gần như trùng hẳn
+        foreach (var (en, vi) in TenVietTheoAnh)
+            if (TextUtil.HasPhrase(n, en) && n.Trim().Length <= en.Length + 12) return (vi, TextUtil.Normalize(vi).Trim());
+        return null;
+    }
+
     private static readonly string[] AskHours = { "mo cua", "may gio", "gio mo", "dong cua", "gio giac", "gia ve", "ve vao", "ve bao nhieu", "mat phi", "mien phi" };
     private static readonly Dictionary<string, string> CoSoText = new()
     {
@@ -766,6 +801,10 @@ public static class TravelRetriever
         if (det.Tags.Contains("mua_sam")) Want("mua_sam", 6);
         if (AskHours.Any(k => TextUtil.HasPhrase(norm, k))) Want("tham_quan", 8);
 
+        // Khách không hỏi giá, giờ, liên hệ hay quán ăn, khách sạn: không đưa số liệu, tránh câu trả lời chen giá vé khách không hỏi
+        var canSoLieu = want.Keys.Any(k => k is "an_uong" or "do_uong" or "luu_tru" or "mua_sam") || det.Intents.Contains("chi_phi") || AskHours.Any(k => TextUtil.HasPhrase(norm, k))
+                        || HasAny(norm, "gia", "bao nhieu", "dien thoai", "lien he", "dia chi", "so dt", "sdt") || CoSoKeywords.Any(k => k.Vi.Any(v => TextUtil.HasPhrase(norm, v)));
+
         var terms = en.Select(w => w.ToLowerInvariant()).Distinct().ToList();
         // Mục được gọi đúng tên phải lên đầu: so cặp từ liền nhau của câu hỏi với tên mục, kèm tên tiếng Anh của địa danh quen thuộc
         var ask = norm + string.Concat(PlaceNamesEn.Where(p => TextUtil.HasPhrase(norm, p.Vi) || det.Places.Any(x => TextUtil.HasPhrase(TextUtil.Normalize(x.Ten), p.Vi))).Select(p => p.En + " "));
@@ -786,8 +825,11 @@ public static class TravelRetriever
             return Named(x) * 20 - dear + terms.Count(t => text.Contains(t)) * 3 + (x.MoTa is null ? 0 : 1) + (x.Gia is null ? 0 : 0.5) + (x.GioMoCua is null ? 0 : 0.3);
         }
         // Khách gọi tên một cơ sở cụ thể ("khách sạn Majestic", "Independence Palace"): thêm nhóm chứa mục đó
-        foreach (var x in items.Where(x => Named(x) > 0).Take(3)) Want(x.Loai, 3);
-        if (want.Count == 0) { Want("an_uong", 3); Want("luu_tru", 3); Want("hoat_dong", 3); }
+        foreach (var x in items.Where(x => Named(x) > 0).Take(3)) { Want(x.Loai, 3); canSoLieu = true; }
+        // Điểm tham quan đã có trong danh sách tiếng Việt thì không đưa lại bằng tên tiếng Anh ("Independence Palace" là Dinh Độc Lập)
+        if (!canSoLieu)
+            items.RemoveAll(x => x.Loai == "tham_quan" && TenViet(x.Ten) is { } vi && s.DiaDiems.Any(y => y.DiemDenId == d.Id && TextUtil.HasPhrase(TextUtil.Normalize(y.Ten), vi.Khoa)));
+        if (want.Count == 0) { Want("an_uong", 3); Want("luu_tru", 3); Want("hoat_dong", 3); canSoLieu = HasAny(norm, "gia", "bao nhieu"); }
         sb.AppendLine($"### CƠ SỞ THAM KHẢO TẠI {d.Ten.ToUpperInvariant()} (Wikivoyage, các cộng tác viên Wikivoyage, CC BY-SA 4.0; mỗi mục có ngày cập nhật riêng ghi đầu ngoặc, giá, giờ, điện thoại có thể đã thay đổi)");
         foreach (var (loai, n) in want)
         {
@@ -798,11 +840,12 @@ public static class TravelRetriever
             {
                 // Ngày cập nhật đặt đầu ngoặc để mô hình nêu đúng ngày của từng mục (không gộp thành "bản tháng 12/2026")
                 var parts = new List<string> { x.NgayCapNhat is null ? "Wikivoyage không ghi ngày cập nhật" : $"cập nhật trên Wikivoyage: {x.NgayCapNhat}" };
+                if (d.PhamVi == "trong_nuoc" && TenViet(x.Ten) is { } tv) parts.Add($"gọi bằng tên tiếng Việt: {tv.Ten}");
                 if (x.KhuVuc is not null) parts.Add($"khu {x.KhuVuc}");
                 if (x.DiaChi is not null) parts.Add($"địa chỉ: {x.DiaChi}");
-                if (x.GioMoCua is not null && CleanHours(x.GioMoCua) is { Length: > 0 } gio) parts.Add($"giờ: {gio}");
-                if (x.Gia is not null) parts.Add($"giá: {x.Gia}");
-                if (x.DienThoai is not null) parts.Add($"điện thoại: {x.DienThoai}");
+                if (canSoLieu && x.GioMoCua is not null && CleanHours(x.GioMoCua) is { Length: > 0 } gio) parts.Add($"giờ: {gio}");
+                if (canSoLieu && x.Gia is not null) parts.Add($"giá: {x.Gia}");
+                if (canSoLieu && x.DienThoai is not null) parts.Add($"điện thoại: {x.DienThoai}");
                 if (x.Website is not null) parts.Add($"web: {x.Website}");
                 var mo = x.MoTa is null ? "" : (x.MoTa.Length > 320 ? x.MoTa[..320] + "..." : x.MoTa);
                 sb.AppendLine($"  - {x.Ten} ({string.Join("; ", parts)}): {mo}");

@@ -9,7 +9,7 @@ from loc_dien_thoai import loc as loc_dien_thoai
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "du_lich.db")
 TABLES = ["nguon_du_lieu", "diem_den", "dia_diem", "mon_an", "luu_tru", "thang_du_lich", "ten_goi_khac", "tai_lieu",
-          "co_so_tham_khao", "tinh_thanh", "tinh_thanh_diem_den", "toa_do_diem_den", "vung_khi_hau", "chat_sessions", "chat_messages"]
+          "co_so_tham_khao", "tinh_thanh", "tinh_thanh_diem_den", "toa_do_diem_den", "vung_khi_hau", "so_khan_cap", "co_so_ho_tro", "chat_sessions", "chat_messages"]
 
 
 def load(con, table):
@@ -71,6 +71,13 @@ def main():
     bad = [r[:2] for r in q("SELECT c.ten, c.dien_thoai, d.ma FROM co_so_tham_khao c JOIN diem_den d USING (diem_den_id) "
                           "WHERE d.pham_vi = 'trong_nuoc' AND c.dien_thoai IS NOT NULL") if loc_dien_thoai(r[1], r[2]) != r[1]]
     need(not bad, f"Số điện thoại trong nước sai định dạng hiện nay (mã vùng cũ, thiếu số): {bad[:3]}")
+    bad = q("SELECT DISTINCT quoc_gia FROM diem_den WHERE quoc_gia NOT IN (SELECT quoc_gia FROM so_khan_cap)")
+    need(not bad, f"Quốc gia chưa có số khẩn cấp: {bad}")
+    bad = q("SELECT ten FROM diem_den d WHERE NOT EXISTS (SELECT 1 FROM co_so_ho_tro h WHERE h.diem_den_id = d.diem_den_id AND h.loai = 'benh_vien')")
+    need(not bad, f"Điểm đến chưa có bệnh viện: {bad}")
+    bad = q("SELECT ten FROM co_so_ho_tro WHERE nguon_url NOT LIKE 'https://%' OR (loai IN ('dai_su_quan','lanh_su_quan','van_phong') AND nuoc_dai_dien IS NULL)"
+            " OR (loai IN ('benh_vien','cong_an') AND (vi_do IS NULL OR dien_thoai IS NOT NULL))")
+    need(not bad, f"Cơ sở hỗ trợ thiếu nguồn, tọa độ hoặc có điện thoại chưa đối chiếu: {bad[:3]}")
     # Dữ liệu từ nguồn giấy phép mở (CC BY-SA) phải có đường dẫn trang nguồn để ghi công tác giả
     bad = q("SELECT d.ten FROM diem_den d JOIN nguon_du_lieu n ON n.nguon_id = d.nguon_id WHERE n.loai = 'giay_phep_mo' AND (d.nguon_url IS NULL OR d.nguon_url = '')")
     need(not bad, f"Điểm đến từ nguồn giấy phép mở thiếu nguon_url: {bad}")
